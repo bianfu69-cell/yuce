@@ -1,18 +1,5 @@
 {
   "active_slots": {
-    "2757901": {
-      "opened_at": "2026-12-17T02:23:47.556598+00:00",
-      "updated_at": "2026-12-17T21:58:56.935055+00:00",
-      "market_id": "2757901",
-      "question": "Will Dejan Šoškić be the next Prime Minister of Serbia?",
-      "inv_shares": 0.0,
-      "avg_cost": 0.0,
-      "my_bid": 0.538,
-      "my_ask": 0.567,
-      "live_mid": 0.5525,
-      "unrealized_pnl": 0.0,
-      "live_status": "SAFE_MM"
-    },
     "7681489": {
       "opened_at": "2026-12-17T05:11:08.134141+00:00",
       "updated_at": "2026-12-17T05:11:08.134141+00:00",
@@ -38,13 +25,26 @@
       "live_mid": 0.285,
       "unrealized_pnl": 0.0,
       "live_status": "SAFE_MM"
+    },
+    "7854646": {
+      "opened_at": "2026-12-17T22:27:46.652106+00:00",
+      "updated_at": "2026-12-17T22:27:46.652106+00:00",
+      "market_id": "7854646",
+      "question": "Will the highest temperature in Tokyo be 18°C on December 18?",
+      "inv_shares": 0.0,
+      "avg_cost": 0.0,
+      "my_bid": 0.19,
+      "my_ask": 0.23,
+      "live_mid": 0.21,
+      "unrealized_pnl": 0.0,
+      "live_status": "SAFE_MM"
     }
   },
   "realized_pnl_usd": 0.0,
   "unrealized_pnl_usd": 0.0,
   "est_rewards_usd": 0.07,
   "total_fills": 0,
-  "kill_saves": 0,
+  "kill_saves": 1,
   "events": [
     {
       "t": "2026-12-17T02:23:47.556598+00:00",
@@ -65,6 +65,20 @@
       "type": "MM_START",
       "question": "Will Perplexity be acquired or acquihired bef",
       "detail": "启动双边挂单 0.270/0.300 (点差 5.0¢)",
+      "pnl": 0.0
+    },
+    {
+      "t": "2026-12-17T22:27:46.652106+00:00",
+      "type": "KILL_FLATTEN",
+      "question": "Will Dejan Šoškić be the next Prime Minister ",
+      "detail": "触发熔断强平 0 股 @ 0.479",
+      "pnl": 0.0
+    },
+    {
+      "t": "2026-12-17T22:27:46.652106+00:00",
+      "type": "MM_START",
+      "question": "Will the highest temperature in Tokyo be 18°C",
+      "detail": "启动双边挂单 0.190/0.230 (点差 6.0¢)",
       "pnl": 0.0
     }
   ]
