@@ -28,16 +28,16 @@
     },
     "7854665": {
       "opened_at": "2026-12-17T22:57:13.915278+00:00",
-      "updated_at": "2026-12-17T22:57:13.915278+00:00",
+      "updated_at": "2026-12-17T23:25:19.470341+00:00",
       "market_id": "7854665",
       "question": "Will the highest temperature in Shanghai be 9°C on December 18?",
       "inv_shares": 0.0,
       "avg_cost": 0.0,
-      "my_bid": 0.43,
-      "my_ask": 0.51,
-      "live_mid": 0.47,
+      "my_bid": 0.52,
+      "my_ask": 0.61,
+      "live_mid": 0.565,
       "unrealized_pnl": 0.0,
-      "live_status": "SAFE_MM"
+      "live_status": "CAUTION"
     }
   },
   "realized_pnl_usd": 0.0,
