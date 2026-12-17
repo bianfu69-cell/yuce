@@ -1,0 +1,31 @@
+{
+  "active_slots": {
+    "2757901": {
+      "opened_at": "2026-12-17T02:23:47.556598+00:00",
+      "updated_at": "2026-12-17T02:23:47.556598+00:00",
+      "market_id": "2757901",
+      "question": "Will Dejan Šoškić be the next Prime Minister of Serbia?",
+      "inv_shares": 0.0,
+      "avg_cost": 0.0,
+      "my_bid": 0.395,
+      "my_ask": 0.424,
+      "live_mid": 0.4095,
+      "unrealized_pnl": 0.0,
+      "live_status": "SAFE_MM"
+    }
+  },
+  "realized_pnl_usd": 0.0,
+  "unrealized_pnl_usd": 0.0,
+  "est_rewards_usd": 0.0,
+  "total_fills": 0,
+  "kill_saves": 0,
+  "events": [
+    {
+      "t": "2026-12-17T02:23:47.556598+00:00",
+      "type": "MM_START",
+      "question": "Will Dejan Šoškić be the next Prime Minister ",
+      "detail": "启动双边挂单 0.395/0.424 (点差 3.1¢)",
+      "pnl": 0.0
+    }
+  ]
+}

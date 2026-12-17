@@ -1,0 +1,255 @@
+"""Autonomous Zero-Money Paper-Trading Autopilot (Runs locally OR on GitHub Actions every 30 min).
+
+Each cycle:
+1. Refreshes B1 (Weather v3), B3 (Official Sources + Ornn Quant v3), and A4 (MM Simulator v3).
+2. Auto-places strict risk-capped paper trades on top qualifying signals (zero real money).
+3. Auto-settles closed markets & marks open positions to live Polymarket prices.
+4. Appends a point to `data/equity_curve.json` tracking Total, B1, B3, and A4 PnL over time.
+5. Exports a static GitHub Pages bundle to `docs/` (`docs/data/snapshot.json` + web assets).
+"""
+
+from __future__ import annotations
+
+import datetime as dt
+import json
+import shutil
+from pathlib import Path
+from typing import Any
+
+from engine_a4_mm import run_a4_mm_engine
+from engine_b1_weather import run_b1_weather_engine
+from engine_b3_monitors import run_b3_monitor_engine
+from paper_ledger import (
+    INITIAL_BANKROLL_USD,
+    load_trades,
+    record_paper_trade,
+    settle_open_trades,
+)
+
+BASE_DIR = Path(__file__).resolve().parent
+DATA_DIR = BASE_DIR / "data"
+WEB_DIR = BASE_DIR / "web"
+DOCS_DIR = BASE_DIR / "docs"
+REPORTS_DIR = BASE_DIR / "reports"
+EQUITY_PATH = DATA_DIR / "equity_curve.json"
+AUTOPILOT_LOG_PATH = DATA_DIR / "autopilot_runs.json"
+
+MAX_OPEN_DIRECTIONAL_USD = 60.0
+MAX_NEW_B1_PER_RUN = 2
+MAX_NEW_B3_PER_RUN = 1
+
+
+def _load_json_list(path: Path) -> list[dict[str, Any]]:
+    if not path.exists():
+        return []
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        return data if isinstance(data, list) else []
+    except Exception:
+        return []
+
+
+def _save_json(path: Path, payload: Any) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+
+
+def _auto_place_paper_trades(b1: dict[str, Any], b3: dict[str, Any]) -> list[dict[str, Any]]:
+    """Apply strict risk & anti-correlation rules to auto-enter top v3 paper trades."""
+    existing = load_trades()
+    open_trades = [t for t in existing if t.get("status") == "OPEN"]
+    open_stake = sum(float(t.get("size_usd") or 0.0) for t in open_trades)
+    open_events = {str((t.get("meta") or {}).get("event_title") or "").lower() for t in open_trades}
+    placed: list[dict[str, Any]] = []
+
+    # 1) B1 Weather v3: only city top pick, A+ or A grade, >=10% calibrated edge (or deterministic METAR), depth >= $20
+    b1_added = 0
+    for sig in b1.get("verified_signals") or []:
+        if b1_added >= MAX_NEW_B1_PER_RUN:
+            break
+        if not sig.get("is_city_top_pick"):
+            continue
+        is_det = sig.get("kind") in ("METAR_FINAL", "METAR_DEAD_BUCKET")
+        if not is_det and (sig.get("grade") not in ("A+", "A") or float(sig.get("net_edge_pct", 0)) < 10.0):
+            continue
+        if float(sig.get("clob_depth_usd", 0)) < 20.0:
+            continue
+        ev_key = str(sig.get("event_title") or "").lower()
+        if ev_key in open_events:
+            continue
+
+        size = min(8.0, float(sig.get("kelly_usd") or 5.0))
+        if open_stake + size > MAX_OPEN_DIRECTIONAL_USD:
+            continue
+
+        ask = float(sig.get("clob_ask") or sig.get("ask") or 0.5)
+        ok = record_paper_trade(
+            strategy="B1_WEATHER_V3",
+            market_id=str(sig["market_id"]),
+            title=f"{sig['event_title']} [{sig['bucket']}]",
+            side=str(sig["side"]),
+            entry_ask=ask,
+            size_usd=size,
+            meta={
+                "auto": True,
+                "event_title": sig["event_title"],
+                "grade": sig["grade"],
+                "cal_prob": sig["cal_prob"],
+                "net_edge_pct": sig["net_edge_pct"],
+                "station_bias": sig["station_bias"],
+                "dress_sigma": sig.get("dress_sigma"),
+            },
+        )
+        if ok:
+            open_stake += size
+            open_events.add(ev_key)
+            b1_added += 1
+            placed.append({"strategy": "B1_WEATHER_V3", "title": f"{sig['event_title']} [{sig['bucket']}]", "side": sig["side"], "ask": ask, "size": size})
+
+    # 2) B3 Ornn GPU Asian-Option Quant signals: >= 10% conservative edge, depth >= $25
+    b3_added = 0
+    for sig in b3.get("quant_signals") or []:
+        if b3_added >= MAX_NEW_B3_PER_RUN:
+            break
+        if float(sig.get("net_edge_pct", 0)) < 10.0 or float(sig.get("clob_depth_usd", 0)) < 25.0:
+            continue
+        ev_key = str(sig.get("event_title") or "").lower()
+        if ev_key in open_events:
+            continue
+
+        size = min(6.0, float(sig.get("kelly_usd") or 4.0))
+        if open_stake + size > MAX_OPEN_DIRECTIONAL_USD:
+            continue
+
+        ask = float(sig.get("clob_ask") or sig.get("ask") or 0.5)
+        ok = record_paper_trade(
+            strategy="B3_ORNN_QUANT",
+            market_id=str(sig["market_id"]),
+            title=f"{sig['event_title']} [{sig['label']}]",
+            side=str(sig["side"]),
+            entry_ask=ask,
+            size_usd=size,
+            meta={
+                "auto": True,
+                "event_title": sig["event_title"],
+                "model_prob": sig["model_prob"],
+                "net_edge_pct": sig["net_edge_pct"],
+                "spot_info": sig["spot_info"],
+            },
+        )
+        if ok:
+            open_stake += size
+            open_events.add(ev_key)
+            b3_added += 1
+            placed.append({"strategy": "B3_ORNN_QUANT", "title": f"{sig['event_title']} [{sig['label']}]", "side": sig["side"], "ask": ask, "size": size})
+
+    return placed
+
+
+def _extract_strategy_pnl(paper: dict[str, Any], prefix: str) -> float:
+    total = 0.0
+    for strat, agg in (paper.get("by_strategy") or {}).items():
+        if strat.startswith(prefix):
+            total += float(agg.get("realized_pnl", 0.0)) + float(agg.get("unrealized_pnl", 0.0))
+    return round(total, 2)
+
+
+def export_static_site(snapshot: dict[str, Any]) -> None:
+    """Sync web frontend + latest JSON snapshot into `docs/` for zero-config GitHub Pages."""
+    DOCS_DIR.mkdir(parents=True, exist_ok=True)
+    for fname in ("index.html", "styles.css", "app.js"):
+        src = WEB_DIR / fname
+        if src.exists():
+            shutil.copy2(src, DOCS_DIR / fname)
+    # Prevent GitHub Pages Jekyll processing
+    (DOCS_DIR / ".nojekyll").write_text("", encoding="utf-8")
+    _save_json(DOCS_DIR / "data" / "snapshot.json", snapshot)
+
+
+def run_autopilot_cycle(auto_trade: bool = True, export_docs: bool = True) -> dict[str, Any]:
+    now_utc = dt.datetime.now(dt.timezone.utc)
+    print(f"[Autopilot] Starting cycle at {now_utc.isoformat()}", flush=True)
+
+    b1 = run_b1_weather_engine(max_events=18)
+    b3 = run_b3_monitor_engine()
+    a4 = run_a4_mm_engine(top_n=16, step_sim=True)
+
+    placed = _auto_place_paper_trades(b1, b3) if auto_trade else []
+    paper = settle_open_trades(mark_to_market=True)
+
+    # Combine directional paper PnL + A4 MM simulator PnL into unified equity curve
+    mm_sim = a4.get("mm_sim") or {}
+    a4_pnl = round(float(mm_sim.get("realized_pnl_usd", 0.0)) + float(mm_sim.get("unrealized_pnl_usd", 0.0)), 2)
+    b1_pnl = _extract_strategy_pnl(paper, "B1_")
+    b3_pnl = _extract_strategy_pnl(paper, "B3_")
+    other_pnl = round(
+        (float(paper.get("realized_pnl_usd", 0.0)) + float(paper.get("unrealized_pnl_usd", 0.0))) - b1_pnl - b3_pnl,
+        2,
+    )
+    total_equity = round(INITIAL_BANKROLL_USD + b1_pnl + b3_pnl + other_pnl + a4_pnl, 2)
+
+    curve = _load_json_list(EQUITY_PATH)
+    curve.append(
+        {
+            "t": now_utc.isoformat(),
+            "total_equity": total_equity,
+            "b1_pnl": b1_pnl,
+            "b3_pnl": b3_pnl,
+            "a4_pnl": a4_pnl,
+            "open_trades": int(paper.get("open_count", 0)),
+            "won": int(paper.get("won_count", 0)),
+            "lost": int(paper.get("lost_count", 0)),
+        }
+    )
+    curve = curve[-500:]
+    _save_json(EQUITY_PATH, curve)
+
+    runs = _load_json_list(AUTOPILOT_LOG_PATH)
+    runs.append(
+        {
+            "t": now_utc.isoformat(),
+            "b1_signals": len(b1.get("verified_signals") or []),
+            "b1_traps": int(b1.get("traps_caught") or 0),
+            "b3_quant": len(b3.get("quant_signals") or []),
+            "a4_safe": int(a4.get("safe_count") or 0),
+            "placed_now": len(placed),
+            "settled_now": int(paper.get("settled_now") or 0),
+            "total_equity": total_equity,
+        }
+    )
+    runs = runs[-100:]
+    _save_json(AUTOPILOT_LOG_PATH, runs)
+
+    snapshot = {
+        "server_time": now_utc.isoformat(),
+        "mode": "autopilot",
+        "refreshing": {"b1": False, "b3": False, "a4": False},
+        "last_error": {},
+        "b1": b1,
+        "b3": b3,
+        "a4": a4,
+        "paper": paper,
+        "equity_curve": curve,
+        "autopilot": {
+            "total_runs": len(runs),
+            "last_run": runs[-1],
+            "placed_last_run": placed,
+            "combined_equity_usd": total_equity,
+            "strategy_pnl": {"b1": b1_pnl, "b3": b3_pnl, "a4": a4_pnl},
+        },
+    }
+
+    _save_json(REPORTS_DIR / "dashboard_cache.json", snapshot)
+    if export_docs:
+        export_static_site(snapshot)
+
+    print(
+        f"[Autopilot] Done | Equity=${total_equity:.2f} (B1={b1_pnl:+.2f}, B3={b3_pnl:+.2f}, A4={a4_pnl:+.2f}) "
+        f"| NewTrades={len(placed)} | SettledNow={paper.get('settled_now', 0)}",
+        flush=True,
+    )
+    return snapshot
+
+
+if __name__ == "__main__":
+    run_autopilot_cycle(auto_trade=True, export_docs=True)

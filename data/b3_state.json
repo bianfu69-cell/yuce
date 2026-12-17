@@ -1,0 +1,33 @@
+{
+  "lmarena": {
+    "fingerprint": "Muse Video 2|DeepSeek-V4.1-Flash-20261214|GPT-6.3 Astra|MAI-Code-2.1|Seed-2.2-turbo",
+    "summary": "最新上线榜单模型: Muse Video 2, DeepSeek-V4.1-Flash-20261214, GPT-6.3 Astra, MAI-Code-2.1, Seed-2.2-turbo",
+    "updated_at": "2026-12-17T02:23:41.295588+00:00"
+  },
+  "ornn_b300": {
+    "fingerprint": "10.35|Dec 15, 2026",
+    "summary": "B300 指数: $10.35/hr (数据日期 Dec 15, 2026)",
+    "updated_at": "2026-12-17T02:23:41.295588+00:00"
+  },
+  "ornn_h100": {
+    "fingerprint": "2.73|Dec 15, 2026",
+    "summary": "H100 指数: $2.73/hr (数据日期 Dec 15, 2026)",
+    "updated_at": "2026-12-17T02:23:41.295588+00:00"
+  },
+  "companies_market_cap": {
+    "fingerprint": "AAPL|GOOG|47.4",
+    "summary": "#1 Apple ($4.746 T) 领先 #2 Alphabet (Google) ($3.221 T) +47.36%",
+    "updated_at": "2026-12-17T02:23:41.295588+00:00"
+  },
+  "nvidia_newsroom": {
+    "fingerprint": "What Should Companies Invest in When AI Models Keep Getting Better?",
+    "summary": "最新公告: What Should Companies Invest in When AI Models Keep Getting Better?",
+    "updated_at": "2026-12-17T02:23:41.295588+00:00"
+  },
+  "openai_news": {
+    "fingerprint": "How Deutsche Telekom turns conversation into connection",
+    "summary": "最新公告: How Deutsche Telekom turns conversation into connection",
+    "updated_at": "2026-12-17T02:23:41.295588+00:00"
+  },
+  "move1h_7362308_2026121702": true
+}
