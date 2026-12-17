@@ -103,7 +103,7 @@ function renderEquityChart(curve) {
   const W = 960;
   const H = 200;
   const padL = 56;
-  const padR = 24;
+  const padR = 52;
   const padT = 18;
   const padB = 28;
   const vals = pts.map((p) => Number(p.total_equity || 100));

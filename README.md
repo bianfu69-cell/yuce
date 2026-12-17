@@ -1,5 +1,7 @@
 # Polymarket 量化看盘终端 v3（支持 GitHub Actions 24h 免费云端模拟托管）
 
+在线看盘地址（开启 Pages 后生效）：https://bianfu69-cell.github.io/yuce/
+
 零真钱风险的只读实盘信号与模拟盘实验室，集成三大核心引擎与收益曲线 PK：
 
 1. **B1 天气校准 v3**（[engine_b1_weather.py](file:///C:/Users/shine/.gemini/antigravity/scratch/polymarket-lab/engine_b1_weather.py)）：白天高温加权 METAR 站点偏差 + 30 天滚动记忆 + **高斯核平滑（Ensemble Dressing）防过度自信** + 美国 NWS 官方预报交叉核验 + 单城限开 1 笔防连爆。
