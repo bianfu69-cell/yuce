@@ -78,5 +78,15 @@
     "open_trades": 7,
     "won": 0,
     "lost": 1
+  },
+  {
+    "t": "2026-12-17T10:29:47.599192+00:00",
+    "total_equity": 94.41,
+    "b1_pnl": -5.79,
+    "b3_pnl": 0.2,
+    "a4_pnl": 0.0,
+    "open_trades": 7,
+    "won": 0,
+    "lost": 1
   }
 ]
