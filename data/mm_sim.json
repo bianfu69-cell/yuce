@@ -2,16 +2,16 @@
   "active_slots": {
     "2757901": {
       "opened_at": "2026-12-17T02:23:47.556598+00:00",
-      "updated_at": "2026-12-17T18:30:42.186202+00:00",
+      "updated_at": "2026-12-17T20:24:16.573847+00:00",
       "market_id": "2757901",
       "question": "Will Dejan Šoškić be the next Prime Minister of Serbia?",
       "inv_shares": 0.0,
       "avg_cost": 0.0,
-      "my_bid": 0.5325,
-      "my_ask": 0.5525,
-      "live_mid": 0.5425,
+      "my_bid": 0.528,
+      "my_ask": 0.548,
+      "live_mid": 0.538,
       "unrealized_pnl": 0.0,
-      "live_status": "SAFE_MM"
+      "live_status": "CAUTION"
     },
     "7681489": {
       "opened_at": "2026-12-17T05:11:08.134141+00:00",
