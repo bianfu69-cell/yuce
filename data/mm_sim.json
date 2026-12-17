@@ -25,6 +25,19 @@
       "live_mid": 0.15,
       "unrealized_pnl": 0.0,
       "live_status": "SAFE_MM"
+    },
+    "7706424": {
+      "opened_at": "2026-12-17T07:30:50.966989+00:00",
+      "updated_at": "2026-12-17T07:30:50.966989+00:00",
+      "market_id": "7706424",
+      "question": "Will Perplexity be acquired or acquihired before 2028?",
+      "inv_shares": 0.0,
+      "avg_cost": 0.0,
+      "my_bid": 0.27,
+      "my_ask": 0.3,
+      "live_mid": 0.285,
+      "unrealized_pnl": 0.0,
+      "live_status": "SAFE_MM"
     }
   },
   "realized_pnl_usd": 0.0,
@@ -45,6 +58,13 @@
       "type": "MM_START",
       "question": "Next Claude Opus (5.6+) released by December ",
       "detail": "启动双边挂单 0.110/0.190 (点差 10.0¢)",
+      "pnl": 0.0
+    },
+    {
+      "t": "2026-12-17T07:30:50.966989+00:00",
+      "type": "MM_START",
+      "question": "Will Perplexity be acquired or acquihired bef",
+      "detail": "启动双边挂单 0.270/0.300 (点差 5.0¢)",
       "pnl": 0.0
     }
   ]
