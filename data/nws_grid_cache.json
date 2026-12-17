@@ -4,5 +4,6 @@
   "KLGA": "https://api.weather.gov/gridpoints/OKX/37,46/forecast",
   "KSFO": "https://api.weather.gov/gridpoints/MTR/85,98/forecast",
   "KAUS": "https://api.weather.gov/gridpoints/EWX/158,87/forecast",
-  "KDAL": "https://api.weather.gov/gridpoints/FWD/88,107/forecast"
+  "KDAL": "https://api.weather.gov/gridpoints/FWD/88,107/forecast",
+  "KSEA": "https://api.weather.gov/gridpoints/SEW/124,60/forecast"
 }
