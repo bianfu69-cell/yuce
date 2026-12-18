@@ -338,5 +338,15 @@
     "placed_now": 0,
     "settled_now": 1,
     "total_equity": 141.95
+  },
+  {
+    "t": "2026-12-18T08:37:44.919239+00:00",
+    "b1_signals": 6,
+    "b1_traps": 23,
+    "b3_quant": 3,
+    "a4_safe": 3,
+    "placed_now": 1,
+    "settled_now": 0,
+    "total_equity": 136.74
   }
 ]
