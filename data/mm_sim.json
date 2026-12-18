@@ -26,25 +26,25 @@
       "unrealized_pnl": 0.0,
       "live_status": "SAFE_MM"
     },
-    "7854665": {
-      "opened_at": "2026-12-17T22:57:13.915278+00:00",
-      "updated_at": "2026-12-17T23:25:19.470341+00:00",
-      "market_id": "7854665",
-      "question": "Will the highest temperature in Shanghai be 9°C on December 18?",
+    "7330443": {
+      "opened_at": "2026-12-18T02:33:24.004928+00:00",
+      "updated_at": "2026-12-18T02:33:24.004928+00:00",
+      "market_id": "7330443",
+      "question": "Will the Fear & Greed Index be between 56 and 65 on December 24?",
       "inv_shares": 0.0,
       "avg_cost": 0.0,
-      "my_bid": 0.52,
-      "my_ask": 0.61,
-      "live_mid": 0.565,
+      "my_bid": 0.097,
+      "my_ask": 0.144,
+      "live_mid": 0.1205,
       "unrealized_pnl": 0.0,
-      "live_status": "CAUTION"
+      "live_status": "SAFE_MM"
     }
   },
   "realized_pnl_usd": 0.0,
   "unrealized_pnl_usd": 0.0,
   "est_rewards_usd": 0.07,
   "total_fills": 0,
-  "kill_saves": 2,
+  "kill_saves": 3,
   "events": [
     {
       "t": "2026-12-17T02:23:47.556598+00:00",
@@ -93,6 +93,20 @@
       "type": "MM_START",
       "question": "Will the highest temperature in Shanghai be 9",
       "detail": "启动双边挂单 0.430/0.510 (点差 10.0¢)",
+      "pnl": 0.0
+    },
+    {
+      "t": "2026-12-18T02:33:24.004928+00:00",
+      "type": "KILL_FLATTEN",
+      "question": "Will the highest temperature in Shanghai be 9",
+      "detail": "触发熔断强平 0 股 @ 0.580",
+      "pnl": 0.0
+    },
+    {
+      "t": "2026-12-18T02:33:24.004928+00:00",
+      "type": "MM_START",
+      "question": "Will the Fear & Greed Index be between 56 and",
+      "detail": "启动双边挂单 0.097/0.144 (点差 4.9¢)",
       "pnl": 0.0
     }
   ]
