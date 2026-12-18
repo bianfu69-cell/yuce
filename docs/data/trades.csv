@@ -1,10 +1,11 @@
 ﻿开仓时间(UTC+8),结算时间(UTC+8),策略,市场标的,方向,买入价,最新价/结算价,仓位($),股数,状态,盈亏($)
-2026-12-18 19:26,-,B1_WEATHER_V3,Highest temperature in Hong Kong on December 19? [20°C],NO,0.32,0.915,8.0,25.0,OPEN,14.88
-2026-12-18 16:37,-,B1_WEATHER_V3,Highest temperature in Shanghai on December 19? [9°C],NO,0.35,0.215,8.0,22.8571,OPEN,-3.09
+2026-12-19 00:30,-,B1_WEATHER_V3,Highest temperature in Houston on December 18? [64-65°F],NO,0.7,0.63,8.0,11.4286,OPEN,-0.8
+2026-12-18 19:26,-,B1_WEATHER_V3,Highest temperature in Hong Kong on December 19? [20°C],NO,0.32,0.9995,8.0,25.0,OPEN,16.99
+2026-12-18 16:37,-,B1_WEATHER_V3,Highest temperature in Shanghai on December 19? [9°C],NO,0.35,0.435,8.0,22.8571,OPEN,1.94
 2026-12-18 05:02,2026-12-18 23:58,B1_WEATHER_V3,Lowest temperature in Tokyo on December 18? [6°C],NO,0.76,0.0,8.0,10.5263,LOST,-8.0
-2026-12-18 04:24,-,B1_WEATHER_V3,Highest temperature in Atlanta on December 18? [54-55°F],NO,0.46,0.44,8.0,17.3913,OPEN,-0.35
+2026-12-18 04:24,-,B1_WEATHER_V3,Highest temperature in Atlanta on December 18? [54-55°F],NO,0.46,0.425,8.0,17.3913,OPEN,-0.61
 2026-12-17 22:17,2026-12-18 23:58,B1_WEATHER_V3,Highest temperature in Seoul (Incheon) on December 18? [6°C],NO,0.21,1.0,8.0,38.0952,WON,30.1
-2026-12-17 15:30,-,B3_ORNN_QUANT,H100 average rental price in January 2027? [Above $2.70],NO,0.47,0.555,4.53,9.6383,OPEN,0.82
+2026-12-17 15:30,-,B3_ORNN_QUANT,H100 average rental price in January 2027? [Above $2.70],NO,0.47,0.545,4.53,9.6383,OPEN,0.72
 2026-12-17 15:30,-,B1_WEATHER_V3,Highest temperature in Lucknow on December 18? [21°C],NO,0.6,0.0005,8.0,13.3333,OPEN,-7.99
 2026-12-17 15:30,2026-12-18 00:00,B1_WEATHER_V3,Highest temperature in Tokyo on December 17? [9°C],YES,0.7,1.0,8.0,11.4286,WON,3.43
 2026-12-17 14:04,-,B3_ORNN_QUANT,H100 average rental price in June 2027? [Above $2.80],NO,0.51,0.555,5.1,10.0,OPEN,0.45
