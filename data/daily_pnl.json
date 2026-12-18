@@ -1,16 +1,16 @@
 {
-  "updated_at_cn": "2026-12-19 03:17:59 (UTC+8)",
+  "updated_at_cn": "2026-12-19 04:01:56 (UTC+8)",
   "summary": {
-    "updated_at_cn": "2026-12-19 03:17:59 (UTC+8)",
+    "updated_at_cn": "2026-12-19 04:01:56 (UTC+8)",
     "initial_bankroll_usd": 100.0,
-    "total_equity_usd": 131.75,
-    "total_pnl_usd": 31.75,
-    "total_return_pct": 31.75,
+    "total_equity_usd": 129.71,
+    "total_pnl_usd": 29.71,
+    "total_return_pct": 29.71,
     "realized_pnl_usd": 27.53,
-    "unrealized_pnl_usd": 4.22,
+    "unrealized_pnl_usd": 2.18,
     "peak_equity_usd": 145.83,
-    "max_drawdown_usd": 14.08,
-    "max_drawdown_pct": 9.66,
+    "max_drawdown_usd": 16.12,
+    "max_drawdown_pct": 11.05,
     "total_trades": 15,
     "open_trades": 7,
     "won_trades": 5,
@@ -22,7 +22,7 @@
     "avg_win_usd": 10.2,
     "avg_loss_usd": -8.0,
     "profit_factor": 2.13,
-    "total_cloud_runs": 48,
+    "total_cloud_runs": 49,
     "strategy_rows": [
       {
         "strategy": "B1_WEATHER_V3",
@@ -31,8 +31,8 @@
         "lost": 3,
         "win_rate_pct": 62.5,
         "realized_pnl": 27.01,
-        "unrealized_pnl": 3.45,
-        "total_pnl": 30.46
+        "unrealized_pnl": 1.41,
+        "total_pnl": 28.42
       },
       {
         "strategy": "B3_ORNN_QUANT",
@@ -60,20 +60,20 @@
     {
       "date": "2026-12-19",
       "start_equity": 145.83,
-      "end_equity": 131.75,
+      "end_equity": 129.71,
       "high_equity": 145.83,
-      "low_equity": 131.75,
-      "runs": 5,
+      "low_equity": 129.71,
+      "runs": 6,
       "trades_opened": 2,
       "trades_won": 0,
       "trades_lost": 1,
-      "b1_pnl": 30.46,
+      "b1_pnl": 28.42,
       "b3_pnl": 1.17,
       "a4_pnl": 0.12,
       "open_equity": 139.85,
-      "close_equity": 131.75,
-      "day_pnl_usd": -8.1,
-      "day_return_pct": -5.79
+      "close_equity": 129.71,
+      "day_pnl_usd": -10.14,
+      "day_return_pct": -7.25
     },
     {
       "date": "2026-12-18",
