@@ -2,32 +2,32 @@
   "lmarena": {
     "fingerprint": "Muse Video 2|DeepSeek-V4.1-Flash-20261214|GPT-6.3 Astra|MAI-Code-2.1|Seed-2.2-turbo",
     "summary": "最新上线榜单模型: Muse Video 2, DeepSeek-V4.1-Flash-20261214, GPT-6.3 Astra, MAI-Code-2.1, Seed-2.2-turbo",
-    "updated_at": "2026-12-18T04:34:28.151576+00:00"
+    "updated_at": "2026-12-18T05:29:04.131558+00:00"
   },
   "ornn_b300": {
-    "fingerprint": "10.18|Dec 16, 2026",
-    "summary": "B300 指数: $10.18/hr (数据日期 Dec 16, 2026)",
-    "updated_at": "2026-12-18T04:34:28.151576+00:00"
+    "fingerprint": "10.21|Dec 17, 2026",
+    "summary": "B300 指数: $10.21/hr (数据日期 Dec 17, 2026)",
+    "updated_at": "2026-12-18T05:29:04.131558+00:00"
   },
   "ornn_h100": {
-    "fingerprint": "2.64|Dec 16, 2026",
-    "summary": "H100 指数: $2.64/hr (数据日期 Dec 16, 2026)",
-    "updated_at": "2026-12-18T04:34:28.151576+00:00"
+    "fingerprint": "2.52|Dec 17, 2026",
+    "summary": "H100 指数: $2.52/hr (数据日期 Dec 17, 2026)",
+    "updated_at": "2026-12-18T05:29:04.131558+00:00"
   },
   "companies_market_cap": {
     "fingerprint": "AAPL|GOOG|41.2",
     "summary": "#1 Apple ($4.777 T) 领先 #2 Alphabet (Google) ($3.384 T) +41.15%",
-    "updated_at": "2026-12-18T04:34:28.151576+00:00"
+    "updated_at": "2026-12-18T05:29:04.131558+00:00"
   },
   "nvidia_newsroom": {
     "fingerprint": "What Should Companies Invest in When AI Models Keep Getting Better?",
     "summary": "最新公告: What Should Companies Invest in When AI Models Keep Getting Better?",
-    "updated_at": "2026-12-18T04:34:28.151576+00:00"
+    "updated_at": "2026-12-18T05:29:04.131558+00:00"
   },
   "openai_news": {
     "fingerprint": "Global post-election report",
     "summary": "最新公告: Global post-election report",
-    "updated_at": "2026-12-18T04:34:28.151576+00:00"
+    "updated_at": "2026-12-18T05:29:04.131558+00:00"
   },
   "move1h_7362308_2026121702": true,
   "move1h_7523811_2026121707": true,
@@ -41,5 +41,9 @@
   "move1h_2431413_2026121723": true,
   "move1h_7278009_2026121723": true,
   "move1h_4895505_2026121803": true,
-  "move1h_6999516_2026121804": true
+  "move1h_6999516_2026121804": true,
+  "move1h_7278010_2026121805": true,
+  "move1h_7681487_2026121805": true,
+  "move1h_7681489_2026121805": true,
+  "move1h_7681488_2026121805": true
 }
