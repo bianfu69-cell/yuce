@@ -25,26 +25,13 @@
       "live_mid": 0.1205,
       "unrealized_pnl": 0.0,
       "live_status": "SAFE_MM"
-    },
-    "7681487": {
-      "opened_at": "2026-12-18T04:34:30.242235+00:00",
-      "updated_at": "2026-12-18T15:58:55.846367+00:00",
-      "market_id": "7681487",
-      "question": "Next Claude Opus (5.6+) released by December 24, 2026?",
-      "inv_shares": 0.0,
-      "avg_cost": 0.0,
-      "my_bid": 0.45,
-      "my_ask": 0.47,
-      "live_mid": 0.46,
-      "unrealized_pnl": 0.0,
-      "live_status": "CAUTION"
     }
   },
   "realized_pnl_usd": 0.52,
   "unrealized_pnl_usd": -0.4,
   "est_rewards_usd": 0.09,
   "total_fills": 5,
-  "kill_saves": 4,
+  "kill_saves": 5,
   "events": [
     {
       "t": "2026-12-17T02:23:47.556598+00:00",
@@ -157,6 +144,13 @@
       "question": "Next Claude Opus (5.6+) released by December ",
       "detail": "卖单成交 10 股 @ 0.443",
       "pnl": 0.37
+    },
+    {
+      "t": "2026-12-18T23:20:48.711139+00:00",
+      "type": "KILL_FLATTEN",
+      "question": "Next Claude Opus (5.6+) released by December ",
+      "detail": "触发熔断强平 0 股 @ 0.620",
+      "pnl": 0.0
     }
   ]
 }
