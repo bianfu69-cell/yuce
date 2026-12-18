@@ -2,32 +2,32 @@
   "lmarena": {
     "fingerprint": "Muse Video 2|DeepSeek-V4.1-Flash-20261214|Gemini 4 Helium|GPT-6.3 Astra|MAI-Code-2.1",
     "summary": "最新上线榜单模型: Muse Video 2, DeepSeek-V4.1-Flash-20261214, Gemini 4 Helium, GPT-6.3 Astra, MAI-Code-2.1",
-    "updated_at": "2026-12-18T17:54:36.625786+00:00"
+    "updated_at": "2026-12-18T18:28:56.330312+00:00"
   },
   "ornn_b300": {
     "fingerprint": "10.21|Dec 17, 2026",
     "summary": "B300 指数: $10.21/hr (数据日期 Dec 17, 2026)",
-    "updated_at": "2026-12-18T17:54:36.625786+00:00"
+    "updated_at": "2026-12-18T18:28:56.330312+00:00"
   },
   "ornn_h100": {
     "fingerprint": "2.52|Dec 17, 2026",
     "summary": "H100 指数: $2.52/hr (数据日期 Dec 17, 2026)",
-    "updated_at": "2026-12-18T17:54:36.625786+00:00"
+    "updated_at": "2026-12-18T18:28:56.330312+00:00"
   },
   "companies_market_cap": {
-    "fingerprint": "AAPL|GOOG|43.5",
-    "summary": "#1 Apple ($4.900 T) 领先 #2 Alphabet (Google) ($3.415 T) +43.46%",
-    "updated_at": "2026-12-18T17:54:36.625786+00:00"
+    "fingerprint": "AAPL|GOOG|43.6",
+    "summary": "#1 Apple ($4.911 T) 领先 #2 Alphabet (Google) ($3.420 T) +43.59%",
+    "updated_at": "2026-12-18T18:28:56.330312+00:00"
   },
   "nvidia_newsroom": {
     "fingerprint": "What Should Companies Invest in When AI Models Keep Getting Better?",
     "summary": "最新公告: What Should Companies Invest in When AI Models Keep Getting Better?",
-    "updated_at": "2026-12-18T17:54:36.625786+00:00"
+    "updated_at": "2026-12-18T18:28:56.330312+00:00"
   },
   "openai_news": {
     "fingerprint": "How we built Intelligent UI in ChatGPT",
     "summary": "最新公告: How we built Intelligent UI in ChatGPT",
-    "updated_at": "2026-12-18T17:54:36.625786+00:00"
+    "updated_at": "2026-12-18T18:28:56.330312+00:00"
   },
   "move1h_7362308_2026121702": true,
   "move1h_7523811_2026121707": true,
