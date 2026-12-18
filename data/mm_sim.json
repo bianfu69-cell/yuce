@@ -28,22 +28,22 @@
     },
     "7681487": {
       "opened_at": "2026-12-18T04:34:30.242235+00:00",
-      "updated_at": "2026-12-18T10:30:46.897337+00:00",
+      "updated_at": "2026-12-18T11:26:17.769984+00:00",
       "market_id": "7681487",
       "question": "Next Claude Opus (5.6+) released by December 24, 2026?",
-      "inv_shares": 0.0,
-      "avg_cost": 0.0,
-      "my_bid": 0.41,
-      "my_ask": 0.43,
+      "inv_shares": 10.0,
+      "avg_cost": 0.41,
+      "my_bid": 0.4033,
+      "my_ask": 0.4233,
       "live_mid": 0.42,
-      "unrealized_pnl": 0.0,
+      "unrealized_pnl": 0.1,
       "live_status": "CAUTION"
     }
   },
   "realized_pnl_usd": 0.0,
-  "unrealized_pnl_usd": 0.0,
+  "unrealized_pnl_usd": 0.1,
   "est_rewards_usd": 0.07,
-  "total_fills": 0,
+  "total_fills": 1,
   "kill_saves": 4,
   "events": [
     {
@@ -121,6 +121,13 @@
       "type": "MM_START",
       "question": "Next Claude Opus (5.6+) released by December ",
       "detail": "启动双边挂单 0.360/0.440 (点差 10.0¢)",
+      "pnl": 0.0
+    },
+    {
+      "t": "2026-12-18T11:26:17.769984+00:00",
+      "type": "MAKER_BUY",
+      "question": "Next Claude Opus (5.6+) released by December ",
+      "detail": "买单成交 10 股 @ 0.410",
       "pnl": 0.0
     }
   ]
