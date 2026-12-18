@@ -1,18 +1,5 @@
 {
   "active_slots": {
-    "7681489": {
-      "opened_at": "2026-12-17T05:11:08.134141+00:00",
-      "updated_at": "2026-12-17T05:11:08.134141+00:00",
-      "market_id": "7681489",
-      "question": "Next Claude Opus (5.6+) released by December 18, 2026?",
-      "inv_shares": 0.0,
-      "avg_cost": 0.0,
-      "my_bid": 0.11,
-      "my_ask": 0.19,
-      "live_mid": 0.15,
-      "unrealized_pnl": 0.0,
-      "live_status": "SAFE_MM"
-    },
     "7706424": {
       "opened_at": "2026-12-17T07:30:50.966989+00:00",
       "updated_at": "2026-12-17T07:30:50.966989+00:00",
@@ -38,13 +25,26 @@
       "live_mid": 0.1205,
       "unrealized_pnl": 0.0,
       "live_status": "SAFE_MM"
+    },
+    "7681487": {
+      "opened_at": "2026-12-18T04:34:30.242235+00:00",
+      "updated_at": "2026-12-18T04:34:30.242235+00:00",
+      "market_id": "7681487",
+      "question": "Next Claude Opus (5.6+) released by December 24, 2026?",
+      "inv_shares": 0.0,
+      "avg_cost": 0.0,
+      "my_bid": 0.36,
+      "my_ask": 0.44,
+      "live_mid": 0.4,
+      "unrealized_pnl": 0.0,
+      "live_status": "SAFE_MM"
     }
   },
   "realized_pnl_usd": 0.0,
   "unrealized_pnl_usd": 0.0,
   "est_rewards_usd": 0.07,
   "total_fills": 0,
-  "kill_saves": 3,
+  "kill_saves": 4,
   "events": [
     {
       "t": "2026-12-17T02:23:47.556598+00:00",
@@ -107,6 +107,20 @@
       "type": "MM_START",
       "question": "Will the Fear & Greed Index be between 56 and",
       "detail": "启动双边挂单 0.097/0.144 (点差 4.9¢)",
+      "pnl": 0.0
+    },
+    {
+      "t": "2026-12-18T04:34:30.242235+00:00",
+      "type": "KILL_FLATTEN",
+      "question": "Next Claude Opus (5.6+) released by December ",
+      "detail": "触发熔断强平 0 股 @ 0.147",
+      "pnl": 0.0
+    },
+    {
+      "t": "2026-12-18T04:34:30.242235+00:00",
+      "type": "MM_START",
+      "question": "Next Claude Opus (5.6+) released by December ",
+      "detail": "启动双边挂单 0.360/0.440 (点差 10.0¢)",
       "pnl": 0.0
     }
   ]
