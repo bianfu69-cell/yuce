@@ -1,12 +1,12 @@
 ﻿开仓时间(UTC+8),结算时间(UTC+8),策略,市场标的,方向,买入价,最新价/结算价,仓位($),股数,状态,盈亏($)
-2026-12-18 05:02,-,B1_WEATHER_V3,Lowest temperature in Tokyo on December 18? [6°C],NO,0.76,0.011,8.0,10.5263,OPEN,-7.88
-2026-12-18 04:24,-,B1_WEATHER_V3,Highest temperature in Atlanta on December 18? [54-55°F],NO,0.46,0.55,8.0,17.3913,OPEN,1.57
+2026-12-18 05:02,-,B1_WEATHER_V3,Lowest temperature in Tokyo on December 18? [6°C],NO,0.76,0.0105,8.0,10.5263,OPEN,-7.89
+2026-12-18 04:24,-,B1_WEATHER_V3,Highest temperature in Atlanta on December 18? [54-55°F],NO,0.46,0.54,8.0,17.3913,OPEN,1.39
 2026-12-17 22:17,-,B1_WEATHER_V3,Highest temperature in Seoul (Incheon) on December 18? [6°C],NO,0.21,0.9995,8.0,38.0952,OPEN,30.08
 2026-12-17 15:30,-,B3_ORNN_QUANT,H100 average rental price in January 2027? [Above $2.70],NO,0.47,0.565,4.53,9.6383,OPEN,0.92
-2026-12-17 15:30,-,B1_WEATHER_V3,Highest temperature in Lucknow on December 18? [21°C],NO,0.6,0.8,8.0,13.3333,OPEN,2.67
+2026-12-17 15:30,-,B1_WEATHER_V3,Highest temperature in Lucknow on December 18? [21°C],NO,0.6,0.9215,8.0,13.3333,OPEN,4.29
 2026-12-17 15:30,2026-12-18 00:00,B1_WEATHER_V3,Highest temperature in Tokyo on December 17? [9°C],YES,0.7,1.0,8.0,11.4286,WON,3.43
-2026-12-17 14:04,-,B3_ORNN_QUANT,H100 average rental price in June 2027? [Above $2.80],NO,0.51,0.54,5.1,10.0,OPEN,0.3
+2026-12-17 14:04,-,B3_ORNN_QUANT,H100 average rental price in June 2027? [Above $2.80],NO,0.51,0.535,5.1,10.0,OPEN,0.25
 2026-12-17 11:04,-,B1_WEATHER_V3,Highest temperature in San Francisco on December 17? [56-57°F],NO,0.66,0.9995,8.0,12.1212,OPEN,4.12
-2026-12-17 11:04,-,B1_WEATHER_V3,Highest temperature in Houston on December 17? [64-65°F],NO,0.55,0.9995,8.0,14.5455,OPEN,6.54
+2026-12-17 11:04,2026-12-18 15:35,B1_WEATHER_V3,Highest temperature in Houston on December 17? [64-65°F],NO,0.55,1.0,8.0,14.5455,WON,6.55
 2026-12-17 10:24,2026-12-18 03:32,B1_WEATHER_V3,Highest temperature in Lucknow on December 17? [21°C],NO,0.54,1.0,8.0,14.8148,WON,6.81
 2026-12-17 10:24,2026-12-17 15:30,B1_WEATHER_V3,Highest temperature in Miami on December 16? [72-73°F],NO,0.34,0.0,8.0,23.5294,LOST,-8.0
