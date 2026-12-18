@@ -72,6 +72,37 @@
       </div>
       <div class="card chart-card">
         <div id="equityChartWrap"></div>
+        <div class="pnl-strip" id="pnlRiskStrip"></div>
+      </div>
+
+      <div class="section-header" style="margin-top:24px;">
+        <div>
+          <h2>每日收益台账（北京时间 UTC+8）</h2>
+          <p class="muted">云端每次自动托管都会按日归档净值变化、当日盈亏与胜负笔数</p>
+        </div>
+        <div class="row-actions">
+          <a class="btn btn-sm btn-ghost" href="./data/trades.csv" download="polymarket_trades.csv" style="text-decoration:none;">下载收益明细 CSV</a>
+          <a class="btn btn-sm btn-ghost" href="https://github.com/bianfu69-cell/yuce/blob/main/PNL_REPORT.md" target="_blank" style="text-decoration:none;">查看 GitHub 收益总账 ↗</a>
+        </div>
+      </div>
+      <div class="card table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>日期</th>
+              <th>日初净值</th>
+              <th>日终 / 最新净值</th>
+              <th>当日盈亏</th>
+              <th>当日收益率</th>
+              <th>盘中最高 / 最低</th>
+              <th>巡检轮数</th>
+              <th>开仓 / 胜 / 负</th>
+            </tr>
+          </thead>
+          <tbody id="dailyPnlBody">
+            <tr><td colspan="8" class="empty-cell">暂无每日台账</td></tr>
+          </tbody>
+        </table>
       </div>
 
       <div class="section-header" style="margin-top:24px;">

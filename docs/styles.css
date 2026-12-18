@@ -202,6 +202,21 @@ body.static-mode .local-only { display: none !important; }
 
 .chart-card { padding: 14px 18px; }
 .equity-svg { width: 100%; height: 210px; display: block; }
+.pnl-strip {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.pnl-metric {
+  background: var(--bg-card-2);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+.pnl-metric .m-lbl { font-size: 11px; color: var(--muted); }
+.pnl-metric .m-val { font-size: 14px; font-weight: 700; margin-top: 2px; }
 
 .highlights-grid, .signal-grid {
   display: grid;
@@ -359,5 +374,6 @@ body.static-mode .local-only { display: none !important; }
 
 @media (max-width: 1120px) {
   .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+  .pnl-strip { grid-template-columns: repeat(2, 1fr); }
   .highlights-grid, .signal-grid, .city-grid, .b3-grid, .mm-grid, .mm-sim-grid { grid-template-columns: 1fr; }
 }

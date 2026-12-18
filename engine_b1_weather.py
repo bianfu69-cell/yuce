@@ -262,6 +262,10 @@ def analyze_weather_event_v3(
     grid_cache: dict[str, str],
     bias_history: dict[str, Any],
 ) -> dict[str, Any] | None:
+    title_low_check = (ev.get("title") or "").lower()
+    # Strictly only model daily HIGHEST temperature events (never mix Lowest/precipitation/snowfall with Tmax model!)
+    if "highest temperature" not in title_low_check or "lowest" in title_low_check:
+        return None
     target_date = parse_target_date_from_event(ev)
     if not target_date:
         return None

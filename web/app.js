@@ -211,8 +211,50 @@ function renderHeaderAndKpis() {
 }
 
 function renderOverview() {
-  const { b1, b3, a4, paper, equity_curve } = DATA;
+  const { b1, b3, a4, paper, equity_curve, pnl_report } = DATA;
   renderEquityChart(equity_curve || []);
+
+  // Render 6-metric PnL risk strip & daily PnL table
+  if (pnl_report) {
+    const rPnl = Number(pnl_report.realized_pnl_usd || 0);
+    const uPnl = Number(pnl_report.unrealized_pnl_usd || 0);
+    const effWr = pnl_report.effective_win_rate_pct !== null && pnl_report.effective_win_rate_pct !== undefined
+      ? `${pnl_report.effective_win_rate_pct}%`
+      : "-";
+    const pf = pnl_report.profit_factor !== null && pnl_report.profit_factor !== undefined
+      ? Number(pnl_report.profit_factor).toFixed(2)
+      : "-";
+    $("pnlRiskStrip").innerHTML = `
+      <div class="pnl-metric"><div class="m-lbl">已实现盈亏</div><div class="m-val ${rPnl >= 0 ? "text-green" : "text-red"}">${fmtSignedUsd(rPnl)}</div></div>
+      <div class="pnl-metric"><div class="m-lbl">浮动盈亏</div><div class="m-val ${uPnl >= 0 ? "text-green" : "text-red"}">${fmtSignedUsd(uPnl)}</div></div>
+      <div class="pnl-metric"><div class="m-lbl">历史最高净值</div><div class="m-val text-cyan">$${Number(pnl_report.peak_equity_usd || 100).toFixed(2)}</div></div>
+      <div class="pnl-metric"><div class="m-lbl">最大回撤</div><div class="m-val text-amber">-${Number(pnl_report.max_drawdown_pct || 0).toFixed(2)}%</div></div>
+      <div class="pnl-metric"><div class="m-lbl">准结算胜率</div><div class="m-val text-green">${effWr} <span class="muted" style="font-size:10px;">(锁胜${pnl_report.near_settled_won || 0})</span></div></div>
+      <div class="pnl-metric"><div class="m-lbl">盈亏比 (PF)</div><div class="m-val">${pf}</div></div>
+    `;
+
+    const days = pnl_report.daily_pnl || [];
+    $("dailyPnlBody").innerHTML = days.length
+      ? days
+          .map((d) => {
+            const p = Number(d.day_pnl_usd || 0);
+            const ret = Number(d.day_return_pct || 0);
+            return `
+              <tr>
+                <td><strong>${esc(d.date)}</strong></td>
+                <td>$${Number(d.open_equity).toFixed(2)}</td>
+                <td><strong>$${Number(d.close_equity).toFixed(2)}</strong></td>
+                <td class="${p > 0 ? "text-green" : p < 0 ? "text-red" : ""}"><strong>${fmtSignedUsd(p)}</strong></td>
+                <td class="${ret > 0 ? "text-green" : ret < 0 ? "text-red" : ""}">${ret > 0 ? "+" : ""}${ret.toFixed(2)}%</td>
+                <td class="muted">$${Number(d.high_equity).toFixed(2)} / $${Number(d.low_equity).toFixed(2)}</td>
+                <td>${d.runs} 轮</td>
+                <td>${d.trades_opened} / <span class="text-green">${d.trades_won}</span> / <span class="text-red">${d.trades_lost}</span></td>
+              </tr>
+            `;
+          })
+          .join("")
+      : '<tr><td colspan="8" class="empty-cell">暂无每日台账</td></tr>';
+  }
 
   const cards = [];
   for (const s of (b1.verified_signals || []).slice(0, 2)) {
@@ -318,11 +360,16 @@ function renderOverview() {
       .map((t) => {
         const isOpen = t.status === "OPEN";
         const pnl = isOpen ? Number(t.unrealized_pnl_usd || 0) : Number(t.pnl_usd || 0);
+        const mp = Number(t.mark_price ?? 0.5);
         const stBadge =
           t.status === "WON"
             ? '<span class="pill pill-safe">已结算 · 胜</span>'
             : t.status === "LOST"
             ? '<span class="pill pill-kill">已结算 · 负</span>'
+            : mp >= 0.98
+            ? '<span class="pill pill-aplus">锁胜待结算</span>'
+            : mp <= 0.02
+            ? '<span class="pill pill-kill">锁负待结算</span>'
             : '<span class="pill pill-a">持仓中</span>';
         const autoTag = t.meta && t.meta.auto ? ' <span class="pill pill-aplus">自动</span>' : "";
         return `

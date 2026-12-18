@@ -1,6 +1,8 @@
 # Polymarket 量化看盘终端 v3（支持 GitHub Actions 24h 免费云端模拟托管）
 
-在线看盘地址（开启 Pages 后生效）：https://bianfu69-cell.github.io/yuce/
+- **在线可视化看盘页**：https://bianfu69-cell.github.io/yuce/
+- **云端自动更新收益总账**：[PNL_REPORT.md](./PNL_REPORT.md)（每 30 分钟自动更新总净值、最大回撤、胜率、每日台账与全部交易流水）
+- **Excel 收益流水 CSV**：[docs/data/trades.csv](./docs/data/trades.csv)
 
 零真钱风险的只读实盘信号与模拟盘实验室，集成三大核心引擎与收益曲线 PK：
 

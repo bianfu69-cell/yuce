@@ -25,6 +25,7 @@ from paper_ledger import (
     record_paper_trade,
     settle_open_trades,
 )
+from pnl_reporter import write_cloud_pnl_artifacts
 
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
@@ -220,6 +221,9 @@ def run_autopilot_cycle(auto_trade: bool = True, export_docs: bool = True) -> di
     runs = runs[-100:]
     _save_json(AUTOPILOT_LOG_PATH, runs)
 
+    # Generate structured cloud PnL records: PNL_REPORT.md, data/daily_pnl.json, docs/data/trades.csv
+    pnl_stats = write_cloud_pnl_artifacts(paper=paper, mm_sim=mm_sim, equity_curve=curve, runs=runs)
+
     snapshot = {
         "server_time": now_utc.isoformat(),
         "mode": "autopilot",
@@ -230,6 +234,7 @@ def run_autopilot_cycle(auto_trade: bool = True, export_docs: bool = True) -> di
         "a4": a4,
         "paper": paper,
         "equity_curve": curve,
+        "pnl_report": {k: v for k, v in pnl_stats.items() if k != "all_trades"},
         "autopilot": {
             "total_runs": len(runs),
             "last_run": runs[-1],
