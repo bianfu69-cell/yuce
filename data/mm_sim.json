@@ -13,38 +13,38 @@
       "unrealized_pnl": 0.0,
       "live_status": "SAFE_MM"
     },
-    "7362309": {
-      "opened_at": "2026-12-19T07:38:15.040733+00:00",
-      "updated_at": "2026-12-19T18:19:48.139786+00:00",
-      "market_id": "7362309",
-      "question": "Will the average Ornn H200 rental price in December 2026 be above $5.50?",
-      "inv_shares": 30.0,
-      "avg_cost": 0.564,
-      "my_bid": 0.512,
-      "my_ask": 0.601,
-      "live_mid": 0.5765,
-      "unrealized_pnl": 0.38,
-      "live_status": "SAFE_MM"
-    },
     "7578193": {
       "opened_at": "2026-12-19T10:24:35.533282+00:00",
-      "updated_at": "2026-12-19T15:56:08.830702+00:00",
+      "updated_at": "2026-12-19T19:04:46.518925+00:00",
       "market_id": "7578193",
       "question": "Next Claude Opus (5.6+) released by January 8, 2027?",
       "inv_shares": 0.0,
       "avg_cost": 0.0,
-      "my_bid": 0.77,
-      "my_ask": 0.85,
-      "live_mid": 0.81,
+      "my_bid": 0.8,
+      "my_ask": 0.84,
+      "live_mid": 0.82,
+      "unrealized_pnl": 0.0,
+      "live_status": "CAUTION"
+    },
+    "7746098": {
+      "opened_at": "2026-12-19T19:04:46.518925+00:00",
+      "updated_at": "2026-12-19T19:04:46.518925+00:00",
+      "market_id": "7746098",
+      "question": "Will there be at least 10500 measles cases in the U.S. in 2026?",
+      "inv_shares": 0.0,
+      "avg_cost": 0.0,
+      "my_bid": 0.44,
+      "my_ask": 0.5,
+      "live_mid": 0.47,
       "unrealized_pnl": 0.0,
       "live_status": "SAFE_MM"
     }
   },
-  "realized_pnl_usd": -1.43,
-  "unrealized_pnl_usd": 0.38,
+  "realized_pnl_usd": -4.64,
+  "unrealized_pnl_usd": 0.0,
   "est_rewards_usd": 0.34,
   "total_fills": 16,
-  "kill_saves": 8,
+  "kill_saves": 9,
   "events": [
     {
       "t": "2026-12-17T02:23:47.556598+00:00",
@@ -289,6 +289,20 @@
       "type": "MAKER_BUY",
       "question": "Will the average Ornn H200 rental price in De",
       "detail": "买单成交 10 股 @ 0.562",
+      "pnl": 0.0
+    },
+    {
+      "t": "2026-12-19T19:04:46.518925+00:00",
+      "type": "KILL_FLATTEN",
+      "question": "Will the average Ornn H200 rental price in De",
+      "detail": "触发熔断强平 30 股 @ 0.457",
+      "pnl": -3.21
+    },
+    {
+      "t": "2026-12-19T19:04:46.518925+00:00",
+      "type": "MM_START",
+      "question": "Will there be at least 10500 measles cases in",
+      "detail": "启动双边挂单 0.440/0.500 (点差 8.0¢)",
       "pnl": 0.0
     }
   ]
