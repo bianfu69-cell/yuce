@@ -28,21 +28,21 @@
     },
     "7578193": {
       "opened_at": "2026-12-19T10:24:35.533282+00:00",
-      "updated_at": "2026-12-19T12:24:47.788212+00:00",
+      "updated_at": "2026-12-19T13:14:36.565216+00:00",
       "market_id": "7578193",
       "question": "Next Claude Opus (5.6+) released by January 8, 2027?",
       "inv_shares": 0.0,
       "avg_cost": 0.0,
       "my_bid": 0.79,
-      "my_ask": 0.85,
-      "live_mid": 0.82,
+      "my_ask": 0.84,
+      "live_mid": 0.815,
       "unrealized_pnl": 0.0,
       "live_status": "SAFE_MM"
     }
   },
   "realized_pnl_usd": -1.37,
   "unrealized_pnl_usd": 0.6,
-  "est_rewards_usd": 0.22,
+  "est_rewards_usd": 0.23,
   "total_fills": 12,
   "kill_saves": 8,
   "events": [
