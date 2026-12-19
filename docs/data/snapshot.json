@@ -1,5 +1,5 @@
 {
-  "server_time": "2026-12-19T21:53:15.034106+00:00",
+  "server_time": "2026-12-19T22:16:52.484913+00:00",
   "mode": "autopilot",
   "refreshing": {
     "b1": false,
@@ -9,8 +9,8 @@
   "last_error": {},
   "b1": {
     "algo_version": "v3_gaussian_dressing",
-    "updated_at": "2026-12-19T21:53:15.034366+00:00",
-    "cities_analyzed": 14,
+    "updated_at": "2026-12-19T22:16:52.485178+00:00",
+    "cities_analyzed": 13,
     "verified_signals": [
       {
         "grade": "A",
@@ -24,25 +24,25 @@
         "icao": "ZBAA",
         "unit": "C",
         "day_status": "IN_PROGRESS",
-        "local_time": "12-20 05:53",
+        "local_time": "12-20 06:16",
         "obs_max": "-9.0°C",
         "raw_mean": -0.3,
         "cal_mean": 0.8,
-        "station_bias": 1.17,
-        "bias_samples": 49,
+        "station_bias": 1.16,
+        "bias_samples": 48,
         "dress_sigma": 1.37,
         "nws_high": null,
         "nws_agrees": false,
         "raw_prob": 1.0,
-        "cal_prob": 0.803,
-        "ask": 0.48,
-        "net_edge_pct": 32.3,
-        "ev_roi_pct": 67.3,
+        "cal_prob": 0.804,
+        "ask": 0.49,
+        "net_edge_pct": 31.4,
+        "ev_roi_pct": 64.1,
         "kelly_usd": 10.0,
-        "vol24": 13997.0,
+        "vol24": 14044.0,
         "is_city_top_pick": true,
-        "clob_ask": 0.48,
-        "clob_depth_usd": 81.6
+        "clob_ask": 0.49,
+        "clob_depth_usd": 160.55
       },
       {
         "grade": "A",
@@ -56,7 +56,7 @@
         "icao": "N/A",
         "unit": "C",
         "day_status": "IN_PROGRESS",
-        "local_time": "12-20 05:53",
+        "local_time": "12-20 06:16",
         "obs_max": "暂无",
         "raw_mean": 13.7,
         "cal_mean": 13.7,
@@ -71,45 +71,45 @@
         "net_edge_pct": 20.0,
         "ev_roi_pct": 33.3,
         "kelly_usd": 10.0,
-        "vol24": 15341.0,
+        "vol24": 15557.0,
         "is_city_top_pick": true,
         "clob_ask": 0.6,
-        "clob_depth_usd": 28.56
-      },
-      {
-        "grade": "B",
-        "kind": "CALIBRATED_ENSEMBLE_V3",
-        "event_title": "Highest temperature in Munich on December 20?",
-        "event_slug": "highest-temperature-in-munich-on-december-20-2026",
-        "market_id": "7895773",
-        "bucket": "6°C",
-        "side": "NO",
-        "token_id": "980697787082802513588380842598823874030470820449680883139609183720155645185",
-        "icao": "EDDM",
-        "unit": "C",
-        "day_status": "FUTURE",
-        "local_time": "12-19 22:53",
-        "obs_max": "暂无",
-        "raw_mean": 5.2,
-        "cal_mean": 5.2,
-        "station_bias": 0.07,
-        "bias_samples": 48,
-        "dress_sigma": 1.2,
-        "nws_high": null,
-        "nws_agrees": false,
-        "raw_prob": 0.762,
-        "cal_prob": 0.767,
-        "ask": 0.66,
-        "net_edge_pct": 10.7,
-        "ev_roi_pct": 16.2,
-        "kelly_usd": 6.61,
-        "vol24": 12941.0,
-        "is_city_top_pick": true,
-        "clob_ask": 0.66,
-        "clob_depth_usd": 56.1
+        "clob_depth_usd": 16.14
       },
       {
         "grade": "A",
+        "kind": "CALIBRATED_ENSEMBLE_V3",
+        "event_title": "Highest temperature in Beijing on December 20?",
+        "event_slug": "highest-temperature-in-beijing-on-december-20-2026",
+        "market_id": "7895904",
+        "bucket": "3°C",
+        "side": "NO",
+        "token_id": "1297411530684681422925658626866467888034446770909874666758313116298201008129",
+        "icao": "ZBAA",
+        "unit": "C",
+        "day_status": "IN_PROGRESS",
+        "local_time": "12-20 06:16",
+        "obs_max": "-9.0°C",
+        "raw_mean": -0.3,
+        "cal_mean": 0.8,
+        "station_bias": 1.16,
+        "bias_samples": 48,
+        "dress_sigma": 1.37,
+        "nws_high": null,
+        "nws_agrees": false,
+        "raw_prob": 1.0,
+        "cal_prob": 0.894,
+        "ask": 0.71,
+        "net_edge_pct": 18.4,
+        "ev_roi_pct": 25.9,
+        "kelly_usd": 10.0,
+        "vol24": 14044.0,
+        "is_city_top_pick": false,
+        "clob_ask": 0.71,
+        "clob_depth_usd": 46.15
+      },
+      {
+        "grade": "B",
         "kind": "CALIBRATED_ENSEMBLE_V3",
         "event_title": "Highest temperature in Hong Kong on December 20?",
         "event_slug": "highest-temperature-in-hong-kong-on-december-20-2026",
@@ -120,7 +120,7 @@
         "icao": "N/A",
         "unit": "C",
         "day_status": "IN_PROGRESS",
-        "local_time": "12-20 05:53",
+        "local_time": "12-20 06:16",
         "obs_max": "暂无",
         "raw_mean": 13.7,
         "cal_mean": 13.7,
@@ -131,326 +131,18 @@
         "nws_agrees": false,
         "raw_prob": 0.639,
         "cal_prob": 0.756,
-        "ask": 0.59,
-        "net_edge_pct": 16.6,
-        "ev_roi_pct": 28.1,
-        "kelly_usd": 8.55,
-        "vol24": 15341.0,
+        "ask": 0.62,
+        "net_edge_pct": 13.6,
+        "ev_roi_pct": 21.9,
+        "kelly_usd": 7.55,
+        "vol24": 15557.0,
         "is_city_top_pick": false,
-        "clob_ask": 0.59,
-        "clob_depth_usd": 26.58
-      },
-      {
-        "grade": "B",
-        "kind": "CALIBRATED_ENSEMBLE_V3",
-        "event_title": "Highest temperature in Wellington on December 20?",
-        "event_slug": "highest-temperature-in-wellington-on-december-20-2026",
-        "market_id": "7895751",
-        "bucket": "19°C",
-        "side": "NO",
-        "token_id": "1295541665400068791940626644712622085049833500063382718449370078840700798209",
-        "icao": "NZWN",
-        "unit": "C",
-        "day_status": "IN_PROGRESS",
-        "local_time": "12-20 10:53",
-        "obs_max": "18.0°C",
-        "raw_mean": 17.7,
-        "cal_mean": 19.8,
-        "station_bias": 2.18,
-        "bias_samples": 49,
-        "dress_sigma": 0.96,
-        "nws_high": null,
-        "nws_agrees": false,
-        "raw_prob": 0.82,
-        "cal_prob": 0.758,
-        "ask": 0.66,
-        "net_edge_pct": 9.8,
-        "ev_roi_pct": 14.8,
-        "kelly_usd": 6.05,
-        "vol24": 16911.0,
-        "is_city_top_pick": false,
-        "clob_ask": 0.66,
-        "clob_depth_usd": 19.73
-      },
-      {
-        "grade": "B",
-        "kind": "CALIBRATED_ENSEMBLE_V3",
-        "event_title": "Highest temperature in Munich on December 20?",
-        "event_slug": "highest-temperature-in-munich-on-december-20-2026",
-        "market_id": "7895772",
-        "bucket": "5°C",
-        "side": "NO",
-        "token_id": "980697787082802513588380842598823874030470820449680883139609183720155644929",
-        "icao": "EDDM",
-        "unit": "C",
-        "day_status": "FUTURE",
-        "local_time": "12-19 22:53",
-        "obs_max": "暂无",
-        "raw_mean": 5.2,
-        "cal_mean": 5.2,
-        "station_bias": 0.07,
-        "bias_samples": 48,
-        "dress_sigma": 1.2,
-        "nws_high": null,
-        "nws_agrees": false,
-        "raw_prob": 0.5,
-        "cal_prob": 0.733,
-        "ask": 0.65,
-        "net_edge_pct": 8.3,
-        "ev_roi_pct": 12.8,
-        "kelly_usd": 4.92,
-        "vol24": 12941.0,
-        "is_city_top_pick": false,
-        "clob_ask": 0.65,
-        "clob_depth_usd": 330.85
+        "clob_ask": 0.62,
+        "clob_depth_usd": 27.9
       }
     ],
-    "traps_caught": 22,
+    "traps_caught": 21,
     "cities": [
-      {
-        "event_title": "Highest temperature in Wellington on December 20?",
-        "event_slug": "highest-temperature-in-wellington-on-december-20-2026",
-        "target_date": "2026-12-20",
-        "icao": "NZWN",
-        "is_metar_official": true,
-        "unit": "C",
-        "day_status": "IN_PROGRESS",
-        "local_time": "12-20 10:53",
-        "latest_obs": "18.0°C (12-20 10:30)",
-        "obs_max": "18.0°C (取整 18)",
-        "raw_ens_mean": 17.7,
-        "cal_mean": 19.8,
-        "station_bias": 2.18,
-        "bias_std": 0.9,
-        "bias_samples": 49,
-        "dress_sigma": 0.96,
-        "effective_shift": 2.18,
-        "nws_high": null,
-        "nws_summary": "",
-        "ens_count": 122,
-        "vol24": 16911.0,
-        "traps_caught": 2,
-        "buckets": [
-          {
-            "market_id": "7895746",
-            "label": "14°C or below",
-            "raw_prob": 0.0,
-            "cal_prob": 0.0,
-            "market_mid": 0.001,
-            "yes_bid": null,
-            "yes_ask": 0.001,
-            "no_ask": null,
-            "yes_token": "1295541665400068791940626644712622085049833500063382718449370078840700796928",
-            "no_token": "1295541665400068791940626644712622085049833500063382718449370078840700796929",
-            "liquidity": 6090.8,
-            "trap_note": ""
-          },
-          {
-            "market_id": "7895747",
-            "label": "15°C",
-            "raw_prob": 0.0,
-            "cal_prob": 0.0,
-            "market_mid": 0.001,
-            "yes_bid": null,
-            "yes_ask": 0.001,
-            "no_ask": null,
-            "yes_token": "1295541665400068791940626644712622085049833500063382718449370078840700797184",
-            "no_token": "1295541665400068791940626644712622085049833500063382718449370078840700797185",
-            "liquidity": 15009.0,
-            "trap_note": ""
-          },
-          {
-            "market_id": "7895748",
-            "label": "16°C",
-            "raw_prob": 0.139,
-            "cal_prob": 0.0,
-            "market_mid": 0.001,
-            "yes_bid": null,
-            "yes_ask": 0.001,
-            "no_ask": null,
-            "yes_token": "1295541665400068791940626644712622085049833500063382718449370078840700797440",
-            "no_token": "1295541665400068791940626644712622085049833500063382718449370078840700797441",
-            "liquidity": 15220.8,
-            "trap_note": ""
-          },
-          {
-            "market_id": "7895749",
-            "label": "17°C",
-            "raw_prob": 0.279,
-            "cal_prob": 0.0,
-            "market_mid": 0.001,
-            "yes_bid": null,
-            "yes_ask": 0.001,
-            "no_ask": null,
-            "yes_token": "1295541665400068791940626644712622085049833500063382718449370078840700797696",
-            "no_token": "1295541665400068791940626644712622085049833500063382718449370078840700797697",
-            "liquidity": 15252.5,
-            "trap_note": "偏差陷阱(YES)"
-          },
-          {
-            "market_id": "7895750",
-            "label": "18°C",
-            "raw_prob": 0.385,
-            "cal_prob": 0.161,
-            "market_mid": 0.358,
-            "yes_bid": 0.312,
-            "yes_ask": 0.405,
-            "no_ask": 0.688,
-            "yes_token": "1295541665400068791940626644712622085049833500063382718449370078840700797952",
-            "no_token": "1295541665400068791940626644712622085049833500063382718449370078840700797953",
-            "liquidity": 547.6,
-            "trap_note": ""
-          },
-          {
-            "market_id": "7895751",
-            "label": "19°C",
-            "raw_prob": 0.18,
-            "cal_prob": 0.242,
-            "market_mid": 0.375,
-            "yes_bid": 0.34,
-            "yes_ask": 0.41,
-            "no_ask": 0.66,
-            "yes_token": "1295541665400068791940626644712622085049833500063382718449370078840700798208",
-            "no_token": "1295541665400068791940626644712622085049833500063382718449370078840700798209",
-            "liquidity": 200.8,
-            "trap_note": ""
-          },
-          {
-            "market_id": "7895752",
-            "label": "20°C",
-            "raw_prob": 0.016,
-            "cal_prob": 0.285,
-            "market_mid": 0.215,
-            "yes_bid": 0.2,
-            "yes_ask": 0.23,
-            "no_ask": 0.8,
-            "yes_token": "1295541665400068791940626644712622085049833500063382718449370078840700798464",
-            "no_token": "1295541665400068791940626644712622085049833500063382718449370078840700798465",
-            "liquidity": 282.7,
-            "trap_note": "偏差陷阱(NO)"
-          },
-          {
-            "market_id": "7895753",
-            "label": "21°C",
-            "raw_prob": 0.0,
-            "cal_prob": 0.206,
-            "market_mid": 0.055,
-            "yes_bid": 0.04,
-            "yes_ask": 0.07,
-            "no_ask": 0.96,
-            "yes_token": "1295541665400068791940626644712622085049833500063382718449370078840700798720",
-            "no_token": "1295541665400068791940626644712622085049833500063382718449370078840700798721",
-            "liquidity": 460.5,
-            "trap_note": ""
-          },
-          {
-            "market_id": "7895754",
-            "label": "22°C",
-            "raw_prob": 0.0,
-            "cal_prob": 0.086,
-            "market_mid": 0.007,
-            "yes_bid": 0.006,
-            "yes_ask": 0.009,
-            "no_ask": 0.994,
-            "yes_token": "1295541665400068791940626644712622085049833500063382718449370078840700798976",
-            "no_token": "1295541665400068791940626644712622085049833500063382718449370078840700798977",
-            "liquidity": 802.0,
-            "trap_note": ""
-          },
-          {
-            "market_id": "7895755",
-            "label": "23°C",
-            "raw_prob": 0.0,
-            "cal_prob": 0.019,
-            "market_mid": 0.003,
-            "yes_bid": 0.002,
-            "yes_ask": 0.004,
-            "no_ask": 0.998,
-            "yes_token": "1295541665400068791940626644712622085049833500063382718449370078840700799232",
-            "no_token": "1295541665400068791940626644712622085049833500063382718449370078840700799233",
-            "liquidity": 1030.8,
-            "trap_note": ""
-          },
-          {
-            "market_id": "7895756",
-            "label": "24°C or higher",
-            "raw_prob": 0.0,
-            "cal_prob": 0.002,
-            "market_mid": 0.001,
-            "yes_bid": null,
-            "yes_ask": 0.002,
-            "no_ask": null,
-            "yes_token": "1295541665400068791940626644712622085049833500063382718449370078840700799488",
-            "no_token": "1295541665400068791940626644712622085049833500063382718449370078840700799489",
-            "liquidity": 2079.4,
-            "trap_note": ""
-          }
-        ],
-        "signals": [
-          {
-            "grade": "A",
-            "kind": "CALIBRATED_ENSEMBLE_V3",
-            "event_title": "Highest temperature in Wellington on December 20?",
-            "event_slug": "highest-temperature-in-wellington-on-december-20-2026",
-            "market_id": "7895750",
-            "bucket": "18°C",
-            "side": "NO",
-            "token_id": "1295541665400068791940626644712622085049833500063382718449370078840700797953",
-            "icao": "NZWN",
-            "unit": "C",
-            "day_status": "IN_PROGRESS",
-            "local_time": "12-20 10:53",
-            "obs_max": "18.0°C",
-            "raw_mean": 17.7,
-            "cal_mean": 19.8,
-            "station_bias": 2.18,
-            "bias_samples": 49,
-            "dress_sigma": 0.96,
-            "nws_high": null,
-            "nws_agrees": false,
-            "raw_prob": 0.615,
-            "cal_prob": 0.839,
-            "ask": 0.688,
-            "net_edge_pct": 14.9,
-            "ev_roi_pct": 21.6,
-            "kelly_usd": 10.0,
-            "vol24": 16911.0,
-            "is_city_top_pick": true
-          },
-          {
-            "grade": "B",
-            "kind": "CALIBRATED_ENSEMBLE_V3",
-            "event_title": "Highest temperature in Wellington on December 20?",
-            "event_slug": "highest-temperature-in-wellington-on-december-20-2026",
-            "market_id": "7895751",
-            "bucket": "19°C",
-            "side": "NO",
-            "token_id": "1295541665400068791940626644712622085049833500063382718449370078840700798209",
-            "icao": "NZWN",
-            "unit": "C",
-            "day_status": "IN_PROGRESS",
-            "local_time": "12-20 10:53",
-            "obs_max": "18.0°C",
-            "raw_mean": 17.7,
-            "cal_mean": 19.8,
-            "station_bias": 2.18,
-            "bias_samples": 49,
-            "dress_sigma": 0.96,
-            "nws_high": null,
-            "nws_agrees": false,
-            "raw_prob": 0.82,
-            "cal_prob": 0.758,
-            "ask": 0.66,
-            "net_edge_pct": 9.8,
-            "ev_roi_pct": 14.8,
-            "kelly_usd": 6.05,
-            "vol24": 16911.0,
-            "is_city_top_pick": false,
-            "clob_ask": 0.66,
-            "clob_depth_usd": 19.73
-          }
-        ]
-      },
       {
         "event_title": "Highest temperature in Hong Kong on December 20?",
         "event_slug": "highest-temperature-in-hong-kong-on-december-20-2026",
@@ -459,7 +151,7 @@
         "is_metar_official": false,
         "unit": "C",
         "day_status": "IN_PROGRESS",
-        "local_time": "12-20 05:53",
+        "local_time": "12-20 06:16",
         "latest_obs": "暂无",
         "obs_max": "暂无",
         "raw_ens_mean": 13.7,
@@ -472,7 +164,7 @@
         "nws_high": null,
         "nws_summary": "",
         "ens_count": 122,
-        "vol24": 15341.0,
+        "vol24": 15557.0,
         "traps_caught": 0,
         "buckets": [
           {
@@ -486,7 +178,7 @@
             "no_ask": null,
             "yes_token": "999141701084325720917797171301921116927572479076305251119677320828549070848",
             "no_token": "999141701084325720917797171301921116927572479076305251119677320828549070849",
-            "liquidity": 2268.7,
+            "liquidity": 2005.6,
             "trap_note": ""
           },
           {
@@ -500,7 +192,7 @@
             "no_ask": null,
             "yes_token": "999141701084325720917797171301921116927572479076305251119677320828549071104",
             "no_token": "999141701084325720917797171301921116927572479076305251119677320828549071105",
-            "liquidity": 3296.7,
+            "liquidity": 2675.2,
             "trap_note": ""
           },
           {
@@ -514,7 +206,7 @@
             "no_ask": 0.999,
             "yes_token": "999141701084325720917797171301921116927572479076305251119677320828549071360",
             "no_token": "999141701084325720917797171301921116927572479076305251119677320828549071361",
-            "liquidity": 3131.2,
+            "liquidity": 2561.5,
             "trap_note": ""
           },
           {
@@ -522,13 +214,13 @@
             "label": "13°C",
             "raw_prob": 0.123,
             "cal_prob": 0.193,
-            "market_mid": 0.073,
-            "yes_bid": 0.059,
-            "yes_ask": 0.087,
-            "no_ask": 0.941,
+            "market_mid": 0.07,
+            "yes_bid": 0.056,
+            "yes_ask": 0.084,
+            "no_ask": 0.944,
             "yes_token": "999141701084325720917797171301921116927572479076305251119677320828549071616",
             "no_token": "999141701084325720917797171301921116927572479076305251119677320828549071617",
-            "liquidity": 1010.9,
+            "liquidity": 843.4,
             "trap_note": ""
           },
           {
@@ -536,13 +228,13 @@
             "label": "14°C",
             "raw_prob": 0.361,
             "cal_prob": 0.244,
-            "market_mid": 0.425,
-            "yes_bid": 0.41,
-            "yes_ask": 0.44,
-            "no_ask": 0.59,
+            "market_mid": 0.405,
+            "yes_bid": 0.38,
+            "yes_ask": 0.43,
+            "no_ask": 0.62,
             "yes_token": "999141701084325720917797171301921116927572479076305251119677320828549071872",
             "no_token": "999141701084325720917797171301921116927572479076305251119677320828549071873",
-            "liquidity": 1689.0,
+            "liquidity": 366.2,
             "trap_note": ""
           },
           {
@@ -550,13 +242,13 @@
             "label": "15°C",
             "raw_prob": 0.164,
             "cal_prob": 0.2,
-            "market_mid": 0.415,
+            "market_mid": 0.42,
             "yes_bid": 0.4,
-            "yes_ask": 0.43,
+            "yes_ask": 0.44,
             "no_ask": 0.6,
             "yes_token": "999141701084325720917797171301921116927572479076305251119677320828549072128",
             "no_token": "999141701084325720917797171301921116927572479076305251119677320828549072129",
-            "liquidity": 2469.1,
+            "liquidity": 525.5,
             "trap_note": ""
           },
           {
@@ -564,13 +256,13 @@
             "label": "16°C",
             "raw_prob": 0.107,
             "cal_prob": 0.097,
-            "market_mid": 0.115,
+            "market_mid": 0.12,
             "yes_bid": 0.1,
-            "yes_ask": 0.13,
+            "yes_ask": 0.14,
             "no_ask": 0.9,
             "yes_token": "999141701084325720917797171301921116927572479076305251119677320828549072384",
             "no_token": "999141701084325720917797171301921116927572479076305251119677320828549072385",
-            "liquidity": 509.1,
+            "liquidity": 361.7,
             "trap_note": ""
           },
           {
@@ -578,13 +270,13 @@
             "label": "17°C",
             "raw_prob": 0.0,
             "cal_prob": 0.029,
-            "market_mid": 0.009,
-            "yes_bid": 0.004,
-            "yes_ask": 0.015,
-            "no_ask": 0.996,
+            "market_mid": 0.01,
+            "yes_bid": 0.006,
+            "yes_ask": 0.014,
+            "no_ask": 0.994,
             "yes_token": "999141701084325720917797171301921116927572479076305251119677320828549072640",
             "no_token": "999141701084325720917797171301921116927572479076305251119677320828549072641",
-            "liquidity": 1181.9,
+            "liquidity": 841.3,
             "trap_note": ""
           },
           {
@@ -592,13 +284,13 @@
             "label": "18°C",
             "raw_prob": 0.0,
             "cal_prob": 0.004,
-            "market_mid": 0.003,
-            "yes_bid": 0.001,
+            "market_mid": 0.002,
+            "yes_bid": null,
             "yes_ask": 0.004,
-            "no_ask": 0.999,
+            "no_ask": null,
             "yes_token": "999141701084325720917797171301921116927572479076305251119677320828549072896",
             "no_token": "999141701084325720917797171301921116927572479076305251119677320828549072897",
-            "liquidity": 1596.7,
+            "liquidity": 1125.4,
             "trap_note": ""
           },
           {
@@ -612,7 +304,7 @@
             "no_ask": 0.999,
             "yes_token": "999141701084325720917797171301921116927572479076305251119677320828549073152",
             "no_token": "999141701084325720917797171301921116927572479076305251119677320828549073153",
-            "liquidity": 1624.5,
+            "liquidity": 983.8,
             "trap_note": ""
           },
           {
@@ -626,7 +318,7 @@
             "no_ask": 0.999,
             "yes_token": "999141701084325720917797171301921116927572479076305251119677320828549073408",
             "no_token": "999141701084325720917797171301921116927572479076305251119677320828549073409",
-            "liquidity": 1915.5,
+            "liquidity": 1257.5,
             "trap_note": ""
           }
         ],
@@ -643,7 +335,7 @@
             "icao": "N/A",
             "unit": "C",
             "day_status": "IN_PROGRESS",
-            "local_time": "12-20 05:53",
+            "local_time": "12-20 06:16",
             "obs_max": "暂无",
             "raw_mean": 13.7,
             "cal_mean": 13.7,
@@ -658,13 +350,13 @@
             "net_edge_pct": 20.0,
             "ev_roi_pct": 33.3,
             "kelly_usd": 10.0,
-            "vol24": 15341.0,
+            "vol24": 15557.0,
             "is_city_top_pick": true,
             "clob_ask": 0.6,
-            "clob_depth_usd": 28.56
+            "clob_depth_usd": 16.14
           },
           {
-            "grade": "A",
+            "grade": "B",
             "kind": "CALIBRATED_ENSEMBLE_V3",
             "event_title": "Highest temperature in Hong Kong on December 20?",
             "event_slug": "highest-temperature-in-hong-kong-on-december-20-2026",
@@ -675,7 +367,7 @@
             "icao": "N/A",
             "unit": "C",
             "day_status": "IN_PROGRESS",
-            "local_time": "12-20 05:53",
+            "local_time": "12-20 06:16",
             "obs_max": "暂无",
             "raw_mean": 13.7,
             "cal_mean": 13.7,
@@ -686,14 +378,14 @@
             "nws_agrees": false,
             "raw_prob": 0.639,
             "cal_prob": 0.756,
-            "ask": 0.59,
-            "net_edge_pct": 16.6,
-            "ev_roi_pct": 28.1,
-            "kelly_usd": 8.55,
-            "vol24": 15341.0,
+            "ask": 0.62,
+            "net_edge_pct": 13.6,
+            "ev_roi_pct": 21.9,
+            "kelly_usd": 7.55,
+            "vol24": 15557.0,
             "is_city_top_pick": false,
-            "clob_ask": 0.59,
-            "clob_depth_usd": 26.58
+            "clob_ask": 0.62,
+            "clob_depth_usd": 27.9
           }
         ]
       },
@@ -705,20 +397,20 @@
         "is_metar_official": true,
         "unit": "C",
         "day_status": "IN_PROGRESS",
-        "local_time": "12-20 05:53",
-        "latest_obs": "-12.0°C (12-20 05:30)",
+        "local_time": "12-20 06:16",
+        "latest_obs": "-12.0°C (12-20 06:00)",
         "obs_max": "-9.0°C (取整 -9)",
         "raw_ens_mean": -0.3,
         "cal_mean": 0.8,
-        "station_bias": 1.17,
-        "bias_std": 2.15,
-        "bias_samples": 49,
+        "station_bias": 1.16,
+        "bias_std": 2.16,
+        "bias_samples": 48,
         "dress_sigma": 1.37,
-        "effective_shift": 1.17,
+        "effective_shift": 1.16,
         "nws_high": null,
         "nws_summary": "",
         "ens_count": 122,
-        "vol24": 13997.0,
+        "vol24": 14044.0,
         "traps_caught": 0,
         "buckets": [
           {
@@ -732,7 +424,7 @@
             "no_ask": null,
             "yes_token": "1297411530684681422925658626866467888034446770909874666758313116298201006080",
             "no_token": "1297411530684681422925658626866467888034446770909874666758313116298201006081",
-            "liquidity": 2256.4,
+            "liquidity": 2236.4,
             "trap_note": ""
           },
           {
@@ -746,7 +438,7 @@
             "no_ask": null,
             "yes_token": "1297411530684681422925658626866467888034446770909874666758313116298201006336",
             "no_token": "1297411530684681422925658626866467888034446770909874666758313116298201006337",
-            "liquidity": 2115.4,
+            "liquidity": 2125.7,
             "trap_note": ""
           },
           {
@@ -760,7 +452,7 @@
             "no_ask": null,
             "yes_token": "1297411530684681422925658626866467888034446770909874666758313116298201006592",
             "no_token": "1297411530684681422925658626866467888034446770909874666758313116298201006593",
-            "liquidity": 1724.9,
+            "liquidity": 1645.4,
             "trap_note": ""
           },
           {
@@ -774,35 +466,35 @@
             "no_ask": null,
             "yes_token": "1297411530684681422925658626866467888034446770909874666758313116298201006848",
             "no_token": "1297411530684681422925658626866467888034446770909874666758313116298201006849",
-            "liquidity": 1166.6,
+            "liquidity": 1147.9,
             "trap_note": ""
           },
           {
             "market_id": "7895900",
             "label": "-1°C",
             "raw_prob": 0.131,
-            "cal_prob": 0.126,
+            "cal_prob": 0.127,
             "market_mid": 0.003,
             "yes_bid": 0.001,
             "yes_ask": 0.005,
             "no_ask": 0.999,
             "yes_token": "1297411530684681422925658626866467888034446770909874666758313116298201007104",
             "no_token": "1297411530684681422925658626866467888034446770909874666758313116298201007105",
-            "liquidity": 1186.3,
+            "liquidity": 963.1,
             "trap_note": ""
           },
           {
             "market_id": "7895901",
             "label": "0°C",
             "raw_prob": 0.557,
-            "cal_prob": 0.203,
+            "cal_prob": 0.204,
             "market_mid": 0.007,
             "yes_bid": 0.005,
             "yes_ask": 0.009,
             "no_ask": 0.995,
             "yes_token": "1297411530684681422925658626866467888034446770909874666758313116298201007360",
             "no_token": "1297411530684681422925658626866467888034446770909874666758313116298201007361",
-            "liquidity": 1543.1,
+            "liquidity": 1529.7,
             "trap_note": ""
           },
           {
@@ -810,55 +502,55 @@
             "label": "1°C",
             "raw_prob": 0.139,
             "cal_prob": 0.24,
-            "market_mid": 0.195,
-            "yes_bid": 0.17,
-            "yes_ask": 0.22,
-            "no_ask": 0.83,
+            "market_mid": 0.14,
+            "yes_bid": 0.11,
+            "yes_ask": 0.17,
+            "no_ask": 0.89,
             "yes_token": "1297411530684681422925658626866467888034446770909874666758313116298201007616",
             "no_token": "1297411530684681422925658626866467888034446770909874666758313116298201007617",
-            "liquidity": 603.6,
+            "liquidity": 715.2,
             "trap_note": ""
           },
           {
             "market_id": "7895903",
             "label": "2°C",
             "raw_prob": 0.0,
-            "cal_prob": 0.197,
-            "market_mid": 0.545,
-            "yes_bid": 0.52,
-            "yes_ask": 0.57,
-            "no_ask": 0.48,
+            "cal_prob": 0.196,
+            "market_mid": 0.535,
+            "yes_bid": 0.51,
+            "yes_ask": 0.56,
+            "no_ask": 0.49,
             "yes_token": "1297411530684681422925658626866467888034446770909874666758313116298201007872",
             "no_token": "1297411530684681422925658626866467888034446770909874666758313116298201007873",
-            "liquidity": 500.1,
+            "liquidity": 531.5,
             "trap_note": ""
           },
           {
             "market_id": "7895904",
             "label": "3°C",
             "raw_prob": 0.0,
-            "cal_prob": 0.107,
-            "market_mid": 0.245,
-            "yes_bid": 0.22,
-            "yes_ask": 0.27,
-            "no_ask": 0.78,
+            "cal_prob": 0.106,
+            "market_mid": 0.32,
+            "yes_bid": 0.29,
+            "yes_ask": 0.35,
+            "no_ask": 0.71,
             "yes_token": "1297411530684681422925658626866467888034446770909874666758313116298201008128",
             "no_token": "1297411530684681422925658626866467888034446770909874666758313116298201008129",
-            "liquidity": 477.5,
+            "liquidity": 477.8,
             "trap_note": ""
           },
           {
             "market_id": "7895905",
             "label": "4°C",
             "raw_prob": 0.0,
-            "cal_prob": 0.037,
+            "cal_prob": 0.036,
             "market_mid": 0.009,
             "yes_bid": 0.006,
             "yes_ask": 0.012,
             "no_ask": 0.994,
             "yes_token": "1297411530684681422925658626866467888034446770909874666758313116298201008384",
             "no_token": "1297411530684681422925658626866467888034446770909874666758313116298201008385",
-            "liquidity": 1190.9,
+            "liquidity": 1204.5,
             "trap_note": ""
           },
           {
@@ -872,7 +564,7 @@
             "no_ask": null,
             "yes_token": "1297411530684681422925658626866467888034446770909874666758313116298201008640",
             "no_token": "1297411530684681422925658626866467888034446770909874666758313116298201008641",
-            "liquidity": 1923.0,
+            "liquidity": 1912.7,
             "trap_note": ""
           }
         ],
@@ -889,28 +581,28 @@
             "icao": "ZBAA",
             "unit": "C",
             "day_status": "IN_PROGRESS",
-            "local_time": "12-20 05:53",
+            "local_time": "12-20 06:16",
             "obs_max": "-9.0°C",
             "raw_mean": -0.3,
             "cal_mean": 0.8,
-            "station_bias": 1.17,
-            "bias_samples": 49,
+            "station_bias": 1.16,
+            "bias_samples": 48,
             "dress_sigma": 1.37,
             "nws_high": null,
             "nws_agrees": false,
             "raw_prob": 1.0,
-            "cal_prob": 0.803,
-            "ask": 0.48,
-            "net_edge_pct": 32.3,
-            "ev_roi_pct": 67.3,
+            "cal_prob": 0.804,
+            "ask": 0.49,
+            "net_edge_pct": 31.4,
+            "ev_roi_pct": 64.1,
             "kelly_usd": 10.0,
-            "vol24": 13997.0,
+            "vol24": 14044.0,
             "is_city_top_pick": true,
-            "clob_ask": 0.48,
-            "clob_depth_usd": 81.6
+            "clob_ask": 0.49,
+            "clob_depth_usd": 160.55
           },
           {
-            "grade": "B",
+            "grade": "A",
             "kind": "CALIBRATED_ENSEMBLE_V3",
             "event_title": "Highest temperature in Beijing on December 20?",
             "event_slug": "highest-temperature-in-beijing-on-december-20-2026",
@@ -921,269 +613,237 @@
             "icao": "ZBAA",
             "unit": "C",
             "day_status": "IN_PROGRESS",
-            "local_time": "12-20 05:53",
+            "local_time": "12-20 06:16",
             "obs_max": "-9.0°C",
             "raw_mean": -0.3,
             "cal_mean": 0.8,
-            "station_bias": 1.17,
-            "bias_samples": 49,
+            "station_bias": 1.16,
+            "bias_samples": 48,
             "dress_sigma": 1.37,
             "nws_high": null,
             "nws_agrees": false,
             "raw_prob": 1.0,
-            "cal_prob": 0.893,
-            "ask": 0.78,
-            "net_edge_pct": 11.2,
-            "ev_roi_pct": 14.3,
+            "cal_prob": 0.894,
+            "ask": 0.71,
+            "net_edge_pct": 18.4,
+            "ev_roi_pct": 25.9,
             "kelly_usd": 10.0,
-            "vol24": 13997.0,
-            "is_city_top_pick": false
+            "vol24": 14044.0,
+            "is_city_top_pick": false,
+            "clob_ask": 0.71,
+            "clob_depth_usd": 46.15
           }
         ]
       },
       {
-        "event_title": "Highest temperature in Munich on December 20?",
-        "event_slug": "highest-temperature-in-munich-on-december-20-2026",
+        "event_title": "Highest temperature in Wellington on December 20?",
+        "event_slug": "highest-temperature-in-wellington-on-december-20-2026",
         "target_date": "2026-12-20",
-        "icao": "EDDM",
+        "icao": "NZWN",
         "is_metar_official": true,
         "unit": "C",
-        "day_status": "FUTURE",
-        "local_time": "12-19 22:53",
-        "latest_obs": "-1.0°C (12-19 22:20)",
-        "obs_max": "暂无",
-        "raw_ens_mean": 5.2,
-        "cal_mean": 5.2,
-        "station_bias": 0.07,
-        "bias_std": 0.66,
+        "day_status": "IN_PROGRESS",
+        "local_time": "12-20 11:16",
+        "latest_obs": "16.0°C (12-20 11:00)",
+        "obs_max": "18.0°C (取整 18)",
+        "raw_ens_mean": 17.7,
+        "cal_mean": 19.8,
+        "station_bias": 2.15,
+        "bias_std": 1.01,
         "bias_samples": 48,
-        "dress_sigma": 1.2,
-        "effective_shift": 0.07,
+        "dress_sigma": 0.99,
+        "effective_shift": 2.15,
         "nws_high": null,
         "nws_summary": "",
         "ens_count": 122,
-        "vol24": 12941.0,
-        "traps_caught": 0,
+        "vol24": 19115.0,
+        "traps_caught": 1,
         "buckets": [
           {
-            "market_id": "7895768",
-            "label": "1°C or below",
-            "raw_prob": 0.0,
-            "cal_prob": 0.005,
-            "market_mid": 0.008,
-            "yes_bid": 0.006,
-            "yes_ask": 0.01,
-            "no_ask": 0.994,
-            "yes_token": "980697787082802513588380842598823874030470820449680883139609183720155643904",
-            "no_token": "980697787082802513588380842598823874030470820449680883139609183720155643905",
-            "liquidity": 2462.1,
-            "trap_note": ""
-          },
-          {
-            "market_id": "7895769",
-            "label": "2°C",
-            "raw_prob": 0.0,
-            "cal_prob": 0.023,
-            "market_mid": 0.004,
-            "yes_bid": 0.001,
-            "yes_ask": 0.008,
-            "no_ask": 0.999,
-            "yes_token": "980697787082802513588380842598823874030470820449680883139609183720155644160",
-            "no_token": "980697787082802513588380842598823874030470820449680883139609183720155644161",
-            "liquidity": 1272.5,
-            "trap_note": ""
-          },
-          {
-            "market_id": "7895770",
-            "label": "3°C",
-            "raw_prob": 0.016,
-            "cal_prob": 0.085,
-            "market_mid": 0.022,
-            "yes_bid": 0.015,
-            "yes_ask": 0.029,
-            "no_ask": 0.985,
-            "yes_token": "980697787082802513588380842598823874030470820449680883139609183720155644416",
-            "no_token": "980697787082802513588380842598823874030470820449680883139609183720155644417",
-            "liquidity": 1520.2,
-            "trap_note": ""
-          },
-          {
-            "market_id": "7895771",
-            "label": "4°C",
-            "raw_prob": 0.156,
-            "cal_prob": 0.193,
-            "market_mid": 0.129,
-            "yes_bid": 0.116,
-            "yes_ask": 0.142,
-            "no_ask": 0.884,
-            "yes_token": "980697787082802513588380842598823874030470820449680883139609183720155644672",
-            "no_token": "980697787082802513588380842598823874030470820449680883139609183720155644673",
-            "liquidity": 579.8,
-            "trap_note": ""
-          },
-          {
-            "market_id": "7895772",
-            "label": "5°C",
-            "raw_prob": 0.5,
-            "cal_prob": 0.267,
-            "market_mid": 0.37,
-            "yes_bid": 0.35,
-            "yes_ask": 0.39,
-            "no_ask": 0.65,
-            "yes_token": "980697787082802513588380842598823874030470820449680883139609183720155644928",
-            "no_token": "980697787082802513588380842598823874030470820449680883139609183720155644929",
-            "liquidity": 592.0,
-            "trap_note": ""
-          },
-          {
-            "market_id": "7895773",
-            "label": "6°C",
-            "raw_prob": 0.238,
-            "cal_prob": 0.233,
-            "market_mid": 0.36,
-            "yes_bid": 0.34,
-            "yes_ask": 0.38,
-            "no_ask": 0.66,
-            "yes_token": "980697787082802513588380842598823874030470820449680883139609183720155645184",
-            "no_token": "980697787082802513588380842598823874030470820449680883139609183720155645185",
-            "liquidity": 546.7,
-            "trap_note": ""
-          },
-          {
-            "market_id": "7895774",
-            "label": "7°C",
-            "raw_prob": 0.09,
-            "cal_prob": 0.132,
-            "market_mid": 0.1,
-            "yes_bid": 0.09,
-            "yes_ask": 0.11,
-            "no_ask": 0.91,
-            "yes_token": "980697787082802513588380842598823874030470820449680883139609183720155645440",
-            "no_token": "980697787082802513588380842598823874030470820449680883139609183720155645441",
-            "liquidity": 740.9,
-            "trap_note": ""
-          },
-          {
-            "market_id": "7895775",
-            "label": "8°C",
-            "raw_prob": 0.0,
-            "cal_prob": 0.049,
-            "market_mid": 0.016,
-            "yes_bid": 0.008,
-            "yes_ask": 0.024,
-            "no_ask": 0.992,
-            "yes_token": "980697787082802513588380842598823874030470820449680883139609183720155645696",
-            "no_token": "980697787082802513588380842598823874030470820449680883139609183720155645697",
-            "liquidity": 1259.9,
-            "trap_note": ""
-          },
-          {
-            "market_id": "7895776",
-            "label": "9°C",
-            "raw_prob": 0.0,
-            "cal_prob": 0.011,
-            "market_mid": 0.004,
-            "yes_bid": 0.001,
-            "yes_ask": 0.006,
-            "no_ask": 0.999,
-            "yes_token": "980697787082802513588380842598823874030470820449680883139609183720155645952",
-            "no_token": "980697787082802513588380842598823874030470820449680883139609183720155645953",
-            "liquidity": 1225.0,
-            "trap_note": ""
-          },
-          {
-            "market_id": "7895777",
-            "label": "10°C",
-            "raw_prob": 0.0,
-            "cal_prob": 0.002,
-            "market_mid": 0.004,
-            "yes_bid": 0.001,
-            "yes_ask": 0.006,
-            "no_ask": 0.999,
-            "yes_token": "980697787082802513588380842598823874030470820449680883139609183720155646208",
-            "no_token": "980697787082802513588380842598823874030470820449680883139609183720155646209",
-            "liquidity": 1534.6,
-            "trap_note": ""
-          },
-          {
-            "market_id": "7895778",
-            "label": "11°C or higher",
+            "market_id": "7895746",
+            "label": "14°C or below",
             "raw_prob": 0.0,
             "cal_prob": 0.0,
             "market_mid": 0.001,
             "yes_bid": null,
             "yes_ask": 0.001,
             "no_ask": null,
-            "yes_token": "980697787082802513588380842598823874030470820449680883139609183720155646464",
-            "no_token": "980697787082802513588380842598823874030470820449680883139609183720155646465",
-            "liquidity": 2043.4,
+            "yes_token": "1295541665400068791940626644712622085049833500063382718449370078840700796928",
+            "no_token": "1295541665400068791940626644712622085049833500063382718449370078840700796929",
+            "liquidity": 5855.3,
+            "trap_note": ""
+          },
+          {
+            "market_id": "7895747",
+            "label": "15°C",
+            "raw_prob": 0.0,
+            "cal_prob": 0.0,
+            "market_mid": 0.001,
+            "yes_bid": null,
+            "yes_ask": 0.001,
+            "no_ask": null,
+            "yes_token": "1295541665400068791940626644712622085049833500063382718449370078840700797184",
+            "no_token": "1295541665400068791940626644712622085049833500063382718449370078840700797185",
+            "liquidity": 15078.7,
+            "trap_note": ""
+          },
+          {
+            "market_id": "7895748",
+            "label": "16°C",
+            "raw_prob": 0.139,
+            "cal_prob": 0.0,
+            "market_mid": 0.001,
+            "yes_bid": null,
+            "yes_ask": 0.001,
+            "no_ask": null,
+            "yes_token": "1295541665400068791940626644712622085049833500063382718449370078840700797440",
+            "no_token": "1295541665400068791940626644712622085049833500063382718449370078840700797441",
+            "liquidity": 15226.9,
+            "trap_note": ""
+          },
+          {
+            "market_id": "7895749",
+            "label": "17°C",
+            "raw_prob": 0.279,
+            "cal_prob": 0.0,
+            "market_mid": 0.001,
+            "yes_bid": null,
+            "yes_ask": 0.001,
+            "no_ask": null,
+            "yes_token": "1295541665400068791940626644712622085049833500063382718449370078840700797696",
+            "no_token": "1295541665400068791940626644712622085049833500063382718449370078840700797697",
+            "liquidity": 15252.0,
+            "trap_note": "偏差陷阱(YES)"
+          },
+          {
+            "market_id": "7895750",
+            "label": "18°C",
+            "raw_prob": 0.385,
+            "cal_prob": 0.17,
+            "market_mid": 0.704,
+            "yes_bid": 0.657,
+            "yes_ask": 0.751,
+            "no_ask": 0.343,
+            "yes_token": "1295541665400068791940626644712622085049833500063382718449370078840700797952",
+            "no_token": "1295541665400068791940626644712622085049833500063382718449370078840700797953",
+            "liquidity": 797.4,
+            "trap_note": ""
+          },
+          {
+            "market_id": "7895751",
+            "label": "19°C",
+            "raw_prob": 0.18,
+            "cal_prob": 0.242,
+            "market_mid": 0.23,
+            "yes_bid": 0.19,
+            "yes_ask": 0.27,
+            "no_ask": 0.81,
+            "yes_token": "1295541665400068791940626644712622085049833500063382718449370078840700798208",
+            "no_token": "1295541665400068791940626644712622085049833500063382718449370078840700798209",
+            "liquidity": 245.1,
+            "trap_note": ""
+          },
+          {
+            "market_id": "7895752",
+            "label": "20°C",
+            "raw_prob": 0.016,
+            "cal_prob": 0.281,
+            "market_mid": 0.075,
+            "yes_bid": 0.07,
+            "yes_ask": 0.08,
+            "no_ask": 0.93,
+            "yes_token": "1295541665400068791940626644712622085049833500063382718449370078840700798464",
+            "no_token": "1295541665400068791940626644712622085049833500063382718449370078840700798465",
+            "liquidity": 307.2,
+            "trap_note": ""
+          },
+          {
+            "market_id": "7895753",
+            "label": "21°C",
+            "raw_prob": 0.0,
+            "cal_prob": 0.201,
+            "market_mid": 0.017,
+            "yes_bid": 0.006,
+            "yes_ask": 0.027,
+            "no_ask": 0.994,
+            "yes_token": "1295541665400068791940626644712622085049833500063382718449370078840700798720",
+            "no_token": "1295541665400068791940626644712622085049833500063382718449370078840700798721",
+            "liquidity": 338.4,
+            "trap_note": ""
+          },
+          {
+            "market_id": "7895754",
+            "label": "22°C",
+            "raw_prob": 0.0,
+            "cal_prob": 0.084,
+            "market_mid": 0.003,
+            "yes_bid": 0.001,
+            "yes_ask": 0.005,
+            "no_ask": 0.999,
+            "yes_token": "1295541665400068791940626644712622085049833500063382718449370078840700798976",
+            "no_token": "1295541665400068791940626644712622085049833500063382718449370078840700798977",
+            "liquidity": 1171.2,
+            "trap_note": ""
+          },
+          {
+            "market_id": "7895755",
+            "label": "23°C",
+            "raw_prob": 0.0,
+            "cal_prob": 0.019,
+            "market_mid": 0.003,
+            "yes_bid": 0.001,
+            "yes_ask": 0.004,
+            "no_ask": 0.999,
+            "yes_token": "1295541665400068791940626644712622085049833500063382718449370078840700799232",
+            "no_token": "1295541665400068791940626644712622085049833500063382718449370078840700799233",
+            "liquidity": 1426.3,
+            "trap_note": ""
+          },
+          {
+            "market_id": "7895756",
+            "label": "24°C or higher",
+            "raw_prob": 0.0,
+            "cal_prob": 0.002,
+            "market_mid": 0.001,
+            "yes_bid": null,
+            "yes_ask": 0.002,
+            "no_ask": null,
+            "yes_token": "1295541665400068791940626644712622085049833500063382718449370078840700799488",
+            "no_token": "1295541665400068791940626644712622085049833500063382718449370078840700799489",
+            "liquidity": 2024.0,
             "trap_note": ""
           }
         ],
         "signals": [
           {
-            "grade": "B",
+            "grade": "A",
             "kind": "CALIBRATED_ENSEMBLE_V3",
-            "event_title": "Highest temperature in Munich on December 20?",
-            "event_slug": "highest-temperature-in-munich-on-december-20-2026",
-            "market_id": "7895773",
-            "bucket": "6°C",
+            "event_title": "Highest temperature in Wellington on December 20?",
+            "event_slug": "highest-temperature-in-wellington-on-december-20-2026",
+            "market_id": "7895750",
+            "bucket": "18°C",
             "side": "NO",
-            "token_id": "980697787082802513588380842598823874030470820449680883139609183720155645185",
-            "icao": "EDDM",
+            "token_id": "1295541665400068791940626644712622085049833500063382718449370078840700797953",
+            "icao": "NZWN",
             "unit": "C",
-            "day_status": "FUTURE",
-            "local_time": "12-19 22:53",
-            "obs_max": "暂无",
-            "raw_mean": 5.2,
-            "cal_mean": 5.2,
-            "station_bias": 0.07,
+            "day_status": "IN_PROGRESS",
+            "local_time": "12-20 11:16",
+            "obs_max": "18.0°C",
+            "raw_mean": 17.7,
+            "cal_mean": 19.8,
+            "station_bias": 2.15,
             "bias_samples": 48,
-            "dress_sigma": 1.2,
+            "dress_sigma": 0.99,
             "nws_high": null,
             "nws_agrees": false,
-            "raw_prob": 0.762,
-            "cal_prob": 0.767,
-            "ask": 0.66,
-            "net_edge_pct": 10.7,
-            "ev_roi_pct": 16.2,
-            "kelly_usd": 6.61,
-            "vol24": 12941.0,
-            "is_city_top_pick": true,
-            "clob_ask": 0.66,
-            "clob_depth_usd": 56.1
-          },
-          {
-            "grade": "B",
-            "kind": "CALIBRATED_ENSEMBLE_V3",
-            "event_title": "Highest temperature in Munich on December 20?",
-            "event_slug": "highest-temperature-in-munich-on-december-20-2026",
-            "market_id": "7895772",
-            "bucket": "5°C",
-            "side": "NO",
-            "token_id": "980697787082802513588380842598823874030470820449680883139609183720155644929",
-            "icao": "EDDM",
-            "unit": "C",
-            "day_status": "FUTURE",
-            "local_time": "12-19 22:53",
-            "obs_max": "暂无",
-            "raw_mean": 5.2,
-            "cal_mean": 5.2,
-            "station_bias": 0.07,
-            "bias_samples": 48,
-            "dress_sigma": 1.2,
-            "nws_high": null,
-            "nws_agrees": false,
-            "raw_prob": 0.5,
-            "cal_prob": 0.733,
-            "ask": 0.65,
-            "net_edge_pct": 8.3,
-            "ev_roi_pct": 12.8,
-            "kelly_usd": 4.92,
-            "vol24": 12941.0,
-            "is_city_top_pick": false,
-            "clob_ask": 0.65,
-            "clob_depth_usd": 330.85
+            "raw_prob": 0.615,
+            "cal_prob": 0.83,
+            "ask": 0.343,
+            "net_edge_pct": 48.5,
+            "ev_roi_pct": 140.4,
+            "kelly_usd": 10.0,
+            "vol24": 19115.0,
+            "is_city_top_pick": true
           }
         ]
       },
@@ -1195,8 +855,8 @@
         "is_metar_official": true,
         "unit": "C",
         "day_status": "IN_PROGRESS",
-        "local_time": "12-20 05:53",
-        "latest_obs": "14.0°C (12-20 05:00)",
+        "local_time": "12-20 06:16",
+        "latest_obs": "14.0°C (12-20 06:00)",
         "obs_max": "17.0°C (取整 17)",
         "raw_ens_mean": 16.9,
         "cal_mean": 17.0,
@@ -1222,7 +882,7 @@
             "no_ask": null,
             "yes_token": "1215315145173879293469541990804258223704701586262411536308892600723889455104",
             "no_token": "1215315145173879293469541990804258223704701586262411536308892600723889455105",
-            "liquidity": 1906.7,
+            "liquidity": 2013.3,
             "trap_note": ""
           },
           {
@@ -1236,7 +896,7 @@
             "no_ask": null,
             "yes_token": "1215315145173879293469541990804258223704701586262411536308892600723889455360",
             "no_token": "1215315145173879293469541990804258223704701586262411536308892600723889455361",
-            "liquidity": 2095.6,
+            "liquidity": 2224.5,
             "trap_note": ""
           },
           {
@@ -1250,7 +910,7 @@
             "no_ask": null,
             "yes_token": "1215315145173879293469541990804258223704701586262411536308892600723889455616",
             "no_token": "1215315145173879293469541990804258223704701586262411536308892600723889455617",
-            "liquidity": 2069.5,
+            "liquidity": 2198.2,
             "trap_note": "偏差陷阱(YES)"
           },
           {
@@ -1258,13 +918,13 @@
             "label": "17°C",
             "raw_prob": 0.467,
             "cal_prob": 0.963,
-            "market_mid": 0.993,
+            "market_mid": 0.994,
             "yes_bid": 0.99,
-            "yes_ask": 0.996,
+            "yes_ask": 0.997,
             "no_ask": 0.01,
             "yes_token": "1215315145173879293469541990804258223704701586262411536308892600723889455872",
             "no_token": "1215315145173879293469541990804258223704701586262411536308892600723889455873",
-            "liquidity": 1918.0,
+            "liquidity": 1898.5,
             "trap_note": "偏差陷阱(NO)"
           },
           {
@@ -1272,13 +932,13 @@
             "label": "18°C",
             "raw_prob": 0.23,
             "cal_prob": 0.032,
-            "market_mid": 0.006,
-            "yes_bid": 0.003,
-            "yes_ask": 0.009,
-            "no_ask": 0.997,
+            "market_mid": 0.007,
+            "yes_bid": 0.004,
+            "yes_ask": 0.01,
+            "no_ask": 0.996,
             "yes_token": "1215315145173879293469541990804258223704701586262411536308892600723889456128",
             "no_token": "1215315145173879293469541990804258223704701586262411536308892600723889456129",
-            "liquidity": 2894.9,
+            "liquidity": 2983.6,
             "trap_note": "偏差陷阱(YES)"
           },
           {
@@ -1286,13 +946,13 @@
             "label": "19°C",
             "raw_prob": 0.041,
             "cal_prob": 0.005,
-            "market_mid": 0.004,
+            "market_mid": 0.003,
             "yes_bid": 0.001,
-            "yes_ask": 0.007,
+            "yes_ask": 0.005,
             "no_ask": 0.999,
             "yes_token": "1215315145173879293469541990804258223704701586262411536308892600723889456384",
             "no_token": "1215315145173879293469541990804258223704701586262411536308892600723889456385",
-            "liquidity": 2948.7,
+            "liquidity": 3098.5,
             "trap_note": ""
           },
           {
@@ -1306,7 +966,7 @@
             "no_ask": null,
             "yes_token": "1215315145173879293469541990804258223704701586262411536308892600723889456640",
             "no_token": "1215315145173879293469541990804258223704701586262411536308892600723889456641",
-            "liquidity": 1688.5,
+            "liquidity": 1818.2,
             "trap_note": ""
           },
           {
@@ -1320,7 +980,7 @@
             "no_ask": null,
             "yes_token": "1215315145173879293469541990804258223704701586262411536308892600723889456896",
             "no_token": "1215315145173879293469541990804258223704701586262411536308892600723889456897",
-            "liquidity": 1609.3,
+            "liquidity": 1738.2,
             "trap_note": ""
           },
           {
@@ -1334,7 +994,7 @@
             "no_ask": null,
             "yes_token": "1215315145173879293469541990804258223704701586262411536308892600723889457152",
             "no_token": "1215315145173879293469541990804258223704701586262411536308892600723889457153",
-            "liquidity": 1926.1,
+            "liquidity": 2048.0,
             "trap_note": ""
           },
           {
@@ -1348,7 +1008,7 @@
             "no_ask": null,
             "yes_token": "1215315145173879293469541990804258223704701586262411536308892600723889457408",
             "no_token": "1215315145173879293469541990804258223704701586262411536308892600723889457409",
-            "liquidity": 2459.9,
+            "liquidity": 2588.8,
             "trap_note": ""
           },
           {
@@ -1362,7 +1022,7 @@
             "no_ask": null,
             "yes_token": "1215315145173879293469541990804258223704701586262411536308892600723889457664",
             "no_token": "1215315145173879293469541990804258223704701586262411536308892600723889457665",
-            "liquidity": 2605.8,
+            "liquidity": 2734.6,
             "trap_note": ""
           }
         ],
@@ -1376,20 +1036,20 @@
         "is_metar_official": true,
         "unit": "C",
         "day_status": "IN_PROGRESS",
-        "local_time": "12-20 06:53",
-        "latest_obs": "9.0°C (12-20 06:30)",
+        "local_time": "12-20 07:16",
+        "latest_obs": "9.0°C (12-20 07:00)",
         "obs_max": "11.0°C (取整 11)",
         "raw_ens_mean": 8.9,
         "cal_mean": 11.0,
         "station_bias": 0.75,
-        "bias_std": 1.23,
-        "bias_samples": 49,
-        "dress_sigma": 1.05,
+        "bias_std": 1.2,
+        "bias_samples": 48,
+        "dress_sigma": 1.04,
         "effective_shift": 0.75,
         "nws_high": null,
         "nws_summary": "",
         "ens_count": 122,
-        "vol24": 36742.0,
+        "vol24": 37146.0,
         "traps_caught": 4,
         "buckets": [
           {
@@ -1403,7 +1063,7 @@
             "no_ask": null,
             "yes_token": "1177538222191960619654204016015349216749722573277463588496392838384323657728",
             "no_token": "1177538222191960619654204016015349216749722573277463588496392838384323657729",
-            "liquidity": 9505.1,
+            "liquidity": 9653.9,
             "trap_note": ""
           },
           {
@@ -1417,7 +1077,7 @@
             "no_ask": null,
             "yes_token": "1177538222191960619654204016015349216749722573277463588496392838384323657984",
             "no_token": "1177538222191960619654204016015349216749722573277463588496392838384323657985",
-            "liquidity": 15275.8,
+            "liquidity": 15444.7,
             "trap_note": ""
           },
           {
@@ -1431,7 +1091,7 @@
             "no_ask": null,
             "yes_token": "1177538222191960619654204016015349216749722573277463588496392838384323658240",
             "no_token": "1177538222191960619654204016015349216749722573277463588496392838384323658241",
-            "liquidity": 14622.6,
+            "liquidity": 14793.4,
             "trap_note": ""
           },
           {
@@ -1445,7 +1105,7 @@
             "no_ask": null,
             "yes_token": "1177538222191960619654204016015349216749722573277463588496392838384323658496",
             "no_token": "1177538222191960619654204016015349216749722573277463588496392838384323658497",
-            "liquidity": 16312.4,
+            "liquidity": 16507.7,
             "trap_note": "偏差陷阱(YES)"
           },
           {
@@ -1459,7 +1119,7 @@
             "no_ask": null,
             "yes_token": "1177538222191960619654204016015349216749722573277463588496392838384323658752",
             "no_token": "1177538222191960619654204016015349216749722573277463588496392838384323658753",
-            "liquidity": 9208.7,
+            "liquidity": 9330.3,
             "trap_note": "偏差陷阱(YES)"
           },
           {
@@ -1473,21 +1133,21 @@
             "no_ask": null,
             "yes_token": "1177538222191960619654204016015349216749722573277463588496392838384323659008",
             "no_token": "1177538222191960619654204016015349216749722573277463588496392838384323659009",
-            "liquidity": 15686.9,
+            "liquidity": 15882.5,
             "trap_note": "偏差陷阱(YES)"
           },
           {
             "market_id": "7895796",
             "label": "11°C",
             "raw_prob": 0.016,
-            "cal_prob": 0.997,
-            "market_mid": 0.962,
-            "yes_bid": 0.937,
-            "yes_ask": 0.987,
-            "no_ask": 0.063,
+            "cal_prob": 0.998,
+            "market_mid": 0.992,
+            "yes_bid": 0.99,
+            "yes_ask": 0.994,
+            "no_ask": 0.01,
             "yes_token": "1177538222191960619654204016015349216749722573277463588496392838384323659264",
             "no_token": "1177538222191960619654204016015349216749722573277463588496392838384323659265",
-            "liquidity": 953.2,
+            "liquidity": 1167.9,
             "trap_note": "偏差陷阱(NO)"
           },
           {
@@ -1495,13 +1155,13 @@
             "label": "12°C",
             "raw_prob": 0.0,
             "cal_prob": 0.002,
-            "market_mid": 0.011,
-            "yes_bid": 0.003,
-            "yes_ask": 0.02,
-            "no_ask": 0.997,
+            "market_mid": 0.006,
+            "yes_bid": 0.002,
+            "yes_ask": 0.01,
+            "no_ask": 0.998,
             "yes_token": "1177538222191960619654204016015349216749722573277463588496392838384323659520",
             "no_token": "1177538222191960619654204016015349216749722573277463588496392838384323659521",
-            "liquidity": 839.7,
+            "liquidity": 1371.0,
             "trap_note": ""
           },
           {
@@ -1509,13 +1169,13 @@
             "label": "13°C",
             "raw_prob": 0.0,
             "cal_prob": 0.0,
-            "market_mid": 0.011,
-            "yes_bid": 0.002,
-            "yes_ask": 0.019,
-            "no_ask": 0.998,
+            "market_mid": 0.003,
+            "yes_bid": 0.001,
+            "yes_ask": 0.005,
+            "no_ask": 0.999,
             "yes_token": "1177538222191960619654204016015349216749722573277463588496392838384323659776",
             "no_token": "1177538222191960619654204016015349216749722573277463588496392838384323659777",
-            "liquidity": 837.9,
+            "liquidity": 1715.5,
             "trap_note": ""
           },
           {
@@ -1529,7 +1189,7 @@
             "no_ask": null,
             "yes_token": "1177538222191960619654204016015349216749722573277463588496392838384323660032",
             "no_token": "1177538222191960619654204016015349216749722573277463588496392838384323660033",
-            "liquidity": 1403.3,
+            "liquidity": 1592.2,
             "trap_note": ""
           },
           {
@@ -1543,7 +1203,7 @@
             "no_ask": null,
             "yes_token": "1177538222191960619654204016015349216749722573277463588496392838384323660288",
             "no_token": "1177538222191960619654204016015349216749722573277463588496392838384323660289",
-            "liquidity": 1954.5,
+            "liquidity": 2124.6,
             "trap_note": ""
           }
         ],
@@ -1557,20 +1217,20 @@
         "is_metar_official": true,
         "unit": "C",
         "day_status": "IN_PROGRESS",
-        "local_time": "12-19 22:53",
-        "latest_obs": "-1.0°C (12-19 22:20)",
+        "local_time": "12-19 23:16",
+        "latest_obs": "-1.0°C (12-19 22:50)",
         "obs_max": "2.0°C (取整 2)",
         "raw_ens_mean": 4.1,
         "cal_mean": 2.3,
         "station_bias": 0.07,
         "bias_std": 0.66,
-        "bias_samples": 48,
+        "bias_samples": 49,
         "dress_sigma": 0.56,
         "effective_shift": 0.07,
         "nws_high": null,
         "nws_summary": "",
         "ens_count": 122,
-        "vol24": 23863.0,
+        "vol24": 23899.0,
         "traps_caught": 2,
         "buckets": [
           {
@@ -1578,13 +1238,13 @@
             "label": "2°C or below",
             "raw_prob": 0.205,
             "cal_prob": 0.774,
-            "market_mid": 0.995,
-            "yes_bid": 0.99,
+            "market_mid": 1.0,
+            "yes_bid": 0.999,
             "yes_ask": 1.0,
-            "no_ask": 0.01,
+            "no_ask": 0.001,
             "yes_token": "969895937435427819116325209568329747394415691885561716488215695807353978880",
             "no_token": "969895937435427819116325209568329747394415691885561716488215695807353978881",
-            "liquidity": 160.3,
+            "liquidity": 959.1,
             "trap_note": ""
           },
           {
@@ -1592,13 +1252,13 @@
             "label": "3°C",
             "raw_prob": 0.156,
             "cal_prob": 0.173,
-            "market_mid": 0.004,
+            "market_mid": 0.001,
             "yes_bid": null,
-            "yes_ask": 0.008,
+            "yes_ask": 0.001,
             "no_ask": null,
             "yes_token": "969895937435427819116325209568329747394415691885561716488215695807353979136",
             "no_token": "969895937435427819116325209568329747394415691885561716488215695807353979137",
-            "liquidity": 724.5,
+            "liquidity": 1212.0,
             "trap_note": ""
           },
           {
@@ -1612,7 +1272,7 @@
             "no_ask": null,
             "yes_token": "969895937435427819116325209568329747394415691885561716488215695807353979392",
             "no_token": "969895937435427819116325209568329747394415691885561716488215695807353979393",
-            "liquidity": 1210.8,
+            "liquidity": 1442.6,
             "trap_note": "偏差陷阱(YES)"
           },
           {
@@ -1626,7 +1286,7 @@
             "no_ask": null,
             "yes_token": "969895937435427819116325209568329747394415691885561716488215695807353979648",
             "no_token": "969895937435427819116325209568329747394415691885561716488215695807353979649",
-            "liquidity": 813.6,
+            "liquidity": 1063.7,
             "trap_note": ""
           },
           {
@@ -1640,7 +1300,7 @@
             "no_ask": null,
             "yes_token": "969895937435427819116325209568329747394415691885561716488215695807353979904",
             "no_token": "969895937435427819116325209568329747394415691885561716488215695807353979905",
-            "liquidity": 1242.3,
+            "liquidity": 1471.3,
             "trap_note": "偏差陷阱(YES)"
           },
           {
@@ -1654,7 +1314,7 @@
             "no_ask": null,
             "yes_token": "969895937435427819116325209568329747394415691885561716488215695807353980160",
             "no_token": "969895937435427819116325209568329747394415691885561716488215695807353980161",
-            "liquidity": 1634.0,
+            "liquidity": 1617.4,
             "trap_note": ""
           },
           {
@@ -1668,7 +1328,7 @@
             "no_ask": null,
             "yes_token": "969895937435427819116325209568329747394415691885561716488215695807353980416",
             "no_token": "969895937435427819116325209568329747394415691885561716488215695807353980417",
-            "liquidity": 1273.9,
+            "liquidity": 1259.9,
             "trap_note": ""
           },
           {
@@ -1682,7 +1342,7 @@
             "no_ask": null,
             "yes_token": "969895937435427819116325209568329747394415691885561716488215695807353980672",
             "no_token": "969895937435427819116325209568329747394415691885561716488215695807353980673",
-            "liquidity": 1502.2,
+            "liquidity": 1734.0,
             "trap_note": ""
           },
           {
@@ -1696,7 +1356,7 @@
             "no_ask": null,
             "yes_token": "969895937435427819116325209568329747394415691885561716488215695807353980928",
             "no_token": "969895937435427819116325209568329747394415691885561716488215695807353980929",
-            "liquidity": 2138.6,
+            "liquidity": 2120.9,
             "trap_note": ""
           },
           {
@@ -1710,7 +1370,7 @@
             "no_ask": null,
             "yes_token": "969895937435427819116325209568329747394415691885561716488215695807353981184",
             "no_token": "969895937435427819116325209568329747394415691885561716488215695807353981185",
-            "liquidity": 2160.7,
+            "liquidity": 2138.5,
             "trap_note": ""
           },
           {
@@ -1724,7 +1384,7 @@
             "no_ask": null,
             "yes_token": "969895937435427819116325209568329747394415691885561716488215695807353981440",
             "no_token": "969895937435427819116325209568329747394415691885561716488215695807353981441",
-            "liquidity": 2688.3,
+            "liquidity": 2666.1,
             "trap_note": ""
           }
         ],
@@ -1738,20 +1398,20 @@
         "is_metar_official": true,
         "unit": "C",
         "day_status": "IN_PROGRESS",
-        "local_time": "12-19 21:53",
-        "latest_obs": "9.0°C (12-19 21:20)",
+        "local_time": "12-19 22:16",
+        "latest_obs": "9.0°C (12-19 21:50)",
         "obs_max": "10.0°C (取整 10)",
         "raw_ens_mean": 9.8,
         "cal_mean": 10.1,
         "station_bias": 0.35,
         "bias_std": 0.54,
-        "bias_samples": 48,
+        "bias_samples": 49,
         "dress_sigma": 0.52,
         "effective_shift": 0.35,
         "nws_high": null,
         "nws_summary": "",
         "ens_count": 122,
-        "vol24": 22564.0,
+        "vol24": 22006.0,
         "traps_caught": 0,
         "buckets": [
           {
@@ -1765,7 +1425,7 @@
             "no_ask": null,
             "yes_token": "940646047531201545503200070464371672943474123872324273419946375753622355968",
             "no_token": "940646047531201545503200070464371672943474123872324273419946375753622355969",
-            "liquidity": 5670.1,
+            "liquidity": 5679.1,
             "trap_note": ""
           },
           {
@@ -1779,7 +1439,7 @@
             "no_ask": null,
             "yes_token": "940646047531201545503200070464371672943474123872324273419946375753622356224",
             "no_token": "940646047531201545503200070464371672943474123872324273419946375753622356225",
-            "liquidity": 17302.4,
+            "liquidity": 17312.8,
             "trap_note": ""
           },
           {
@@ -1793,7 +1453,7 @@
             "no_ask": null,
             "yes_token": "940646047531201545503200070464371672943474123872324273419946375753622356480",
             "no_token": "940646047531201545503200070464371672943474123872324273419946375753622356481",
-            "liquidity": 17369.7,
+            "liquidity": 17380.0,
             "trap_note": ""
           },
           {
@@ -1807,7 +1467,7 @@
             "no_ask": null,
             "yes_token": "940646047531201545503200070464371672943474123872324273419946375753622356736",
             "no_token": "940646047531201545503200070464371672943474123872324273419946375753622356737",
-            "liquidity": 16622.9,
+            "liquidity": 16633.2,
             "trap_note": ""
           },
           {
@@ -1821,7 +1481,7 @@
             "no_ask": null,
             "yes_token": "940646047531201545503200070464371672943474123872324273419946375753622356992",
             "no_token": "940646047531201545503200070464371672943474123872324273419946375753622356993",
-            "liquidity": 21721.7,
+            "liquidity": 21732.0,
             "trap_note": ""
           },
           {
@@ -1829,13 +1489,13 @@
             "label": "10°C",
             "raw_prob": 0.91,
             "cal_prob": 0.805,
-            "market_mid": 0.98,
-            "yes_bid": 0.962,
+            "market_mid": 0.986,
+            "yes_bid": 0.974,
             "yes_ask": 0.998,
-            "no_ask": 0.038,
+            "no_ask": 0.026,
             "yes_token": "940646047531201545503200070464371672943474123872324273419946375753622357248",
             "no_token": "940646047531201545503200070464371672943474123872324273419946375753622357249",
-            "liquidity": 99.6,
+            "liquidity": 596.1,
             "trap_note": ""
           },
           {
@@ -1844,12 +1504,12 @@
             "raw_prob": 0.0,
             "cal_prob": 0.189,
             "market_mid": 0.006,
-            "yes_bid": 0.002,
+            "yes_bid": 0.003,
             "yes_ask": 0.01,
-            "no_ask": 0.998,
+            "no_ask": 0.997,
             "yes_token": "940646047531201545503200070464371672943474123872324273419946375753622357504",
             "no_token": "940646047531201545503200070464371672943474123872324273419946375753622357505",
-            "liquidity": 711.8,
+            "liquidity": 190.9,
             "trap_note": ""
           },
           {
@@ -1859,11 +1519,11 @@
             "cal_prob": 0.005,
             "market_mid": 0.004,
             "yes_bid": null,
-            "yes_ask": 0.009,
+            "yes_ask": 0.008,
             "no_ask": null,
             "yes_token": "940646047531201545503200070464371672943474123872324273419946375753622357760",
             "no_token": "940646047531201545503200070464371672943474123872324273419946375753622357761",
-            "liquidity": 768.8,
+            "liquidity": 1812.6,
             "trap_note": ""
           },
           {
@@ -1877,7 +1537,7 @@
             "no_ask": null,
             "yes_token": "940646047531201545503200070464371672943474123872324273419946375753622358016",
             "no_token": "940646047531201545503200070464371672943474123872324273419946375753622358017",
-            "liquidity": 2535.3,
+            "liquidity": 2523.2,
             "trap_note": ""
           },
           {
@@ -1891,7 +1551,7 @@
             "no_ask": null,
             "yes_token": "940646047531201545503200070464371672943474123872324273419946375753622358272",
             "no_token": "940646047531201545503200070464371672943474123872324273419946375753622358273",
-            "liquidity": 3288.9,
+            "liquidity": 3263.0,
             "trap_note": ""
           },
           {
@@ -1905,7 +1565,7 @@
             "no_ask": null,
             "yes_token": "940646047531201545503200070464371672943474123872324273419946375753622358528",
             "no_token": "940646047531201545503200070464371672943474123872324273419946375753622358529",
-            "liquidity": 3919.1,
+            "liquidity": 3929.7,
             "trap_note": ""
           }
         ],
@@ -1919,20 +1579,20 @@
         "is_metar_official": true,
         "unit": "C",
         "day_status": "IN_PROGRESS",
-        "local_time": "12-19 22:53",
-        "latest_obs": "9.0°C (12-19 22:30)",
+        "local_time": "12-19 23:16",
+        "latest_obs": "9.0°C (12-19 23:00)",
         "obs_max": "12.0°C (取整 12)",
         "raw_ens_mean": 11.3,
         "cal_mean": 12.0,
         "station_bias": -0.02,
         "bias_std": 0.49,
-        "bias_samples": 49,
+        "bias_samples": 48,
         "dress_sigma": 0.51,
         "effective_shift": -0.02,
         "nws_high": null,
         "nws_summary": "",
         "ens_count": 122,
-        "vol24": 19289.0,
+        "vol24": 19258.0,
         "traps_caught": 2,
         "buckets": [
           {
@@ -1946,7 +1606,7 @@
             "no_ask": null,
             "yes_token": "1159224873909961508123728198796482812883169687386915159759186115284269268992",
             "no_token": "1159224873909961508123728198796482812883169687386915159759186115284269268993",
-            "liquidity": 6070.2,
+            "liquidity": 5867.4,
             "trap_note": ""
           },
           {
@@ -1960,7 +1620,7 @@
             "no_ask": null,
             "yes_token": "1159224873909961508123728198796482812883169687386915159759186115284269269248",
             "no_token": "1159224873909961508123728198796482812883169687386915159759186115284269269249",
-            "liquidity": 16644.2,
+            "liquidity": 16441.4,
             "trap_note": ""
           },
           {
@@ -1974,7 +1634,7 @@
             "no_ask": null,
             "yes_token": "1159224873909961508123728198796482812883169687386915159759186115284269269504",
             "no_token": "1159224873909961508123728198796482812883169687386915159759186115284269269505",
-            "liquidity": 16397.2,
+            "liquidity": 16194.4,
             "trap_note": ""
           },
           {
@@ -1988,7 +1648,7 @@
             "no_ask": null,
             "yes_token": "1159224873909961508123728198796482812883169687386915159759186115284269269760",
             "no_token": "1159224873909961508123728198796482812883169687386915159759186115284269269761",
-            "liquidity": 16599.4,
+            "liquidity": 16396.7,
             "trap_note": ""
           },
           {
@@ -2002,7 +1662,7 @@
             "no_ask": null,
             "yes_token": "1159224873909961508123728198796482812883169687386915159759186115284269270016",
             "no_token": "1159224873909961508123728198796482812883169687386915159759186115284269270017",
-            "liquidity": 16867.4,
+            "liquidity": 16664.7,
             "trap_note": ""
           },
           {
@@ -2016,7 +1676,7 @@
             "no_ask": null,
             "yes_token": "1159224873909961508123728198796482812883169687386915159759186115284269270272",
             "no_token": "1159224873909961508123728198796482812883169687386915159759186115284269270273",
-            "liquidity": 16456.8,
+            "liquidity": 16367.1,
             "trap_note": ""
           },
           {
@@ -2030,7 +1690,7 @@
             "no_ask": null,
             "yes_token": "1159224873909961508123728198796482812883169687386915159759186115284269270528",
             "no_token": "1159224873909961508123728198796482812883169687386915159759186115284269270529",
-            "liquidity": 16060.8,
+            "liquidity": 15754.3,
             "trap_note": "偏差陷阱(YES)"
           },
           {
@@ -2058,7 +1718,7 @@
             "no_ask": null,
             "yes_token": "1159224873909961508123728198796482812883169687386915159759186115284269271040",
             "no_token": "1159224873909961508123728198796482812883169687386915159759186115284269271041",
-            "liquidity": 1650.9,
+            "liquidity": 1589.7,
             "trap_note": ""
           },
           {
@@ -2072,7 +1732,7 @@
             "no_ask": null,
             "yes_token": "1159224873909961508123728198796482812883169687386915159759186115284269271296",
             "no_token": "1159224873909961508123728198796482812883169687386915159759186115284269271297",
-            "liquidity": 1566.7,
+            "liquidity": 1596.6,
             "trap_note": ""
           },
           {
@@ -2086,7 +1746,7 @@
             "no_ask": null,
             "yes_token": "1159224873909961508123728198796482812883169687386915159759186115284269271552",
             "no_token": "1159224873909961508123728198796482812883169687386915159759186115284269271553",
-            "liquidity": 1873.0,
+            "liquidity": 1873.2,
             "trap_note": ""
           }
         ],
@@ -2100,20 +1760,20 @@
         "is_metar_official": true,
         "unit": "F",
         "day_status": "IN_PROGRESS",
-        "local_time": "12-19 16:53",
-        "latest_obs": "39.9°F (12-19 15:51)",
+        "local_time": "12-19 17:16",
+        "latest_obs": "39.0°F (12-19 16:51)",
         "obs_max": "41.0°F (取整 41)",
         "raw_ens_mean": 40.5,
         "cal_mean": 41.0,
-        "station_bias": 1.77,
-        "bias_std": 2.45,
-        "bias_samples": 47,
-        "dress_sigma": 1.94,
-        "effective_shift": 1.64,
+        "station_bias": 1.79,
+        "bias_std": 2.42,
+        "bias_samples": 48,
+        "dress_sigma": 1.45,
+        "effective_shift": 1.65,
         "nws_high": 42.0,
         "nws_summary": "Partly Sunny",
         "ens_count": 122,
-        "vol24": 19043.0,
+        "vol24": 19057.0,
         "traps_caught": 0,
         "buckets": [
           {
@@ -2155,7 +1815,7 @@
             "no_ask": null,
             "yes_token": "940528054398971509718996073683485433545517631715737332900922998696414544384",
             "no_token": "940528054398971509718996073683485433545517631715737332900922998696414544385",
-            "liquidity": 4359.0,
+            "liquidity": 4378.4,
             "trap_note": ""
           },
           {
@@ -2176,28 +1836,28 @@
             "market_id": "7877408",
             "label": "40°F to 41°F",
             "raw_prob": 0.844,
-            "cal_prob": 0.994,
-            "market_mid": 0.99,
-            "yes_bid": 0.981,
+            "cal_prob": 0.999,
+            "market_mid": 0.991,
+            "yes_bid": 0.984,
             "yes_ask": 0.998,
-            "no_ask": 0.019,
+            "no_ask": 0.016,
             "yes_token": "940528054398971509718996073683485433545517631715737332900922998696414544896",
             "no_token": "940528054398971509718996073683485433545517631715737332900922998696414544897",
-            "liquidity": 828.6,
+            "liquidity": 920.9,
             "trap_note": ""
           },
           {
             "market_id": "7877409",
             "label": "42°F to 43°F",
             "raw_prob": 0.098,
-            "cal_prob": 0.006,
-            "market_mid": 0.01,
+            "cal_prob": 0.001,
+            "market_mid": 0.004,
             "yes_bid": 0.002,
-            "yes_ask": 0.018,
+            "yes_ask": 0.007,
             "no_ask": 0.998,
             "yes_token": "940528054398971509718996073683485433545517631715737332900922998696414545152",
             "no_token": "940528054398971509718996073683485433545517631715737332900922998696414545153",
-            "liquidity": 904.2,
+            "liquidity": 938.8,
             "trap_note": ""
           },
           {
@@ -2205,13 +1865,13 @@
             "label": "44°F to 45°F",
             "raw_prob": 0.0,
             "cal_prob": 0.0,
-            "market_mid": 0.003,
+            "market_mid": 0.001,
             "yes_bid": null,
-            "yes_ask": 0.005,
+            "yes_ask": 0.001,
             "no_ask": null,
             "yes_token": "940528054398971509718996073683485433545517631715737332900922998696414545408",
             "no_token": "940528054398971509718996073683485433545517631715737332900922998696414545409",
-            "liquidity": 2169.9,
+            "liquidity": 2342.5,
             "trap_note": ""
           },
           {
@@ -2225,7 +1885,7 @@
             "no_ask": null,
             "yes_token": "940528054398971509718996073683485433545517631715737332900922998696414545664",
             "no_token": "940528054398971509718996073683485433545517631715737332900922998696414545665",
-            "liquidity": 1636.3,
+            "liquidity": 1667.7,
             "trap_note": ""
           },
           {
@@ -2239,7 +1899,7 @@
             "no_ask": null,
             "yes_token": "940528054398971509718996073683485433545517631715737332900922998696414545920",
             "no_token": "940528054398971509718996073683485433545517631715737332900922998696414545921",
-            "liquidity": 2140.5,
+            "liquidity": 2142.2,
             "trap_note": ""
           },
           {
@@ -2253,7 +1913,7 @@
             "no_ask": null,
             "yes_token": "940528054398971509718996073683485433545517631715737332900922998696414546176",
             "no_token": "940528054398971509718996073683485433545517631715737332900922998696414546177",
-            "liquidity": 2961.5,
+            "liquidity": 2963.2,
             "trap_note": ""
           },
           {
@@ -2267,7 +1927,7 @@
             "no_ask": null,
             "yes_token": "940528054398971509718996073683485433545517631715737332900922998696414546432",
             "no_token": "940528054398971509718996073683485433545517631715737332900922998696414546433",
-            "liquidity": 3039.0,
+            "liquidity": 3040.7,
             "trap_note": ""
           }
         ],
@@ -2281,20 +1941,20 @@
         "is_metar_official": true,
         "unit": "C",
         "day_status": "IN_PROGRESS",
-        "local_time": "12-19 22:53",
-        "latest_obs": "7.0°C (12-19 22:25)",
+        "local_time": "12-19 23:16",
+        "latest_obs": "7.0°C (12-19 22:55)",
         "obs_max": "10.0°C (取整 10)",
         "raw_ens_mean": 9.5,
         "cal_mean": 10.0,
         "station_bias": 0.02,
         "bias_std": 0.45,
-        "bias_samples": 48,
+        "bias_samples": 49,
         "dress_sigma": 0.5,
         "effective_shift": 0.02,
         "nws_high": null,
         "nws_summary": "",
         "ens_count": 122,
-        "vol24": 17760.0,
+        "vol24": 17496.0,
         "traps_caught": 2,
         "buckets": [
           {
@@ -2308,7 +1968,7 @@
             "no_ask": null,
             "yes_token": "1221734908512375369488522456367834197180265208138125033532648975587562487808",
             "no_token": "1221734908512375369488522456367834197180265208138125033532648975587562487809",
-            "liquidity": 5875.4,
+            "liquidity": 5875.5,
             "trap_note": ""
           },
           {
@@ -2350,7 +2010,7 @@
             "no_ask": null,
             "yes_token": "1221734908512375369488522456367834197180265208138125033532648975587562488576",
             "no_token": "1221734908512375369488522456367834197180265208138125033532648975587562488577",
-            "liquidity": 15961.3,
+            "liquidity": 15961.4,
             "trap_note": ""
           },
           {
@@ -2364,7 +2024,7 @@
             "no_ask": null,
             "yes_token": "1221734908512375369488522456367834197180265208138125033532648975587562488832",
             "no_token": "1221734908512375369488522456367834197180265208138125033532648975587562488833",
-            "liquidity": 15098.5,
+            "liquidity": 15098.6,
             "trap_note": ""
           },
           {
@@ -2378,7 +2038,7 @@
             "no_ask": null,
             "yes_token": "1221734908512375369488522456367834197180265208138125033532648975587562489088",
             "no_token": "1221734908512375369488522456367834197180265208138125033532648975587562489089",
-            "liquidity": 6425.0,
+            "liquidity": 6385.3,
             "trap_note": "偏差陷阱(YES)"
           },
           {
@@ -2392,7 +2052,7 @@
             "no_ask": 0.001,
             "yes_token": "1221734908512375369488522456367834197180265208138125033532648975587562489344",
             "no_token": "1221734908512375369488522456367834197180265208138125033532648975587562489345",
-            "liquidity": 961.2,
+            "liquidity": 1618.2,
             "trap_note": "偏差陷阱(NO)"
           },
           {
@@ -2406,7 +2066,7 @@
             "no_ask": null,
             "yes_token": "1221734908512375369488522456367834197180265208138125033532648975587562489600",
             "no_token": "1221734908512375369488522456367834197180265208138125033532648975587562489601",
-            "liquidity": 1665.3,
+            "liquidity": 1685.5,
             "trap_note": ""
           },
           {
@@ -2420,7 +2080,7 @@
             "no_ask": null,
             "yes_token": "1221734908512375369488522456367834197180265208138125033532648975587562489856",
             "no_token": "1221734908512375369488522456367834197180265208138125033532648975587562489857",
-            "liquidity": 1646.6,
+            "liquidity": 1355.2,
             "trap_note": ""
           },
           {
@@ -2434,7 +2094,7 @@
             "no_ask": null,
             "yes_token": "1221734908512375369488522456367834197180265208138125033532648975587562490112",
             "no_token": "1221734908512375369488522456367834197180265208138125033532648975587562490113",
-            "liquidity": 1575.3,
+            "liquidity": 1322.5,
             "trap_note": ""
           },
           {
@@ -2448,7 +2108,7 @@
             "no_ask": null,
             "yes_token": "1221734908512375369488522456367834197180265208138125033532648975587562490368",
             "no_token": "1221734908512375369488522456367834197180265208138125033532648975587562490369",
-            "liquidity": 1976.1,
+            "liquidity": 1730.4,
             "trap_note": ""
           }
         ],
@@ -2462,20 +2122,20 @@
         "is_metar_official": true,
         "unit": "F",
         "day_status": "IN_PROGRESS",
-        "local_time": "12-19 16:53",
-        "latest_obs": "68.0°F (12-19 15:53)",
+        "local_time": "12-19 17:16",
+        "latest_obs": "66.9°F (12-19 16:53)",
         "obs_max": "71.1°F (取整 71)",
         "raw_ens_mean": 72.2,
         "cal_mean": 71.1,
-        "station_bias": 0.44,
-        "bias_std": 0.76,
-        "bias_samples": 47,
-        "dress_sigma": 1.55,
-        "effective_shift": 0.12,
+        "station_bias": 0.48,
+        "bias_std": 0.9,
+        "bias_samples": 48,
+        "dress_sigma": 0.93,
+        "effective_shift": 0.14,
         "nws_high": 72.0,
         "nws_summary": "Partly Sunny",
         "ens_count": 122,
-        "vol24": 16080.0,
+        "vol24": 16362.0,
         "traps_caught": 3,
         "buckets": [
           {
@@ -2489,7 +2149,7 @@
             "no_ask": null,
             "yes_token": "950154846870557360761501562884566499849054774812149160814490663311042936832",
             "no_token": "950154846870557360761501562884566499849054774812149160814490663311042936833",
-            "liquidity": 3914.6,
+            "liquidity": 3954.3,
             "trap_note": ""
           },
           {
@@ -2503,7 +2163,7 @@
             "no_ask": null,
             "yes_token": "950154846870557360761501562884566499849054774812149160814490663311042937088",
             "no_token": "950154846870557360761501562884566499849054774812149160814490663311042937089",
-            "liquidity": 3834.5,
+            "liquidity": 3893.8,
             "trap_note": ""
           },
           {
@@ -2517,7 +2177,7 @@
             "no_ask": null,
             "yes_token": "950154846870557360761501562884566499849054774812149160814490663311042937344",
             "no_token": "950154846870557360761501562884566499849054774812149160814490663311042937345",
-            "liquidity": 4229.3,
+            "liquidity": 4270.1,
             "trap_note": ""
           },
           {
@@ -2531,7 +2191,7 @@
             "no_ask": null,
             "yes_token": "950154846870557360761501562884566499849054774812149160814490663311042937600",
             "no_token": "950154846870557360761501562884566499849054774812149160814490663311042937601",
-            "liquidity": 3671.4,
+            "liquidity": 3672.3,
             "trap_note": ""
           },
           {
@@ -2539,13 +2199,13 @@
             "label": "70°F to 71°F",
             "raw_prob": 0.303,
             "cal_prob": 1.0,
-            "market_mid": 0.995,
-            "yes_bid": 0.991,
-            "yes_ask": 0.998,
-            "no_ask": 0.009,
+            "market_mid": 0.996,
+            "yes_bid": 0.992,
+            "yes_ask": 0.999,
+            "no_ask": 0.008,
             "yes_token": "950154846870557360761501562884566499849054774812149160814490663311042937856",
             "no_token": "950154846870557360761501562884566499849054774812149160814490663311042937857",
-            "liquidity": 432.5,
+            "liquidity": 816.9,
             "trap_note": "偏差陷阱(NO)"
           },
           {
@@ -2553,13 +2213,13 @@
             "label": "72°F to 73°F",
             "raw_prob": 0.451,
             "cal_prob": 0.0,
-            "market_mid": 0.02,
-            "yes_bid": 0.002,
-            "yes_ask": 0.038,
-            "no_ask": 0.998,
+            "market_mid": 0.004,
+            "yes_bid": 0.001,
+            "yes_ask": 0.008,
+            "no_ask": 0.999,
             "yes_token": "950154846870557360761501562884566499849054774812149160814490663311042938112",
             "no_token": "950154846870557360761501562884566499849054774812149160814490663311042938113",
-            "liquidity": 562.9,
+            "liquidity": 1107.4,
             "trap_note": "偏差陷阱(YES)"
           },
           {
@@ -2573,7 +2233,7 @@
             "no_ask": null,
             "yes_token": "950154846870557360761501562884566499849054774812149160814490663311042938368",
             "no_token": "950154846870557360761501562884566499849054774812149160814490663311042938369",
-            "liquidity": 1587.0,
+            "liquidity": 1602.7,
             "trap_note": "偏差陷阱(YES)"
           },
           {
@@ -2587,7 +2247,7 @@
             "no_ask": null,
             "yes_token": "950154846870557360761501562884566499849054774812149160814490663311042938624",
             "no_token": "950154846870557360761501562884566499849054774812149160814490663311042938625",
-            "liquidity": 1651.6,
+            "liquidity": 1714.8,
             "trap_note": ""
           },
           {
@@ -2601,7 +2261,7 @@
             "no_ask": null,
             "yes_token": "950154846870557360761501562884566499849054774812149160814490663311042938880",
             "no_token": "950154846870557360761501562884566499849054774812149160814490663311042938881",
-            "liquidity": 1914.6,
+            "liquidity": 1954.7,
             "trap_note": ""
           },
           {
@@ -2615,7 +2275,7 @@
             "no_ask": null,
             "yes_token": "950154846870557360761501562884566499849054774812149160814490663311042939136",
             "no_token": "950154846870557360761501562884566499849054774812149160814490663311042939137",
-            "liquidity": 2509.0,
+            "liquidity": 2549.5,
             "trap_note": ""
           },
           {
@@ -2629,7 +2289,7 @@
             "no_ask": null,
             "yes_token": "950154846870557360761501562884566499849054774812149160814490663311042939392",
             "no_token": "950154846870557360761501562884566499849054774812149160814490663311042939393",
-            "liquidity": 2735.9,
+            "liquidity": 2779.2,
             "trap_note": ""
           }
         ],
@@ -2643,20 +2303,20 @@
         "is_metar_official": true,
         "unit": "C",
         "day_status": "IN_PROGRESS",
-        "local_time": "12-19 22:53",
-        "latest_obs": "6.0°C (12-19 22:30)",
+        "local_time": "12-19 23:16",
+        "latest_obs": "6.0°C (12-19 23:00)",
         "obs_max": "9.0°C (取整 9)",
         "raw_ens_mean": 8.5,
         "cal_mean": 9.0,
-        "station_bias": 0.22,
-        "bias_std": 0.96,
-        "bias_samples": 49,
+        "station_bias": 0.23,
+        "bias_std": 0.97,
+        "bias_samples": 48,
         "dress_sigma": 0.66,
-        "effective_shift": 0.22,
+        "effective_shift": 0.23,
         "nws_high": null,
         "nws_summary": "",
         "ens_count": 122,
-        "vol24": 14556.0,
+        "vol24": 14560.0,
         "traps_caught": 2,
         "buckets": [
           {
@@ -2782,7 +2442,7 @@
             "no_ask": null,
             "yes_token": "975462462344738276780782576164645590948748508404388587851245384057044862976",
             "no_token": "975462462344738276780782576164645590948748508404388587851245384057044862977",
-            "liquidity": 16874.4,
+            "liquidity": 16519.6,
             "trap_note": "偏差陷阱(YES)"
           },
           {
@@ -2796,7 +2456,7 @@
             "no_ask": 0.007,
             "yes_token": "975462462344738276780782576164645590948748508404388587851245384057044863232",
             "no_token": "975462462344738276780782576164645590948748508404388587851245384057044863233",
-            "liquidity": 1169.1,
+            "liquidity": 1153.6,
             "trap_note": "偏差陷阱(NO)"
           },
           {
@@ -2810,7 +2470,7 @@
             "no_ask": null,
             "yes_token": "975462462344738276780782576164645590948748508404388587851245384057044863488",
             "no_token": "975462462344738276780782576164645590948748508404388587851245384057044863489",
-            "liquidity": 1383.5,
+            "liquidity": 1235.0,
             "trap_note": ""
           }
         ],
@@ -2824,20 +2484,20 @@
         "is_metar_official": true,
         "unit": "C",
         "day_status": "IN_PROGRESS",
-        "local_time": "12-19 22:53",
-        "latest_obs": "7.0°C (12-19 22:30)",
+        "local_time": "12-19 23:16",
+        "latest_obs": "7.0°C (12-19 23:00)",
         "obs_max": "14.0°C (取整 14)",
         "raw_ens_mean": 13.5,
         "cal_mean": 14.0,
         "station_bias": 0.12,
         "bias_std": 0.77,
-        "bias_samples": 49,
+        "bias_samples": 48,
         "dress_sigma": 0.59,
         "effective_shift": 0.12,
         "nws_high": null,
         "nws_summary": "",
         "ens_count": 122,
-        "vol24": 12995.0,
+        "vol24": 13016.0,
         "traps_caught": 2,
         "buckets": [
           {
@@ -2907,7 +2567,7 @@
             "no_ask": null,
             "yes_token": "1181390734607914482406540779505915563714763778761984683340403926726533448704",
             "no_token": "1181390734607914482406540779505915563714763778761984683340403926726533448705",
-            "liquidity": 17736.1,
+            "liquidity": 17743.1,
             "trap_note": ""
           },
           {
@@ -2921,7 +2581,7 @@
             "no_ask": null,
             "yes_token": "1181390734607914482406540779505915563714763778761984683340403926726533448960",
             "no_token": "1181390734607914482406540779505915563714763778761984683340403926726533448961",
-            "liquidity": 17334.5,
+            "liquidity": 17315.4,
             "trap_note": ""
           },
           {
@@ -2949,7 +2609,7 @@
             "no_ask": 0.001,
             "yes_token": "1181390734607914482406540779505915563714763778761984683340403926726533449472",
             "no_token": "1181390734607914482406540779505915563714763778761984683340403926726533449473",
-            "liquidity": 2691.8,
+            "liquidity": 2687.3,
             "trap_note": "偏差陷阱(NO)"
           },
           {
@@ -2977,7 +2637,7 @@
             "no_ask": null,
             "yes_token": "1181390734607914482406540779505915563714763778761984683340403926726533449984",
             "no_token": "1181390734607914482406540779505915563714763778761984683340403926726533449985",
-            "liquidity": 2706.3,
+            "liquidity": 2414.3,
             "trap_note": ""
           },
           {
@@ -2991,7 +2651,7 @@
             "no_ask": null,
             "yes_token": "1181390734607914482406540779505915563714763778761984683340403926726533450240",
             "no_token": "1181390734607914482406540779505915563714763778761984683340403926726533450241",
-            "liquidity": 3219.2,
+            "liquidity": 2926.6,
             "trap_note": ""
           }
         ],
@@ -3001,7 +2661,7 @@
   },
   "b3": {
     "algo_version": "v3_ornn_asian_quant",
-    "updated_at": "2026-12-19T21:53:19.063988+00:00",
+    "updated_at": "2026-12-19T22:16:55.475543+00:00",
     "sources": [
       {
         "id": "lmarena",
@@ -3009,7 +2669,7 @@
         "category": "大模型排行",
         "source_url": "https://lmarena.ai/",
         "status": "OK",
-        "latency_ms": 680,
+        "latency_ms": 750,
         "summary": "最新上线榜单模型: Muse Video 2, DeepSeek-V4.1-Flash-20261214, Gemini Helium, GPT-6.3 Astra, MAI-Code-2.1",
         "fingerprint": "Muse Video 2|DeepSeek-V4.1-Flash-20261214|Gemini Helium|GPT-6.3 Astra|MAI-Code-2.1",
         "metrics": {
@@ -3028,16 +2688,16 @@
           {
             "event_title": "Which company has best AI model end of 2026?",
             "event_slug": "which-company-has-best-ai-model-end-of-2026",
-            "vol24": 153457.0,
+            "vol24": 153351.0,
             "top_outcomes": [
               {
                 "market_id": "2431414",
                 "label": "OpenAI",
                 "yes_mid": 76.3,
                 "yes_ask": 0.766,
-                "no_ask": 0.239,
-                "move_1h": -0.4,
-                "move_24h": 3.4
+                "no_ask": 0.24,
+                "move_1h": -0.5,
+                "move_24h": 3.5
               },
               {
                 "market_id": "2431413",
@@ -3046,13 +2706,13 @@
                 "yes_ask": 0.15,
                 "no_ask": 0.86,
                 "move_1h": 0.0,
-                "move_24h": -2.0
+                "move_24h": -2.5
               },
               {
                 "market_id": "2431412",
                 "label": "Google",
                 "yes_mid": 5.9,
-                "yes_ask": 0.061,
+                "yes_ask": 0.06,
                 "no_ask": 0.943,
                 "move_1h": 0.1,
                 "move_24h": 0.9
@@ -3085,7 +2745,7 @@
         "category": "AI 算力",
         "source_url": "https://data.ornn.com/markets/b300",
         "status": "OK",
-        "latency_ms": 363,
+        "latency_ms": 413,
         "summary": "B300 指数: $10.21/hr (数据日期 Dec 18, 2026)",
         "fingerprint": "10.21|Dec 18, 2026",
         "metrics": {
@@ -3125,19 +2785,19 @@
                 "market_id": "7277468",
                 "label": "Above $10.00",
                 "yes_mid": 96.5,
-                "yes_ask": 0.97,
+                "yes_ask": 0.969,
                 "no_ask": 0.04,
-                "move_1h": 0.1,
-                "move_24h": -0.2
+                "move_1h": 0.0,
+                "move_24h": 0.0
               },
               {
                 "market_id": "7277467",
                 "label": "Above $10.50",
-                "yes_mid": 44.0,
-                "yes_ask": 0.45,
+                "yes_mid": 43.5,
+                "yes_ask": 0.44,
                 "no_ask": 0.57,
-                "move_1h": 2.5,
-                "move_24h": 2.5
+                "move_1h": 2.0,
+                "move_24h": 2.0
               },
               {
                 "market_id": "7277466",
@@ -3145,7 +2805,7 @@
                 "yes_mid": 2.0,
                 "yes_ask": 0.022,
                 "no_ask": 0.982,
-                "move_1h": 0.1,
+                "move_1h": 0.0,
                 "move_24h": -3.0
               }
             ]
@@ -3153,34 +2813,34 @@
           {
             "event_title": "B300 average rental price in February 2027?",
             "event_slug": "b300-average-rental-price-in-february-2027",
-            "vol24": 19131.0,
+            "vol24": 19342.0,
             "top_outcomes": [
               {
                 "market_id": "7290138",
                 "label": "Above $6.00",
-                "yes_mid": 97.9,
-                "yes_ask": 0.995,
-                "no_ask": 0.037,
-                "move_1h": -0.4,
-                "move_24h": -0.1
+                "yes_mid": 96.5,
+                "yes_ask": 0.97,
+                "no_ask": 0.04,
+                "move_1h": -1.4,
+                "move_24h": -1.6
               },
               {
                 "market_id": "7277668",
                 "label": "Above $8.00",
-                "yes_mid": 91.0,
-                "yes_ask": 0.92,
-                "no_ask": 0.1,
-                "move_1h": 0.5,
+                "yes_mid": 90.0,
+                "yes_ask": 0.91,
+                "no_ask": 0.11,
+                "move_1h": -1.0,
                 "move_24h": 0.5
               },
               {
                 "market_id": "7277667",
                 "label": "Above $9.00",
-                "yes_mid": 73.5,
-                "yes_ask": 0.77,
-                "no_ask": 0.3,
-                "move_1h": -1.5,
-                "move_24h": -1.0
+                "yes_mid": 75.5,
+                "yes_ask": 0.76,
+                "no_ask": 0.25,
+                "move_1h": 2.0,
+                "move_24h": 1.0
               },
               {
                 "market_id": "7277666",
@@ -3188,8 +2848,8 @@
                 "yes_mid": 53.5,
                 "yes_ask": 0.54,
                 "no_ask": 0.47,
-                "move_1h": 0.5,
-                "move_24h": 1.5
+                "move_1h": 0.0,
+                "move_24h": 0.0
               },
               {
                 "market_id": "7277665",
@@ -3205,43 +2865,43 @@
           {
             "event_title": "B300 average rental price in June 2027?",
             "event_slug": "b300-average-rental-price-in-june-2027",
-            "vol24": 18105.0,
+            "vol24": 17190.0,
             "top_outcomes": [
-              {
-                "market_id": "7290142",
-                "label": "Above $4.00",
-                "yes_mid": 94.0,
-                "yes_ask": 0.95,
-                "no_ask": 0.07,
-                "move_1h": 0.0,
-                "move_24h": -0.5
-              },
               {
                 "market_id": "7277797",
                 "label": "Above $6.00",
                 "yes_mid": 94.0,
-                "yes_ask": 0.949,
+                "yes_ask": 0.941,
+                "no_ask": 0.06,
+                "move_1h": 0.1,
+                "move_24h": 0.1
+              },
+              {
+                "market_id": "7290142",
+                "label": "Above $4.00",
+                "yes_mid": 93.5,
+                "yes_ask": 0.94,
                 "no_ask": 0.07,
-                "move_1h": 0.0,
-                "move_24h": -0.1
+                "move_1h": -0.5,
+                "move_24h": -1.0
               },
               {
                 "market_id": "7277794",
                 "label": "Above $7.00",
-                "yes_mid": 84.7,
+                "yes_mid": 87.5,
                 "yes_ask": 0.88,
-                "no_ask": 0.187,
-                "move_1h": 0.7,
-                "move_24h": -2.6
+                "no_ask": 0.13,
+                "move_1h": 2.9,
+                "move_24h": 0.1
               },
               {
                 "market_id": "7277792",
                 "label": "Above $8.00",
-                "yes_mid": 76.5,
-                "yes_ask": 0.78,
+                "yes_mid": 75.5,
+                "yes_ask": 0.76,
                 "no_ask": 0.25,
-                "move_1h": -1.0,
-                "move_24h": -1.5
+                "move_1h": -2.0,
+                "move_24h": -2.0
               },
               {
                 "market_id": "7277790",
@@ -3262,7 +2922,7 @@
         "category": "AI 算力",
         "source_url": "https://data.ornn.com/markets/h100-sxm",
         "status": "OK",
-        "latency_ms": 525,
+        "latency_ms": 513,
         "summary": "H100 指数: $2.52/hr (数据日期 Dec 18, 2026)",
         "fingerprint": "2.52|Dec 18, 2026",
         "metrics": {
@@ -3278,16 +2938,16 @@
           {
             "event_title": "H100 average rental price in January 2027?",
             "event_slug": "h100-average-rental-price-in-january-2027",
-            "vol24": 81073.0,
+            "vol24": 84629.0,
             "top_outcomes": [
               {
                 "market_id": "7297044",
                 "label": "Above $1.50",
-                "yes_mid": 99.0,
-                "yes_ask": 0.999,
-                "no_ask": 0.02,
-                "move_1h": -0.1,
-                "move_24h": 0.3
+                "yes_mid": 97.7,
+                "yes_ask": 0.98,
+                "no_ask": 0.026,
+                "move_1h": -1.2,
+                "move_24h": -0.9
               },
               {
                 "market_id": "7290239",
@@ -3295,42 +2955,42 @@
                 "yes_mid": 91.5,
                 "yes_ask": 0.92,
                 "no_ask": 0.09,
-                "move_1h": 0.1,
-                "move_24h": -4.7
+                "move_1h": 0.0,
+                "move_24h": -4.8
               },
               {
                 "market_id": "7278011",
                 "label": "Above $2.30",
-                "yes_mid": 83.5,
-                "yes_ask": 0.84,
-                "no_ask": 0.17,
-                "move_1h": 0.0,
-                "move_24h": 0.5
+                "yes_mid": 84.5,
+                "yes_ask": 0.85,
+                "no_ask": 0.16,
+                "move_1h": 1.0,
+                "move_24h": 1.5
               },
               {
                 "market_id": "7278010",
                 "label": "Above $2.40",
-                "yes_mid": 74.5,
-                "yes_ask": 0.75,
-                "no_ask": 0.26,
-                "move_1h": 0.0,
-                "move_24h": -1.0
+                "yes_mid": 76.5,
+                "yes_ask": 0.77,
+                "no_ask": 0.24,
+                "move_1h": 2.0,
+                "move_24h": 1.0
               },
               {
                 "market_id": "7278009",
                 "label": "Above $2.50",
-                "yes_mid": 67.5,
-                "yes_ask": 0.69,
-                "no_ask": 0.34,
-                "move_1h": 0.5,
-                "move_24h": 1.0
+                "yes_mid": 69.5,
+                "yes_ask": 0.7,
+                "no_ask": 0.31,
+                "move_1h": 2.0,
+                "move_24h": 6.0
               }
             ]
           },
           {
             "event_title": "H100 average rental price in December 2026?",
             "event_slug": "h100-average-rental-price-in-december-2026",
-            "vol24": 54388.0,
+            "vol24": 65359.0,
             "top_outcomes": [
               {
                 "market_id": "7290237",
@@ -3347,87 +3007,87 @@
                 "yes_mid": 98.3,
                 "yes_ask": 0.989,
                 "no_ask": 0.023,
-                "move_1h": 1.1,
-                "move_24h": -0.5
+                "move_1h": -0.1,
+                "move_24h": -0.6
               },
               {
                 "market_id": "7276621",
                 "label": "Above $2.60",
-                "yes_mid": 97.9,
-                "yes_ask": 0.982,
+                "yes_mid": 98.0,
+                "yes_ask": 0.984,
                 "no_ask": 0.024,
-                "move_1h": 2.1,
-                "move_24h": 3.9
+                "move_1h": -0.1,
+                "move_24h": 4.0
               },
               {
                 "market_id": "7276620",
                 "label": "Above $2.70",
-                "yes_mid": 76.8,
-                "yes_ask": 0.77,
-                "no_ask": 0.233,
-                "move_1h": 14.4,
-                "move_24h": 17.3
+                "yes_mid": 83.7,
+                "yes_ask": 0.849,
+                "no_ask": 0.176,
+                "move_1h": 7.0,
+                "move_24h": 21.1
               },
               {
                 "market_id": "7276619",
                 "label": "Above $2.80",
-                "yes_mid": 27.0,
-                "yes_ask": 0.28,
-                "no_ask": 0.74,
-                "move_1h": 7.5,
-                "move_24h": 2.5
+                "yes_mid": 29.0,
+                "yes_ask": 0.3,
+                "no_ask": 0.72,
+                "move_1h": 0.5,
+                "move_24h": 4.0
               }
             ]
           },
           {
             "event_title": "H100 average rental price in March 2027?",
             "event_slug": "h100-average-rental-price-in-march-2027",
-            "vol24": 19272.0,
+            "vol24": 19523.0,
             "top_outcomes": [
               {
                 "market_id": "7297062",
                 "label": "Above $1.40",
-                "yes_mid": 97.8,
-                "yes_ask": 0.996,
-                "no_ask": 0.04,
-                "move_1h": -0.1,
-                "move_24h": -0.1
+                "yes_mid": 95.5,
+                "yes_ask": 0.96,
+                "no_ask": 0.05,
+                "move_1h": -2.3,
+                "move_24h": -2.5
               },
               {
                 "market_id": "7290243",
                 "label": "Above $1.60",
-                "yes_mid": 95.2,
-                "yes_ask": 0.965,
-                "no_ask": 0.06,
-                "move_1h": -0.1,
-                "move_24h": -0.5
+                "yes_mid": 93.5,
+                "yes_ask": 0.94,
+                "no_ask": 0.07,
+                "move_1h": -1.8,
+                "move_24h": -2.2
               },
               {
                 "market_id": "7278031",
                 "label": "Above $2.00",
-                "yes_mid": 87.0,
-                "yes_ask": 0.94,
-                "no_ask": 0.2,
-                "move_1h": 1.0,
+                "yes_mid": 87.5,
+                "yes_ask": 0.88,
+                "no_ask": 0.13,
+                "move_1h": 0.0,
                 "move_24h": -1.0
               },
               {
                 "market_id": "7278030",
                 "label": "Above $2.20",
-                "yes_mid": 71.5,
-                "yes_ask": 0.76,
-                "no_ask": 0.33,
-                "move_1h": -0.5,
-                "move_24h": -5.0
+                "yes_mid": 77.5,
+                "yes_ask": 0.78,
+                "no_ask": 0.23,
+                "move_1h": 5.5,
+                "move_24h": 1.5
               },
               {
                 "market_id": "7278029",
                 "label": "Above $2.40",
-                "yes_mid": 63.0,
+                "yes_mid": 63.5,
                 "yes_ask": 0.64,
-                "no_ask": 0.38,
-                "move_1h": -0.5,
-                "move_24h": -2.5
+                "no_ask": 0.37,
+                "move_1h": 0.0,
+                "move_24h": -3.0
               }
             ]
           }
@@ -3439,7 +3099,7 @@
         "category": "科技龙头",
         "source_url": "https://companiesmarketcap.com/",
         "status": "OK",
-        "latency_ms": 310,
+        "latency_ms": 524,
         "summary": "#1 Apple ($4.908 T) 领先 #2 Alphabet (Google) ($3.425 T) +43.30%",
         "fingerprint": "AAPL|GOOG|43.3",
         "metrics": {
@@ -3488,7 +3148,7 @@
           {
             "event_title": "Largest Company end of December 2026?",
             "event_slug": "largest-company-end-of-december-2026",
-            "vol24": 19545.0,
+            "vol24": 19548.0,
             "top_outcomes": [
               {
                 "market_id": "676741",
@@ -3545,7 +3205,7 @@
         "category": "核心人事/财报",
         "source_url": "https://nvidianews.nvidia.com/releases.xml",
         "status": "OK",
-        "latency_ms": 213,
+        "latency_ms": 196,
         "summary": "最新公告: What Should Companies Invest in When AI Models Keep Getting Better?",
         "fingerprint": "What Should Companies Invest in When AI Models Keep Getting Better?",
         "metrics": {
@@ -3590,7 +3250,7 @@
           {
             "event_title": "Jensen Huang out as NVIDIA CEO again by...?",
             "event_slug": "jensen-huang-out-as-nvidia-ceo-again-byptptpt",
-            "vol24": 56352.0,
+            "vol24": 56209.0,
             "top_outcomes": [
               {
                 "market_id": "7287079",
@@ -3616,7 +3276,7 @@
                 "yes_mid": 21.0,
                 "yes_ask": 0.22,
                 "no_ask": 0.8,
-                "move_1h": -0.5,
+                "move_1h": 0.0,
                 "move_24h": -2.5
               },
               {
@@ -3625,7 +3285,7 @@
                 "yes_mid": 2.5,
                 "yes_ask": 0.026,
                 "no_ask": 0.975,
-                "move_1h": 0.0,
+                "move_1h": -0.1,
                 "move_24h": -1.2
               }
             ]
@@ -3633,34 +3293,34 @@
           {
             "event_title": "How many Jensen Huang affairs will be reported by December 31?",
             "event_slug": "how-many-jensen-huang-affairs-will-be-reported-by-december-31",
-            "vol24": 29876.0,
+            "vol24": 31708.0,
             "top_outcomes": [
               {
                 "market_id": "6999517",
                 "label": "5",
-                "yes_mid": 44.5,
-                "yes_ask": 0.451,
-                "no_ask": 0.56,
-                "move_1h": -0.1,
-                "move_24h": -2.4
+                "yes_mid": 44.7,
+                "yes_ask": 0.456,
+                "no_ask": 0.562,
+                "move_1h": 0.2,
+                "move_24h": -2.2
               },
               {
                 "market_id": "6999516",
                 "label": "4",
-                "yes_mid": 39.5,
-                "yes_ask": 0.4,
-                "no_ask": 0.61,
-                "move_1h": 0.0,
-                "move_24h": 8.0
+                "yes_mid": 38.5,
+                "yes_ask": 0.39,
+                "no_ask": 0.62,
+                "move_1h": -1.0,
+                "move_24h": 9.0
               },
               {
                 "market_id": "6999518",
                 "label": "6",
-                "yes_mid": 8.8,
-                "yes_ask": 0.094,
-                "no_ask": 0.917,
-                "move_1h": 0.2,
-                "move_24h": -1.2
+                "yes_mid": 9.4,
+                "yes_ask": 0.105,
+                "no_ask": 0.916,
+                "move_1h": 0.7,
+                "move_24h": -0.8
               },
               {
                 "market_id": "6999519",
@@ -3669,7 +3329,7 @@
                 "yes_ask": 0.088,
                 "no_ask": 0.921,
                 "move_1h": -0.1,
-                "move_24h": -0.7
+                "move_24h": -0.5
               }
             ]
           }
@@ -3681,7 +3341,7 @@
         "category": "大模型发布",
         "source_url": "https://openai.com/news/rss.xml",
         "status": "OK",
-        "latency_ms": 86,
+        "latency_ms": 145,
         "summary": "最新公告: Staying in the loop: Measuring human oversight of agent-mediated AI research",
         "fingerprint": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
         "metrics": {
@@ -3727,16 +3387,16 @@
           {
             "event_title": "Which company has best AI model end of 2026?",
             "event_slug": "which-company-has-best-ai-model-end-of-2026",
-            "vol24": 153457.0,
+            "vol24": 153351.0,
             "top_outcomes": [
               {
                 "market_id": "2431414",
                 "label": "OpenAI",
                 "yes_mid": 76.3,
                 "yes_ask": 0.766,
-                "no_ask": 0.239,
-                "move_1h": -0.4,
-                "move_24h": 3.4
+                "no_ask": 0.24,
+                "move_1h": -0.5,
+                "move_24h": 3.5
               },
               {
                 "market_id": "2431413",
@@ -3745,13 +3405,13 @@
                 "yes_ask": 0.15,
                 "no_ask": 0.86,
                 "move_1h": 0.0,
-                "move_24h": -2.0
+                "move_24h": -2.5
               },
               {
                 "market_id": "2431412",
                 "label": "Google",
                 "yes_mid": 5.9,
-                "yes_ask": 0.061,
+                "yes_ask": 0.06,
                 "no_ask": 0.943,
                 "move_1h": 0.1,
                 "move_24h": 0.9
@@ -3782,6 +3442,21 @@
     "quant_signals": [
       {
         "strategy": "B3_ORNN_QUANT",
+        "event_title": "H100 average rental price in January 2027?",
+        "market_id": "7278008",
+        "label": "Above $2.60",
+        "side": "NO",
+        "token_id": "54670261264671265202718483274240290935606872566886997341152542896515299172318",
+        "spot_info": "H100 实测 $2.52/hr",
+        "model_prob": 0.616,
+        "ask": 0.43,
+        "net_edge_pct": 18.6,
+        "kelly_usd": 6.52,
+        "clob_ask": 0.43,
+        "clob_depth_usd": 51.49
+      },
+      {
+        "strategy": "B3_ORNN_QUANT",
         "event_title": "H100 average rental price in March 2027?",
         "market_id": "7278028",
         "label": "Above $2.60",
@@ -3793,26 +3468,27 @@
         "net_edge_pct": 12.9,
         "kelly_usd": 4.86,
         "clob_ask": 0.47,
-        "clob_depth_usd": 538.62
-      },
-      {
-        "strategy": "B3_ORNN_QUANT",
-        "event_title": "H100 average rental price in January 2027?",
-        "market_id": "7278007",
-        "label": "Above $2.70",
-        "side": "NO",
-        "token_id": "59251776504253835192879763361163899957509170309394614948493300746625826000684",
-        "spot_info": "H100 实测 $2.52/hr",
-        "model_prob": 0.714,
-        "ask": 0.59,
-        "net_edge_pct": 12.4,
-        "kelly_usd": 6.06,
-        "clob_ask": 0.59,
-        "clob_depth_usd": 508.41
+        "clob_depth_usd": 415.53
       }
     ],
-    "new_alerts_count": 1,
+    "new_alerts_count": 2,
     "recent_alerts": [
+      {
+        "timestamp": "2026-12-19T22:16:55.475543+00:00",
+        "level": "WARN",
+        "source_id": "polymarket_1h_move",
+        "source_name": "盘口1小时异动雷达",
+        "message": "H100 average rental price in December 2026? [Above $2.70] 1h变动 +7.0% (现价 83.7%)",
+        "linked_event": "H100 average rental price in December 2026?"
+      },
+      {
+        "timestamp": "2026-12-19T22:16:55.475543+00:00",
+        "level": "WARN",
+        "source_id": "polymarket_1h_move",
+        "source_name": "盘口1小时异动雷达",
+        "message": "Next Claude Opus (5.6+) released by...? [December 31] 1h变动 -5.1% (现价 73.7%)",
+        "linked_event": "Next Claude Opus (5.6+) released by...?"
+      },
       {
         "timestamp": "2026-12-19T21:53:19.063988+00:00",
         "level": "WARN",
@@ -3996,109 +3672,267 @@
         "source_name": "盘口1小时异动雷达",
         "message": "B200 average rental price in March 2027? [Above $7.00] 1h变动 -5.5% (现价 70.0%)",
         "linked_event": "B200 average rental price in March 2027?"
-      },
-      {
-        "timestamp": "2026-12-19T15:56:06.955460+00:00",
-        "level": "WARN",
-        "source_id": "polymarket_1h_move",
-        "source_name": "盘口1小时异动雷达",
-        "message": "Which AI companies default before 2028? [IREN] 1h变动 +8.5% (现价 27.0%)",
-        "linked_event": "Which AI companies default before 2028?"
-      },
-      {
-        "timestamp": "2026-12-19T12:24:45.924507+00:00",
-        "level": "WARN",
-        "source_id": "polymarket_1h_move",
-        "source_name": "盘口1小时异动雷达",
-        "message": "B200 average rental price in June 2027? [Above $9.00] 1h变动 +6.0% (现价 35.5%)",
-        "linked_event": "B200 average rental price in June 2027?"
       }
     ]
   },
   "a4": {
     "algo_version": "v3_avellaneda_sim",
-    "updated_at": "2026-12-19T21:53:20.692876+00:00",
+    "updated_at": "2026-12-19T22:16:57.238962+00:00",
     "total_candidates": 16,
-    "safe_count": 8,
-    "caution_count": 3,
-    "kill_count": 5,
+    "safe_count": 6,
+    "caution_count": 4,
+    "kill_count": 6,
     "markets": [
       {
-        "market_id": "7583911",
-        "event_title": "Will Anthropic (ANT) Q1 revenue be above __?",
-        "question": "Will Anthropic (ANT) Q1 revenue be above $27B?",
-        "yes_mid": 0.47,
-        "last_trade_price": 0.45,
-        "best_bid": 0.4,
-        "best_ask": 0.54,
-        "spread_cents": 14.0,
-        "suggested_bid": 0.41,
-        "suggested_ask": 0.53,
-        "capture_cents": 12.0,
-        "vol24": 2343.0,
-        "liquidity": 5921.0,
-        "hours_left": 3505.1,
-        "move_1h": 4.0,
-        "move_24h": -5.5,
+        "market_id": "7362310",
+        "event_title": "H200 average rental price in December 2026?",
+        "question": "Will the average Ornn H200 rental price in December 2026 be above $5.25?",
+        "yes_mid": 0.882,
+        "last_trade_price": 0.938,
+        "best_bid": 0.852,
+        "best_ask": 0.912,
+        "spread_cents": 6.0,
+        "suggested_bid": 0.853,
+        "suggested_ask": 0.911,
+        "capture_cents": 5.8,
+        "vol24": 3172.0,
+        "liquidity": 7064.0,
+        "hours_left": 294.7,
+        "move_1h": 0.8,
+        "move_24h": -2.3,
         "rewards_max_spread": 4.5,
-        "rewards_min_size": 200.0,
-        "min_capital_for_reward": 188.0,
+        "rewards_min_size": 50.0,
+        "min_capital_for_reward": 88.2,
         "fees_enabled": true,
-        "bid_depth_usd": 874.0,
-        "ask_depth_usd": 517.7,
-        "imbalance_pct": 25.6,
+        "bid_depth_usd": 1399.0,
+        "ask_depth_usd": 377.9,
+        "imbalance_pct": 57.5,
         "top_bids": [
           {
-            "price": 0.4,
-            "size": 10.0,
-            "usd": 4.0
+            "price": 0.852,
+            "size": 90.0,
+            "usd": 76.7
           },
           {
-            "price": 0.39,
-            "size": 127.2,
-            "usd": 49.6
+            "price": 0.851,
+            "size": 750.0,
+            "usd": 638.2
           },
           {
-            "price": 0.38,
-            "size": 200.0,
-            "usd": 76.0
+            "price": 0.85,
+            "size": 650.0,
+            "usd": 552.5
           },
           {
-            "price": 0.37,
-            "size": 52.9,
-            "usd": 19.6
+            "price": 0.846,
+            "size": 78.0,
+            "usd": 66.0
           },
           {
-            "price": 0.36,
-            "size": 2013.3,
-            "usd": 724.8
+            "price": 0.841,
+            "size": 78.0,
+            "usd": 65.6
           }
         ],
         "top_asks": [
           {
-            "price": 0.54,
-            "size": 161.8,
-            "usd": 87.3
+            "price": 0.912,
+            "size": 100.0,
+            "usd": 91.2
           },
           {
-            "price": 0.55,
-            "size": 610.0,
-            "usd": 335.5
+            "price": 0.915,
+            "size": 12.0,
+            "usd": 11.0
           },
           {
-            "price": 0.72,
-            "size": 40.0,
-            "usd": 28.8
+            "price": 0.919,
+            "size": 200.0,
+            "usd": 183.8
           },
           {
-            "price": 0.73,
+            "price": 0.926,
+            "size": 52.0,
+            "usd": 48.2
+          },
+          {
+            "price": 0.954,
+            "size": 45.9,
+            "usd": 43.7
+          }
+        ],
+        "kill_status": "SAFE_MM",
+        "triggers": [
+          {
+            "rule": "风控全绿",
+            "level": "OK",
+            "detail": "波动平稳、距结算充裕、盘口均衡"
+          }
+        ]
+      },
+      {
+        "market_id": "7746098",
+        "event_title": "Measles cases in U.S. in 2026?",
+        "question": "Will there be at least 10500 measles cases in the U.S. in 2026?",
+        "yes_mid": 0.47,
+        "last_trade_price": 0.42,
+        "best_bid": 0.44,
+        "best_ask": 0.5,
+        "spread_cents": 6.0,
+        "suggested_bid": 0.45,
+        "suggested_ask": 0.49,
+        "capture_cents": 4.0,
+        "vol24": 2602.0,
+        "liquidity": 4514.0,
+        "hours_left": 294.7,
+        "move_1h": 0.0,
+        "move_24h": 6.0,
+        "rewards_max_spread": 6.5,
+        "rewards_min_size": 50.0,
+        "min_capital_for_reward": 47.0,
+        "fees_enabled": false,
+        "bid_depth_usd": 280.4,
+        "ask_depth_usd": 374.9,
+        "imbalance_pct": -14.4,
+        "top_bids": [
+          {
+            "price": 0.44,
+            "size": 258.9,
+            "usd": 113.9
+          },
+          {
+            "price": 0.43,
+            "size": 150.0,
+            "usd": 64.5
+          },
+          {
+            "price": 0.42,
             "size": 50.0,
-            "usd": 36.5
+            "usd": 21.0
           },
           {
-            "price": 0.74,
-            "size": 40.0,
-            "usd": 29.6
+            "price": 0.41,
+            "size": 100.0,
+            "usd": 41.0
+          },
+          {
+            "price": 0.4,
+            "size": 100.0,
+            "usd": 40.0
+          }
+        ],
+        "top_asks": [
+          {
+            "price": 0.5,
+            "size": 262.0,
+            "usd": 131.0
+          },
+          {
+            "price": 0.51,
+            "size": 250.0,
+            "usd": 127.5
+          },
+          {
+            "price": 0.52,
+            "size": 181.0,
+            "usd": 94.1
+          },
+          {
+            "price": 0.53,
+            "size": 5.1,
+            "usd": 2.7
+          },
+          {
+            "price": 0.54,
+            "size": 36.3,
+            "usd": 19.6
+          }
+        ],
+        "kill_status": "SAFE_MM",
+        "triggers": [
+          {
+            "rule": "风控全绿",
+            "level": "OK",
+            "detail": "波动平稳、距结算充裕、盘口均衡"
+          }
+        ]
+      },
+      {
+        "market_id": "7362309",
+        "event_title": "H200 average rental price in December 2026?",
+        "question": "Will the average Ornn H200 rental price in December 2026 be above $5.50?",
+        "yes_mid": 0.49,
+        "last_trade_price": 0.473,
+        "best_bid": 0.47,
+        "best_ask": 0.51,
+        "spread_cents": 4.0,
+        "suggested_bid": 0.471,
+        "suggested_ask": 0.509,
+        "capture_cents": 3.8,
+        "vol24": 3433.0,
+        "liquidity": 3417.0,
+        "hours_left": 294.7,
+        "move_1h": 0.8,
+        "move_24h": -2.5,
+        "rewards_max_spread": 4.5,
+        "rewards_min_size": 50.0,
+        "min_capital_for_reward": 49.0,
+        "fees_enabled": true,
+        "bid_depth_usd": 200.8,
+        "ask_depth_usd": 102.9,
+        "imbalance_pct": 32.2,
+        "top_bids": [
+          {
+            "price": 0.47,
+            "size": 128.0,
+            "usd": 60.2
+          },
+          {
+            "price": 0.465,
+            "size": 50.0,
+            "usd": 23.2
+          },
+          {
+            "price": 0.377,
+            "size": 10.0,
+            "usd": 3.8
+          },
+          {
+            "price": 0.37,
+            "size": 300.0,
+            "usd": 111.0
+          },
+          {
+            "price": 0.33,
+            "size": 8.0,
+            "usd": 2.6
+          }
+        ],
+        "top_asks": [
+          {
+            "price": 0.51,
+            "size": 128.0,
+            "usd": 65.3
+          },
+          {
+            "price": 0.514,
+            "size": 50.0,
+            "usd": 25.7
+          },
+          {
+            "price": 0.57,
+            "size": 5.0,
+            "usd": 2.8
+          },
+          {
+            "price": 0.571,
+            "size": 5.0,
+            "usd": 2.9
+          },
+          {
+            "price": 0.622,
+            "size": 10.0,
+            "usd": 6.2
           }
         ],
         "kill_status": "SAFE_MM",
@@ -4114,78 +3948,78 @@
         "market_id": "7681491",
         "event_title": "Next Claude Opus (5.6+) released by...?",
         "question": "Next Claude Opus (5.6+) released by December 22, 2026?",
-        "yes_mid": 0.565,
+        "yes_mid": 0.56,
         "last_trade_price": 0.6,
         "best_bid": 0.54,
-        "best_ask": 0.59,
-        "spread_cents": 5.0,
+        "best_ask": 0.58,
+        "spread_cents": 4.0,
         "suggested_bid": 0.55,
-        "suggested_ask": 0.58,
-        "capture_cents": 3.0,
+        "suggested_ask": 0.57,
+        "capture_cents": 2.0,
         "vol24": 5388.0,
-        "liquidity": 8111.0,
-        "hours_left": 79.1,
-        "move_1h": -2.0,
-        "move_24h": 11.0,
+        "liquidity": 8654.0,
+        "hours_left": 78.7,
+        "move_1h": -1.0,
+        "move_24h": -6.5,
         "rewards_max_spread": 6.5,
         "rewards_min_size": 20.0,
-        "min_capital_for_reward": 22.6,
+        "min_capital_for_reward": 22.4,
         "fees_enabled": true,
-        "bid_depth_usd": 145.2,
-        "ask_depth_usd": 292.8,
-        "imbalance_pct": -33.7,
+        "bid_depth_usd": 291.9,
+        "ask_depth_usd": 971.7,
+        "imbalance_pct": -53.8,
         "top_bids": [
           {
             "price": 0.54,
-            "size": 108.6,
-            "usd": 58.6
+            "size": 188.6,
+            "usd": 101.8
           },
           {
             "price": 0.53,
-            "size": 77.1,
-            "usd": 40.9
+            "size": 165.1,
+            "usd": 87.5
           },
           {
             "price": 0.52,
-            "size": 55.9,
-            "usd": 29.0
+            "size": 93.8,
+            "usd": 48.8
           },
           {
             "price": 0.51,
-            "size": 9.9,
-            "usd": 5.1
+            "size": 49.9,
+            "usd": 25.5
           },
           {
-            "price": 0.4,
-            "size": 28.9,
-            "usd": 11.6
+            "price": 0.41,
+            "size": 68.9,
+            "usd": 28.3
           }
         ],
         "top_asks": [
           {
+            "price": 0.58,
+            "size": 240.0,
+            "usd": 139.2
+          },
+          {
             "price": 0.59,
-            "size": 20.0,
-            "usd": 11.8
+            "size": 125.0,
+            "usd": 73.8
           },
           {
             "price": 0.6,
-            "size": 117.0,
-            "usd": 70.2
+            "size": 557.0,
+            "usd": 334.2
           },
           {
             "price": 0.61,
-            "size": 20.0,
-            "usd": 12.2
+            "size": 452.0,
+            "usd": 275.7
           },
           {
             "price": 0.62,
-            "size": 43.0,
-            "usd": 26.7
-          },
-          {
-            "price": 0.63,
-            "size": 272.9,
-            "usd": 171.9
+            "size": 240.0,
+            "usd": 148.8
           }
         ],
         "kill_status": "SAFE_MM",
@@ -4201,36 +4035,36 @@
         "market_id": "7746097",
         "event_title": "Measles cases in U.S. in 2026?",
         "question": "Will there be at least 11000 measles cases in the U.S. in 2026?",
-        "yes_mid": 0.35,
+        "yes_mid": 0.345,
         "last_trade_price": 0.41,
         "best_bid": 0.33,
-        "best_ask": 0.37,
-        "spread_cents": 4.0,
-        "suggested_bid": 0.34,
-        "suggested_ask": 0.36,
+        "best_ask": 0.36,
+        "spread_cents": 3.0,
+        "suggested_bid": 0.335,
+        "suggested_ask": 0.355,
         "capture_cents": 2.0,
-        "vol24": 17583.0,
-        "liquidity": 6567.0,
-        "hours_left": 295.1,
-        "move_1h": -0.5,
-        "move_24h": 2.5,
+        "vol24": 17431.0,
+        "liquidity": 6836.0,
+        "hours_left": 294.7,
+        "move_1h": -1.0,
+        "move_24h": 8.0,
         "rewards_max_spread": 6.5,
         "rewards_min_size": 100.0,
-        "min_capital_for_reward": 70.0,
+        "min_capital_for_reward": 69.0,
         "fees_enabled": false,
-        "bid_depth_usd": 1145.6,
-        "ask_depth_usd": 684.1,
-        "imbalance_pct": 25.2,
+        "bid_depth_usd": 987.4,
+        "ask_depth_usd": 506.3,
+        "imbalance_pct": 32.2,
         "top_bids": [
           {
             "price": 0.33,
-            "size": 567.0,
-            "usd": 187.1
+            "size": 993.0,
+            "usd": 327.7
           },
           {
             "price": 0.32,
-            "size": 1887.0,
-            "usd": 603.8
+            "size": 950.0,
+            "usd": 304.0
           },
           {
             "price": 0.31,
@@ -4244,209 +4078,35 @@
           },
           {
             "price": 0.26,
-            "size": 5.6,
-            "usd": 1.5
+            "size": 9.6,
+            "usd": 2.5
           }
         ],
         "top_asks": [
           {
+            "price": 0.36,
+            "size": 15.0,
+            "usd": 5.4
+          },
+          {
             "price": 0.37,
-            "size": 73.0,
-            "usd": 27.0
+            "size": 48.0,
+            "usd": 17.8
           },
           {
             "price": 0.38,
-            "size": 200.0,
-            "usd": 76.0
+            "size": 25.0,
+            "usd": 9.5
           },
           {
             "price": 0.39,
-            "size": 840.0,
-            "usd": 327.6
+            "size": 240.0,
+            "usd": 93.6
           },
           {
             "price": 0.4,
-            "size": 150.0,
-            "usd": 60.0
-          },
-          {
-            "price": 0.41,
-            "size": 472.0,
-            "usd": 193.5
-          }
-        ],
-        "kill_status": "SAFE_MM",
-        "triggers": [
-          {
-            "rule": "风控全绿",
-            "level": "OK",
-            "detail": "波动平稳、距结算充裕、盘口均衡"
-          }
-        ]
-      },
-      {
-        "market_id": "2299953",
-        "event_title": "Will Anthropic’s valuation hit __ by December 31?",
-        "question": "Will Anthropic's valuation hit (HIGH) $2.5T by December 31?",
-        "yes_mid": 0.149,
-        "last_trade_price": 0.154,
-        "best_bid": 0.13,
-        "best_ask": 0.168,
-        "spread_cents": 3.8,
-        "suggested_bid": 0.131,
-        "suggested_ask": 0.167,
-        "capture_cents": 3.6,
-        "vol24": 11705.0,
-        "liquidity": 27494.0,
-        "hours_left": 391.1,
-        "move_1h": 0.1,
-        "move_24h": -1.7,
-        "rewards_max_spread": 6.5,
-        "rewards_min_size": 50.0,
-        "min_capital_for_reward": 14.9,
-        "fees_enabled": true,
-        "bid_depth_usd": 25.0,
-        "ask_depth_usd": 97.1,
-        "imbalance_pct": -59.0,
-        "top_bids": [
-          {
-            "price": 0.13,
-            "size": 5.0,
-            "usd": 0.7
-          },
-          {
-            "price": 0.11,
-            "size": 9.1,
-            "usd": 1.0
-          },
-          {
-            "price": 0.102,
-            "size": 10.0,
-            "usd": 1.0
-          },
-          {
-            "price": 0.101,
-            "size": 10.0,
-            "usd": 1.0
-          },
-          {
-            "price": 0.1,
-            "size": 213.0,
-            "usd": 21.3
-          }
-        ],
-        "top_asks": [
-          {
-            "price": 0.168,
-            "size": 12.1,
-            "usd": 2.0
-          },
-          {
-            "price": 0.169,
-            "size": 430.0,
-            "usd": 72.7
-          },
-          {
-            "price": 0.17,
-            "size": 10.0,
-            "usd": 1.7
-          },
-          {
-            "price": 0.171,
-            "size": 60.0,
-            "usd": 10.3
-          },
-          {
-            "price": 0.174,
-            "size": 60.0,
-            "usd": 10.4
-          }
-        ],
-        "kill_status": "SAFE_MM",
-        "triggers": [
-          {
-            "rule": "风控全绿",
-            "level": "OK",
-            "detail": "波动平稳、距结算充裕、盘口均衡"
-          }
-        ]
-      },
-      {
-        "market_id": "3860600",
-        "event_title": "Will Russia announce a new forced mobilization by...?",
-        "question": "Will Russia announce a new forced mobilization by December 31, 2026?",
-        "yes_mid": 0.163,
-        "last_trade_price": 0.16,
-        "best_bid": 0.148,
-        "best_ask": 0.178,
-        "spread_cents": 3.0,
-        "suggested_bid": 0.149,
-        "suggested_ask": 0.177,
-        "capture_cents": 2.8,
-        "vol24": 295164.0,
-        "liquidity": 108438.0,
-        "hours_left": 295.1,
-        "move_1h": 1.7,
-        "move_24h": -1.8,
-        "rewards_max_spread": 3.5,
-        "rewards_min_size": 100.0,
-        "min_capital_for_reward": 32.6,
-        "fees_enabled": false,
-        "bid_depth_usd": 155.0,
-        "ask_depth_usd": 448.0,
-        "imbalance_pct": -48.6,
-        "top_bids": [
-          {
-            "price": 0.148,
-            "size": 133.8,
-            "usd": 19.8
-          },
-          {
-            "price": 0.147,
-            "size": 250.0,
-            "usd": 36.8
-          },
-          {
-            "price": 0.142,
-            "size": 150.0,
-            "usd": 21.3
-          },
-          {
-            "price": 0.141,
-            "size": 16.0,
-            "usd": 2.3
-          },
-          {
-            "price": 0.14,
-            "size": 533.9,
-            "usd": 74.8
-          }
-        ],
-        "top_asks": [
-          {
-            "price": 0.178,
-            "size": 250.0,
-            "usd": 44.5
-          },
-          {
-            "price": 0.182,
-            "size": 100.0,
-            "usd": 18.2
-          },
-          {
-            "price": 0.183,
-            "size": 233.9,
-            "usd": 42.8
-          },
-          {
-            "price": 0.184,
-            "size": 800.0,
-            "usd": 147.2
-          },
-          {
-            "price": 0.186,
-            "size": 1050.0,
-            "usd": 195.3
+            "size": 950.0,
+            "usd": 380.0
           }
         ],
         "kill_status": "SAFE_MM",
@@ -4471,27 +4131,27 @@
         "suggested_ask": 0.18,
         "capture_cents": 2.0,
         "vol24": 52781.0,
-        "liquidity": 6412.0,
-        "hours_left": 9775.1,
-        "move_1h": 0.0,
-        "move_24h": -3.0,
+        "liquidity": 5263.0,
+        "hours_left": 9774.7,
+        "move_1h": -0.5,
+        "move_24h": 1.0,
         "rewards_max_spread": 4.5,
         "rewards_min_size": 100.0,
         "min_capital_for_reward": 34.0,
         "fees_enabled": true,
-        "bid_depth_usd": 969.9,
-        "ask_depth_usd": 561.6,
-        "imbalance_pct": 26.7,
+        "bid_depth_usd": 1241.4,
+        "ask_depth_usd": 585.4,
+        "imbalance_pct": 35.9,
         "top_bids": [
           {
             "price": 0.16,
-            "size": 744.9,
-            "usd": 119.2
+            "size": 558.6,
+            "usd": 89.4
           },
           {
             "price": 0.15,
-            "size": 5060.7,
-            "usd": 759.1
+            "size": 6155.7,
+            "usd": 923.4
           },
           {
             "price": 0.14,
@@ -4499,26 +4159,26 @@
             "usd": 52.6
           },
           {
+            "price": 0.13,
+            "size": 1285.0,
+            "usd": 167.0
+          },
+          {
             "price": 0.11,
             "size": 81.9,
             "usd": 9.0
-          },
-          {
-            "price": 0.1,
-            "size": 300.0,
-            "usd": 30.0
           }
         ],
         "top_asks": [
           {
             "price": 0.18,
-            "size": 30.0,
-            "usd": 5.4
+            "size": 400.0,
+            "usd": 72.0
           },
           {
             "price": 0.19,
-            "size": 625.0,
-            "usd": 118.8
+            "size": 225.0,
+            "usd": 42.8
           },
           {
             "price": 0.2,
@@ -4527,13 +4187,13 @@
           },
           {
             "price": 0.21,
-            "size": 265.0,
-            "usd": 55.6
+            "size": 250.0,
+            "usd": 52.5
           },
           {
             "price": 0.22,
-            "size": 1000.0,
-            "usd": 220.0
+            "size": 1165.0,
+            "usd": 256.3
           }
         ],
         "kill_status": "SAFE_MM",
@@ -4546,342 +4206,81 @@
         ]
       },
       {
-        "market_id": "7737437",
-        "event_title": "Which AI companies default before 2028?",
-        "question": "Will Cohere default before 2028?",
-        "yes_mid": 0.11,
-        "last_trade_price": 0.1,
-        "best_bid": 0.1,
-        "best_ask": 0.12,
-        "spread_cents": 2.0,
-        "suggested_bid": 0.1,
-        "suggested_ask": 0.12,
-        "capture_cents": 2.0,
-        "vol24": 95146.0,
-        "liquidity": 6132.0,
-        "hours_left": 9775.1,
-        "move_1h": 0.0,
-        "move_24h": 0.0,
-        "rewards_max_spread": 4.5,
-        "rewards_min_size": 100.0,
-        "min_capital_for_reward": 22.0,
-        "fees_enabled": true,
-        "bid_depth_usd": 656.8,
-        "ask_depth_usd": 843.0,
-        "imbalance_pct": -12.4,
-        "top_bids": [
-          {
-            "price": 0.1,
-            "size": 670.0,
-            "usd": 67.0
-          },
-          {
-            "price": 0.09,
-            "size": 1451.4,
-            "usd": 130.6
-          },
-          {
-            "price": 0.08,
-            "size": 3691.4,
-            "usd": 295.3
-          },
-          {
-            "price": 0.07,
-            "size": 2040.4,
-            "usd": 142.8
-          },
-          {
-            "price": 0.06,
-            "size": 351.1,
-            "usd": 21.1
-          }
-        ],
-        "top_asks": [
-          {
-            "price": 0.12,
-            "size": 730.0,
-            "usd": 87.6
-          },
-          {
-            "price": 0.13,
-            "size": 1163.6,
-            "usd": 151.3
-          },
-          {
-            "price": 0.14,
-            "size": 2901.0,
-            "usd": 406.1
-          },
-          {
-            "price": 0.2,
-            "size": 516.0,
-            "usd": 103.2
-          },
-          {
-            "price": 0.22,
-            "size": 430.9,
-            "usd": 94.8
-          }
-        ],
-        "kill_status": "SAFE_MM",
-        "triggers": [
-          {
-            "rule": "风控全绿",
-            "level": "OK",
-            "detail": "波动平稳、距结算充裕、盘口均衡"
-          }
-        ]
-      },
-      {
-        "market_id": "7523819",
-        "event_title": "Which AI companies default before 2028?",
-        "question": "Will Together AI default before 2028?",
-        "yes_mid": 0.12,
-        "last_trade_price": 0.11,
-        "best_bid": 0.11,
-        "best_ask": 0.13,
-        "spread_cents": 2.0,
-        "suggested_bid": 0.11,
-        "suggested_ask": 0.13,
-        "capture_cents": 2.0,
-        "vol24": 92058.0,
-        "liquidity": 6653.0,
-        "hours_left": 9775.1,
-        "move_1h": 0.0,
-        "move_24h": 1.5,
-        "rewards_max_spread": 4.5,
-        "rewards_min_size": 100.0,
-        "min_capital_for_reward": 24.0,
-        "fees_enabled": true,
-        "bid_depth_usd": 730.4,
-        "ask_depth_usd": 750.4,
-        "imbalance_pct": -1.4,
-        "top_bids": [
-          {
-            "price": 0.11,
-            "size": 881.8,
-            "usd": 97.0
-          },
-          {
-            "price": 0.1,
-            "size": 3842.2,
-            "usd": 384.2
-          },
-          {
-            "price": 0.09,
-            "size": 2149.4,
-            "usd": 193.4
-          },
-          {
-            "price": 0.08,
-            "size": 272.5,
-            "usd": 21.8
-          },
-          {
-            "price": 0.07,
-            "size": 485.7,
-            "usd": 34.0
-          }
-        ],
-        "top_asks": [
-          {
-            "price": 0.13,
-            "size": 964.5,
-            "usd": 125.4
-          },
-          {
-            "price": 0.14,
-            "size": 2400.4,
-            "usd": 336.1
-          },
-          {
-            "price": 0.15,
-            "size": 1684.8,
-            "usd": 252.7
-          },
-          {
-            "price": 0.16,
-            "size": 200.0,
-            "usd": 32.0
-          },
-          {
-            "price": 0.17,
-            "size": 25.0,
-            "usd": 4.2
-          }
-        ],
-        "kill_status": "SAFE_MM",
-        "triggers": [
-          {
-            "rule": "风控全绿",
-            "level": "OK",
-            "detail": "波动平稳、距结算充裕、盘口均衡"
-          }
-        ]
-      },
-      {
-        "market_id": "7681492",
-        "event_title": "Next Claude Opus (5.6+) released by...?",
-        "question": "Next Claude Opus (5.6+) released by December 21, 2026?",
-        "yes_mid": 0.37,
-        "last_trade_price": 0.39,
-        "best_bid": 0.34,
+        "market_id": "7404089",
+        "event_title": "Next Claude Sonnet (5.6+) released by...?",
+        "question": "Next Claude Sonnet (5.6+) released by December 21, 2026?",
+        "yes_mid": 0.34,
+        "last_trade_price": 0.33,
+        "best_bid": 0.28,
         "best_ask": 0.4,
-        "spread_cents": 6.0,
-        "suggested_bid": 0.35,
+        "spread_cents": 12.0,
+        "suggested_bid": 0.29,
         "suggested_ask": 0.39,
-        "capture_cents": 4.0,
-        "vol24": 15753.0,
-        "liquidity": 9187.0,
-        "hours_left": 55.1,
-        "move_1h": 1.5,
-        "move_24h": 0.0,
+        "capture_cents": 10.0,
+        "vol24": 4739.0,
+        "liquidity": 3614.0,
+        "hours_left": 54.7,
+        "move_1h": -3.0,
+        "move_24h": -29.0,
         "rewards_max_spread": 6.5,
         "rewards_min_size": 20.0,
-        "min_capital_for_reward": 14.8,
+        "min_capital_for_reward": 13.6,
         "fees_enabled": true,
-        "bid_depth_usd": 291.5,
-        "ask_depth_usd": 33.7,
-        "imbalance_pct": 79.3,
+        "bid_depth_usd": 58.9,
+        "ask_depth_usd": 217.2,
+        "imbalance_pct": -57.3,
         "top_bids": [
           {
-            "price": 0.34,
-            "size": 86.6,
-            "usd": 29.4
-          },
-          {
-            "price": 0.33,
-            "size": 400.1,
-            "usd": 132.0
-          },
-          {
-            "price": 0.32,
-            "size": 120.0,
-            "usd": 38.4
-          },
-          {
-            "price": 0.3,
-            "size": 300.0,
-            "usd": 90.0
-          },
-          {
             "price": 0.28,
-            "size": 6.1,
+            "size": 10.0,
+            "usd": 2.8
+          },
+          {
+            "price": 0.27,
+            "size": 6.6,
+            "usd": 1.8
+          },
+          {
+            "price": 0.26,
+            "size": 6.6,
             "usd": 1.7
+          },
+          {
+            "price": 0.25,
+            "size": 113.4,
+            "usd": 28.4
+          },
+          {
+            "price": 0.24,
+            "size": 101.0,
+            "usd": 24.2
           }
         ],
         "top_asks": [
           {
             "price": 0.4,
-            "size": 12.0,
-            "usd": 4.8
+            "size": 129.5,
+            "usd": 51.8
           },
           {
-            "price": 0.42,
-            "size": 20.0,
-            "usd": 8.4
+            "price": 0.41,
+            "size": 100.0,
+            "usd": 41.0
           },
           {
-            "price": 0.43,
+            "price": 0.46,
             "size": 20.0,
-            "usd": 8.6
+            "usd": 9.2
           },
           {
             "price": 0.47,
-            "size": 10.0,
-            "usd": 4.7
+            "size": 143.0,
+            "usd": 67.2
           },
           {
             "price": 0.48,
-            "size": 15.0,
-            "usd": 7.2
-          }
-        ],
-        "kill_status": "CAUTION",
-        "triggers": [
-          {
-            "rule": "盘口失衡告警",
-            "level": "WARN",
-            "detail": "买卖深度失衡 +79% (警惕知情单)"
-          }
-        ]
-      },
-      {
-        "market_id": "7681488",
-        "event_title": "Next Claude Opus (5.6+) released by...?",
-        "question": "Next Claude Opus (5.6+) released by December 23, 2026?",
-        "yes_mid": 0.57,
-        "last_trade_price": 0.61,
-        "best_bid": 0.54,
-        "best_ask": 0.6,
-        "spread_cents": 6.0,
-        "suggested_bid": 0.55,
-        "suggested_ask": 0.59,
-        "capture_cents": 4.0,
-        "vol24": 6216.0,
-        "liquidity": 3594.0,
-        "hours_left": 103.1,
-        "move_1h": -4.5,
-        "move_24h": 12.5,
-        "rewards_max_spread": 6.5,
-        "rewards_min_size": 20.0,
-        "min_capital_for_reward": 22.8,
-        "fees_enabled": true,
-        "bid_depth_usd": 344.5,
-        "ask_depth_usd": 537.5,
-        "imbalance_pct": -21.9,
-        "top_bids": [
-          {
-            "price": 0.54,
-            "size": 40.0,
-            "usd": 21.6
-          },
-          {
-            "price": 0.53,
-            "size": 240.0,
-            "usd": 127.2
-          },
-          {
-            "price": 0.52,
-            "size": 126.0,
-            "usd": 65.5
-          },
-          {
-            "price": 0.51,
-            "size": 125.1,
-            "usd": 63.8
-          },
-          {
-            "price": 0.5,
-            "size": 132.8,
-            "usd": 66.4
-          }
-        ],
-        "top_asks": [
-          {
-            "price": 0.6,
-            "size": 20.0,
-            "usd": 12.0
-          },
-          {
-            "price": 0.61,
-            "size": 158.5,
-            "usd": 96.7
-          },
-          {
-            "price": 0.62,
-            "size": 25.0,
-            "usd": 15.5
-          },
-          {
-            "price": 0.63,
-            "size": 635.0,
-            "usd": 400.1
-          },
-          {
-            "price": 0.66,
-            "size": 20.0,
-            "usd": 13.2
+            "size": 100.0,
+            "usd": 48.0
           }
         ],
         "kill_status": "CAUTION",
@@ -4889,99 +4288,7 @@
           {
             "rule": "24h单边趋势告警",
             "level": "WARN",
-            "detail": "24h 趋势 +12.5% (防单边库存)"
-          }
-        ]
-      },
-      {
-        "market_id": "7897396",
-        "event_title": "Highest temperature in Miami on December 20?",
-        "question": "Will the highest temperature in Miami be between 72°F and 73°F on December 20?",
-        "yes_mid": 0.635,
-        "last_trade_price": 0.56,
-        "best_bid": 0.61,
-        "best_ask": 0.66,
-        "spread_cents": 5.0,
-        "suggested_bid": 0.62,
-        "suggested_ask": 0.65,
-        "capture_cents": 3.0,
-        "vol24": 5190.0,
-        "liquidity": 911.0,
-        "hours_left": 14.1,
-        "move_1h": 3.0,
-        "move_24h": 35.5,
-        "rewards_max_spread": 4.5,
-        "rewards_min_size": 20.0,
-        "min_capital_for_reward": 25.4,
-        "fees_enabled": true,
-        "bid_depth_usd": 101.2,
-        "ask_depth_usd": 856.0,
-        "imbalance_pct": -78.9,
-        "top_bids": [
-          {
-            "price": 0.61,
-            "size": 82.1,
-            "usd": 50.1
-          },
-          {
-            "price": 0.6,
-            "size": 33.4,
-            "usd": 20.0
-          },
-          {
-            "price": 0.59,
-            "size": 24.6,
-            "usd": 14.5
-          },
-          {
-            "price": 0.58,
-            "size": 18.3,
-            "usd": 10.6
-          },
-          {
-            "price": 0.57,
-            "size": 10.6,
-            "usd": 6.0
-          }
-        ],
-        "top_asks": [
-          {
-            "price": 0.66,
-            "size": 695.6,
-            "usd": 459.1
-          },
-          {
-            "price": 0.67,
-            "size": 336.1,
-            "usd": 225.2
-          },
-          {
-            "price": 0.68,
-            "size": 119.0,
-            "usd": 80.9
-          },
-          {
-            "price": 0.69,
-            "size": 54.2,
-            "usd": 37.4
-          },
-          {
-            "price": 0.7,
-            "size": 76.3,
-            "usd": 53.4
-          }
-        ],
-        "kill_status": "CAUTION",
-        "triggers": [
-          {
-            "rule": "盘口失衡告警",
-            "level": "WARN",
-            "detail": "买卖深度失衡 -79% (警惕知情单)"
-          },
-          {
-            "rule": "24h单边趋势告警",
-            "level": "WARN",
-            "detail": "24h 趋势 +35.5% (防单边库存)"
+            "detail": "24h 趋势 -29.0% (防单边库存)"
           }
         ]
       },
@@ -4989,31 +4296,31 @@
         "market_id": "7896141",
         "event_title": "Lowest temperature in Hong Kong on December 20?",
         "question": "Will the lowest temperature in Hong Kong be 10°C on December 20?",
-        "yes_mid": 0.6,
+        "yes_mid": 0.595,
         "last_trade_price": 0.79,
-        "best_bid": 0.51,
-        "best_ask": 0.69,
-        "spread_cents": 18.0,
-        "suggested_bid": 0.52,
-        "suggested_ask": 0.68,
-        "capture_cents": 16.0,
-        "vol24": 2735.0,
-        "liquidity": 71.0,
-        "hours_left": 14.1,
-        "move_1h": -6.0,
-        "move_24h": 24.0,
+        "best_bid": 0.56,
+        "best_ask": 0.63,
+        "spread_cents": 7.0,
+        "suggested_bid": 0.57,
+        "suggested_ask": 0.62,
+        "capture_cents": 5.0,
+        "vol24": 2755.0,
+        "liquidity": 48.0,
+        "hours_left": 13.7,
+        "move_1h": -1.0,
+        "move_24h": 22.5,
         "rewards_max_spread": 4.5,
         "rewards_min_size": 20.0,
-        "min_capital_for_reward": 24.0,
+        "min_capital_for_reward": 23.8,
         "fees_enabled": true,
-        "bid_depth_usd": 31.1,
-        "ask_depth_usd": 292.3,
-        "imbalance_pct": -80.8,
+        "bid_depth_usd": 26.9,
+        "ask_depth_usd": 194.1,
+        "imbalance_pct": -75.7,
         "top_bids": [
           {
-            "price": 0.51,
-            "size": 5.0,
-            "usd": 2.5
+            "price": 0.56,
+            "size": 20.0,
+            "usd": 11.2
           },
           {
             "price": 0.5,
@@ -5026,26 +4333,26 @@
             "usd": 2.1
           },
           {
-            "price": 0.39,
-            "size": 20.0,
-            "usd": 7.8
+            "price": 0.06,
+            "size": 15.0,
+            "usd": 0.9
           },
           {
-            "price": 0.31,
-            "size": 20.0,
-            "usd": 6.2
+            "price": 0.05,
+            "size": 5.0,
+            "usd": 0.2
           }
         ],
         "top_asks": [
           {
-            "price": 0.69,
-            "size": 96.4,
-            "usd": 66.5
+            "price": 0.63,
+            "size": 20.0,
+            "usd": 12.6
           },
           {
-            "price": 0.72,
-            "size": 5.0,
-            "usd": 3.6
+            "price": 0.69,
+            "size": 81.4,
+            "usd": 56.1
           },
           {
             "price": 0.96,
@@ -5054,8 +4361,8 @@
           },
           {
             "price": 0.97,
-            "size": 110.8,
-            "usd": 107.5
+            "size": 11.0,
+            "usd": 10.7
           },
           {
             "price": 0.99,
@@ -5063,22 +4370,191 @@
             "usd": 38.1
           }
         ],
-        "kill_status": "KILL_SWITCH",
+        "kill_status": "CAUTION",
         "triggers": [
-          {
-            "rule": "1h剧烈波动熔断",
-            "level": "KILL",
-            "detail": "1h 波动 -6.0% (≥5% 触发撤单)"
-          },
           {
             "rule": "盘口失衡告警",
             "level": "WARN",
-            "detail": "买卖深度失衡 -81% (警惕知情单)"
+            "detail": "买卖深度失衡 -76% (警惕知情单)"
           },
           {
             "rule": "24h单边趋势告警",
             "level": "WARN",
-            "detail": "24h 趋势 +24.0% (防单边库存)"
+            "detail": "24h 趋势 +22.5% (防单边库存)"
+          }
+        ]
+      },
+      {
+        "market_id": "7895903",
+        "event_title": "Highest temperature in Beijing on December 20?",
+        "question": "Will the highest temperature in Beijing be 2°C on December 20?",
+        "yes_mid": 0.535,
+        "last_trade_price": 0.6,
+        "best_bid": 0.51,
+        "best_ask": 0.56,
+        "spread_cents": 5.0,
+        "suggested_bid": 0.52,
+        "suggested_ask": 0.55,
+        "capture_cents": 3.0,
+        "vol24": 2932.0,
+        "liquidity": 531.0,
+        "hours_left": 13.7,
+        "move_1h": -2.0,
+        "move_24h": -0.5,
+        "rewards_max_spread": 4.5,
+        "rewards_min_size": 20.0,
+        "min_capital_for_reward": 21.4,
+        "fees_enabled": true,
+        "bid_depth_usd": 1017.7,
+        "ask_depth_usd": 165.1,
+        "imbalance_pct": 72.1,
+        "top_bids": [
+          {
+            "price": 0.51,
+            "size": 327.6,
+            "usd": 167.1
+          },
+          {
+            "price": 0.5,
+            "size": 1660.0,
+            "usd": 830.0
+          },
+          {
+            "price": 0.49,
+            "size": 9.8,
+            "usd": 4.8
+          },
+          {
+            "price": 0.48,
+            "size": 19.8,
+            "usd": 9.5
+          },
+          {
+            "price": 0.45,
+            "size": 14.0,
+            "usd": 6.3
+          }
+        ],
+        "top_asks": [
+          {
+            "price": 0.56,
+            "size": 60.0,
+            "usd": 33.6
+          },
+          {
+            "price": 0.57,
+            "size": 20.0,
+            "usd": 11.4
+          },
+          {
+            "price": 0.6,
+            "size": 49.9,
+            "usd": 29.9
+          },
+          {
+            "price": 0.61,
+            "size": 26.6,
+            "usd": 16.2
+          },
+          {
+            "price": 0.62,
+            "size": 119.3,
+            "usd": 74.0
+          }
+        ],
+        "kill_status": "CAUTION",
+        "triggers": [
+          {
+            "rule": "盘口失衡告警",
+            "level": "WARN",
+            "detail": "买卖深度失衡 +72% (警惕知情单)"
+          }
+        ]
+      },
+      {
+        "market_id": "7681492",
+        "event_title": "Next Claude Opus (5.6+) released by...?",
+        "question": "Next Claude Opus (5.6+) released by December 21, 2026?",
+        "yes_mid": 0.345,
+        "last_trade_price": 0.39,
+        "best_bid": 0.33,
+        "best_ask": 0.36,
+        "spread_cents": 3.0,
+        "suggested_bid": 0.335,
+        "suggested_ask": 0.355,
+        "capture_cents": 2.0,
+        "vol24": 15861.0,
+        "liquidity": 9685.0,
+        "hours_left": 54.7,
+        "move_1h": -2.0,
+        "move_24h": -23.0,
+        "rewards_max_spread": 6.5,
+        "rewards_min_size": 20.0,
+        "min_capital_for_reward": 13.8,
+        "fees_enabled": true,
+        "bid_depth_usd": 165.2,
+        "ask_depth_usd": 219.7,
+        "imbalance_pct": -14.2,
+        "top_bids": [
+          {
+            "price": 0.33,
+            "size": 120.1,
+            "usd": 39.6
+          },
+          {
+            "price": 0.32,
+            "size": 200.0,
+            "usd": 64.0
+          },
+          {
+            "price": 0.29,
+            "size": 8.6,
+            "usd": 2.5
+          },
+          {
+            "price": 0.28,
+            "size": 200.0,
+            "usd": 56.0
+          },
+          {
+            "price": 0.27,
+            "size": 11.4,
+            "usd": 3.1
+          }
+        ],
+        "top_asks": [
+          {
+            "price": 0.36,
+            "size": 11.0,
+            "usd": 4.0
+          },
+          {
+            "price": 0.37,
+            "size": 40.0,
+            "usd": 14.8
+          },
+          {
+            "price": 0.39,
+            "size": 200.0,
+            "usd": 78.0
+          },
+          {
+            "price": 0.46,
+            "size": 10.0,
+            "usd": 4.6
+          },
+          {
+            "price": 0.49,
+            "size": 241.4,
+            "usd": 118.3
+          }
+        ],
+        "kill_status": "CAUTION",
+        "triggers": [
+          {
+            "rule": "24h单边趋势告警",
+            "level": "WARN",
+            "detail": "24h 趋势 -23.0% (防单边库存)"
           }
         ]
       },
@@ -5086,78 +4562,528 @@
         "market_id": "7895750",
         "event_title": "Highest temperature in Wellington on December 20?",
         "question": "Will the highest temperature in Wellington be 18°C on December 20?",
-        "yes_mid": 0.37,
-        "last_trade_price": 0.401,
-        "best_bid": 0.33,
-        "best_ask": 0.41,
-        "spread_cents": 8.0,
-        "suggested_bid": 0.331,
-        "suggested_ask": 0.409,
-        "capture_cents": 7.8,
-        "vol24": 2612.0,
-        "liquidity": 548.0,
-        "hours_left": 14.1,
-        "move_1h": 10.6,
-        "move_24h": 25.1,
+        "yes_mid": 0.6805,
+        "last_trade_price": 0.793,
+        "best_bid": 0.604,
+        "best_ask": 0.757,
+        "spread_cents": 15.3,
+        "suggested_bid": 0.605,
+        "suggested_ask": 0.756,
+        "capture_cents": 15.1,
+        "vol24": 2950.0,
+        "liquidity": 797.0,
+        "hours_left": 13.7,
+        "move_1h": 51.8,
+        "move_24h": 59.4,
         "rewards_max_spread": 4.5,
         "rewards_min_size": 20.0,
-        "min_capital_for_reward": 14.8,
+        "min_capital_for_reward": 27.2,
         "fees_enabled": true,
-        "bid_depth_usd": 11.0,
-        "ask_depth_usd": 21.0,
-        "imbalance_pct": -31.2,
+        "bid_depth_usd": 44.2,
+        "ask_depth_usd": 35.3,
+        "imbalance_pct": 11.2,
         "top_bids": [
+          {
+            "price": 0.604,
+            "size": 10.0,
+            "usd": 6.0
+          },
+          {
+            "price": 0.603,
+            "size": 20.0,
+            "usd": 12.1
+          },
+          {
+            "price": 0.597,
+            "size": 10.0,
+            "usd": 6.0
+          },
+          {
+            "price": 0.54,
+            "size": 12.4,
+            "usd": 6.7
+          },
+          {
+            "price": 0.539,
+            "size": 24.8,
+            "usd": 13.4
+          }
+        ],
+        "top_asks": [
+          {
+            "price": 0.757,
+            "size": 10.0,
+            "usd": 7.6
+          },
+          {
+            "price": 0.758,
+            "size": 5.0,
+            "usd": 3.8
+          },
+          {
+            "price": 0.77,
+            "size": 5.0,
+            "usd": 3.9
+          },
+          {
+            "price": 0.771,
+            "size": 5.0,
+            "usd": 3.9
+          },
+          {
+            "price": 0.804,
+            "size": 20.0,
+            "usd": 16.1
+          }
+        ],
+        "kill_status": "KILL_SWITCH",
+        "triggers": [
+          {
+            "rule": "1h剧烈波动熔断",
+            "level": "KILL",
+            "detail": "1h 波动 +51.8% (≥5% 触发撤单)"
+          },
+          {
+            "rule": "24h单边趋势告警",
+            "level": "WARN",
+            "detail": "24h 趋势 +59.4% (防单边库存)"
+          }
+        ]
+      },
+      {
+        "market_id": "7895751",
+        "event_title": "Highest temperature in Wellington on December 20?",
+        "question": "Will the highest temperature in Wellington be 19°C on December 20?",
+        "yes_mid": 0.255,
+        "last_trade_price": 0.26,
+        "best_bid": 0.21,
+        "best_ask": 0.3,
+        "spread_cents": 9.0,
+        "suggested_bid": 0.22,
+        "suggested_ask": 0.29,
+        "capture_cents": 7.0,
+        "vol24": 2168.0,
+        "liquidity": 245.0,
+        "hours_left": 13.7,
+        "move_1h": -20.5,
+        "move_24h": -22.5,
+        "rewards_max_spread": 4.5,
+        "rewards_min_size": 20.0,
+        "min_capital_for_reward": 10.2,
+        "fees_enabled": true,
+        "bid_depth_usd": 11.7,
+        "ask_depth_usd": 9.8,
+        "imbalance_pct": 8.8,
+        "top_bids": [
+          {
+            "price": 0.21,
+            "size": 5.0,
+            "usd": 1.1
+          },
+          {
+            "price": 0.2,
+            "size": 5.0,
+            "usd": 1.0
+          },
+          {
+            "price": 0.19,
+            "size": 20.0,
+            "usd": 3.8
+          },
+          {
+            "price": 0.18,
+            "size": 20.0,
+            "usd": 3.6
+          },
+          {
+            "price": 0.17,
+            "size": 12.9,
+            "usd": 2.2
+          }
+        ],
+        "top_asks": [
+          {
+            "price": 0.3,
+            "size": 5.0,
+            "usd": 1.5
+          },
+          {
+            "price": 0.31,
+            "size": 10.0,
+            "usd": 3.1
+          },
           {
             "price": 0.33,
             "size": 5.0,
             "usd": 1.7
           },
           {
-            "price": 0.329,
+            "price": 0.34,
             "size": 5.0,
-            "usd": 1.6
+            "usd": 1.7
           },
           {
-            "price": 0.295,
+            "price": 0.35,
             "size": 5.0,
-            "usd": 1.5
+            "usd": 1.8
+          }
+        ],
+        "kill_status": "KILL_SWITCH",
+        "triggers": [
+          {
+            "rule": "1h剧烈波动熔断",
+            "level": "KILL",
+            "detail": "1h 波动 -20.5% (≥5% 触发撤单)"
           },
+          {
+            "rule": "24h单边趋势告警",
+            "level": "WARN",
+            "detail": "24h 趋势 -22.5% (防单边库存)"
+          }
+        ]
+      },
+      {
+        "market_id": "7895904",
+        "event_title": "Highest temperature in Beijing on December 20?",
+        "question": "Will the highest temperature in Beijing be 3°C on December 20?",
+        "yes_mid": 0.32,
+        "last_trade_price": 0.28,
+        "best_bid": 0.29,
+        "best_ask": 0.35,
+        "spread_cents": 6.0,
+        "suggested_bid": 0.3,
+        "suggested_ask": 0.34,
+        "capture_cents": 4.0,
+        "vol24": 3070.0,
+        "liquidity": 478.0,
+        "hours_left": 13.7,
+        "move_1h": 6.0,
+        "move_24h": 2.0,
+        "rewards_max_spread": 4.5,
+        "rewards_min_size": 20.0,
+        "min_capital_for_reward": 12.8,
+        "fees_enabled": true,
+        "bid_depth_usd": 42.8,
+        "ask_depth_usd": 52.3,
+        "imbalance_pct": -10.0,
+        "top_bids": [
           {
             "price": 0.29,
+            "size": 65.0,
+            "usd": 18.8
+          },
+          {
+            "price": 0.28,
+            "size": 10.0,
+            "usd": 2.8
+          },
+          {
+            "price": 0.27,
+            "size": 30.0,
+            "usd": 8.1
+          },
+          {
+            "price": 0.24,
+            "size": 50.0,
+            "usd": 12.0
+          },
+          {
+            "price": 0.21,
             "size": 5.0,
-            "usd": 1.4
+            "usd": 1.1
+          }
+        ],
+        "top_asks": [
+          {
+            "price": 0.35,
+            "size": 20.0,
+            "usd": 7.0
+          },
+          {
+            "price": 0.36,
+            "size": 5.0,
+            "usd": 1.8
+          },
+          {
+            "price": 0.37,
+            "size": 40.0,
+            "usd": 14.8
+          },
+          {
+            "price": 0.39,
+            "size": 39.9,
+            "usd": 15.6
+          },
+          {
+            "price": 0.4,
+            "size": 32.8,
+            "usd": 13.1
+          }
+        ],
+        "kill_status": "KILL_SWITCH",
+        "triggers": [
+          {
+            "rule": "1h剧烈波动熔断",
+            "level": "KILL",
+            "detail": "1h 波动 +6.0% (≥5% 触发撤单)"
+          }
+        ]
+      },
+      {
+        "market_id": "7895902",
+        "event_title": "Highest temperature in Beijing on December 20?",
+        "question": "Will the highest temperature in Beijing be 1°C on December 20?",
+        "yes_mid": 0.14,
+        "last_trade_price": 0.22,
+        "best_bid": 0.11,
+        "best_ask": 0.17,
+        "spread_cents": 6.0,
+        "suggested_bid": 0.12,
+        "suggested_ask": 0.16,
+        "capture_cents": 4.0,
+        "vol24": 2761.0,
+        "liquidity": 715.0,
+        "hours_left": 13.7,
+        "move_1h": -5.0,
+        "move_24h": 1.0,
+        "rewards_max_spread": 4.5,
+        "rewards_min_size": 20.0,
+        "min_capital_for_reward": 5.6,
+        "fees_enabled": true,
+        "bid_depth_usd": 10.8,
+        "ask_depth_usd": 62.0,
+        "imbalance_pct": -70.3,
+        "top_bids": [
+          {
+            "price": 0.11,
+            "size": 40.0,
+            "usd": 4.4
+          },
+          {
+            "price": 0.1,
+            "size": 20.0,
+            "usd": 2.0
+          },
+          {
+            "price": 0.09,
+            "size": 10.0,
+            "usd": 0.9
+          },
+          {
+            "price": 0.08,
+            "size": 28.3,
+            "usd": 2.3
+          },
+          {
+            "price": 0.07,
+            "size": 17.5,
+            "usd": 1.2
+          }
+        ],
+        "top_asks": [
+          {
+            "price": 0.17,
+            "size": 75.2,
+            "usd": 12.8
+          },
+          {
+            "price": 0.18,
+            "size": 10.0,
+            "usd": 1.8
           },
           {
             "price": 0.19,
-            "size": 25.0,
+            "size": 11.4,
+            "usd": 2.2
+          },
+          {
+            "price": 0.2,
+            "size": 44.9,
+            "usd": 9.0
+          },
+          {
+            "price": 0.21,
+            "size": 172.2,
+            "usd": 36.2
+          }
+        ],
+        "kill_status": "KILL_SWITCH",
+        "triggers": [
+          {
+            "rule": "1h剧烈波动熔断",
+            "level": "KILL",
+            "detail": "1h 波动 -5.0% (≥5% 触发撤单)"
+          },
+          {
+            "rule": "盘口失衡告警",
+            "level": "WARN",
+            "detail": "买卖深度失衡 -70% (警惕知情单)"
+          }
+        ]
+      },
+      {
+        "market_id": "7895707",
+        "event_title": "Highest temperature in London on December 20?",
+        "question": "Will the highest temperature in London be 8°C on December 20?",
+        "yes_mid": 0.16,
+        "last_trade_price": 0.18,
+        "best_bid": 0.14,
+        "best_ask": 0.18,
+        "spread_cents": 4.0,
+        "suggested_bid": 0.15,
+        "suggested_ask": 0.17,
+        "capture_cents": 2.0,
+        "vol24": 4744.0,
+        "liquidity": 658.0,
+        "hours_left": 13.7,
+        "move_1h": -17.0,
+        "move_24h": -2.5,
+        "rewards_max_spread": 4.5,
+        "rewards_min_size": 20.0,
+        "min_capital_for_reward": 6.4,
+        "fees_enabled": true,
+        "bid_depth_usd": 26.3,
+        "ask_depth_usd": 103.0,
+        "imbalance_pct": -59.3,
+        "top_bids": [
+          {
+            "price": 0.14,
+            "size": 27.6,
+            "usd": 3.9
+          },
+          {
+            "price": 0.13,
+            "size": 60.0,
+            "usd": 7.8
+          },
+          {
+            "price": 0.12,
+            "size": 26.9,
+            "usd": 3.2
+          },
+          {
+            "price": 0.11,
+            "size": 79.9,
+            "usd": 8.8
+          },
+          {
+            "price": 0.1,
+            "size": 26.1,
+            "usd": 2.6
+          }
+        ],
+        "top_asks": [
+          {
+            "price": 0.18,
+            "size": 286.7,
+            "usd": 51.6
+          },
+          {
+            "price": 0.19,
+            "size": 58.8,
+            "usd": 11.2
+          },
+          {
+            "price": 0.2,
+            "size": 20.3,
+            "usd": 4.1
+          },
+          {
+            "price": 0.21,
+            "size": 9.3,
+            "usd": 2.0
+          },
+          {
+            "price": 0.22,
+            "size": 154.9,
+            "usd": 34.1
+          }
+        ],
+        "kill_status": "KILL_SWITCH",
+        "triggers": [
+          {
+            "rule": "1h剧烈波动熔断",
+            "level": "KILL",
+            "detail": "1h 波动 -17.0% (≥5% 触发撤单)"
+          }
+        ]
+      },
+      {
+        "market_id": "4895505",
+        "event_title": "Next Claude Opus (5.6+) released by...?",
+        "question": "Next Claude Opus (5.6+) released by December 31, 2026?",
+        "yes_mid": 0.7365,
+        "last_trade_price": 0.737,
+        "best_bid": 0.719,
+        "best_ask": 0.754,
+        "spread_cents": 3.5,
+        "suggested_bid": 0.72,
+        "suggested_ask": 0.753,
+        "capture_cents": 3.3,
+        "vol24": 9772.0,
+        "liquidity": 13655.0,
+        "hours_left": 294.7,
+        "move_1h": -5.1,
+        "move_24h": 3.8,
+        "rewards_max_spread": 6.5,
+        "rewards_min_size": 20.0,
+        "min_capital_for_reward": 29.5,
+        "fees_enabled": true,
+        "bid_depth_usd": 230.6,
+        "ask_depth_usd": 474.0,
+        "imbalance_pct": -34.5,
+        "top_bids": [
+          {
+            "price": 0.719,
+            "size": 10.0,
+            "usd": 7.2
+          },
+          {
+            "price": 0.718,
+            "size": 20.0,
+            "usd": 14.4
+          },
+          {
+            "price": 0.715,
+            "size": 45.9,
+            "usd": 32.8
+          },
+          {
+            "price": 0.714,
+            "size": 240.0,
+            "usd": 171.4
+          },
+          {
+            "price": 0.712,
+            "size": 6.8,
             "usd": 4.8
           }
         ],
         "top_asks": [
           {
-            "price": 0.41,
-            "size": 10.0,
-            "usd": 4.1
+            "price": 0.754,
+            "size": 20.1,
+            "usd": 15.2
           },
           {
-            "price": 0.419,
-            "size": 5.0,
-            "usd": 2.1
+            "price": 0.755,
+            "size": 220.0,
+            "usd": 166.1
           },
           {
-            "price": 0.42,
-            "size": 10.0,
-            "usd": 4.2
+            "price": 0.757,
+            "size": 88.0,
+            "usd": 66.6
           },
           {
-            "price": 0.424,
-            "size": 5.0,
-            "usd": 2.1
+            "price": 0.761,
+            "size": 75.0,
+            "usd": 57.1
           },
           {
-            "price": 0.425,
-            "size": 20.0,
-            "usd": 8.5
+            "price": 0.762,
+            "size": 221.8,
+            "usd": 169.0
           }
         ],
         "kill_status": "KILL_SWITCH",
@@ -5165,278 +5091,7 @@
           {
             "rule": "1h剧烈波动熔断",
             "level": "KILL",
-            "detail": "1h 波动 +10.6% (≥5% 触发撤单)"
-          },
-          {
-            "rule": "24h单边趋势告警",
-            "level": "WARN",
-            "detail": "24h 趋势 +25.1% (防单边库存)"
-          }
-        ]
-      },
-      {
-        "market_id": "7362309",
-        "event_title": "H200 average rental price in December 2026?",
-        "question": "Will the average Ornn H200 rental price in December 2026 be above $5.50?",
-        "yes_mid": 0.4715,
-        "last_trade_price": 0.473,
-        "best_bid": 0.432,
-        "best_ask": 0.511,
-        "spread_cents": 7.9,
-        "suggested_bid": 0.433,
-        "suggested_ask": 0.51,
-        "capture_cents": 7.7,
-        "vol24": 3783.0,
-        "liquidity": 2695.0,
-        "hours_left": 295.1,
-        "move_1h": -6.0,
-        "move_24h": -10.8,
-        "rewards_max_spread": 4.5,
-        "rewards_min_size": 50.0,
-        "min_capital_for_reward": 47.1,
-        "fees_enabled": true,
-        "bid_depth_usd": 10.5,
-        "ask_depth_usd": 25.4,
-        "imbalance_pct": -41.5,
-        "top_bids": [
-          {
-            "price": 0.432,
-            "size": 5.0,
-            "usd": 2.2
-          },
-          {
-            "price": 0.427,
-            "size": 5.0,
-            "usd": 2.1
-          },
-          {
-            "price": 0.421,
-            "size": 5.0,
-            "usd": 2.1
-          },
-          {
-            "price": 0.416,
-            "size": 5.0,
-            "usd": 2.1
-          },
-          {
-            "price": 0.41,
-            "size": 5.0,
-            "usd": 2.0
-          }
-        ],
-        "top_asks": [
-          {
-            "price": 0.511,
-            "size": 5.0,
-            "usd": 2.6
-          },
-          {
-            "price": 0.568,
-            "size": 10.0,
-            "usd": 5.7
-          },
-          {
-            "price": 0.569,
-            "size": 20.0,
-            "usd": 11.4
-          },
-          {
-            "price": 0.57,
-            "size": 5.0,
-            "usd": 2.8
-          },
-          {
-            "price": 0.571,
-            "size": 5.0,
-            "usd": 2.9
-          }
-        ],
-        "kill_status": "KILL_SWITCH",
-        "triggers": [
-          {
-            "rule": "1h剧烈波动熔断",
-            "level": "KILL",
-            "detail": "1h 波动 -6.0% (≥5% 触发撤单)"
-          }
-        ]
-      },
-      {
-        "market_id": "7404089",
-        "event_title": "Next Claude Sonnet (5.6+) released by...?",
-        "question": "Next Claude Sonnet (5.6+) released by December 21, 2026?",
-        "yes_mid": 0.29,
-        "last_trade_price": 0.36,
-        "best_bid": 0.26,
-        "best_ask": 0.32,
-        "spread_cents": 6.0,
-        "suggested_bid": 0.27,
-        "suggested_ask": 0.31,
-        "capture_cents": 4.0,
-        "vol24": 4712.0,
-        "liquidity": 2819.0,
-        "hours_left": 55.1,
-        "move_1h": -15.5,
-        "move_24h": -18.5,
-        "rewards_max_spread": 6.5,
-        "rewards_min_size": 20.0,
-        "min_capital_for_reward": 11.6,
-        "fees_enabled": true,
-        "bid_depth_usd": 166.2,
-        "ask_depth_usd": 73.2,
-        "imbalance_pct": 38.8,
-        "top_bids": [
-          {
-            "price": 0.26,
-            "size": 10.0,
-            "usd": 2.6
-          },
-          {
-            "price": 0.25,
-            "size": 268.0,
-            "usd": 67.0
-          },
-          {
-            "price": 0.24,
-            "size": 140.0,
-            "usd": 33.6
-          },
-          {
-            "price": 0.19,
-            "size": 256.0,
-            "usd": 48.6
-          },
-          {
-            "price": 0.18,
-            "size": 80.0,
-            "usd": 14.4
-          }
-        ],
-        "top_asks": [
-          {
-            "price": 0.32,
-            "size": 6.8,
-            "usd": 2.2
-          },
-          {
-            "price": 0.33,
-            "size": 20.0,
-            "usd": 6.6
-          },
-          {
-            "price": 0.4,
-            "size": 37.0,
-            "usd": 14.8
-          },
-          {
-            "price": 0.41,
-            "size": 100.0,
-            "usd": 41.0
-          },
-          {
-            "price": 0.43,
-            "size": 20.0,
-            "usd": 8.6
-          }
-        ],
-        "kill_status": "KILL_SWITCH",
-        "triggers": [
-          {
-            "rule": "1h剧烈波动熔断",
-            "level": "KILL",
-            "detail": "1h 波动 -15.5% (≥5% 触发撤单)"
-          },
-          {
-            "rule": "24h单边趋势告警",
-            "level": "WARN",
-            "detail": "24h 趋势 -18.5% (防单边库存)"
-          }
-        ]
-      },
-      {
-        "market_id": "7362380",
-        "event_title": "H200 average rental price in January 2027?",
-        "question": "Will the average Ornn H200 rental price in January 2027 be above $4.50?",
-        "yes_mid": 0.726,
-        "last_trade_price": 0.767,
-        "best_bid": 0.702,
-        "best_ask": 0.75,
-        "spread_cents": 4.8,
-        "suggested_bid": 0.703,
-        "suggested_ask": 0.749,
-        "capture_cents": 4.6,
-        "vol24": 6430.0,
-        "liquidity": 5736.0,
-        "hours_left": 1039.1,
-        "move_1h": -6.9,
-        "move_24h": -9.6,
-        "rewards_max_spread": 4.5,
-        "rewards_min_size": 50.0,
-        "min_capital_for_reward": 72.6,
-        "fees_enabled": true,
-        "bid_depth_usd": 559.4,
-        "ask_depth_usd": 706.9,
-        "imbalance_pct": -11.6,
-        "top_bids": [
-          {
-            "price": 0.702,
-            "size": 5.0,
-            "usd": 3.5
-          },
-          {
-            "price": 0.7,
-            "size": 320.0,
-            "usd": 224.0
-          },
-          {
-            "price": 0.699,
-            "size": 420.0,
-            "usd": 293.6
-          },
-          {
-            "price": 0.698,
-            "size": 5.0,
-            "usd": 3.5
-          },
-          {
-            "price": 0.696,
-            "size": 50.0,
-            "usd": 34.8
-          }
-        ],
-        "top_asks": [
-          {
-            "price": 0.75,
-            "size": 85.8,
-            "usd": 64.3
-          },
-          {
-            "price": 0.758,
-            "size": 50.0,
-            "usd": 37.9
-          },
-          {
-            "price": 0.759,
-            "size": 61.9,
-            "usd": 47.0
-          },
-          {
-            "price": 0.76,
-            "size": 576.1,
-            "usd": 437.8
-          },
-          {
-            "price": 0.768,
-            "size": 156.1,
-            "usd": 119.9
-          }
-        ],
-        "kill_status": "KILL_SWITCH",
-        "triggers": [
-          {
-            "rule": "1h剧烈波动熔断",
-            "level": "KILL",
-            "detail": "1h 波动 -6.9% (≥5% 触发撤单)"
+            "detail": "1h 波动 -5.1% (≥5% 触发撤单)"
           }
         ]
       }
@@ -5472,7 +5127,7 @@
         },
         "7746098": {
           "opened_at": "2026-12-19T19:04:46.518925+00:00",
-          "updated_at": "2026-12-19T20:55:38.800004+00:00",
+          "updated_at": "2026-12-19T22:16:57.238962+00:00",
           "market_id": "7746098",
           "question": "Will there be at least 10500 measles cases in the U.S. in 2026?",
           "inv_shares": 30.0,
@@ -5486,7 +5141,7 @@
       },
       "realized_pnl_usd": -4.64,
       "unrealized_pnl_usd": 1.0,
-      "est_rewards_usd": 0.37,
+      "est_rewards_usd": 0.38,
       "total_fills": 19,
       "kill_saves": 9,
       "events": [
@@ -5775,11 +5430,11 @@
   },
   "paper": {
     "initial_bankroll": 100.0,
-    "equity_usd": 122.93,
+    "equity_usd": 122.98,
     "cash_free_usd": 57.77,
     "staked_open_usd": 54.79,
     "realized_pnl_usd": 12.56,
-    "unrealized_pnl_usd": 10.37,
+    "unrealized_pnl_usd": 10.42,
     "total_trades": 21,
     "open_count": 8,
     "won_count": 7,
@@ -5793,7 +5448,7 @@
         "staked_open": 39.99,
         "staked_closed": 102.99,
         "realized_pnl": 12.56,
-        "unrealized_pnl": 9.03
+        "unrealized_pnl": 9.18
       },
       "B3_ORNN_QUANT": {
         "open": 3,
@@ -5802,7 +5457,7 @@
         "staked_open": 14.8,
         "staked_closed": 0.0,
         "realized_pnl": 0.0,
-        "unrealized_pnl": 1.34
+        "unrealized_pnl": 1.24
       }
     },
     "trades": [
@@ -5819,8 +5474,8 @@
         "settled_at": null,
         "payout_usd": null,
         "pnl_usd": null,
-        "mark_price": 0.455,
-        "unrealized_pnl_usd": -0.26,
+        "mark_price": 0.47,
+        "unrealized_pnl_usd": 0.0,
         "meta": {
           "auto": true,
           "event_title": "Highest temperature in Beijing on December 20?",
@@ -5869,8 +5524,8 @@
         "settled_at": null,
         "payout_usd": null,
         "pnl_usd": null,
-        "mark_price": 0.585,
-        "unrealized_pnl_usd": -0.2,
+        "mark_price": 0.58,
+        "unrealized_pnl_usd": -0.27,
         "meta": {
           "auto": true,
           "event_title": "Highest temperature in Hong Kong on December 20?",
@@ -5894,8 +5549,8 @@
         "settled_at": null,
         "payout_usd": null,
         "pnl_usd": null,
-        "mark_price": 0.0105,
-        "unrealized_pnl_usd": -7.72,
+        "mark_price": 0.009,
+        "unrealized_pnl_usd": -7.76,
         "meta": {
           "auto": true,
           "event_title": "Highest temperature in NYC on December 19?",
@@ -6142,8 +5797,8 @@
         "settled_at": null,
         "payout_usd": null,
         "pnl_usd": null,
-        "mark_price": 0.585,
-        "unrealized_pnl_usd": 1.11,
+        "mark_price": 0.575,
+        "unrealized_pnl_usd": 1.01,
         "meta": {
           "auto": true,
           "event_title": "H100 average rental price in January 2027?",
@@ -7218,16 +6873,26 @@
       "open_trades": 8,
       "won": 7,
       "lost": 6
+    },
+    {
+      "t": "2026-12-19T22:16:52.484913+00:00",
+      "total_equity": 119.34,
+      "b1_pnl": 21.74,
+      "b3_pnl": 1.24,
+      "a4_pnl": -3.64,
+      "open_trades": 8,
+      "won": 7,
+      "lost": 6
     }
   ],
   "pnl_report": {
-    "updated_at_cn": "2026-12-20 05:53:23 (UTC+8)",
+    "updated_at_cn": "2026-12-20 06:17:00 (UTC+8)",
     "initial_bankroll_usd": 100.0,
-    "total_equity_usd": 119.29,
-    "total_pnl_usd": 19.29,
-    "total_return_pct": 19.29,
+    "total_equity_usd": 119.34,
+    "total_pnl_usd": 19.34,
+    "total_return_pct": 19.34,
     "realized_pnl_usd": 7.92,
-    "unrealized_pnl_usd": 11.37,
+    "unrealized_pnl_usd": 11.42,
     "peak_equity_usd": 145.83,
     "max_drawdown_usd": 26.73,
     "max_drawdown_pct": 18.33,
@@ -7243,13 +6908,13 @@
     "avg_win_usd": 8.51,
     "avg_loss_usd": -7.83,
     "profit_factor": 1.27,
-    "total_cloud_runs": 89,
+    "total_cloud_runs": 90,
     "attribution": {
       "grade_aplus": {
         "won": 3,
         "lost": 1,
         "win_rate_pct": 75.0,
-        "pnl_usd": 6.38
+        "pnl_usd": 6.34
       },
       "grade_a": {
         "won": 5,
@@ -7261,7 +6926,7 @@
         "won": 7,
         "lost": 5,
         "win_rate_pct": 58.3,
-        "pnl_usd": 33.39
+        "pnl_usd": 33.35
       },
       "side_yes": {
         "won": 1,
@@ -7278,8 +6943,8 @@
         "lost": 6,
         "win_rate_pct": 53.8,
         "realized_pnl": 12.56,
-        "unrealized_pnl": 9.03,
-        "total_pnl": 21.59
+        "unrealized_pnl": 9.18,
+        "total_pnl": 21.74
       },
       {
         "strategy": "B3_ORNN_QUANT",
@@ -7288,8 +6953,8 @@
         "lost": 0,
         "win_rate_pct": null,
         "realized_pnl": 0.0,
-        "unrealized_pnl": 1.34,
-        "total_pnl": 1.34
+        "unrealized_pnl": 1.24,
+        "total_pnl": 1.24
       },
       {
         "strategy": "A4_MM_SIM",
@@ -7306,20 +6971,20 @@
       {
         "date": "2026-12-20",
         "start_equity": 130.39,
-        "end_equity": 119.29,
+        "end_equity": 119.34,
         "high_equity": 130.42,
         "low_equity": 119.1,
-        "runs": 11,
+        "runs": 12,
         "trades_opened": 2,
         "trades_won": 1,
         "trades_lost": 1,
-        "b1_pnl": 21.59,
-        "b3_pnl": 1.34,
+        "b1_pnl": 21.74,
+        "b3_pnl": 1.24,
         "a4_pnl": -3.64,
         "open_equity": 126.68,
-        "close_equity": 119.29,
-        "day_pnl_usd": -7.39,
-        "day_return_pct": -5.83
+        "close_equity": 119.34,
+        "day_pnl_usd": -7.34,
+        "day_return_pct": -5.79
       },
       {
         "date": "2026-12-19",
@@ -7385,23 +7050,23 @@
       "v3_anchor_equity_usd": 127.25
     },
     "summary": {
-      "v4_equity_usd": 94.39,
-      "v4_return_pct": -5.61,
+      "v4_equity_usd": 95.38,
+      "v4_return_pct": -4.62,
       "v3_anchor_equity_usd": 127.25,
-      "v3_current_equity_usd": 119.29,
-      "v3_synced_return_pct": -6.26,
-      "alpha_v4_vs_v3_pct": 0.65,
-      "b1_pnl": -5.6,
-      "b3_pnl": -0.01,
+      "v3_current_equity_usd": 119.34,
+      "v3_synced_return_pct": -6.22,
+      "alpha_v4_vs_v3_pct": 1.6,
+      "b1_pnl": -4.53,
+      "b3_pnl": -0.09,
       "tp_total": 0
     },
     "paper": {
       "initial_bankroll": 100.0,
-      "equity_usd": 94.39,
+      "equity_usd": 95.38,
       "cash_free_usd": 65.2,
       "staked_open_usd": 34.8,
       "realized_pnl_usd": 0.0,
-      "unrealized_pnl_usd": -5.61,
+      "unrealized_pnl_usd": -4.62,
       "total_trades": 7,
       "open_count": 7,
       "won_count": 0,
@@ -7415,7 +7080,7 @@
           "staked_open": 24.94,
           "staked_closed": 0.0,
           "realized_pnl": 0.0,
-          "unrealized_pnl": -5.6
+          "unrealized_pnl": -4.53
         },
         "B3_ORNN_V4": {
           "open": 2,
@@ -7424,7 +7089,7 @@
           "staked_open": 9.86,
           "staked_closed": 0.0,
           "realized_pnl": 0.0,
-          "unrealized_pnl": -0.01
+          "unrealized_pnl": -0.09
         }
       },
       "trades": [
@@ -7441,8 +7106,8 @@
           "settled_at": null,
           "payout_usd": null,
           "pnl_usd": null,
-          "mark_price": 0.455,
-          "unrealized_pnl_usd": 0.17,
+          "mark_price": 0.47,
+          "unrealized_pnl_usd": 0.34,
           "meta": {
             "auto": true,
             "version": "v4",
@@ -7519,8 +7184,8 @@
           "settled_at": null,
           "payout_usd": null,
           "pnl_usd": null,
-          "mark_price": 0.625,
-          "unrealized_pnl_usd": 0.16,
+          "mark_price": 0.77,
+          "unrealized_pnl_usd": 1.12,
           "meta": {
             "auto": true,
             "version": "v4",
@@ -7546,8 +7211,8 @@
           "settled_at": null,
           "payout_usd": null,
           "pnl_usd": null,
-          "mark_price": 0.0105,
-          "unrealized_pnl_usd": -5.84,
+          "mark_price": 0.009,
+          "unrealized_pnl_usd": -5.86,
           "meta": {
             "auto": true,
             "version": "v4",
@@ -7573,8 +7238,8 @@
           "settled_at": null,
           "payout_usd": null,
           "pnl_usd": null,
-          "mark_price": 0.585,
-          "unrealized_pnl_usd": 0.04,
+          "mark_price": 0.575,
+          "unrealized_pnl_usd": -0.04,
           "meta": {
             "auto": true,
             "version": "v4",
@@ -7597,8 +7262,8 @@
           "settled_at": null,
           "payout_usd": null,
           "pnl_usd": null,
-          "mark_price": 0.585,
-          "unrealized_pnl_usd": -0.13,
+          "mark_price": 0.58,
+          "unrealized_pnl_usd": -0.17,
           "meta": {
             "auto": true,
             "version": "v4",
@@ -7785,6 +7450,16 @@
         "open_trades": 7,
         "won": 0,
         "lost": 0
+      },
+      {
+        "t": "2026-12-19T22:16:52.484913+00:00",
+        "total_equity": 95.38,
+        "b1_pnl": -4.53,
+        "b3_pnl": -0.09,
+        "a4_pnl": 0.0,
+        "open_trades": 7,
+        "won": 0,
+        "lost": 0
       }
     ],
     "comparison_curve": [
@@ -7923,16 +7598,24 @@
         "v3_synced_pct": -6.26,
         "v4_pct": -5.61,
         "alpha_pct": 0.65
+      },
+      {
+        "t": "2026-12-19T22:16:52.484913+00:00",
+        "v3_equity": 119.34,
+        "v4_equity": 95.38,
+        "v3_synced_pct": -6.22,
+        "v4_pct": -4.62,
+        "alpha_pct": 1.6
       }
     ],
     "pnl_report": {
-      "updated_at_cn": "2026-12-20 05:53:23 (UTC+8)",
+      "updated_at_cn": "2026-12-20 06:17:00 (UTC+8)",
       "initial_bankroll_usd": 100.0,
-      "total_equity_usd": 94.39,
-      "total_pnl_usd": -5.61,
-      "total_return_pct": -5.61,
+      "total_equity_usd": 95.38,
+      "total_pnl_usd": -4.62,
+      "total_return_pct": -4.62,
       "realized_pnl_usd": 0.0,
-      "unrealized_pnl_usd": -5.61,
+      "unrealized_pnl_usd": -4.62,
       "peak_equity_usd": 100.0,
       "max_drawdown_usd": 6.5,
       "max_drawdown_pct": 6.5,
@@ -7948,13 +7631,13 @@
       "avg_win_usd": 0.0,
       "avg_loss_usd": 0.0,
       "profit_factor": null,
-      "total_cloud_runs": 89,
+      "total_cloud_runs": 90,
       "attribution": {
         "grade_aplus": {
           "won": 0,
           "lost": 1,
           "win_rate_pct": 0.0,
-          "pnl_usd": -5.84
+          "pnl_usd": -5.86
         },
         "grade_a": {
           "won": 0,
@@ -7966,7 +7649,7 @@
           "won": 0,
           "lost": 1,
           "win_rate_pct": 0.0,
-          "pnl_usd": -5.84
+          "pnl_usd": -5.86
         },
         "side_yes": {
           "won": 0,
@@ -7983,8 +7666,8 @@
           "lost": 0,
           "win_rate_pct": null,
           "realized_pnl": 0.0,
-          "unrealized_pnl": -5.6,
-          "total_pnl": -5.6
+          "unrealized_pnl": -4.53,
+          "total_pnl": -4.53
         },
         {
           "strategy": "B3_ORNN_V4",
@@ -7993,28 +7676,28 @@
           "lost": 0,
           "win_rate_pct": null,
           "realized_pnl": 0.0,
-          "unrealized_pnl": -0.01,
-          "total_pnl": -0.01
+          "unrealized_pnl": -0.09,
+          "total_pnl": -0.09
         }
       ],
       "daily_pnl": [
         {
           "date": "2026-12-20",
           "start_equity": 98.49,
-          "end_equity": 94.39,
+          "end_equity": 95.38,
           "high_equity": 98.66,
           "low_equity": 93.5,
-          "runs": 11,
+          "runs": 12,
           "trades_opened": 1,
           "trades_won": 0,
           "trades_lost": 0,
-          "b1_pnl": -5.6,
-          "b3_pnl": -0.01,
+          "b1_pnl": -4.53,
+          "b3_pnl": -0.09,
           "a4_pnl": 0.0,
           "open_equity": 96.26,
-          "close_equity": 94.39,
-          "day_pnl_usd": -1.87,
-          "day_return_pct": -1.94
+          "close_equity": 95.38,
+          "day_pnl_usd": -0.88,
+          "day_return_pct": -0.91
         },
         {
           "date": "2026-12-19",
@@ -8045,65 +7728,46 @@
         "bucket": "2°C",
         "side": "NO",
         "icao": "ZBAA",
-        "clob_ask": 0.48,
-        "clob_depth_usd": 81.6,
-        "cal_prob": 0.803,
-        "p_blend": 0.69,
-        "v4_edge_pct": 21.0,
+        "clob_ask": 0.49,
+        "clob_depth_usd": 160.55,
+        "cal_prob": 0.804,
+        "p_blend": 0.694,
+        "v4_edge_pct": 20.4,
         "size_usd": 5.0,
-        "station_bias": 1.17,
+        "station_bias": 1.16,
         "dress_sigma": 1.37,
         "nws_high": null,
-        "hours_to_peak": 9.1
-      },
-      {
-        "v4_grade": "A",
-        "kind": "CALIBRATED_ENSEMBLE_V3",
-        "event_title": "Highest temperature in Hong Kong on December 20?",
-        "market_id": "7895806",
-        "bucket": "15°C",
-        "side": "NO",
-        "icao": "N/A",
-        "clob_ask": 0.6,
-        "clob_depth_usd": 28.56,
-        "cal_prob": 0.8,
-        "p_blend": 0.73,
-        "v4_edge_pct": 13.0,
-        "size_usd": 5.0,
-        "station_bias": 0.0,
-        "dress_sigma": 0.85,
-        "nws_high": null,
-        "hours_to_peak": 9.1
+        "hours_to_peak": 8.7
       }
     ],
     "vetoed_b1": [
       {
-        "title": "Highest temperature in Munich on December 20? [6°C]",
+        "title": "Highest temperature in Hong Kong on December 20? [15°C]",
         "side": "NO",
-        "ask": 0.66,
-        "reason": "贝叶斯融合后优势仅7.0% (<8%)"
+        "ask": 0.6,
+        "reason": "盘口深度不足($16)"
       }
     ],
     "placed_now": [],
     "tp_total": 0
   },
   "autopilot": {
-    "total_runs": 89,
+    "total_runs": 90,
     "last_run": {
-      "t": "2026-12-19T21:53:15.034106+00:00",
-      "b1_signals": 6,
-      "b1_traps": 22,
+      "t": "2026-12-19T22:16:52.484913+00:00",
+      "b1_signals": 4,
+      "b1_traps": 21,
       "b3_quant": 2,
-      "a4_safe": 8,
+      "a4_safe": 6,
       "placed_now": 0,
       "settled_now": 0,
-      "total_equity": 119.29
+      "total_equity": 119.34
     },
     "placed_last_run": [],
-    "combined_equity_usd": 119.29,
+    "combined_equity_usd": 119.34,
     "strategy_pnl": {
-      "b1": 21.59,
-      "b3": 1.34,
+      "b1": 21.74,
+      "b3": 1.24,
       "a4": -3.64
     }
   }
