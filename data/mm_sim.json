@@ -28,21 +28,21 @@
     },
     "7746097": {
       "opened_at": "2026-12-19T00:27:56.039044+00:00",
-      "updated_at": "2026-12-19T02:29:51.896239+00:00",
+      "updated_at": "2026-12-19T03:11:01.623718+00:00",
       "market_id": "7746097",
       "question": "Will there be at least 11000 measles cases in the U.S. in 2026?",
       "inv_shares": 0.0,
       "avg_cost": 0.0,
-      "my_bid": 0.24,
+      "my_bid": 0.25,
       "my_ask": 0.33,
-      "live_mid": 0.285,
+      "live_mid": 0.29,
       "unrealized_pnl": 0.0,
-      "live_status": "CAUTION"
+      "live_status": "SAFE_MM"
     }
   },
   "realized_pnl_usd": 0.52,
   "unrealized_pnl_usd": -0.4,
-  "est_rewards_usd": 0.1,
+  "est_rewards_usd": 0.11,
   "total_fills": 5,
   "kill_saves": 6,
   "events": [
