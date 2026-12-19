@@ -2,6 +2,8 @@ let DATA = null;
 let IS_STATIC_MODE = false;
 let b1Filter = "all";
 let a4Filter = "all";
+let chartMode = "compare";
+let ledgerVer = "v3";
 
 const $ = (id) => document.getElementById(id);
 
@@ -92,10 +94,89 @@ function killBadge(status) {
   return '<span class="pill pill-kill">🔴 红灯熔断</span>';
 }
 
-function renderEquityChart(curve) {
+function renderCompareChart(compCurve) {
   const wrap = $("equityChartWrap");
+  const legend = $("chartLegend");
+  if (!compCurve || compCurve.length === 0) {
+    legend.innerHTML = "";
+    wrap.innerHTML = '<div class="muted" style="padding:28px 0;text-align:center;">尚无 v3 vs v4 对比采样点，等待云端首次双线运行后自动绘制。</div>';
+    return;
+  }
+
+  const pts = compCurve.length === 1 ? [compCurve[0], compCurve[0]] : compCurve;
+  const W = 960;
+  const H = 205;
+  const padL = 56;
+  const padR = 52;
+  const padT = 18;
+  const padB = 28;
+
+  const v3Vals = pts.map((p) => Number(p.v3_synced_pct || 0));
+  const v4Vals = pts.map((p) => Number(p.v4_pct || 0));
+  const allVals = [0, ...v3Vals, ...v4Vals];
+  const rawMin = Math.min(...allVals);
+  const rawMax = Math.max(...allVals);
+  const minV = rawMin === rawMax ? rawMin - 2 : rawMin - Math.max(0.8, (rawMax - rawMin) * 0.15);
+  const maxV = rawMin === rawMax ? rawMax + 2 : rawMax + Math.max(0.8, (rawMax - rawMin) * 0.15);
+  const span = Math.max(1, maxV - minV);
+
+  const xOf = (i) => padL + (i / Math.max(1, pts.length - 1)) * (W - padL - padR);
+  const yOf = (v) => padT + (1 - (v - minV) / span) * (H - padT - padB);
+
+  const v3Path = pts.map((p, i) => `${i === 0 ? "M" : "L"}${xOf(i).toFixed(1)},${yOf(Number(p.v3_synced_pct || 0)).toFixed(1)}`).join(" ");
+  const v4Path = pts.map((p, i) => `${i === 0 ? "M" : "L"}${xOf(i).toFixed(1)},${yOf(Number(p.v4_pct || 0)).toFixed(1)}`).join(" ");
+  const y0 = yOf(0);
+
+  const yTicks = [minV, (minV + maxV) / 2, maxV];
+  const gridSvg = yTicks
+    .map((v) => {
+      const y = yOf(v);
+      return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="#1e2c48" stroke-dasharray="3,4" />
+              <text x="${padL - 8}" y="${(y + 4).toFixed(1)}" fill="#8ea1c2" font-size="11" text-anchor="end">${v > 0 ? "+" : ""}${v.toFixed(1)}%</text>`;
+    })
+    .join("");
+
+  const xLabels = [0, Math.floor((pts.length - 1) / 2), pts.length - 1]
+    .filter((v, idx, arr) => arr.indexOf(v) === idx)
+    .map((i) => `<text x="${xOf(i).toFixed(1)}" y="${H - 6}" fill="#8ea1c2" font-size="11" text-anchor="middle">${fmtTimeLocal(pts[i].t)}</text>`)
+    .join("");
+
+  const v3Dots = pts
+    .map((p, i) => `<circle cx="${xOf(i).toFixed(1)}" cy="${yOf(Number(p.v3_synced_pct || 0)).toFixed(1)}" r="${i === pts.length - 1 ? 4 : 2}" fill="#38bdf8"><title>${fmtTimeLocal(p.t)} | v3 同期 ${Number(p.v3_synced_pct) >= 0 ? "+" : ""}${Number(p.v3_synced_pct).toFixed(2)}% (净值 $${Number(p.v3_equity).toFixed(2)})</title></circle>`)
+    .join("");
+  const v4Dots = pts
+    .map((p, i) => `<circle cx="${xOf(i).toFixed(1)}" cy="${yOf(Number(p.v4_pct || 0)).toFixed(1)}" r="${i === pts.length - 1 ? 4.5 : 2.2}" fill="#10b981"><title>${fmtTimeLocal(p.t)} | v4 独立 ${Number(p.v4_pct) >= 0 ? "+" : ""}${Number(p.v4_pct).toFixed(2)}% (净值 $${Number(p.v4_equity).toFixed(2)} | Alpha ${Number(p.alpha_pct) >= 0 ? "+" : ""}${Number(p.alpha_pct).toFixed(2)}%)</title></circle>`)
+    .join("");
+
+  const last = pts[pts.length - 1];
+  const v3Last = Number(last.v3_synced_pct || 0);
+  const v4Last = Number(last.v4_pct || 0);
+  const alphaLast = Number(last.alpha_pct || 0);
+  legend.innerHTML = `
+    <span class="legend-item"><span class="legend-dot" style="background:#38bdf8"></span>冠军版 v3 同期：<strong class="${v3Last >= 0 ? "text-cyan" : "text-red"}">${v3Last >= 0 ? "+" : ""}${v3Last.toFixed(2)}%</strong></span>
+    <span class="legend-item"><span class="legend-dot" style="background:#10b981"></span>挑战者版 v4 独立：<strong class="${v4Last >= 0 ? "text-green" : "text-red"}">${v4Last >= 0 ? "+" : ""}${v4Last.toFixed(2)}%</strong></span>
+    <span class="legend-item"><span class="legend-dot" style="background:#f59e0b"></span>0.0% 同起跑基准</span>
+    <span class="pill ${alphaLast >= 0 ? "pill-safe" : "pill-a"}">Alpha (v4−v3): ${alphaLast >= 0 ? "+" : ""}${alphaLast.toFixed(2)}%</span>
+  `;
+
+  wrap.innerHTML = `
+    <svg class="equity-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+      ${gridSvg}
+      <line x1="${padL}" y1="${y0.toFixed(1)}" x2="${W - padR}" y2="${y0.toFixed(1)}" stroke="#f59e0b" stroke-width="1" stroke-dasharray="5,4" opacity="0.7" />
+      <path d="${v3Path}" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linejoin="round" stroke-dasharray="4,2" />
+      <path d="${v4Path}" fill="none" stroke="#10b981" stroke-width="2.6" stroke-linejoin="round" />
+      ${v3Dots}
+      ${v4Dots}
+      ${xLabels}
+    </svg>
+  `;
+}
+
+function renderEquityChart(curve, label = "净值 ($)") {
+  const wrap = $("equityChartWrap");
+  $("chartLegend").innerHTML = `<span class="legend-item"><span class="legend-dot" style="background:#10b981"></span>${esc(label)}</span><span class="legend-item"><span class="legend-dot" style="background:#f59e0b"></span>$100.0 初始本金基准</span>`;
   if (!curve || curve.length === 0) {
-    wrap.innerHTML = '<div class="muted" style="padding:28px 0;text-align:center;">尚无净值曲线采样点，点击右上角“跑一轮自动托管”或等待 GitHub Actions 首次运行后自动绘制。</div>';
+    wrap.innerHTML = '<div class="muted" style="padding:28px 0;text-align:center;">尚无净值曲线采样点。</div>';
     return;
   }
 
@@ -211,8 +292,91 @@ function renderHeaderAndKpis() {
 }
 
 function renderOverview() {
-  const { b1, b3, a4, paper, equity_curve, pnl_report } = DATA;
-  renderEquityChart(equity_curve || []);
+  const { b1, b3, a4, equity_curve, v4 } = DATA;
+  const hasV4 = Boolean(v4 && v4.summary);
+
+  // Render Champion v3 vs Challenger v4 side-by-side PK cards
+  if (hasV4) {
+    const s4 = v4.summary;
+    const v3r = DATA.pnl_report || {};
+    const v4r = v4.pnl_report || {};
+    const alpha = Number(s4.alpha_v4_vs_v3_pct || 0);
+    const alphaBadge = alpha > 0.05
+      ? `<span class="pill pill-safe">🟢 v4 暂时领先 ${alpha >= 0 ? "+" : ""}${alpha.toFixed(2)}%</span>`
+      : alpha < -0.05
+      ? `<span class="pill pill-a">🔵 v3 暂时领先 ${(alpha * -1).toFixed(2)}%</span>`
+      : `<span class="pill pill-neutral">⚪ 同起跑线持平 (0.00%)</span>`;
+
+    $("versionPkHeader").style.display = "flex";
+    $("versionPkGrid").style.display = "grid";
+    $("versionPkMeta").textContent = `自 ${fmtTimeLocal(v4.meta && v4.meta.started_at)} 起平行运行 ｜ v3 锚定 $${Number(s4.v3_anchor_equity_usd || 100).toFixed(2)} ｜ v4 独立本金 $100.00`;
+    $("versionPkAlphaPill").innerHTML = alphaBadge;
+
+    const v3EffWr = v3r.effective_win_rate_pct !== null && v3r.effective_win_rate_pct !== undefined ? `${v3r.effective_win_rate_pct}%` : "-";
+    const v4EffWr = v4r.effective_win_rate_pct !== null && v4r.effective_win_rate_pct !== undefined ? `${v4r.effective_win_rate_pct}%` : "-";
+    const v3Sync = Number(s4.v3_synced_return_pct || 0);
+    const v4Ret = Number(s4.v4_return_pct || 0);
+
+    $("versionPkGrid").innerHTML = `
+      <div class="pk-card">
+        <div class="pk-head">
+          <div class="pk-title">🔵 冠军版 v3（冻结原逻辑）</div>
+          <span class="pill pill-a">Tag: v3.0-champion</span>
+        </div>
+        <div class="pk-metrics">
+          <div><div class="m-lbl">当前净值</div><div class="m-val text-cyan">$${Number(v3r.total_equity_usd || s4.v3_current_equity_usd || 100).toFixed(2)}</div></div>
+          <div><div class="m-lbl">同期收益率</div><div class="m-val ${v3Sync >= 0 ? "text-green" : "text-red"}">${v3Sync >= 0 ? "+" : ""}${v3Sync.toFixed(2)}%</div></div>
+          <div><div class="m-lbl">最大回撤</div><div class="m-val text-amber">-${Number(v3r.max_drawdown_pct || 0).toFixed(2)}%</div></div>
+          <div><div class="m-lbl">准结算胜率</div><div class="m-val">${v3EffWr}</div></div>
+          <div><div class="m-lbl">盈亏比 (PF)</div><div class="m-val">${v3r.profit_factor ? Number(v3r.profit_factor).toFixed(2) : "-"}</div></div>
+          <div><div class="m-lbl">含 A4 做市</div><div class="m-val">是 (3槽)</div></div>
+        </div>
+      </div>
+      <div class="pk-card challenger">
+        <div class="pk-head">
+          <div class="pk-title">🟢 挑战者版 v4（5项升级影子盘）</div>
+          <span class="pill pill-safe">独立本金 $100</span>
+        </div>
+        <div class="pk-metrics">
+          <div><div class="m-lbl">独立净值</div><div class="m-val text-green">$${Number(s4.v4_equity_usd || 100).toFixed(2)}</div></div>
+          <div><div class="m-lbl">累计收益率</div><div class="m-val ${v4Ret >= 0 ? "text-green" : "text-red"}">${v4Ret >= 0 ? "+" : ""}${v4Ret.toFixed(2)}%</div></div>
+          <div><div class="m-lbl">最大回撤</div><div class="m-val text-amber">-${Number(v4r.max_drawdown_pct || 0).toFixed(2)}%</div></div>
+          <div><div class="m-lbl">准结算胜率</div><div class="m-val">${v4EffWr}</div></div>
+          <div><div class="m-lbl">盈亏比 (PF)</div><div class="m-val">${v4r.profit_factor ? Number(v4r.profit_factor).toFixed(2) : "-"}</div></div>
+          <div><div class="m-lbl">自动止盈(≥95¢)</div><div class="m-val text-cyan">${Number(v4.tp_total || 0)} 笔</div></div>
+        </div>
+      </div>
+    `;
+
+    const vetoed = v4.vetoed_b1 || [];
+    if (vetoed.length) {
+      $("v4VetoStrip").style.display = "block";
+      $("v4VetoStrip").innerHTML = `
+        <div><strong>🛡️ v4 本轮风控拦截 ${vetoed.length} 个候选信号</strong>（NWS反向否决 / 过早入场 / 融合优势不足 / YES高门槛）：</div>
+        <div class="veto-list">${vetoed.map((v) => `<span class="pill pill-trap">${esc(v.side)} @${(Number(v.ask) * 100).toFixed(0)}¢ · ${esc(v.title.slice(0, 32))} — ${esc(v.reason)}</span>`).join("")}</div>
+      `;
+    } else {
+      $("v4VetoStrip").style.display = "none";
+    }
+  } else {
+    $("versionPkHeader").style.display = "none";
+    $("versionPkGrid").style.display = "none";
+    $("v4VetoStrip").style.display = "none";
+  }
+
+  // Render chart according to selected mode
+  if (chartMode === "compare" && hasV4) {
+    renderCompareChart(v4.comparison_curve || []);
+  } else if (chartMode === "v4_equity" && hasV4) {
+    renderEquityChart(v4.equity_curve || [], "v4 独立净值 ($)");
+  } else {
+    renderEquityChart(equity_curve || [], "v3 冠军版历史净值 ($)");
+  }
+
+  // Select active ledger & PnL report based on ledgerVer toggle (v3 vs v4)
+  const activeVer = ledgerVer === "v4" && hasV4 ? "v4" : "v3";
+  const paper = activeVer === "v4" ? v4.paper : DATA.paper;
+  const pnl_report = activeVer === "v4" ? v4.pnl_report : DATA.pnl_report;
 
   // Render 6-metric PnL risk strip & daily PnL table
   if (pnl_report) {
@@ -225,8 +389,8 @@ function renderOverview() {
       ? Number(pnl_report.profit_factor).toFixed(2)
       : "-";
     $("pnlRiskStrip").innerHTML = `
-      <div class="pnl-metric"><div class="m-lbl">已实现盈亏</div><div class="m-val ${rPnl >= 0 ? "text-green" : "text-red"}">${fmtSignedUsd(rPnl)}</div></div>
-      <div class="pnl-metric"><div class="m-lbl">浮动盈亏</div><div class="m-val ${uPnl >= 0 ? "text-green" : "text-red"}">${fmtSignedUsd(uPnl)}</div></div>
+      <div class="pnl-metric"><div class="m-lbl">${activeVer.toUpperCase()} 已实现盈亏</div><div class="m-val ${rPnl >= 0 ? "text-green" : "text-red"}">${fmtSignedUsd(rPnl)}</div></div>
+      <div class="pnl-metric"><div class="m-lbl">${activeVer.toUpperCase()} 浮动盈亏</div><div class="m-val ${uPnl >= 0 ? "text-green" : "text-red"}">${fmtSignedUsd(uPnl)}</div></div>
       <div class="pnl-metric"><div class="m-lbl">历史最高净值</div><div class="m-val text-cyan">$${Number(pnl_report.peak_equity_usd || 100).toFixed(2)}</div></div>
       <div class="pnl-metric"><div class="m-lbl">最大回撤</div><div class="m-val text-amber">-${Number(pnl_report.max_drawdown_pct || 0).toFixed(2)}%</div></div>
       <div class="pnl-metric"><div class="m-lbl">准结算胜率</div><div class="m-val text-green">${effWr} <span class="muted" style="font-size:10px;">(锁胜${pnl_report.near_settled_won || 0})</span></div></div>
@@ -361,8 +525,11 @@ function renderOverview() {
         const isOpen = t.status === "OPEN";
         const pnl = isOpen ? Number(t.unrealized_pnl_usd || 0) : Number(t.pnl_usd || 0);
         const mp = Number(t.mark_price ?? 0.5);
+        const exitR = String((t.meta && t.meta.exit_reason) || "");
         const stBadge =
-          t.status === "WON"
+          t.status === "WON" && exitR.startsWith("TAKE_PROFIT_")
+            ? `<span class="pill pill-aplus">自动止盈(${esc(exitR.replace("TAKE_PROFIT_", ""))})</span>`
+            : t.status === "WON"
             ? '<span class="pill pill-safe">已结算 · 胜</span>'
             : t.status === "LOST"
             ? '<span class="pill pill-kill">已结算 · 负</span>'
@@ -730,6 +897,22 @@ document.addEventListener("DOMContentLoaded", () => {
     a4Filter = chip.dataset.filter;
     $("a4Filters").querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c === chip));
     renderA4();
+  });
+
+  $("chartModeSwitch").addEventListener("click", (e) => {
+    const chip = e.target.closest(".chip");
+    if (!chip) return;
+    chartMode = chip.dataset.mode;
+    $("chartModeSwitch").querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c === chip));
+    if (DATA) renderOverview();
+  });
+
+  $("ledgerVersionSwitch").addEventListener("click", (e) => {
+    const chip = e.target.closest(".chip");
+    if (!chip) return;
+    ledgerVer = chip.dataset.ver;
+    $("ledgerVersionSwitch").querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c === chip));
+    if (DATA) renderOverview();
   });
 
   document.body.addEventListener("click", async (e) => {

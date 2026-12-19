@@ -1,8 +1,18 @@
-# Polymarket 量化看盘终端 v3（支持 GitHub Actions 24h 免费云端模拟托管）
+# Polymarket 量化看盘终端 · 冠军版 (v3) vs 挑战者版 (v4) 双线实盘 PK
 
 - **在线可视化看盘页**：https://bianfu69-cell.github.io/yuce/
-- **云端自动更新收益总账**：[PNL_REPORT.md](./PNL_REPORT.md)（每 30 分钟自动更新总净值、最大回撤、胜率、每日台账与全部交易流水）
-- **Excel 收益流水 CSV**：[docs/data/trades.csv](./docs/data/trades.csv)
+- **冠军版 v3 收益总账（含 PK 表）**：[PNL_REPORT.md](./PNL_REPORT.md)（Git 版本快照标签：`v3.0-champion`）
+- **挑战者版 v4 独立收益总账**：[PNL_REPORT_V4.md](./PNL_REPORT_V4.md)（独立存储于 `data/v4/`，完全不影响 v3）
+- **Excel 收益流水 CSV**：[v3 流水 (trades.csv)](./docs/data/trades.csv) / [v4 流水 (trades_v4.csv)](./docs/data/trades_v4.csv)
+
+## 双版本平行 A/B 测试架构
+- **Champion v3**：原逻辑保持冻结继续实盘跑（含 B1 高斯校准、B3 Ornn 量化、A4 自动做市），历史账本不重置。
+- **Challenger v4**（[strategy_v4.py](./strategy_v4.py)）：每 30 分钟面对完全相同的实时盘口独立建仓记账（初始 `$100`），并计算自启动起的 **同起跑线收益率 Alpha (`v4 − v3`)**：
+  1. 美国站 NWS 官方预报反向一票否决；
+  2. 贝叶斯盘口融合（双源 78/22、单源 65/35）；
+  3. 黄金入场窗（≤28h、当地时间 `<17:00`）+ 单档 YES 严格门槛；
+  4. 分级控仓 + B1(`≤$70`)/B3(`≤$20`) 分池 + 停用 A4 慢速做市；
+  5. `95¢` 含滑点自动止盈回笼资金。
 
 零真钱风险的只读实盘信号与模拟盘实验室，集成三大核心引擎与收益曲线 PK：
 

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Polymarket 量化看盘终端 v3 · 云端自动托管模拟盘</title>
+  <title>Polymarket 量化看盘终端 · v3 vs v4 实盘 PK</title>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -11,7 +11,7 @@
     <div class="brand">
       <div class="brand-dot"></div>
       <div>
-        <div class="brand-title">Polymarket 量化看盘终端 <span class="ver-tag">v3</span></div>
+        <div class="brand-title">Polymarket 量化看盘终端 <span class="ver-tag">v3 vs v4 PK</span></div>
         <div class="brand-sub">高斯校准天气 · Ornn算力量化 · 自动做市熔断 · 24h云端模拟托管</div>
       </div>
     </div>
@@ -62,15 +62,34 @@
         </div>
       </div>
 
+      <!-- Champion v3 vs Challenger v4 PK Cards -->
+      <div class="section-header" id="versionPkHeader" style="display:none;">
+        <div>
+          <h2>🏆 冠军版 (v3) vs 挑战者版 (v4) 平行实盘 PK</h2>
+          <p class="muted" id="versionPkMeta">双版本面对完全相同的实时盘口独立模拟建仓，互不干扰</p>
+        </div>
+        <div class="pk-pills" id="versionPkAlphaPill"></div>
+      </div>
+      <div class="pk-grid" id="versionPkGrid" style="display:none;"></div>
+      <div class="veto-strip card" id="v4VetoStrip" style="display:none;"></div>
+
       <!-- Equity Curve & Strategy PK -->
-      <div class="section-header">
+      <div class="section-header" style="margin-top:20px;">
         <div>
           <h2>自动托管收益曲线 &amp; 三策略实时 PK</h2>
           <p class="muted" id="autopilotMeta">每次云端/本地托管自动扫描、风控建仓并结算后，自动记录净值点位</p>
         </div>
-        <div class="pk-pills" id="strategyPkPills"></div>
+        <div class="row-actions">
+          <div class="filter-group" id="chartModeSwitch">
+            <button class="chip active" data-mode="compare">同起跑线对比 %</button>
+            <button class="chip" data-mode="v3_equity">v3 历史净值 $</button>
+            <button class="chip" data-mode="v4_equity">v4 独立净值 $</button>
+          </div>
+          <div class="pk-pills" id="strategyPkPills"></div>
+        </div>
       </div>
       <div class="card chart-card">
+        <div id="chartLegend" class="chart-legend"></div>
         <div id="equityChartWrap"></div>
         <div class="pnl-strip" id="pnlRiskStrip"></div>
       </div>
@@ -78,11 +97,17 @@
       <div class="section-header" style="margin-top:24px;">
         <div>
           <h2>每日收益台账（北京时间 UTC+8）</h2>
-          <p class="muted">云端每次自动托管都会按日归档净值变化、当日盈亏与胜负笔数</p>
+          <p class="muted">支持一键切换查看 v3 冠军版与 v4 挑战者版的独立每日账单与交易流水</p>
         </div>
         <div class="row-actions">
-          <a class="btn btn-sm btn-ghost" href="./data/trades.csv" download="polymarket_trades.csv" style="text-decoration:none;">下载收益明细 CSV</a>
-          <a class="btn btn-sm btn-ghost" href="https://github.com/bianfu69-cell/yuce/blob/main/PNL_REPORT.md" target="_blank" style="text-decoration:none;">查看 GitHub 收益总账 ↗</a>
+          <div class="filter-group" id="ledgerVersionSwitch">
+            <button class="chip active" data-ver="v3">冠军版 v3</button>
+            <button class="chip" data-ver="v4">挑战者版 v4</button>
+          </div>
+          <a class="btn btn-sm btn-ghost" href="./data/trades.csv" download="polymarket_trades_v3.csv" style="text-decoration:none;">下载 v3 CSV</a>
+          <a class="btn btn-sm btn-ghost" href="./data/trades_v4.csv" download="polymarket_trades_v4.csv" style="text-decoration:none;">下载 v4 CSV</a>
+          <a class="btn btn-sm btn-ghost" href="https://github.com/bianfu69-cell/yuce/blob/main/PNL_REPORT.md" target="_blank" style="text-decoration:none;">v3 总账 ↗</a>
+          <a class="btn btn-sm btn-ghost" href="https://github.com/bianfu69-cell/yuce/blob/main/PNL_REPORT_V4.md" target="_blank" style="text-decoration:none;">v4 总账 ↗</a>
         </div>
       </div>
       <div class="card table-wrap">

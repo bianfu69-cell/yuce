@@ -1,4 +1,4 @@
-"""Cloud PnL Reporter: generates PNL_REPORT.md, data/daily_pnl.json, and docs/data/trades.csv."""
+"""Cloud PnL Reporter: generates PNL_REPORT.md (v3 + v3 vs v4 PK), PNL_REPORT_V4.md, daily JSONs & CSVs."""
 
 from __future__ import annotations
 
@@ -13,10 +13,14 @@ from paper_ledger import INITIAL_BANKROLL_USD
 
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
+V4_DIR = DATA_DIR / "v4"
 DOCS_DATA_DIR = BASE_DIR / "docs" / "data"
 PNL_MD_PATH = BASE_DIR / "PNL_REPORT.md"
+PNL_V4_MD_PATH = BASE_DIR / "PNL_REPORT_V4.md"
 DAILY_PNL_PATH = DATA_DIR / "daily_pnl.json"
+V4_DAILY_PNL_PATH = V4_DIR / "daily_pnl.json"
 TRADES_CSV_PATH = DOCS_DATA_DIR / "trades.csv"
+TRADES_V4_CSV_PATH = DOCS_DATA_DIR / "trades_v4.csv"
 
 TZ_CN = dt.timezone(dt.timedelta(hours=8))
 PAGES_URL = "https://bianfu69-cell.github.io/yuce/"
@@ -47,19 +51,55 @@ def _signed_pct(v: float) -> str:
     return f"+{v:.2f}%" if v > 0 else f"{v:.2f}%"
 
 
+def _compute_b1_attribution(trades: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
+    """Compute B1 decided-trade attribution by Grade (A+/A) and Side (NO/YES)."""
+    decided: list[tuple[str, dict[str, Any], float]] = []
+    for t in trades:
+        if not str(t.get("strategy", "")).startswith("B1_"):
+            continue
+        # Exclude legacy Lowest-temperature bug trade from strategy-rule attribution
+        if "lowest temperature" in str(t.get("title") or "").lower():
+            continue
+        st = t.get("status")
+        mp = float(t.get("mark_price") or 0.0)
+        if st == "WON" or (st == "OPEN" and mp >= 0.98):
+            res = "WIN"
+        elif st == "LOST" or (st == "OPEN" and mp <= 0.02):
+            res = "LOSS"
+        else:
+            continue
+        pnl = float(t.get("pnl_usd") or 0.0) if st != "OPEN" else float(t.get("unrealized_pnl_usd") or 0.0)
+        decided.append((res, t, pnl))
+
+    def _agg(pred) -> dict[str, Any]:
+        sub = [(r, p) for r, t, p in decided if pred(t)]
+        w = sum(1 for r, _ in sub if r == "WIN")
+        l = sum(1 for r, _ in sub if r == "LOSS")
+        wr = round((w / (w + l)) * 100.0, 1) if (w + l) > 0 else None
+        return {"won": w, "lost": l, "win_rate_pct": wr, "pnl_usd": round(sum(p for _, p in sub), 2)}
+
+    return {
+        "grade_aplus": _agg(lambda t: (t.get("meta") or {}).get("grade") == "A+"),
+        "grade_a": _agg(lambda t: (t.get("meta") or {}).get("grade") == "A"),
+        "side_no": _agg(lambda t: str(t.get("side") or "").upper() == "NO"),
+        "side_yes": _agg(lambda t: str(t.get("side") or "").upper() == "YES"),
+    }
+
+
 def compute_pnl_analytics(
     paper: dict[str, Any],
     mm_sim: dict[str, Any],
     equity_curve: list[dict[str, Any]],
     runs: list[dict[str, Any]],
+    ledger_path: Path | None = None,
+    include_a4: bool = True,
 ) -> dict[str, Any]:
-    """Compute comprehensive portfolio PnL stats, drawdown, profit factor, and daily breakdown (UTC+8)."""
-    trades = list(reversed(paper.get("trades") or []))  # chronological order
-    # Note: paper['trades'] is capped at 50; load full list from disk if available for exact lifetime metrics
-    ledger_path = DATA_DIR / "paper_trades.jsonl"
-    if ledger_path.exists():
+    """Compute comprehensive portfolio PnL stats, drawdown, profit factor, attribution, and daily breakdown (UTC+8)."""
+    trades = list(reversed(paper.get("trades") or []))
+    target_ledger = ledger_path or (DATA_DIR / "paper_trades.jsonl")
+    if target_ledger.exists():
         all_trades = []
-        for line in ledger_path.read_text(encoding="utf-8").splitlines():
+        for line in target_ledger.read_text(encoding="utf-8").splitlines():
             if line.strip():
                 try:
                     all_trades.append(json.loads(line))
@@ -68,8 +108,8 @@ def compute_pnl_analytics(
         if all_trades:
             trades = all_trades
 
-    mm_real = float(mm_sim.get("realized_pnl_usd") or 0.0)
-    mm_unreal = float(mm_sim.get("unrealized_pnl_usd") or 0.0)
+    mm_real = float(mm_sim.get("realized_pnl_usd") or 0.0) if include_a4 else 0.0
+    mm_unreal = float(mm_sim.get("unrealized_pnl_usd") or 0.0) if include_a4 else 0.0
     mm_total = round(mm_real + mm_unreal, 2)
 
     dir_real = float(paper.get("realized_pnl_usd") or 0.0)
@@ -80,7 +120,6 @@ def compute_pnl_analytics(
     total_equity = round(INITIAL_BANKROLL_USD + total_pnl, 2)
     total_return_pct = round((total_pnl / INITIAL_BANKROLL_USD) * 100.0, 2)
 
-    # Peak equity & Max Drawdown from equity curve
     peak = INITIAL_BANKROLL_USD
     max_dd_pct = 0.0
     max_dd_usd = 0.0
@@ -96,12 +135,12 @@ def compute_pnl_analytics(
     if total_equity > peak:
         peak = total_equity
 
-    # Closed trade performance & Profit Factor
     wins = [float(t.get("pnl_usd") or 0.0) for t in trades if t.get("status") == "WON"]
     losses = [abs(float(t.get("pnl_usd") or 0.0)) for t in trades if t.get("status") == "LOST"]
     open_trades = [t for t in trades if t.get("status") == "OPEN"]
     near_won = [t for t in open_trades if float(t.get("mark_price") or 0.0) >= 0.98]
     near_lost = [t for t in open_trades if float(t.get("mark_price") or 1.0) <= 0.02]
+    tp_trades = sum(1 for t in trades if str((t.get("meta") or {}).get("exit_reason") or "").startswith("TAKE_PROFIT_"))
 
     gross_win = sum(wins)
     gross_loss = sum(losses)
@@ -111,7 +150,6 @@ def compute_pnl_analytics(
     closed_cnt = len(wins) + len(losses)
     win_rate = round((len(wins) / closed_cnt) * 100.0, 1) if closed_cnt > 0 else None
 
-    # Effective win rate including near-settled (mark >= 0.98 or <= 0.02)
     eff_wins = len(wins) + len(near_won)
     eff_losses = len(losses) + len(near_lost)
     eff_total = eff_wins + eff_losses
@@ -182,7 +220,6 @@ def compute_pnl_analytics(
         daily_list.append(row)
         prev_close = close_eq
 
-    # Strategy table
     strategy_rows: list[dict[str, Any]] = []
     for strat_key, agg in sorted((paper.get("by_strategy") or {}).items()):
         w_cnt = int(agg.get("won") or 0)
@@ -202,18 +239,19 @@ def compute_pnl_analytics(
                 "total_pnl": round(r_p + u_p, 2),
             }
         )
-    strategy_rows.append(
-        {
-            "strategy": "A4_MM_SIM",
-            "open": len(mm_sim.get("active_slots") or {}),
-            "won": int(mm_sim.get("total_fills") or 0),
-            "lost": int(mm_sim.get("kill_saves") or 0),
-            "win_rate_pct": None,
-            "realized_pnl": round(mm_real, 2),
-            "unrealized_pnl": round(mm_unreal, 2),
-            "total_pnl": mm_total,
-        }
-    )
+    if include_a4:
+        strategy_rows.append(
+            {
+                "strategy": "A4_MM_SIM",
+                "open": len(mm_sim.get("active_slots") or {}),
+                "won": int(mm_sim.get("total_fills") or 0),
+                "lost": int(mm_sim.get("kill_saves") or 0),
+                "win_rate_pct": None,
+                "realized_pnl": round(mm_real, 2),
+                "unrealized_pnl": round(mm_unreal, 2),
+                "total_pnl": mm_total,
+            }
+        )
 
     return {
         "updated_at_cn": dt.datetime.now(TZ_CN).strftime("%Y-%m-%d %H:%M:%S (UTC+8)"),
@@ -232,16 +270,199 @@ def compute_pnl_analytics(
         "lost_trades": len(losses),
         "near_settled_won": len(near_won),
         "near_settled_lost": len(near_lost),
+        "tp_trades": tp_trades,
         "win_rate_pct": win_rate,
         "effective_win_rate_pct": eff_win_rate,
         "avg_win_usd": avg_win,
         "avg_loss_usd": avg_loss,
         "profit_factor": profit_factor,
         "total_cloud_runs": len(runs),
+        "attribution": _compute_b1_attribution(trades),
         "strategy_rows": strategy_rows,
         "daily_pnl": list(reversed(daily_list)),
         "all_trades": list(reversed(trades)),
     }
+
+
+def _write_trades_csv(path: Path, trades: list[dict[str, Any]]) -> None:
+    DOCS_DATA_DIR.mkdir(parents=True, exist_ok=True)
+    buf = io.StringIO()
+    writer = csv.writer(buf)
+    writer.writerow(["开仓时间(UTC+8)", "结算时间(UTC+8)", "策略", "市场标的", "方向", "买入价", "最新价/结算价", "仓位($)", "股数", "状态", "退出方式", "盈亏($)"])
+    for t in trades:
+        pnl = t.get("pnl_usd") if t.get("status") != "OPEN" else t.get("unrealized_pnl_usd")
+        exit_reason = str((t.get("meta") or {}).get("exit_reason") or "")
+        writer.writerow(
+            [
+                _fmt_cn(t.get("opened_at")),
+                _fmt_cn(t.get("settled_at")),
+                t.get("strategy", ""),
+                t.get("title", ""),
+                t.get("side", ""),
+                t.get("entry_ask", ""),
+                t.get("mark_price", ""),
+                t.get("size_usd", ""),
+                t.get("shares", ""),
+                t.get("status", ""),
+                exit_reason,
+                pnl if pnl is not None else 0.0,
+            ]
+        )
+    path.write_bytes(b"\xef\xbb\xbf" + buf.getvalue().encode("utf-8"))
+
+
+def _format_trade_status(t: dict[str, Any]) -> str:
+    st = t.get("status")
+    mp = float(t.get("mark_price") or 0.0)
+    exit_r = str((t.get("meta") or {}).get("exit_reason") or "")
+    if st == "WON" and exit_r.startswith("TAKE_PROFIT_"):
+        return f"自动止盈({exit_r.replace('TAKE_PROFIT_', '')})"
+    if st == "WON":
+        return "已结算·胜"
+    if st == "LOST":
+        return "已结算·负"
+    if mp >= 0.98:
+        return "锁胜待结算"
+    if mp <= 0.02:
+        return "锁负待结算"
+    return "持仓中"
+
+
+def _attribution_md_lines(attr: dict[str, dict[str, Any]]) -> list[str]:
+    def _row(label: str, item: dict[str, Any]) -> str:
+        wr = f"{item['win_rate_pct']}%" if item.get("win_rate_pct") is not None else "-"
+        return f"| {label} | {item['won']} 胜 / {item['lost']} 负 | {wr} | **{_signed(item['pnl_usd'])}** |"
+
+    return [
+        "### B1 归因拆解（不含早期最低温误单）",
+        "",
+        "| 维度 | 准结算胜负 | 胜率 | 盈亏 |",
+        "| :--- | :---: | :---: | :---: |",
+        _row("`A+`（双源共振 / 实测锁定）", attr["grade_aplus"]),
+        _row("`A`（单源预测）", attr["grade_a"]),
+        _row("方向 `NO`", attr["side_no"]),
+        _row("方向 `YES`", attr["side_yes"]),
+        "",
+    ]
+
+
+def write_v4_pnl_artifacts(
+    v4_res: dict[str, Any],
+    v3_stats: dict[str, Any] | None,
+    runs: list[dict[str, Any]],
+) -> dict[str, Any]:
+    """Write data/v4/daily_pnl.json, docs/data/trades_v4.csv, and PNL_REPORT_V4.md."""
+    v4_stats = compute_pnl_analytics(
+        paper=v4_res["paper"],
+        mm_sim={},
+        equity_curve=v4_res["equity_curve"],
+        runs=runs,
+        ledger_path=V4_DIR / "paper_trades.jsonl",
+        include_a4=False,
+    )
+
+    V4_DIR.mkdir(parents=True, exist_ok=True)
+    V4_DAILY_PNL_PATH.write_text(
+        json.dumps(
+            {
+                "updated_at_cn": v4_stats["updated_at_cn"],
+                "meta": v4_res.get("meta") or {},
+                "summary": {k: v for k, v in v4_stats.items() if k not in ("daily_pnl", "all_trades")},
+                "daily_pnl": v4_stats["daily_pnl"],
+            },
+            indent=2,
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+    _write_trades_csv(TRADES_V4_CSV_PATH, v4_stats["all_trades"])
+
+    s = v4_res.get("summary") or {}
+    meta = v4_res.get("meta") or {}
+    wr_txt = f"{v4_stats['win_rate_pct']}%" if v4_stats["win_rate_pct"] is not None else "暂无已结算单"
+    eff_wr_txt = (
+        f"{v4_stats['effective_win_rate_pct']}%（含 {v4_stats['near_settled_won']} 笔锁胜 / {v4_stats['near_settled_lost']} 笔锁负）"
+        if v4_stats["effective_win_rate_pct"] is not None
+        else "-"
+    )
+    pf_txt = f"{v4_stats['profit_factor']:.2f}" if v4_stats["profit_factor"] is not None else "-"
+
+    lines = [
+        "# Polymarket 挑战者版 (v4) · 独立模拟盘收益总账",
+        "",
+        f"> **最后更新时间**：{v4_stats['updated_at_cn']}  ",
+        f"> **启动时间**：{_fmt_cn(meta.get('started_at'))} (UTC+8) | **v3 锚定净值**：`${float(s.get('v3_anchor_equity_usd') or 100):.2f}`  ",
+        f"> **返回冠军版总账**：[PNL_REPORT.md](./PNL_REPORT.md) | **在线 PK 看板**：{PAGES_URL} | **CSV 流水**：`docs/data/trades_v4.csv`",
+        "",
+        "> **v4 五项核心升级**：① 美国站 NWS 反向一票否决；② 贝叶斯盘口融合（双源 78/22、单源 65/35）；③ 黄金入场窗（≤28h、当地时间<17点）+ 单档 YES 高门槛；④ 分级控仓 + B1(≤$70)/B3(≤$20) 分池 + 停用 A4 慢速做市；⑤ 95¢ 含滑点自动止盈。",
+        "",
+        "## 一、v4 核心收益与同期 PK 概览",
+        "",
+        "| 指标 | 数值 |",
+        "| :--- | :--- |",
+        f"| 初始独立本金 | **${v4_stats['initial_bankroll_usd']:.2f}** |",
+        f"| v4 当前净值 / 累计收益率 | **${v4_stats['total_equity_usd']:.2f}**（**{_signed(v4_stats['total_pnl_usd'])} / {_signed_pct(v4_stats['total_return_pct'])}**） |",
+        f"| v3 同期收益率（同起跑线） | **{_signed_pct(float(s.get('v3_synced_return_pct') or 0.0))}**（`${float(s.get('v3_anchor_equity_usd') or 100):.2f}` → `${float(s.get('v3_current_equity_usd') or 100):.2f}`） |",
+        f"| 超额收益 Alpha（v4 − v3） | **{_signed_pct(float(s.get('alpha_v4_vs_v3_pct') or 0.0))}** |",
+        f"| 已实现盈亏 / 浮动盈亏 | **{_signed(v4_stats['realized_pnl_usd'])}** / **{_signed(v4_stats['unrealized_pnl_usd'])}** |",
+        f"| 历史最高净值 / 最大回撤 | **${v4_stats['peak_equity_usd']:.2f}** / **-{v4_stats['max_drawdown_pct']:.2f}%（-${v4_stats['max_drawdown_usd']:.2f}）** |",
+        f"| 已结算胜率 / 准结算胜率 | **{wr_txt}** / **{eff_wr_txt}** |",
+        f"| 自动止盈笔数 (≥95¢) | **{v4_stats['tp_trades']} 笔** |",
+        f"| 盈亏比（Profit Factor） | **{pf_txt}** |",
+        "",
+        "## 二、v4 策略分布与归因拆解",
+        "",
+        "| 策略 | 持仓 | 胜 / 负 | 胜率 | 已实现 | 浮动 | 合计 |",
+        "| :--- | :---: | :---: | :---: | :---: | :---: | :---: |",
+    ]
+    for sr in v4_stats["strategy_rows"]:
+        wr_s = f"{sr['win_rate_pct']}%" if sr["win_rate_pct"] is not None else "-"
+        lines.append(
+            f"| `{sr['strategy']}` | {sr['open']} | {sr['won']} / {sr['lost']} | {wr_s} | {_signed(sr['realized_pnl'])} | {_signed(sr['unrealized_pnl'])} | **{_signed(sr['total_pnl'])}** |"
+        )
+    lines.append("")
+    lines.extend(_attribution_md_lines(v4_stats["attribution"]))
+
+    lines += [
+        "## 三、v4 每日收益台账（北京时间 UTC+8）",
+        "",
+        "| 日期 | 日初净值 | 日终/最新净值 | 当日盈亏 | 当日收益率 | 盘中最高 / 最低 | 巡检轮数 | 开仓 / 胜 / 负 |",
+        "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
+    ]
+    for d in v4_stats["daily_pnl"]:
+        lines.append(
+            f"| {d['date']} | ${d['open_equity']:.2f} | **${d['close_equity']:.2f}** | **{_signed(d['day_pnl_usd'])}** | {_signed_pct(d['day_return_pct'])} | ${d['high_equity']:.2f} / ${d['low_equity']:.2f} | {d['runs']} | {d['trades_opened']} / {d['trades_won']} / {d['trades_lost']} |"
+        )
+
+    lines += [
+        "",
+        "## 四、v4 完整模拟交易流水",
+        "",
+        "| 开仓时间 (UTC+8) | 策略 | 市场标的 | 方向 | 买入价 | 现价/退出 | 仓位 | 盈亏 | 状态 |",
+        "| :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |",
+    ]
+    for t in v4_stats["all_trades"]:
+        is_open = t.get("status") == "OPEN"
+        pnl = float(t.get("unrealized_pnl_usd") or 0.0) if is_open else float(t.get("pnl_usd") or 0.0)
+        mark_p = float(t.get("mark_price") or 0.0)
+        title_clean = str(t.get("title") or "").replace("|", "/")
+        lines.append(
+            f"| {_fmt_cn(t.get('opened_at'))} | `{t.get('strategy')}` | {title_clean} | **{t.get('side')}** | {float(t.get('entry_ask') or 0)*100:.1f}¢ | {mark_p*100:.1f}¢ | ${float(t.get('size_usd') or 0):.2f} | **{_signed(pnl)}** | {_format_trade_status(t)} |"
+        )
+    if not v4_stats["all_trades"]:
+        lines.append("| - | - | 刚启动，等待满足 v4 严格风控的信号入场 | - | - | - | - | - | - |")
+
+    vetoed = v4_res.get("vetoed_b1") or []
+    lines += ["", "## 五、本轮 v4 风控拦截记录", ""]
+    if vetoed:
+        for v in vetoed:
+            lines.append(f"- 🚫 `{v['side']} @{float(v['ask'])*100:.1f}¢` {v['title']} — **{v['reason']}**")
+    else:
+        lines.append("- 本轮无被拦截的候选信号。")
+    lines.append("")
+
+    PNL_V4_MD_PATH.write_text("\n".join(lines), encoding="utf-8")
+    return v4_stats
 
 
 def write_cloud_pnl_artifacts(
@@ -249,11 +470,12 @@ def write_cloud_pnl_artifacts(
     mm_sim: dict[str, Any],
     equity_curve: list[dict[str, Any]],
     runs: list[dict[str, Any]],
+    v4_res: dict[str, Any] | None = None,
+    v4_stats: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """Write PNL_REPORT.md, data/daily_pnl.json, and docs/data/trades.csv; return analytics dict."""
-    stats = compute_pnl_analytics(paper, mm_sim, equity_curve, runs)
+    """Write PNL_REPORT.md (Champion v3 + v3 vs v4 PK), data/daily_pnl.json, and docs/data/trades.csv."""
+    stats = compute_pnl_analytics(paper, mm_sim, equity_curve, runs, ledger_path=DATA_DIR / "paper_trades.jsonl", include_a4=True)
 
-    # 1) Save data/daily_pnl.json
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     DAILY_PNL_PATH.write_text(
         json.dumps(
@@ -267,32 +489,8 @@ def write_cloud_pnl_artifacts(
         ),
         encoding="utf-8",
     )
+    _write_trades_csv(TRADES_CSV_PATH, stats["all_trades"])
 
-    # 2) Save docs/data/trades.csv (UTF-8 with BOM for Excel compatibility)
-    DOCS_DATA_DIR.mkdir(parents=True, exist_ok=True)
-    buf = io.StringIO()
-    writer = csv.writer(buf)
-    writer.writerow(["开仓时间(UTC+8)", "结算时间(UTC+8)", "策略", "市场标的", "方向", "买入价", "最新价/结算价", "仓位($)", "股数", "状态", "盈亏($)"])
-    for t in stats["all_trades"]:
-        pnl = t.get("pnl_usd") if t.get("status") != "OPEN" else t.get("unrealized_pnl_usd")
-        writer.writerow(
-            [
-                _fmt_cn(t.get("opened_at")),
-                _fmt_cn(t.get("settled_at")),
-                t.get("strategy", ""),
-                t.get("title", ""),
-                t.get("side", ""),
-                t.get("entry_ask", ""),
-                t.get("mark_price", ""),
-                t.get("size_usd", ""),
-                t.get("shares", ""),
-                t.get("status", ""),
-                pnl if pnl is not None else 0.0,
-            ]
-        )
-    TRADES_CSV_PATH.write_bytes(b"\xef\xbb\xbf" + buf.getvalue().encode("utf-8"))
-
-    # 3) Generate human-readable PNL_REPORT.md in repo root
     wr_txt = f"{stats['win_rate_pct']}%" if stats["win_rate_pct"] is not None else "暂无已结算单"
     eff_wr_txt = f"{stats['effective_win_rate_pct']}%（含 {stats['near_settled_won']} 笔 ≥98¢ 锁胜 / {stats['near_settled_lost']} 笔 ≤2¢ 锁负待结算）" if stats["effective_win_rate_pct"] is not None else "-"
     pf_txt = f"{stats['profit_factor']:.2f}" if stats["profit_factor"] is not None else "-"
@@ -302,9 +500,39 @@ def write_cloud_pnl_artifacts(
         "",
         f"> **最后更新时间**：{stats['updated_at_cn']}  ",
         f"> **在线可视化看板**：{PAGES_URL}  ",
-        f"> **完整流水下载**：`docs/data/trades.csv`（每 30 分钟由 GitHub Actions 自动刷新、建仓并结算）",
+        f"> **版本对比账本**：[PNL_REPORT_V4.md](./PNL_REPORT_V4.md) | **CSV 下载**：`docs/data/trades.csv` / `docs/data/trades_v4.csv`",
         "",
-        "## 一、核心收益总览",
+    ]
+
+    if v4_res and v4_stats:
+        s4 = v4_res.get("summary") or {}
+        alpha = float(s4.get("alpha_v4_vs_v3_pct") or 0.0)
+        leader = "🟢 **v4 暂时领先**" if alpha > 0.05 else ("🔵 **v3 暂时领先**" if alpha < -0.05 else "⚪ **起跑线持平**")
+        v3_eff = f"{stats['effective_win_rate_pct']}%" if stats["effective_win_rate_pct"] is not None else "-"
+        v4_eff = f"{v4_stats['effective_win_rate_pct']}%" if v4_stats["effective_win_rate_pct"] is not None else "-"
+        v4_pf = f"{v4_stats['profit_factor']:.2f}" if v4_stats["profit_factor"] is not None else "-"
+        lines += [
+            "## 零、🏆 冠军版 (v3) vs 挑战者版 (v4) 同期实盘 PK",
+            "",
+            f"> 自 **{_fmt_cn((v4_res.get('meta') or {}).get('started_at'))} (UTC+8)** 起双版本平行实盘对比（v3 锚定净值 `${float(s4.get('v3_anchor_equity_usd') or 100):.2f}`，v4 独立本金 `$100.00`）｜当前状态：{leader}（Alpha **{_signed_pct(alpha)}**）",
+            "",
+            "| 对比指标 | 冠军版 v3（保留原逻辑） | 挑战者版 v4（独立影子盘） |",
+            "| :--- | :---: | :---: |",
+            f"| 当前净值 | **${stats['total_equity_usd']:.2f}** | **${v4_stats['total_equity_usd']:.2f}** |",
+            f"| **同期收益率（同起跑线）** | **{_signed_pct(float(s4.get('v3_synced_return_pct') or 0.0))}** | **{_signed_pct(float(s4.get('v4_return_pct') or 0.0))}** |",
+            f"| 超额收益 Alpha (v4 − v3) | 基准 | **{_signed_pct(alpha)}** |",
+            f"| 已实现 / 浮动盈亏 | {_signed(stats['realized_pnl_usd'])} / {_signed(stats['unrealized_pnl_usd'])} | {_signed(v4_stats['realized_pnl_usd'])} / {_signed(v4_stats['unrealized_pnl_usd'])} |",
+            f"| 最大回撤 | -{stats['max_drawdown_pct']:.2f}% | -{v4_stats['max_drawdown_pct']:.2f}% |",
+            f"| 准结算胜率 | {v3_eff} | {v4_eff} |",
+            f"| 盈亏比 (PF) | {pf_txt} | {v4_pf} |",
+            f"| 自动止盈笔数 | 0 笔 | {v4_stats['tp_trades']} 笔 |",
+            "",
+            "👉 [查看 v4 完整独立账本与拦截日志 → PNL_REPORT_V4.md](./PNL_REPORT_V4.md)",
+            "",
+        ]
+
+    lines += [
+        "## 一、v3 冠军版核心收益总览",
         "",
         "| 指标 | 数值 |",
         "| :--- | :--- |",
@@ -327,9 +555,10 @@ def write_cloud_pnl_artifacts(
         lines.append(
             f"| `{sr['strategy']}` | {sr['open']} | {sr['won']} / {sr['lost']} | {wr_s} | {_signed(sr['realized_pnl'])} | {_signed(sr['unrealized_pnl'])} | **{_signed(sr['total_pnl'])}** |"
         )
+    lines.append("")
+    lines.extend(_attribution_md_lines(stats["attribution"]))
 
     lines += [
-        "",
         "## 三、每日收益台账（北京时间 UTC+8）",
         "",
         "| 日期 | 日初净值 | 日终/最新净值 | 当日盈亏 | 当日收益率 | 盘中最高 / 最低 | 巡检轮数 | 开仓 / 胜 / 负 |",
@@ -351,25 +580,15 @@ def write_cloud_pnl_artifacts(
         is_open = t.get("status") == "OPEN"
         pnl = float(t.get("unrealized_pnl_usd") or 0.0) if is_open else float(t.get("pnl_usd") or 0.0)
         mark_p = float(t.get("mark_price") or 0.0)
-        if t.get("status") == "WON":
-            st_lbl = "已结算·胜"
-        elif t.get("status") == "LOST":
-            st_lbl = "已结算·负"
-        elif mark_p >= 0.98:
-            st_lbl = "锁胜待结算"
-        elif mark_p <= 0.02:
-            st_lbl = "锁负待结算"
-        else:
-            st_lbl = "持仓中"
         title_clean = str(t.get("title") or "").replace("|", "/")
         lines.append(
-            f"| {_fmt_cn(t.get('opened_at'))} | `{t.get('strategy')}` | {title_clean} | **{t.get('side')}** | {float(t.get('entry_ask') or 0)*100:.1f}¢ | {mark_p*100:.1f}¢ | ${float(t.get('size_usd') or 0):.2f} | **{_signed(pnl)}** | {st_lbl} |"
+            f"| {_fmt_cn(t.get('opened_at'))} | `{t.get('strategy')}` | {title_clean} | **{t.get('side')}** | {float(t.get('entry_ask') or 0)*100:.1f}¢ | {mark_p*100:.1f}¢ | ${float(t.get('size_usd') or 0):.2f} | **{_signed(pnl)}** | {_format_trade_status(t)} |"
         )
 
     slots = list((mm_sim.get("active_slots") or {}).values())
     lines += [
         "",
-        "## 五、A4 自动做市运行摘要",
+        "## 五、A4 自动做市运行摘要（仅 v3 冠军版保留）",
         "",
         f"- 活跃做市槽位：**{len(slots)} / 3** | 累计成交：**{mm_sim.get('total_fills', 0)} 次** | 自动熔断保护：**{mm_sim.get('kill_saves', 0)} 次** | 估算流动性奖励：**${float(mm_sim.get('est_rewards_usd') or 0):.2f}**",
     ]

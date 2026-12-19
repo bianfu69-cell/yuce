@@ -25,7 +25,8 @@ from paper_ledger import (
     record_paper_trade,
     settle_open_trades,
 )
-from pnl_reporter import write_cloud_pnl_artifacts
+from pnl_reporter import write_cloud_pnl_artifacts, write_v4_pnl_artifacts
+from strategy_v4 import run_v4_challenger_cycle
 
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
@@ -221,8 +222,19 @@ def run_autopilot_cycle(auto_trade: bool = True, export_docs: bool = True) -> di
     runs = runs[-100:]
     _save_json(AUTOPILOT_LOG_PATH, runs)
 
-    # Generate structured cloud PnL records: PNL_REPORT.md, data/daily_pnl.json, docs/data/trades.csv
-    pnl_stats = write_cloud_pnl_artifacts(paper=paper, mm_sim=mm_sim, equity_curve=curve, runs=runs)
+    # Run isolated Challenger v4 side-by-side on the exact same market tick (never touches v3 ledger!)
+    v4_res = run_v4_challenger_cycle(b1=b1, b3=b3, v3_total_equity=total_equity, now_utc=now_utc, auto_trade=auto_trade)
+    v4_pnl_stats = write_v4_pnl_artifacts(v4_res=v4_res, v3_stats=None, runs=runs)
+
+    # Generate structured cloud PnL records: PNL_REPORT.md (with v3 vs v4 PK), data/daily_pnl.json, docs/data/trades.csv
+    pnl_stats = write_cloud_pnl_artifacts(
+        paper=paper,
+        mm_sim=mm_sim,
+        equity_curve=curve,
+        runs=runs,
+        v4_res=v4_res,
+        v4_stats=v4_pnl_stats,
+    )
 
     snapshot = {
         "server_time": now_utc.isoformat(),
@@ -235,6 +247,18 @@ def run_autopilot_cycle(auto_trade: bool = True, export_docs: bool = True) -> di
         "paper": paper,
         "equity_curve": curve,
         "pnl_report": {k: v for k, v in pnl_stats.items() if k != "all_trades"},
+        "v4": {
+            "meta": v4_res["meta"],
+            "summary": v4_res["summary"],
+            "paper": v4_res["paper"],
+            "equity_curve": v4_res["equity_curve"],
+            "comparison_curve": v4_res["comparison_curve"],
+            "pnl_report": {k: v for k, v in v4_pnl_stats.items() if k != "all_trades"},
+            "approved_b1": v4_res["approved_b1"],
+            "vetoed_b1": v4_res["vetoed_b1"],
+            "placed_now": v4_res["placed_now"],
+            "tp_total": v4_res["tp_total"],
+        },
         "autopilot": {
             "total_runs": len(runs),
             "last_run": runs[-1],
@@ -248,9 +272,11 @@ def run_autopilot_cycle(auto_trade: bool = True, export_docs: bool = True) -> di
     if export_docs:
         export_static_site(snapshot)
 
+    s4 = v4_res["summary"]
     print(
-        f"[Autopilot] Done | Equity=${total_equity:.2f} (B1={b1_pnl:+.2f}, B3={b3_pnl:+.2f}, A4={a4_pnl:+.2f}) "
-        f"| NewTrades={len(placed)} | SettledNow={paper.get('settled_now', 0)}",
+        f"[Autopilot] Done | v3=${total_equity:.2f} (B1={b1_pnl:+.2f}, B3={b3_pnl:+.2f}, A4={a4_pnl:+.2f}, New={len(placed)}) "
+        f"| v4=${s4['v4_equity_usd']:.2f} (New={len(v4_res['placed_now'])}, Alpha={s4['alpha_v4_vs_v3_pct']:+.2f}%) "
+        f"| SettledNow={paper.get('settled_now', 0)}",
         flush=True,
     )
     return snapshot
