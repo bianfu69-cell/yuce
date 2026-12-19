@@ -1,18 +1,5 @@
 {
   "active_slots": {
-    "7706424": {
-      "opened_at": "2026-12-17T07:30:50.966989+00:00",
-      "updated_at": "2026-12-18T15:58:55.846367+00:00",
-      "market_id": "7706424",
-      "question": "Will Perplexity be acquired or acquihired before 2028?",
-      "inv_shares": 10.0,
-      "avg_cost": 0.27,
-      "my_bid": 0.2033,
-      "my_ask": 0.2433,
-      "live_mid": 0.23,
-      "unrealized_pnl": -0.4,
-      "live_status": "SAFE_MM"
-    },
     "7330443": {
       "opened_at": "2026-12-18T02:33:24.004928+00:00",
       "updated_at": "2026-12-18T02:33:24.004928+00:00",
@@ -38,13 +25,26 @@
       "live_mid": 0.31,
       "unrealized_pnl": 0.0,
       "live_status": "SAFE_MM"
+    },
+    "7362309": {
+      "opened_at": "2026-12-19T07:38:15.040733+00:00",
+      "updated_at": "2026-12-19T07:38:15.040733+00:00",
+      "market_id": "7362309",
+      "question": "Will the average Ornn H200 rental price in December 2026 be above $5.50?",
+      "inv_shares": 0.0,
+      "avg_cost": 0.0,
+      "my_bid": 0.576,
+      "my_ask": 0.648,
+      "live_mid": 0.612,
+      "unrealized_pnl": 0.0,
+      "live_status": "SAFE_MM"
     }
   },
-  "realized_pnl_usd": 0.52,
-  "unrealized_pnl_usd": -0.4,
+  "realized_pnl_usd": -0.48,
+  "unrealized_pnl_usd": 0.0,
   "est_rewards_usd": 0.13,
   "total_fills": 5,
-  "kill_saves": 6,
+  "kill_saves": 7,
   "events": [
     {
       "t": "2026-12-17T02:23:47.556598+00:00",
@@ -184,6 +184,20 @@
       "type": "MM_START",
       "question": "Will there be at least 11000 measles cases in",
       "detail": "启动双边挂单 0.270/0.330 (点差 8.0¢)",
+      "pnl": 0.0
+    },
+    {
+      "t": "2026-12-19T07:38:15.040733+00:00",
+      "type": "KILL_FLATTEN",
+      "question": "Will Perplexity be acquired or acquihired bef",
+      "detail": "触发熔断强平 10 股 @ 0.170",
+      "pnl": -1.0
+    },
+    {
+      "t": "2026-12-19T07:38:15.040733+00:00",
+      "type": "MM_START",
+      "question": "Will the average Ornn H200 rental price in De",
+      "detail": "启动双边挂单 0.576/0.648 (点差 7.4¢)",
       "pnl": 0.0
     }
   ]
