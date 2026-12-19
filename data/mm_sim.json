@@ -15,20 +15,20 @@
     },
     "7362309": {
       "opened_at": "2026-12-19T07:38:15.040733+00:00",
-      "updated_at": "2026-12-19T11:20:29.629191+00:00",
+      "updated_at": "2026-12-19T12:24:47.788212+00:00",
       "market_id": "7362309",
       "question": "Will the average Ornn H200 rental price in December 2026 be above $5.50?",
-      "inv_shares": 20.0,
-      "avg_cost": 0.579,
-      "my_bid": 0.5967,
-      "my_ask": 0.6197,
-      "live_mid": 0.6215,
-      "unrealized_pnl": 0.85,
-      "live_status": "CAUTION"
+      "inv_shares": 30.0,
+      "avg_cost": 0.5849,
+      "my_bid": 0.568,
+      "my_ask": 0.602,
+      "live_mid": 0.605,
+      "unrealized_pnl": 0.6,
+      "live_status": "SAFE_MM"
     },
     "7578193": {
       "opened_at": "2026-12-19T10:24:35.533282+00:00",
-      "updated_at": "2026-12-19T11:54:45.186774+00:00",
+      "updated_at": "2026-12-19T12:24:47.788212+00:00",
       "market_id": "7578193",
       "question": "Next Claude Opus (5.6+) released by January 8, 2027?",
       "inv_shares": 0.0,
@@ -41,9 +41,9 @@
     }
   },
   "realized_pnl_usd": -1.37,
-  "unrealized_pnl_usd": 0.85,
-  "est_rewards_usd": 0.2,
-  "total_fills": 11,
+  "unrealized_pnl_usd": 0.6,
+  "est_rewards_usd": 0.22,
+  "total_fills": 12,
   "kill_saves": 8,
   "events": [
     {
@@ -254,6 +254,13 @@
       "type": "MAKER_BUY",
       "question": "Will the average Ornn H200 rental price in De",
       "detail": "买单成交 10 股 @ 0.586",
+      "pnl": 0.0
+    },
+    {
+      "t": "2026-12-19T12:24:47.788212+00:00",
+      "type": "MAKER_BUY",
+      "question": "Will the average Ornn H200 rental price in De",
+      "detail": "买单成交 10 股 @ 0.597",
       "pnl": 0.0
     }
   ]
