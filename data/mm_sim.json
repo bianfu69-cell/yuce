@@ -13,19 +13,6 @@
       "unrealized_pnl": 0.0,
       "live_status": "SAFE_MM"
     },
-    "7746097": {
-      "opened_at": "2026-12-19T00:27:56.039044+00:00",
-      "updated_at": "2026-12-19T09:01:59.397152+00:00",
-      "market_id": "7746097",
-      "question": "Will there be at least 11000 measles cases in the U.S. in 2026?",
-      "inv_shares": 20.0,
-      "avg_cost": 0.2867,
-      "my_bid": 0.2867,
-      "my_ask": 0.3267,
-      "live_mid": 0.32,
-      "unrealized_pnl": 0.67,
-      "live_status": "SAFE_MM"
-    },
     "7362309": {
       "opened_at": "2026-12-19T07:38:15.040733+00:00",
       "updated_at": "2026-12-19T09:58:01.452169+00:00",
@@ -38,13 +25,26 @@
       "live_mid": 0.615,
       "unrealized_pnl": 0.43,
       "live_status": "CAUTION"
+    },
+    "7578193": {
+      "opened_at": "2026-12-19T10:24:35.533282+00:00",
+      "updated_at": "2026-12-19T10:24:35.533282+00:00",
+      "market_id": "7578193",
+      "question": "Next Claude Opus (5.6+) released by January 8, 2027?",
+      "inv_shares": 0.0,
+      "avg_cost": 0.0,
+      "my_bid": 0.79,
+      "my_ask": 0.86,
+      "live_mid": 0.825,
+      "unrealized_pnl": 0.0,
+      "live_status": "SAFE_MM"
     }
   },
-  "realized_pnl_usd": -0.44,
-  "unrealized_pnl_usd": 1.1,
+  "realized_pnl_usd": -1.37,
+  "unrealized_pnl_usd": 0.43,
   "est_rewards_usd": 0.17,
   "total_fills": 10,
-  "kill_saves": 7,
+  "kill_saves": 8,
   "events": [
     {
       "t": "2026-12-17T02:23:47.556598+00:00",
@@ -234,6 +234,20 @@
       "question": "Will the average Ornn H200 rental price in De",
       "detail": "卖单成交 10 股 @ 0.576",
       "pnl": 0.04
+    },
+    {
+      "t": "2026-12-19T10:24:35.533282+00:00",
+      "type": "KILL_FLATTEN",
+      "question": "Will there be at least 11000 measles cases in",
+      "detail": "触发熔断强平 20 股 @ 0.240",
+      "pnl": -0.93
+    },
+    {
+      "t": "2026-12-19T10:24:35.533282+00:00",
+      "type": "MM_START",
+      "question": "Next Claude Opus (5.6+) released by January 8",
+      "detail": "启动双边挂单 0.790/0.860 (点差 9.0¢)",
+      "pnl": 0.0
     }
   ]
 }
