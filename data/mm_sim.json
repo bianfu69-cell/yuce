@@ -15,16 +15,16 @@
     },
     "7362309": {
       "opened_at": "2026-12-19T07:38:15.040733+00:00",
-      "updated_at": "2026-12-19T17:23:24.660296+00:00",
+      "updated_at": "2026-12-19T17:51:54.360638+00:00",
       "market_id": "7362309",
       "question": "Will the average Ornn H200 rental price in December 2026 be above $5.50?",
-      "inv_shares": 20.0,
-      "avg_cost": 0.5652,
-      "my_bid": 0.5617,
-      "my_ask": 0.6117,
-      "live_mid": 0.6,
-      "unrealized_pnl": 0.7,
-      "live_status": "CAUTION"
+      "inv_shares": 30.0,
+      "avg_cost": 0.564,
+      "my_bid": 0.444,
+      "my_ask": 0.615,
+      "live_mid": 0.5495,
+      "unrealized_pnl": -0.44,
+      "live_status": "SAFE_MM"
     },
     "7578193": {
       "opened_at": "2026-12-19T10:24:35.533282+00:00",
@@ -41,9 +41,9 @@
     }
   },
   "realized_pnl_usd": -1.43,
-  "unrealized_pnl_usd": 0.7,
-  "est_rewards_usd": 0.32,
-  "total_fills": 15,
+  "unrealized_pnl_usd": -0.44,
+  "est_rewards_usd": 0.33,
+  "total_fills": 16,
   "kill_saves": 8,
   "events": [
     {
@@ -283,6 +283,13 @@
       "question": "Will the average Ornn H200 rental price in De",
       "detail": "卖单成交 10 股 @ 0.563",
       "pnl": -0.02
+    },
+    {
+      "t": "2026-12-19T17:51:54.360638+00:00",
+      "type": "MAKER_BUY",
+      "question": "Will the average Ornn H200 rental price in De",
+      "detail": "买单成交 10 股 @ 0.562",
+      "pnl": 0.0
     }
   ]
 }
