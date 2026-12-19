@@ -28,7 +28,7 @@
     },
     "7746097": {
       "opened_at": "2026-12-19T00:27:56.039044+00:00",
-      "updated_at": "2026-12-19T00:27:56.039044+00:00",
+      "updated_at": "2026-12-19T01:30:35.823844+00:00",
       "market_id": "7746097",
       "question": "Will there be at least 11000 measles cases in the U.S. in 2026?",
       "inv_shares": 0.0,
@@ -42,7 +42,7 @@
   },
   "realized_pnl_usd": 0.52,
   "unrealized_pnl_usd": -0.4,
-  "est_rewards_usd": 0.09,
+  "est_rewards_usd": 0.1,
   "total_fills": 5,
   "kill_saves": 6,
   "events": [
