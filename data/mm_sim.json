@@ -26,16 +26,16 @@
       "unrealized_pnl": 0.0,
       "live_status": "SAFE_MM"
     },
-    "7875894": {
-      "opened_at": "2026-12-18T23:53:38.375504+00:00",
-      "updated_at": "2026-12-18T23:53:38.375504+00:00",
-      "market_id": "7875894",
-      "question": "Will the highest temperature in Wellington be 23°C on December 19?",
+    "7746097": {
+      "opened_at": "2026-12-19T00:27:56.039044+00:00",
+      "updated_at": "2026-12-19T00:27:56.039044+00:00",
+      "market_id": "7746097",
+      "question": "Will there be at least 11000 measles cases in the U.S. in 2026?",
       "inv_shares": 0.0,
       "avg_cost": 0.0,
-      "my_bid": 0.17,
-      "my_ask": 0.29,
-      "live_mid": 0.23,
+      "my_bid": 0.27,
+      "my_ask": 0.33,
+      "live_mid": 0.3,
       "unrealized_pnl": 0.0,
       "live_status": "SAFE_MM"
     }
@@ -44,7 +44,7 @@
   "unrealized_pnl_usd": -0.4,
   "est_rewards_usd": 0.09,
   "total_fills": 5,
-  "kill_saves": 5,
+  "kill_saves": 6,
   "events": [
     {
       "t": "2026-12-17T02:23:47.556598+00:00",
@@ -170,6 +170,20 @@
       "type": "MM_START",
       "question": "Will the highest temperature in Wellington be",
       "detail": "启动双边挂单 0.170/0.290 (点差 14.0¢)",
+      "pnl": 0.0
+    },
+    {
+      "t": "2026-12-19T00:27:56.039044+00:00",
+      "type": "KILL_FLATTEN",
+      "question": "Will the highest temperature in Wellington be",
+      "detail": "触发熔断强平 0 股 @ 0.230",
+      "pnl": 0.0
+    },
+    {
+      "t": "2026-12-19T00:27:56.039044+00:00",
+      "type": "MM_START",
+      "question": "Will there be at least 11000 measles cases in",
+      "detail": "启动双边挂单 0.270/0.330 (点差 8.0¢)",
       "pnl": 0.0
     }
   ]
