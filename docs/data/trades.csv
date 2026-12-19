@@ -1,10 +1,10 @@
 ﻿开仓时间(UTC+8),结算时间(UTC+8),策略,市场标的,方向,买入价,最新价/结算价,仓位($),股数,状态,退出方式,盈亏($)
-2026-12-20 01:23,-,B1_WEATHER_V3,Highest temperature in Lucknow on December 20? [21°C],NO,0.55,0.5,8.0,14.5455,OPEN,,-0.73
-2026-12-19 21:14,-,B1_WEATHER_V3,Highest temperature in Hong Kong on December 20? [15°C],NO,0.6,0.575,8.0,13.3333,OPEN,,-0.33
-2026-12-19 17:02,-,B1_WEATHER_V3,Highest temperature in NYC on December 19? [40°F to 41°F],NO,0.31,0.085,7.99,25.7742,OPEN,,-5.8
-2026-12-19 15:38,-,B3_ORNN_QUANT,H100 average rental price in March 2027? [Above $2.80],NO,0.6,0.58,5.17,8.6167,OPEN,,-0.17
+2026-12-20 01:23,-,B1_WEATHER_V3,Highest temperature in Lucknow on December 20? [21°C],NO,0.55,0.59,8.0,14.5455,OPEN,,0.58
+2026-12-19 21:14,-,B1_WEATHER_V3,Highest temperature in Hong Kong on December 20? [15°C],NO,0.6,0.58,8.0,13.3333,OPEN,,-0.27
+2026-12-19 17:02,-,B1_WEATHER_V3,Highest temperature in NYC on December 19? [40°F to 41°F],NO,0.31,0.045,7.99,25.7742,OPEN,,-6.83
+2026-12-19 15:38,-,B3_ORNN_QUANT,H100 average rental price in March 2027? [Above $2.80],NO,0.6,0.585,5.17,8.6167,OPEN,,-0.13
 2026-12-19 06:00,2026-12-19 19:54,B1_WEATHER_V3,Highest temperature in Wellington on December 19? [21°C],YES,0.51,0.0,6.99,13.7059,LOST,,-6.99
-2026-12-19 03:17,-,B1_WEATHER_V3,Highest temperature in Lucknow on December 19? [20°C],NO,0.61,0.9995,8.0,13.1148,OPEN,,5.11
+2026-12-19 03:17,2026-12-20 04:17,B1_WEATHER_V3,Highest temperature in Lucknow on December 19? [20°C],NO,0.61,1.0,8.0,13.1148,WON,,5.11
 2026-12-19 00:30,2026-12-19 15:38,B1_WEATHER_V3,Highest temperature in Houston on December 18? [64-65°F],NO,0.7,1.0,8.0,11.4286,WON,,3.43
 2026-12-18 19:26,-,B1_WEATHER_V3,Highest temperature in Hong Kong on December 19? [20°C],NO,0.32,0.9995,8.0,25.0,OPEN,,16.99
 2026-12-18 16:37,2026-12-20 00:59,B1_WEATHER_V3,Highest temperature in Shanghai on December 19? [9°C],NO,0.35,0.0,8.0,22.8571,LOST,,-8.0
