@@ -28,22 +28,22 @@
     },
     "7746098": {
       "opened_at": "2026-12-19T19:04:46.518925+00:00",
-      "updated_at": "2026-12-19T19:04:46.518925+00:00",
+      "updated_at": "2026-12-19T19:53:55.078312+00:00",
       "market_id": "7746098",
       "question": "Will there be at least 10500 measles cases in the U.S. in 2026?",
-      "inv_shares": 0.0,
-      "avg_cost": 0.0,
-      "my_bid": 0.44,
-      "my_ask": 0.5,
+      "inv_shares": 10.0,
+      "avg_cost": 0.44,
+      "my_bid": 0.4333,
+      "my_ask": 0.4933,
       "live_mid": 0.47,
-      "unrealized_pnl": 0.0,
+      "unrealized_pnl": 0.3,
       "live_status": "SAFE_MM"
     }
   },
   "realized_pnl_usd": -4.64,
-  "unrealized_pnl_usd": 0.0,
-  "est_rewards_usd": 0.34,
-  "total_fills": 16,
+  "unrealized_pnl_usd": 0.3,
+  "est_rewards_usd": 0.35,
+  "total_fills": 17,
   "kill_saves": 9,
   "events": [
     {
@@ -303,6 +303,13 @@
       "type": "MM_START",
       "question": "Will there be at least 10500 measles cases in",
       "detail": "启动双边挂单 0.440/0.500 (点差 8.0¢)",
+      "pnl": 0.0
+    },
+    {
+      "t": "2026-12-19T19:53:55.078312+00:00",
+      "type": "MAKER_BUY",
+      "question": "Will there be at least 10500 measles cases in",
+      "detail": "买单成交 10 股 @ 0.440",
       "pnl": 0.0
     }
   ]

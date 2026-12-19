@@ -1,7 +1,8 @@
 ﻿开仓时间(UTC+8),结算时间(UTC+8),策略,市场标的,方向,买入价,最新价/结算价,仓位($),股数,状态,退出方式,盈亏($)
+2026-12-20 03:53,-,B1_WEATHER_V4,Highest temperature in Beijing on December 20? [2°C],NO,0.44,0.415,5.0,11.3636,OPEN,,-0.28
 2026-12-19 23:56,-,B3_ORNN_V4,H100 average rental price in March 2027? [Above $2.60],NO,0.47,0.465,4.86,10.3404,OPEN,,-0.05
 2026-12-19 23:56,-,B1_WEATHER_V4,Highest temperature in Lucknow on December 20? [21°C],NO,0.56,0.5,5.0,8.9286,OPEN,,-0.54
-2026-12-19 22:56,-,B1_WEATHER_V4,Highest temperature in Wellington on December 20? [19°C],NO,0.6,0.56,3.95,6.5833,OPEN,,-0.26
-2026-12-19 22:24,-,B1_WEATHER_V4,Highest temperature in NYC on December 19? [40°F to 41°F],NO,0.43,0.145,5.99,13.9302,OPEN,,-3.97
+2026-12-19 22:56,-,B1_WEATHER_V4,Highest temperature in Wellington on December 20? [19°C],NO,0.6,0.565,3.95,6.5833,OPEN,,-0.23
+2026-12-19 22:24,-,B1_WEATHER_V4,Highest temperature in NYC on December 19? [40°F to 41°F],NO,0.43,0.085,5.99,13.9302,OPEN,,-4.81
 2026-12-19 21:42,-,B3_ORNN_V4,H100 average rental price in January 2027? [Above $2.70],NO,0.58,0.585,5.0,8.6207,OPEN,,0.04
-2026-12-19 21:42,-,B1_WEATHER_V4,Highest temperature in Hong Kong on December 20? [15°C],NO,0.6,0.565,5.0,8.3333,OPEN,,-0.29
+2026-12-19 21:42,-,B1_WEATHER_V4,Highest temperature in Hong Kong on December 20? [15°C],NO,0.6,0.575,5.0,8.3333,OPEN,,-0.21
