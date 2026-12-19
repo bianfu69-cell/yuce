@@ -15,35 +15,35 @@
     },
     "7746097": {
       "opened_at": "2026-12-19T00:27:56.039044+00:00",
-      "updated_at": "2026-12-19T08:27:49.347658+00:00",
+      "updated_at": "2026-12-19T09:01:59.397152+00:00",
       "market_id": "7746097",
       "question": "Will there be at least 11000 measles cases in the U.S. in 2026?",
-      "inv_shares": 10.0,
-      "avg_cost": 0.28,
-      "my_bid": 0.2933,
-      "my_ask": 0.3333,
+      "inv_shares": 20.0,
+      "avg_cost": 0.2867,
+      "my_bid": 0.2867,
+      "my_ask": 0.3267,
       "live_mid": 0.32,
-      "unrealized_pnl": 0.4,
+      "unrealized_pnl": 0.67,
       "live_status": "SAFE_MM"
     },
     "7362309": {
       "opened_at": "2026-12-19T07:38:15.040733+00:00",
-      "updated_at": "2026-12-19T08:27:49.347658+00:00",
+      "updated_at": "2026-12-19T09:01:59.397152+00:00",
       "market_id": "7362309",
       "question": "Will the average Ornn H200 rental price in December 2026 be above $5.50?",
-      "inv_shares": 10.0,
-      "avg_cost": 0.576,
-      "my_bid": 0.5673,
-      "my_ask": 0.6203,
-      "live_mid": 0.6005,
-      "unrealized_pnl": 0.25,
+      "inv_shares": 20.0,
+      "avg_cost": 0.5716,
+      "my_bid": 0.5237,
+      "my_ask": 0.5757,
+      "live_mid": 0.563,
+      "unrealized_pnl": -0.17,
       "live_status": "SAFE_MM"
     }
   },
   "realized_pnl_usd": -0.48,
-  "unrealized_pnl_usd": 0.65,
-  "est_rewards_usd": 0.15,
-  "total_fills": 7,
+  "unrealized_pnl_usd": 0.5,
+  "est_rewards_usd": 0.17,
+  "total_fills": 9,
   "kill_saves": 7,
   "events": [
     {
@@ -212,6 +212,20 @@
       "type": "MAKER_BUY",
       "question": "Will the average Ornn H200 rental price in De",
       "detail": "买单成交 10 股 @ 0.576",
+      "pnl": 0.0
+    },
+    {
+      "t": "2026-12-19T09:01:59.397152+00:00",
+      "type": "MAKER_BUY",
+      "question": "Will there be at least 11000 measles cases in",
+      "detail": "买单成交 10 股 @ 0.293",
+      "pnl": 0.0
+    },
+    {
+      "t": "2026-12-19T09:01:59.397152+00:00",
+      "type": "MAKER_BUY",
+      "question": "Will the average Ornn H200 rental price in De",
+      "detail": "买单成交 10 股 @ 0.567",
       "pnl": 0.0
     }
   ]
