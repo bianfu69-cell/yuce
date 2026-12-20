@@ -12,22 +12,24 @@
       }
     ],
     "archetype": "METAR_SWEEPER",
-    "cluster_id": null
+    "cluster_id": null,
+    "execution_mode": "HYBRID"
   },
   "0xad5353afe30c2da57709e2704ef3ccdcf67eef24": {
     "user_name": "xtxpleasecallme",
-    "category": "WEATHER",
+    "category": "TECH",
     "history": [
       {
         "date": "2026-12-20",
-        "pnl": 50956.0,
-        "volume": 151955.0,
-        "roi_pct": 33.53,
-        "rank": 2
+        "pnl": 136772.0,
+        "volume": 380157.0,
+        "roi_pct": 35.98,
+        "rank": 1
       }
     ],
     "archetype": "EARLY_ASYMMETRIC",
-    "cluster_id": null
+    "cluster_id": null,
+    "execution_mode": "HYBRID"
   },
   "0xd218e474776403a330142299f7796e8ba32eb5c9": {
     "user_name": "cigarettes",
@@ -57,7 +59,8 @@
       }
     ],
     "archetype": "WEATHER_MODEL_PRO",
-    "cluster_id": "cluster_1"
+    "cluster_id": "cluster_1",
+    "execution_mode": "HYBRID"
   },
   "0x6a8d1709bfb718d8555d315a983c4816278350f9": {
     "user_name": "OnlyLuckNoBrain",
@@ -65,12 +68,15 @@
     "history": [
       {
         "date": "2026-12-20",
-        "pnl": 15345.0,
+        "pnl": 14795.0,
         "volume": 173103.0,
-        "roi_pct": 8.86,
-        "rank": 5
+        "roi_pct": 8.55,
+        "rank": 8
       }
-    ]
+    ],
+    "archetype": "WEATHER_MODEL_PRO",
+    "execution_mode": "MAKER_PASSIVE",
+    "cluster_id": "cluster_1"
   },
   "0x17b8dd10eb8657c495fe04a469c956fcc301d5d1": {
     "user_name": "TheWindKnowsmyName",
@@ -85,7 +91,8 @@
       }
     ],
     "archetype": "DIRECTIONAL_WHALE",
-    "cluster_id": null
+    "cluster_id": null,
+    "execution_mode": "HYBRID"
   },
   "0x99518fa0d201e7542ea2b852809da5a5c8d811bd": {
     "user_name": "imnice",
@@ -93,9 +100,9 @@
     "history": [
       {
         "date": "2026-12-20",
-        "pnl": 55873.0,
+        "pnl": 56100.0,
         "volume": 260860.0,
-        "roi_pct": 21.42,
+        "roi_pct": 21.51,
         "rank": 3
       }
     ],
@@ -114,8 +121,9 @@
         "rank": 2
       }
     ],
-    "archetype": "EARLY_ASYMMETRIC",
-    "cluster_id": null
+    "archetype": "REDEEM_FARM",
+    "cluster_id": null,
+    "execution_mode": "UNKNOWN"
   },
   "0x629c2844d5c0e36774a67fe10dcd43ca31a76c01": {
     "user_name": "CoffeeDespiser",
@@ -130,7 +138,8 @@
       }
     ],
     "archetype": "EARLY_ASYMMETRIC",
-    "cluster_id": null
+    "cluster_id": null,
+    "execution_mode": "HYBRID"
   },
   "0x492442eab586f242b53bda933fd5de859c8a3782": {
     "user_name": "0x492442EaB586F242B53bDa933fD5dE859c8A3782-1766317541188",
@@ -158,7 +167,8 @@
       }
     ],
     "archetype": "WEATHER_MODEL_PRO",
-    "cluster_id": "cluster_3"
+    "cluster_id": "cluster_2",
+    "execution_mode": "MAKER_PASSIVE"
   },
   "0x604640601895b678fe76d0e2a06d5cd1985f3f9d": {
     "user_name": "UltimaWe4pon",
@@ -173,7 +183,8 @@
       }
     ],
     "archetype": "WEATHER_MODEL_PRO",
-    "cluster_id": null
+    "cluster_id": null,
+    "execution_mode": "TAKER_SWEEPER"
   },
   "0x6dfbcad2e9b057a0188a6ffac5465c72ee8e8186": {
     "user_name": "tuopushi",
@@ -188,7 +199,8 @@
       }
     ],
     "archetype": "WEATHER_MODEL_PRO",
-    "cluster_id": null
+    "cluster_id": null,
+    "execution_mode": "HYBRID"
   },
   "0x1c5ffac27dcb6bf6ad8e60a23fa9daf2c3cffca2": {
     "user_name": "BryceAlmighty",
@@ -203,7 +215,8 @@
       }
     ],
     "archetype": "WEATHER_PURE_NO",
-    "cluster_id": null
+    "cluster_id": null,
+    "execution_mode": "HYBRID"
   },
   "0xecfffc9a5561ca7588740d47d7da43ea473b5645": {
     "user_name": "HWReborn",
@@ -218,7 +231,8 @@
       }
     ],
     "archetype": "WEATHER_MODEL_PRO",
-    "cluster_id": null
+    "cluster_id": null,
+    "execution_mode": "HYBRID"
   },
   "0x1d5e0de9cef9c2df5b24ae3ca7828a749cbe64dd": {
     "user_name": "bigfunky",
@@ -233,7 +247,8 @@
       }
     ],
     "archetype": "WEATHER_MODEL_PRO",
-    "cluster_id": null
+    "cluster_id": null,
+    "execution_mode": "MAKER_PASSIVE"
   },
   "0x6cd2a3a01603eb9b0b18d2d17a330f7521508eaa": {
     "user_name": "METARNostradamus",
@@ -248,7 +263,8 @@
       }
     ],
     "archetype": "WEATHER_TMIN_PRO",
-    "cluster_id": null
+    "cluster_id": null,
+    "execution_mode": "HYBRID"
   },
   "0x65f7226a82e093e5115e47ec2f4f7e733cd28b98": {
     "user_name": "0x65f7226a82e093e5115e47ec2f4f7e733cd28b98",
@@ -263,7 +279,8 @@
       }
     ],
     "archetype": "WEATHER_MODEL_PRO",
-    "cluster_id": "cluster_1"
+    "cluster_id": "cluster_1",
+    "execution_mode": "MAKER_PASSIVE"
   },
   "0xeb1b3ef2729ab7be83e1337ec81f24467c7f87c0": {
     "user_name": "0xeb1b3ef2729ab7be83e1337ec81f24467c7f87c0",
@@ -271,10 +288,10 @@
     "history": [
       {
         "date": "2026-12-20",
-        "pnl": 8571.0,
+        "pnl": 9367.0,
         "volume": 257698.0,
-        "roi_pct": 3.33,
-        "rank": 19
+        "roi_pct": 3.63,
+        "rank": 16
       }
     ],
     "archetype": "WEATHER_MODEL_PRO",
@@ -293,7 +310,8 @@
       }
     ],
     "archetype": "MM_HEDGE",
-    "cluster_id": null
+    "cluster_id": null,
+    "execution_mode": "MAKER_PASSIVE"
   },
   "0x2c335066fe58fe9237c3d3dc7b275c2a034a0563": {
     "user_name": "0x2c335066FE58fe9237c3d3Dc7b275C2a034a0563-1759935795465",
@@ -308,26 +326,27 @@
       }
     ],
     "archetype": "MM_HEDGE",
-    "cluster_id": null
+    "cluster_id": null,
+    "execution_mode": "HYBRID"
   },
   "_meta_last_clusters": [
     {
       "date": "2026-12-20",
-      "label": "hello.67 + 0x65f7226a82e093e5115e + 0xeb1b3ef2729ab7be83e1",
+      "label": "hello.67 + OnlyLuckNoBrain + OnlyLuckNoBrain5 等5号",
       "type": "多钱包并发矩阵",
-      "combined_pnl": 34183.0
+      "combined_pnl": 61577.0
     },
     {
       "date": "2026-12-20",
-      "label": "OnlyLuckNoBrain + OnlyLuckNoBrain5",
-      "type": "明牌编号分号农场",
-      "combined_pnl": 27394.0
+      "label": "WeatherClown + mashuuuu + vaguetrader",
+      "type": "多钱包并发矩阵",
+      "combined_pnl": 33378.0
     },
     {
       "date": "2026-12-20",
-      "label": "WeatherClown + mashuuuu",
+      "label": "Weather-Guru + pcocoa",
       "type": "多钱包并发矩阵",
-      "combined_pnl": 25875.0
+      "combined_pnl": 10890.0
     }
   ],
   "0xa1637e689a20a163ff07daab425c610c5ea44dd3": {
@@ -343,7 +362,8 @@
       }
     ],
     "archetype": "CRYPTO_BARRIER_PRO",
-    "cluster_id": null
+    "cluster_id": null,
+    "execution_mode": "MAKER_PASSIVE"
   },
   "0x93fb8127a1b21a112b11af936361225df0563e4a": {
     "user_name": "LlamaLoco0000",
@@ -358,7 +378,8 @@
       }
     ],
     "archetype": "DIRECTIONAL_WHALE",
-    "cluster_id": null
+    "cluster_id": null,
+    "execution_mode": "HYBRID"
   },
   "0x751a2b86cab503496efd325c8344e10159349ea1": {
     "user_name": "Sharky6999",
@@ -372,8 +393,9 @@
         "rank": 4
       }
     ],
-    "archetype": "CRYPTO_PURE_NO",
-    "cluster_id": null
+    "archetype": "CRYPTO_UPDOWN",
+    "cluster_id": null,
+    "execution_mode": "MAKER_PASSIVE"
   },
   "0xd1049158a102840ce595efc6ab683a0cb6fbacef": {
     "user_name": "soft4never",
@@ -387,7 +409,306 @@
         "rank": 5
       }
     ],
-    "archetype": "DIRECTIONAL_WHALE",
+    "archetype": "CRYPTO_PURE_NO",
+    "cluster_id": null,
+    "execution_mode": "HYBRID"
+  },
+  "_dormant_family_cache": {
+    "0xf1bb700a67e3e8a45dc8160a92f4e0405f41bf09": {
+      "cached_at": "2026-12-20T09:32:27.838860+00:00",
+      "record": {
+        "user_id": "0xf1bb700a67e3e8a45dc8160a92f4e0405f41bf09",
+        "user_name": "aenews-915",
+        "profile_url": "https://polymarket.com/profile/0xf1bb700a67e3e8a45dc8160a92f4e0405f41bf09",
+        "created_at": "2020-11-01",
+        "status_tag": "停机档案",
+        "role_cn": "综合天气 全时段 混合执行(休眠/停机)",
+        "pnl_all": 55093.0,
+        "vol_all": 598139.0,
+        "roi_all_pct": 9.21,
+        "pnl_30d": 0.0,
+        "roi_30d_pct": 0.0,
+        "execution_mode": "HYBRID",
+        "execution_label": "🔀 混合执行",
+        "exact_1c_pct": 61.5,
+        "resting_limit_ratio": 0.826,
+        "median_lead_hours": null,
+        "lead_window_tag": "-",
+        "portfolio_structure": "SINGLE_LEG",
+        "portfolio_structure_label": "常规单腿",
+        "settled_cities": 0,
+        "city_win_rate_pct": null,
+        "sample_realized_roi_pct": null,
+        "reward_usd": 299.62,
+        "maker_rebate_usd": 0,
+        "highest_temp_count": 0,
+        "lowest_temp_count": 0,
+        "buy_count": 165,
+        "weather_ratio_pct": 0.0,
+        "is_redeem_only": false,
+        "is_dormant": true,
+        "last_trade_date": "2025-10-03"
+      }
+    },
+    "0x6beb497785dd2ddec37d8fcf9a39d76119278a53": {
+      "cached_at": "2026-12-20T09:32:27.838860+00:00",
+      "record": {
+        "user_id": "0x6beb497785dd2ddec37d8fcf9a39d76119278a53",
+        "user_name": "Aenews",
+        "profile_url": "https://polymarket.com/profile/0x6beb497785dd2ddec37d8fcf9a39d76119278a53",
+        "created_at": "2025-07-20",
+        "status_tag": "停机档案",
+        "role_cn": "综合天气 全时段 混合执行(休眠/停机)",
+        "pnl_all": 0.0,
+        "vol_all": 0.0,
+        "roi_all_pct": 0.0,
+        "pnl_30d": 0.0,
+        "roi_30d_pct": 0.0,
+        "execution_mode": "HYBRID",
+        "execution_label": "🔀 混合执行",
+        "exact_1c_pct": 62.7,
+        "resting_limit_ratio": 0.267,
+        "median_lead_hours": null,
+        "lead_window_tag": "-",
+        "portfolio_structure": "SINGLE_LEG",
+        "portfolio_structure_label": "常规单腿",
+        "settled_cities": 0,
+        "city_win_rate_pct": null,
+        "sample_realized_roi_pct": null,
+        "reward_usd": 0,
+        "maker_rebate_usd": 0,
+        "highest_temp_count": 0,
+        "lowest_temp_count": 0,
+        "buy_count": 142,
+        "weather_ratio_pct": 0.0,
+        "is_redeem_only": false,
+        "is_dormant": true,
+        "last_trade_date": "2026-01-25"
+      }
+    },
+    "0xdcabf9d9292c4b2c2ba3803e5dfc9c1022f64821": {
+      "cached_at": "2026-12-20T09:32:27.838860+00:00",
+      "record": {
+        "user_id": "0xdcabf9d9292c4b2c2ba3803e5dfc9c1022f64821",
+        "user_name": "Aenews3",
+        "profile_url": "https://polymarket.com/profile/0xdcabf9d9292c4b2c2ba3803e5dfc9c1022f64821",
+        "created_at": "2025-06-01",
+        "status_tag": "停机档案",
+        "role_cn": "综合天气 全时段 纯YES 混合执行(休眠/停机)",
+        "pnl_all": -1.0,
+        "vol_all": 336.0,
+        "roi_all_pct": -0.3,
+        "pnl_30d": 0.0,
+        "roi_30d_pct": 0.0,
+        "execution_mode": "HYBRID",
+        "execution_label": "🔀 混合执行",
+        "exact_1c_pct": 83.1,
+        "resting_limit_ratio": 0.0,
+        "median_lead_hours": null,
+        "lead_window_tag": "-",
+        "portfolio_structure": "PURE_YES",
+        "portfolio_structure_label": "🎯 纯YES狙击",
+        "settled_cities": 0,
+        "city_win_rate_pct": null,
+        "sample_realized_roi_pct": null,
+        "reward_usd": 0,
+        "maker_rebate_usd": 0,
+        "highest_temp_count": 0,
+        "lowest_temp_count": 0,
+        "buy_count": 179,
+        "weather_ratio_pct": 0.0,
+        "is_redeem_only": false,
+        "is_dormant": true,
+        "last_trade_date": "2025-11-16"
+      }
+    },
+    "0x4ffba5035905ddfd5e80db2fcbf83a7b4c62119d": {
+      "cached_at": "2026-12-20T09:32:27.838860+00:00",
+      "record": {
+        "user_id": "0x4ffba5035905ddfd5e80db2fcbf83a7b4c62119d",
+        "user_name": "Protrade2",
+        "profile_url": "https://polymarket.com/profile/0x4ffba5035905ddfd5e80db2fcbf83a7b4c62119d",
+        "created_at": "2026-02-14",
+        "status_tag": "停机档案",
+        "role_cn": "最高温 Merge套利(休眠/停机)",
+        "pnl_all": 37754.0,
+        "vol_all": 1681027.0,
+        "roi_all_pct": 2.25,
+        "pnl_30d": 0.0,
+        "roi_30d_pct": 0.0,
+        "execution_mode": "MAKER_PASSIVE",
+        "execution_label": "🧱 被动Maker限价",
+        "exact_1c_pct": 92.8,
+        "resting_limit_ratio": 1.0,
+        "median_lead_hours": -2.6,
+        "lead_window_tag": "T-0 当日盘中",
+        "portfolio_structure": "MERGE_ARB",
+        "portfolio_structure_label": "♻️ 链上Merge套利",
+        "settled_cities": 5,
+        "city_win_rate_pct": 20.0,
+        "sample_realized_roi_pct": -20.2,
+        "reward_usd": 227.23,
+        "maker_rebate_usd": 20.9,
+        "highest_temp_count": 166,
+        "lowest_temp_count": 0,
+        "buy_count": 170,
+        "weather_ratio_pct": 97.6,
+        "is_redeem_only": false,
+        "is_dormant": true,
+        "last_trade_date": "2026-10-11"
+      }
+    },
+    "0x4b6a56330c1775468ed93db9ef4be662345cdb19": {
+      "cached_at": "2026-12-20T09:32:27.838860+00:00",
+      "record": {
+        "user_id": "0x4b6a56330c1775468ed93db9ef4be662345cdb19",
+        "user_name": "protrade",
+        "profile_url": "https://polymarket.com/profile/0x4b6a56330c1775468ed93db9ef4be662345cdb19",
+        "created_at": "2025-10-28",
+        "status_tag": "停机档案",
+        "role_cn": "最高温 Merge套利(休眠/停机)",
+        "pnl_all": 10881.0,
+        "vol_all": 586047.0,
+        "roi_all_pct": 1.86,
+        "pnl_30d": 0.0,
+        "roi_30d_pct": 0.0,
+        "execution_mode": "HYBRID",
+        "execution_label": "🔀 混合执行",
+        "exact_1c_pct": 28.1,
+        "resting_limit_ratio": 0.45,
+        "median_lead_hours": -13.8,
+        "lead_window_tag": "T-0 当日盘中",
+        "portfolio_structure": "MERGE_ARB",
+        "portfolio_structure_label": "♻️ 链上Merge套利",
+        "settled_cities": 6,
+        "city_win_rate_pct": 33.3,
+        "sample_realized_roi_pct": 4.1,
+        "reward_usd": 1.79,
+        "maker_rebate_usd": 0,
+        "highest_temp_count": 109,
+        "lowest_temp_count": 0,
+        "buy_count": 125,
+        "weather_ratio_pct": 87.2,
+        "is_redeem_only": false,
+        "is_dormant": true,
+        "last_trade_date": "2026-07-05"
+      }
+    }
+  },
+  "0xce0b1054a2adb61a3efe8bcd42acc8d40154b974": {
+    "user_name": "241532532432",
+    "category": "WEATHER",
+    "history": [
+      {
+        "date": "2026-12-20",
+        "pnl": 16983.0,
+        "volume": 741708.0,
+        "roi_pct": 2.29,
+        "rank": 5
+      }
+    ],
+    "archetype": "WEATHER_MODEL_PRO",
+    "execution_mode": "MAKER_PASSIVE",
     "cluster_id": null
-  }
+  },
+  "0x6011655c4afb76f36dd1b08a137a1ba73466b31e": {
+    "user_name": "HighTempTation",
+    "category": "WEATHER",
+    "history": [
+      {
+        "date": "2026-12-20",
+        "pnl": 1712.0,
+        "volume": 35296.0,
+        "roi_pct": 4.85,
+        "rank": 7
+      }
+    ],
+    "archetype": "WEATHER_PURE_NO",
+    "execution_mode": "HYBRID",
+    "cluster_id": null
+  },
+  "0x331bf91c132af9d921e1908ca0979363fc47193f": {
+    "user_name": "BeefSlayer",
+    "category": "WEATHER",
+    "history": [
+      {
+        "date": "2026-12-20",
+        "pnl": 4577.0,
+        "volume": 77698.0,
+        "roi_pct": 5.89,
+        "rank": 12
+      }
+    ],
+    "archetype": "WEATHER_MODEL_PRO",
+    "execution_mode": "HYBRID",
+    "cluster_id": null
+  },
+  "0xe031faf264c8ffb997740d4b11fdf78bb8d2cf1a": {
+    "user_name": "0x8743a7d90DfD12E310e501bD890E60bA950360F7-1769535151007",
+    "category": "WEATHER",
+    "history": [
+      {
+        "date": "2026-12-20",
+        "pnl": 2748.0,
+        "volume": 7561.0,
+        "roi_pct": 36.34,
+        "rank": 74
+      }
+    ],
+    "archetype": "WEATHER_MODEL_PRO",
+    "execution_mode": "HYBRID",
+    "cluster_id": null
+  },
+  "0xde0590f52e781635508b6d09af33e320f23ce126": {
+    "user_name": "LebronTheGoat",
+    "category": "WEATHER",
+    "history": [
+      {
+        "date": "2026-12-20",
+        "pnl": 1868.0,
+        "volume": 6138.0,
+        "roi_pct": 30.43,
+        "rank": 106
+      }
+    ],
+    "archetype": "WEATHER_MODEL_PRO",
+    "execution_mode": "HYBRID",
+    "cluster_id": null
+  },
+  "0x79ad3e890dc870bf48d9bbf3f226a77746db4eed": {
+    "user_name": "WeatherBettss",
+    "category": "WEATHER",
+    "history": [
+      {
+        "date": "2026-12-20",
+        "pnl": 3157.0,
+        "volume": 9070.0,
+        "roi_pct": 34.8,
+        "rank": 61
+      }
+    ],
+    "archetype": "WEATHER_TMIN_PRO",
+    "execution_mode": "HYBRID",
+    "cluster_id": null
+  },
+  "_meta_last_families": [
+    {
+      "date": "2026-12-20",
+      "family_name": "OnlyLuckNoBrain",
+      "members": 4,
+      "combined_pnl_all": 168002.0
+    },
+    {
+      "date": "2026-12-20",
+      "family_name": "HighTempTation",
+      "members": 3,
+      "combined_pnl_all": 103029.0
+    },
+    {
+      "date": "2026-12-20",
+      "family_name": "Protrade",
+      "members": 3,
+      "combined_pnl_all": 81612.0
+    }
+  ]
 }

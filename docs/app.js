@@ -13,7 +13,19 @@ function esc(str) {
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function safeUrl(url) {
+  const s = String(url ?? "").trim();
+  return /^https:\/\/[a-zA-Z0-9.-]+/.test(s) ? esc(s) : "#";
+}
+
+function fmtNum(v, opts = {}) {
+  const n = Number(v);
+  if (!Number.isFinite(n)) return "0";
+  return n.toLocaleString("en-US", opts);
 }
 
 function fmtUsd(v) {
@@ -1091,6 +1103,7 @@ function renderA4() {
 function renderSmartMoney() {
   const sm = DATA.smart_money || {};
   const ins = sm.dna_insights || {};
+  const families = sm.family_dossiers || [];
   const clusters = sm.clusters || [];
   const race = sm.metar_race_group || {};
   const cons = sm.weather_consensus || [];
@@ -1104,16 +1117,76 @@ function renderSmartMoney() {
     wallets = wallets.filter((w) => (w.tier === "WEATHER_TMIN_PRO") || (w.dna && w.dna.archetype === "WEATHER_TMIN_PRO"));
   } else if (smartFilter === "WEATHER_CLUSTER") {
     wallets = wallets.filter((w) => Boolean(w.cluster_id));
+  } else if (smartFilter === "MAKER_PASSIVE") {
+    wallets = wallets.filter((w) => w.dna && w.dna.execution_mode === "MAKER_PASSIVE");
+  } else if (smartFilter === "WEATHER_DEEP_ROI") {
+    wallets = wallets.filter((w) => w.tier === "WEATHER_DEEP_ROI");
   } else if (smartFilter !== "all") {
     wallets = wallets.filter((w) => w.tier === smartFilter || w.category === smartFilter);
   }
 
   const avgNo = ins.avg_no_ratio_pct !== null && ins.avg_no_ratio_pct !== undefined ? `${ins.avg_no_ratio_pct}%` : "-";
+  const staleBadge = sm.stale_fallback ? ` <span class="pill pill-warn" style="margin-left:6px;">${esc(sm.fallback_note_cn || "沿用上一轮有效快照")}</span>` : "";
   if ($("smartBanner")) {
-    $("smartBanner").innerHTML = `<strong>情报部雷达（Smart Money v2）：</strong>已监控 <strong>${sm.tracked_count || 0}</strong> 个代表性钱包（含腰部高ROI <strong>${ins.stealth_count || 0}</strong> 个 · 抓获老鼠仓集群 <strong>${clusters.length}</strong> 组 · 独立共识 <strong>${cons.length}</strong> 条 · 红标对冲警示 <strong>${ins.hedge_warn_count || 0}</strong> 个）。非对冲群体 ROI 中位数 <strong>${Number(ins.avg_roi_pct || 0).toFixed(1)}%</strong> · 平均 NO 占比 <strong>${avgNo}</strong>。`;
+    $("smartBanner").innerHTML = `<strong>情报部雷达（Smart Money v3）：</strong>已监控 <strong>${sm.tracked_count || 0}</strong> 个代表性钱包（深榜腰部 <strong>${ins.deep_roi_count || 0}</strong> · 被动Maker <strong>${ins.maker_count || 0}</strong> · 自动扩列家族 <strong>${families.length}</strong> 组 · 老鼠仓集群 <strong>${clusters.length}</strong> 组 · 独立共识 <strong>${cons.length}</strong> 条 · 红标对冲警示 <strong>${ins.hedge_warn_count || 0}</strong> 个）。非对冲群体 ROI 中位数 <strong>${Number(ins.avg_roi_pct || 0).toFixed(1)}%</strong> · 平均 NO 占比 <strong>${avgNo}</strong>。${staleBadge}`;
   }
   if ($("smartMeta")) {
-    $("smartMeta").textContent = `最近同步：${sm.updated_at_cn || fmtTimeLocal(sm.updated_at)} · 天气 Top 50 扫描 + 单城多档 X 光透视 + 30天滚动库`;
+    $("smartMeta").textContent = `最近同步：${sm.updated_at_cn || fmtTimeLocal(sm.updated_at)} · 实时 /v2/activity + 月榜Top150/总榜Top100 + 执行DNA显微解剖`;
+  }
+
+  // Family Matrix Dossiers Panel (100% Dynamic Automated Expansion)
+  if ($("smartFamilyPanel")) {
+    $("smartFamilyPanel").innerHTML = families.length
+      ? families.map((f) => {
+          const rowsHtml = (f.members || []).map((m) => {
+            const lhTxt = m.median_lead_hours !== null && m.median_lead_hours !== undefined ? `${m.median_lead_hours >= 0 ? "+" : ""}${m.median_lead_hours}h` : "-";
+            const wrTxt = m.city_win_rate_pct !== null && m.city_win_rate_pct !== undefined ? `${m.city_win_rate_pct}% (${m.settled_cities || 0}城)` : "-";
+            const sroiTxt = m.sample_realized_roi_pct !== null && m.sample_realized_roi_pct !== undefined ? `${m.sample_realized_roi_pct >= 0 ? "+" : ""}${m.sample_realized_roi_pct}%` : "-";
+            const rwTot = Number(m.reward_usd || 0) + Number(m.maker_rebate_usd || 0);
+            const stCls = m.status_tag === "活跃" ? "pill-safe" : "pill-neutral";
+            const execCls = m.execution_mode === "MAKER_PASSIVE" ? "pill-a" : (m.execution_mode === "TAKER_SWEEPER" ? "pill-warn" : "pill-neutral");
+            return `
+              <tr>
+                <td><a href="${safeUrl(m.profile_url)}" target="_blank" rel="noopener noreferrer" style="color:var(--cyan);text-decoration:none;font-weight:600;">${esc(m.user_name)}</a></td>
+                <td class="muted">${esc(m.created_at || "-")}</td>
+                <td>${esc(m.role_cn || "-")}</td>
+                <td><span class="pill ${execCls}">${esc(m.execution_label || "-")}</span></td>
+                <td><span class="pill pill-neutral">${esc(m.lead_window_tag || "-")} ${esc(lhTxt)}</span></td>
+                <td class="${Number(m.sample_realized_roi_pct || 0) >= 0 ? "text-green" : "text-red"}">${esc(wrTxt)} · ${esc(sroiTxt)}</td>
+                <td class="${Number(m.pnl_all || 0) >= 0 ? "text-green" : "text-red"}"><strong>$${fmtNum(m.pnl_all)}</strong></td>
+                <td class="muted">$${fmtNum(Math.round(rwTot))}</td>
+                <td><span class="pill ${stCls}">${esc(m.status_tag || "-")}</span></td>
+              </tr>
+            `;
+          }).join("");
+          return `
+            <div class="card family-card">
+              <div class="sig-head">
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <span class="pill pill-v5">🧬 家族矩阵</span>
+                  <span class="sig-title">${esc(f.family_name)}</span>
+                  <span class="pill pill-neutral">${fmtNum(f.active_count)}/${fmtNum(f.member_count)} 活跃</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <span class="pill pill-lock">官方奖励 $${fmtNum(Math.round(Number(f.combined_reward_usd || 0)))}</span>
+                  <strong class="text-green">合计历史净利 $${fmtNum(f.combined_pnl_all_time)}</strong>
+                </div>
+              </div>
+              <div class="muted" style="margin:6px 0 10px;font-size:12px;">${esc(f.summary_cn || "")} · 30天合计 $${fmtNum(f.combined_pnl_30d)} · 全周期ROI ${esc(f.combined_roi_all_pct ?? 0)}%</div>
+              <div class="table-wrap">
+                <table class="data-table family-table">
+                  <thead>
+                    <tr>
+                      <th>子号</th><th>注册日</th><th>角色分工</th><th>执行模式</th><th>提前量</th><th>城日胜率 · 样本ROI</th><th>历史净利</th><th>奖励+返佣</th><th>状态</th>
+                    </tr>
+                  </thead>
+                  <tbody>${rowsHtml}</tbody>
+                </table>
+              </div>
+            </div>
+          `;
+        }).join("")
+      : '<div class="card muted">本轮暂未检测到活跃纯天气多号家族（将在云端每轮自动全榜扫描扩列）</div>';
   }
 
   // Sybil Cluster Radar Panel
@@ -1177,6 +1250,14 @@ function renderSmartMoney() {
           const avgTxt = dna.avg_entry_cents !== null && dna.avg_entry_cents !== undefined ? `均买 ${dna.avg_entry_cents.toFixed(0)}¢` : "均买 -";
           const medTxt = dna.median_trade_usd ? `中位单 $${Number(dna.median_trade_usd).toLocaleString()}` : "中位单 -";
           const hrsTxt = (dna.top_utc_hours || []).length ? `UTC ${dna.top_utc_hours.slice(0, 3).join("/")} (发报${Number(dna.nwp_aligned_pct || 0).toFixed(0)}%)` : "";
+          const leadPill = dna.lead_window_tag && dna.lead_window_tag !== "-" ? `<span class="pill pill-neutral">${esc(dna.lead_window_tag)}${dna.median_lead_hours !== null && dna.median_lead_hours !== undefined ? ` (${dna.median_lead_hours >= 0 ? "+" : ""}${dna.median_lead_hours}h)` : ""}</span>` : "";
+          const execPill = dna.execution_label ? `<span class="pill ${dna.execution_mode === "MAKER_PASSIVE" ? "pill-a" : (dna.execution_mode === "TAKER_SWEEPER" ? "pill-warn" : "pill-neutral")}">${esc(dna.execution_label)}</span>` : "";
+          const structPill = dna.portfolio_structure_label && dna.portfolio_structure !== "SINGLE_LEG" ? `<span class="pill pill-neutral">${esc(dna.portfolio_structure_label)}</span>` : "";
+          const rwTotal = Number(dna.reward_usd || 0) + Number(dna.maker_rebate_usd || 0);
+          const rwPill = rwTotal >= 1 ? `<span class="pill pill-lock">奖励 $${Math.round(rwTotal).toLocaleString()}</span>` : "";
+          const wrPill = (dna.settled_cities || 0) >= 3 && dna.city_win_rate_pct !== null && dna.city_win_rate_pct !== undefined
+            ? `<span class="pill pill-neutral">实测 ${dna.city_win_rate_pct}% (${dna.settled_cities}城${dna.sample_realized_roi_pct !== null && dna.sample_realized_roi_pct !== undefined ? ` / ${dna.sample_realized_roi_pct >= 0 ? "+" : ""}${dna.sample_realized_roi_pct}%` : ""})</span>`
+            : "";
           const chg = Number(w.pnl_change_since_tracked || 0);
           const chgTxt = chg > 0 ? `+$${chg.toLocaleString()}` : chg < 0 ? `-$${Math.abs(chg).toLocaleString()}` : "$0";
           const archCls = dna.is_warning_hedge ? "pill-warn-hedge" : (dna.archetype === "WEATHER_TMIN_PRO" ? "pill-v5" : (dna.archetype === "EARLY_ASYMMETRIC" ? "pill-aplus" : "pill-safe"));
@@ -1218,18 +1299,23 @@ function renderSmartMoney() {
                   <span class="sig-title">${esc(w.user_name)}</span>
                   ${w.cluster_id ? `<span class="pill pill-warn">关联集群</span>` : ""}
                 </div>
-                <a href="${esc(w.profile_url)}" target="_blank" style="color:var(--cyan);font-size:12px;text-decoration:none;">链上主页 ↗</a>
+                <a href="${safeUrl(w.profile_url)}" target="_blank" rel="noopener noreferrer" style="color:var(--cyan);font-size:12px;text-decoration:none;">链上主页 ↗</a>
               </div>
               <div class="dna-pills" style="margin-top:6px;">
                 <span class="pill ${archCls}">${esc(dna.archetype_label || dna.style_tag || "-")}</span>
                 ${vs.grade ? `<span class="pill ${vsCls}" title="${esc(vs.summary_cn || "")}">价值评级 ${esc(vs.grade)} · 容量${esc(vs.capacity_tier || "-")} · 左尾${esc(vs.tail_risk || "-")}</span>` : ""}
               </div>
               <div class="sig-metrics" style="margin-top:10px;">
-                <div><div class="m-lbl">30天净盈利</div><div class="m-val text-green">$${Number(w.pnl_30d).toLocaleString()}</div></div>
-                <div><div class="m-lbl">资金效率 (ROI)</div><div class="m-val text-cyan">${w.roi_pct}%</div></div>
-                <div><div class="m-lbl">追踪 ${w.days_tracked || 1} 天变化</div><div class="m-val">${chgTxt}</div></div>
+                <div><div class="m-lbl">30天净盈利</div><div class="m-val text-green">$${fmtNum(w.pnl_30d)}</div></div>
+                <div><div class="m-lbl">资金效率 (ROI)</div><div class="m-val text-cyan">${esc(w.roi_pct)}%</div></div>
+                <div><div class="m-lbl">追踪 ${fmtNum(w.days_tracked || 1)} 天变化</div><div class="m-val">${esc(chgTxt)}</div></div>
               </div>
               <div class="dna-pills">
+                ${execPill}
+                ${leadPill}
+                ${structPill}
+                ${rwPill}
+                ${wrPill}
                 <span class="pill pill-neutral">${noTxt}</span>
                 <span class="pill pill-neutral">${avgTxt}</span>
                 <span class="pill pill-neutral">${medTxt}</span>
