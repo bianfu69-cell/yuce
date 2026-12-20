@@ -1,0 +1,46 @@
+[
+  {
+    "t": "2026-12-20T07:38:24.228979+00:00",
+    "total_equity": 100.0,
+    "realized_pnl": 0.0,
+    "unrealized_pnl": 0.0,
+    "open_trades": 0,
+    "won": 0,
+    "lost": 0,
+    "lock_total": 0,
+    "tp_total": 0
+  },
+  {
+    "t": "2026-12-20T07:40:22.106803+00:00",
+    "total_equity": 100.0,
+    "realized_pnl": 0.0,
+    "unrealized_pnl": 0.0,
+    "open_trades": 0,
+    "won": 0,
+    "lost": 0,
+    "lock_total": 0,
+    "tp_total": 0
+  },
+  {
+    "t": "2026-12-20T07:43:13.754571+00:00",
+    "total_equity": 100.0,
+    "realized_pnl": 0.0,
+    "unrealized_pnl": 0.0,
+    "open_trades": 0,
+    "won": 0,
+    "lost": 0,
+    "lock_total": 0,
+    "tp_total": 0
+  },
+  {
+    "t": "2026-12-20T07:44:57.719901+00:00",
+    "total_equity": 100.0,
+    "realized_pnl": 0.0,
+    "unrealized_pnl": 0.0,
+    "open_trades": 0,
+    "won": 0,
+    "lost": 0,
+    "lock_total": 0,
+    "tp_total": 0
+  }
+]

@@ -14,13 +14,17 @@ from paper_ledger import INITIAL_BANKROLL_USD
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
 V4_DIR = DATA_DIR / "v4"
+V5_DIR = DATA_DIR / "v5"
 DOCS_DATA_DIR = BASE_DIR / "docs" / "data"
 PNL_MD_PATH = BASE_DIR / "PNL_REPORT.md"
 PNL_V4_MD_PATH = BASE_DIR / "PNL_REPORT_V4.md"
+PNL_V5_MD_PATH = BASE_DIR / "PNL_REPORT_V5.md"
 DAILY_PNL_PATH = DATA_DIR / "daily_pnl.json"
 V4_DAILY_PNL_PATH = V4_DIR / "daily_pnl.json"
+V5_DAILY_PNL_PATH = V5_DIR / "daily_pnl.json"
 TRADES_CSV_PATH = DOCS_DATA_DIR / "trades.csv"
 TRADES_V4_CSV_PATH = DOCS_DATA_DIR / "trades_v4.csv"
+TRADES_V5_CSV_PATH = DOCS_DATA_DIR / "trades_v5.csv"
 
 TZ_CN = dt.timezone(dt.timedelta(hours=8))
 PAGES_URL = "https://bianfu69-cell.github.io/yuce/"
@@ -49,6 +53,50 @@ def _signed(v: float) -> str:
 
 def _signed_pct(v: float) -> str:
     return f"+{v:.2f}%" if v > 0 else f"{v:.2f}%"
+
+
+def _compute_brier_stats(trades: list[dict[str, Any]]) -> dict[str, Any]:
+    """Compute Brier Score & Brier Skill Score vs market entry ask on binary resolved/near-settled trades."""
+    m_sq: list[float] = []
+    mkt_sq: list[float] = []
+    for t in trades:
+        meta = t.get("meta") or {}
+        exit_r = str(meta.get("exit_reason") or "")
+        # Exclude early synthetic locks / 95c TP from binary outcome distortion
+        if exit_r.startswith("SYNTHETIC_LOCK_") or exit_r.startswith("TAKE_PROFIT_"):
+            continue
+        st = t.get("status")
+        mp = float(t.get("mark_price") or 0.0)
+        if st == "WON" or (st == "OPEN" and mp >= 0.98):
+            y = 1.0
+        elif st == "LOST" or (st == "OPEN" and mp <= 0.02):
+            y = 0.0
+        else:
+            continue
+        p_pred = meta.get("p_pred")
+        if p_pred is None:
+            p_pred = meta.get("p_blend")
+        if p_pred is None:
+            p_pred = meta.get("cal_prob")
+        if p_pred is None:
+            continue
+        ask = float(t.get("entry_ask") or 0.0)
+        if ask <= 0.0:
+            continue
+        m_sq.append((float(p_pred) - y) ** 2)
+        mkt_sq.append((ask - y) ** 2)
+
+    if not m_sq:
+        return {"count": 0, "model_brier": None, "market_brier": None, "brier_skill_pct": None}
+    mb = sum(m_sq) / len(m_sq)
+    kb = sum(mkt_sq) / len(mkt_sq)
+    bss = round((1.0 - (mb / kb)) * 100.0, 1) if kb > 0 else None
+    return {
+        "count": len(m_sq),
+        "model_brier": round(mb, 4),
+        "market_brier": round(kb, 4),
+        "brier_skill_pct": bss,
+    }
 
 
 def _compute_b1_attribution(trades: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
@@ -141,6 +189,7 @@ def compute_pnl_analytics(
     near_won = [t for t in open_trades if float(t.get("mark_price") or 0.0) >= 0.98]
     near_lost = [t for t in open_trades if float(t.get("mark_price") or 1.0) <= 0.02]
     tp_trades = sum(1 for t in trades if str((t.get("meta") or {}).get("exit_reason") or "").startswith("TAKE_PROFIT_"))
+    lock_trades = sum(1 for t in trades if str((t.get("meta") or {}).get("exit_reason") or "").startswith("SYNTHETIC_LOCK_"))
 
     gross_win = sum(wins)
     gross_loss = sum(losses)
@@ -271,6 +320,8 @@ def compute_pnl_analytics(
         "near_settled_won": len(near_won),
         "near_settled_lost": len(near_lost),
         "tp_trades": tp_trades,
+        "lock_trades": lock_trades,
+        "brier": _compute_brier_stats(trades),
         "win_rate_pct": win_rate,
         "effective_win_rate_pct": eff_win_rate,
         "avg_win_usd": avg_win,
@@ -315,6 +366,8 @@ def _format_trade_status(t: dict[str, Any]) -> str:
     st = t.get("status")
     mp = float(t.get("mark_price") or 0.0)
     exit_r = str((t.get("meta") or {}).get("exit_reason") or "")
+    if st == "WON" and exit_r.startswith("SYNTHETIC_LOCK_"):
+        return f"🔒 跨时锁利({exit_r.replace('SYNTHETIC_LOCK_', '')})"
     if st == "WON" and exit_r.startswith("TAKE_PROFIT_"):
         return f"自动止盈({exit_r.replace('TAKE_PROFIT_', '')})"
     if st == "WON":
@@ -465,6 +518,89 @@ def write_v4_pnl_artifacts(
     return v4_stats
 
 
+def write_v5_pnl_artifacts(
+    v5_res: dict[str, Any],
+    runs: list[dict[str, Any]],
+) -> dict[str, Any]:
+    """Write independent PNL_REPORT_V5.md, data/v5/daily_pnl.json, and docs/data/trades_v5.csv."""
+    v5_stats = compute_pnl_analytics(
+        paper=v5_res["paper"],
+        mm_sim={},
+        equity_curve=v5_res["equity_curve"],
+        runs=runs,
+        ledger_path=V5_DIR / "paper_trades.jsonl",
+        include_a4=False,
+    )
+    V5_DIR.mkdir(parents=True, exist_ok=True)
+    V5_DAILY_PNL_PATH.write_text(
+        json.dumps(
+            {
+                "updated_at_cn": v5_stats["updated_at_cn"],
+                "summary": {k: v for k, v in v5_stats.items() if k not in ("daily_pnl", "all_trades")},
+                "daily_pnl": v5_stats["daily_pnl"],
+            },
+            indent=2,
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+    _write_trades_csv(TRADES_V5_CSV_PATH, v5_stats["all_trades"])
+
+    s5 = v5_res.get("summary") or {}
+    br = v5_stats.get("brier") or {}
+    bss_s = f"{br['brier_skill_pct']:+.1f}%" if br.get("brier_skill_pct") is not None else "待累积"
+    lines = [
+        "# Polymarket 学霸融合版 v5 · 独立影子盘账本（自动更新）",
+        "",
+        f"> **最后更新时间**：{v5_stats['updated_at_cn']}  ",
+        f"> **启动时间**：{_fmt_cn((v5_res.get('meta') or {}).get('started_at'))} (UTC+8)  ",
+        f"> **核心配方**：`BRYCE_SAFE_NO` (74–93¢纯NO) + `ULTIMA_CENTER_YES` (15–58¢低价YES) + `NOSTRADAMUS_TMIN` (最低温蓝海) + `HWReborn` 微仓分散 + `hello.67` 跨时反向锁利 (`≤93¢`)  ",
+        f"> **返回总账**：[PNL_REPORT.md](./PNL_REPORT.md) | **CSV 下载**：`docs/data/trades_v5.csv`",
+        "",
+        "## 一、v5 核心收益与校准度",
+        "",
+        "| 指标 | 数值 |",
+        "| :--- | :--- |",
+        f"| 独立本金 / 当前净值 | **${v5_stats['initial_bankroll_usd']:.2f}** / **${v5_stats['total_equity_usd']:.2f}** (**{_signed_pct(v5_stats['total_return_pct'])}**) |",
+        f"| Alpha vs v3 / vs v4 | **{_signed_pct(float(s5.get('alpha_v5_vs_v3_pct') or 0.0))}** / **{_signed_pct(float(s5.get('alpha_v5_vs_v4_pct') or 0.0))}** |",
+        f"| 已实现 / 浮动盈亏 | **{_signed(v5_stats['realized_pnl_usd'])}** / **{_signed(v5_stats['unrealized_pnl_usd'])}** |",
+        f"| 最大回撤 | **-{v5_stats['max_drawdown_pct']:.2f}%** |",
+        f"| 跨时锁利 / 自动止盈 | **{v5_stats['lock_trades']} 笔** / **{v5_stats['tp_trades']} 笔** |",
+        f"| Brier 校准度 (BSS vs 盘口) | **{bss_s}** (n={br.get('count', 0)}, 模型={br.get('model_brier')}, 盘口={br.get('market_brier')}) |",
+        "",
+        "## 二、分渠道归因",
+        "",
+        "| 渠道 | 总单数 | 持仓 | 胜 / 负 | 合计盈亏 |",
+        "| :--- | :---: | :---: | :---: | :---: |",
+    ]
+    for ch, rec in sorted((v5_res.get("channel_breakdown") or {}).items()):
+        lines.append(f"| `{ch}` | {rec['count']} | {rec['open']} | {rec['won']} / {rec['lost']} | **{_signed(rec['pnl_usd'])}** |")
+    if not (v5_res.get("channel_breakdown")):
+        lines.append("| - | 0 | 0 | 0 / 0 | $0.00 |")
+
+    lines += [
+        "",
+        "## 三、v5 完整模拟交易流水",
+        "",
+        "| 开仓时间 (UTC+8) | 渠道 | 市场标的 | 方向 | 买入价 | 现价/退出 | 仓位 | 盈亏 | 状态 |",
+        "| :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |",
+    ]
+    for t in v5_stats["all_trades"]:
+        is_open = t.get("status") == "OPEN"
+        pnl = float(t.get("unrealized_pnl_usd") or 0.0) if is_open else float(t.get("pnl_usd") or 0.0)
+        mark_p = float(t.get("mark_price") or 0.0)
+        title_clean = str(t.get("title") or "").replace("|", "/")
+        lines.append(
+            f"| {_fmt_cn(t.get('opened_at'))} | `{t.get('strategy')}` | {title_clean} | **{t.get('side')}** | {float(t.get('entry_ask') or 0)*100:.1f}¢ | {mark_p*100:.1f}¢ | ${float(t.get('size_usd') or 0):.2f} | **{_signed(pnl)}** | {_format_trade_status(t)} |"
+        )
+    if not v5_stats["all_trades"]:
+        lines.append("| - | - | 刚启动，等待满足 v5 三通道门槛的信号入场 | - | - | - | - | - | - |")
+    lines.append("")
+
+    PNL_V5_MD_PATH.write_text("\n".join(lines), encoding="utf-8")
+    return v5_stats
+
+
 def write_cloud_pnl_artifacts(
     paper: dict[str, Any],
     mm_sim: dict[str, Any],
@@ -472,6 +608,8 @@ def write_cloud_pnl_artifacts(
     runs: list[dict[str, Any]],
     v4_res: dict[str, Any] | None = None,
     v4_stats: dict[str, Any] | None = None,
+    v5_res: dict[str, Any] | None = None,
+    v5_stats: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Write PNL_REPORT.md (Champion v3 + v3 vs v4 PK), data/daily_pnl.json, and docs/data/trades.csv."""
     stats = compute_pnl_analytics(paper, mm_sim, equity_curve, runs, ledger_path=DATA_DIR / "paper_trades.jsonl", include_a4=True)
@@ -500,7 +638,7 @@ def write_cloud_pnl_artifacts(
         "",
         f"> **最后更新时间**：{stats['updated_at_cn']}  ",
         f"> **在线可视化看板**：{PAGES_URL}  ",
-        f"> **版本对比账本**：[PNL_REPORT_V4.md](./PNL_REPORT_V4.md) | **CSV 下载**：`docs/data/trades.csv` / `docs/data/trades_v4.csv`",
+        f"> **版本对比账本**：[PNL_REPORT_V4.md](./PNL_REPORT_V4.md) · [PNL_REPORT_V5.md](./PNL_REPORT_V5.md) | **CSV 下载**：`docs/data/trades.csv` / `trades_v4.csv` / `trades_v5.csv`",
         "",
     ]
 
@@ -511,25 +649,55 @@ def write_cloud_pnl_artifacts(
         v3_eff = f"{stats['effective_win_rate_pct']}%" if stats["effective_win_rate_pct"] is not None else "-"
         v4_eff = f"{v4_stats['effective_win_rate_pct']}%" if v4_stats["effective_win_rate_pct"] is not None else "-"
         v4_pf = f"{v4_stats['profit_factor']:.2f}" if v4_stats["profit_factor"] is not None else "-"
-        lines += [
-            "## 零、🏆 冠军版 (v3) vs 挑战者版 (v4) 同期实盘 PK",
-            "",
-            f"> 自 **{_fmt_cn((v4_res.get('meta') or {}).get('started_at'))} (UTC+8)** 起双版本平行实盘对比（v3 锚定净值 `${float(s4.get('v3_anchor_equity_usd') or 100):.2f}`，v4 独立本金 `$100.00`）｜当前状态：{leader}（Alpha **{_signed_pct(alpha)}**）",
-            "",
-            "| 对比指标 | 冠军版 v3（保留原逻辑） | 挑战者版 v4（独立影子盘） |",
-            "| :--- | :---: | :---: |",
-            f"| 当前净值 | **${stats['total_equity_usd']:.2f}** | **${v4_stats['total_equity_usd']:.2f}** |",
-            f"| **同期收益率（同起跑线）** | **{_signed_pct(float(s4.get('v3_synced_return_pct') or 0.0))}** | **{_signed_pct(float(s4.get('v4_return_pct') or 0.0))}** |",
-            f"| 超额收益 Alpha (v4 − v3) | 基准 | **{_signed_pct(alpha)}** |",
-            f"| 已实现 / 浮动盈亏 | {_signed(stats['realized_pnl_usd'])} / {_signed(stats['unrealized_pnl_usd'])} | {_signed(v4_stats['realized_pnl_usd'])} / {_signed(v4_stats['unrealized_pnl_usd'])} |",
-            f"| 最大回撤 | -{stats['max_drawdown_pct']:.2f}% | -{v4_stats['max_drawdown_pct']:.2f}% |",
-            f"| 准结算胜率 | {v3_eff} | {v4_eff} |",
-            f"| 盈亏比 (PF) | {pf_txt} | {v4_pf} |",
-            f"| 自动止盈笔数 | 0 笔 | {v4_stats['tp_trades']} 笔 |",
-            "",
-            "👉 [查看 v4 完整独立账本与拦截日志 → PNL_REPORT_V4.md](./PNL_REPORT_V4.md)",
-            "",
-        ]
+        v3_br = (stats.get("brier") or {}).get("brier_skill_pct")
+        v4_br = (v4_stats.get("brier") or {}).get("brier_skill_pct")
+        v3_br_s = f"{v3_br:+.1f}%" if v3_br is not None else "-"
+        v4_br_s = f"{v4_br:+.1f}%" if v4_br is not None else "-"
+        if v5_res and v5_stats:
+            s5 = v5_res.get("summary") or {}
+            v5_eff = f"{v5_stats['effective_win_rate_pct']}%" if v5_stats["effective_win_rate_pct"] is not None else "-"
+            v5_pf = f"{v5_stats['profit_factor']:.2f}" if v5_stats["profit_factor"] is not None else "-"
+            v5_br = (v5_stats.get("brier") or {}).get("brier_skill_pct")
+            v5_br_s = f"{v5_br:+.1f}%" if v5_br is not None else "-"
+            lines += [
+                "## 零、🏆 投委会三版本同台 PK（v3 冠军 vs v4 挑战者 vs v5 学霸融合）",
+                "",
+                f"> 详见组织制度 [QUANT_ORG_SOP.md](./QUANT_ORG_SOP.md) ｜ 套路百科 [PLAYBOOK_ENCYCLOPEDIA.md](./PLAYBOOK_ENCYCLOPEDIA.md)",
+                "",
+                "| 对比指标 | 冠军版 v3 | 挑战者版 v4 | 学霸融合版 v5 |",
+                "| :--- | :---: | :---: | :---: |",
+                f"| 当前净值 | **${stats['total_equity_usd']:.2f}** | **${v4_stats['total_equity_usd']:.2f}** | **${v5_stats['total_equity_usd']:.2f}** |",
+                f"| 累计收益率 | **{_signed_pct(stats['total_return_pct'])}** | **{_signed_pct(float(s4.get('v4_return_pct') or 0.0))}** | **{_signed_pct(float(s5.get('v5_ret_pct') or 0.0))}** |",
+                f"| 已实现 / 浮动盈亏 | {_signed(stats['realized_pnl_usd'])} / {_signed(stats['unrealized_pnl_usd'])} | {_signed(v4_stats['realized_pnl_usd'])} / {_signed(v4_stats['unrealized_pnl_usd'])} | {_signed(v5_stats['realized_pnl_usd'])} / {_signed(v5_stats['unrealized_pnl_usd'])} |",
+                f"| 最大回撤 | -{stats['max_drawdown_pct']:.2f}% | -{v4_stats['max_drawdown_pct']:.2f}% | -{v5_stats['max_drawdown_pct']:.2f}% |",
+                f"| 准结算胜率 | {v3_eff} | {v4_eff} | {v5_eff} |",
+                f"| 盈亏比 (PF) | {pf_txt} | {v4_pf} | {v5_pf} |",
+                f"| Brier 校准技巧分 (BSS) | {v3_br_s} | {v4_br_s} | {v5_br_s} |",
+                f"| 锁利 / 自动止盈 | 0 / 0 | 0 / {v4_stats['tp_trades']} | **{v5_stats['lock_trades']} / {v5_stats['tp_trades']}** |",
+                "",
+                "👉 [v4 账本 → PNL_REPORT_V4.md](./PNL_REPORT_V4.md) ｜ [v5 账本 → PNL_REPORT_V5.md](./PNL_REPORT_V5.md)",
+                "",
+            ]
+        else:
+            lines += [
+                "## 零、🏆 冠军版 (v3) vs 挑战者版 (v4) 同期实盘 PK",
+                "",
+                f"> 自 **{_fmt_cn((v4_res.get('meta') or {}).get('started_at'))} (UTC+8)** 起双版本平行实盘对比（v3 锚定净值 `${float(s4.get('v3_anchor_equity_usd') or 100):.2f}`，v4 独立本金 `$100.00`）｜当前状态：{leader}（Alpha **{_signed_pct(alpha)}**）",
+                "",
+                "| 对比指标 | 冠军版 v3（保留原逻辑） | 挑战者版 v4（独立影子盘） |",
+                "| :--- | :---: | :---: |",
+                f"| 当前净值 | **${stats['total_equity_usd']:.2f}** | **${v4_stats['total_equity_usd']:.2f}** |",
+                f"| **同期收益率（同起跑线）** | **{_signed_pct(float(s4.get('v3_synced_return_pct') or 0.0))}** | **{_signed_pct(float(s4.get('v4_return_pct') or 0.0))}** |",
+                f"| 超额收益 Alpha (v4 − v3) | 基准 | **{_signed_pct(alpha)}** |",
+                f"| 已实现 / 浮动盈亏 | {_signed(stats['realized_pnl_usd'])} / {_signed(stats['unrealized_pnl_usd'])} | {_signed(v4_stats['realized_pnl_usd'])} / {_signed(v4_stats['unrealized_pnl_usd'])} |",
+                f"| 最大回撤 | -{stats['max_drawdown_pct']:.2f}% | -{v4_stats['max_drawdown_pct']:.2f}% |",
+                f"| 准结算胜率 | {v3_eff} | {v4_eff} |",
+                f"| 盈亏比 (PF) | {pf_txt} | {v4_pf} |",
+                f"| 自动止盈笔数 | 0 笔 | {v4_stats['tp_trades']} 笔 |",
+                "",
+                "👉 [查看 v4 完整独立账本与拦截日志 → PNL_REPORT_V4.md](./PNL_REPORT_V4.md)",
+                "",
+            ]
 
     lines += [
         "## 一、v3 冠军版核心收益总览",

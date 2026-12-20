@@ -13,11 +13,12 @@ from __future__ import annotations
 import datetime as dt
 import json
 import shutil
+import sys
 from pathlib import Path
 from typing import Any
 
 from engine_a4_mm import run_a4_mm_engine
-from engine_b1_weather import run_b1_weather_engine
+from engine_b1_weather import run_b1_lowest_temp_engine, run_b1_weather_engine
 from engine_b3_monitors import run_b3_monitor_engine
 from engine_smart_money import run_smart_money_engine
 from paper_ledger import (
@@ -26,8 +27,9 @@ from paper_ledger import (
     record_paper_trade,
     settle_open_trades,
 )
-from pnl_reporter import write_cloud_pnl_artifacts, write_v4_pnl_artifacts
+from pnl_reporter import write_cloud_pnl_artifacts, write_v4_pnl_artifacts, write_v5_pnl_artifacts
 from strategy_v4 import run_v4_challenger_cycle
+from strategy_v5 import run_v5_challenger_cycle
 
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
@@ -185,6 +187,12 @@ def run_autopilot_cycle(auto_trade: bool = True, export_docs: bool = True) -> di
     except Exception as exc:
         print(f"[SmartMoney] Warning: {exc}", flush=True)
         smart_money = {"updated_at": now_utc.isoformat(), "tracked_count": 0, "dna_insights": {}, "wallets": []}
+    # Run Lowest-Temp after B3/A4/SmartMoney to space Open-Meteo bursts & reuse in-process coord cache
+    try:
+        b1_low = run_b1_lowest_temp_engine(max_events=16)
+    except Exception as exc:
+        print(f"[B1-Lowest] Warning: {exc}", flush=True)
+        b1_low = {"updated_at": now_utc.isoformat(), "scanned_events": 0, "cities_analyzed": 0, "verified_signals": [], "traps_caught": 0, "cities": []}
 
     placed = _auto_place_paper_trades(b1, b3) if auto_trade else []
     paper = settle_open_trades(mark_to_market=True)
@@ -232,11 +240,39 @@ def run_autopilot_cycle(auto_trade: bool = True, export_docs: bool = True) -> di
     runs = runs[-100:]
     _save_json(AUTOPILOT_LOG_PATH, runs)
 
-    # Run isolated Challenger v4 side-by-side on the exact same market tick (never touches v3 ledger!)
+    # Run isolated Challenger v4 & v5 side-by-side on the exact same market tick (never touches v3 ledger!)
     v4_res = run_v4_challenger_cycle(b1=b1, b3=b3, v3_total_equity=total_equity, now_utc=now_utc, auto_trade=auto_trade)
     v4_pnl_stats = write_v4_pnl_artifacts(v4_res=v4_res, v3_stats=None, runs=runs)
 
-    # Generate structured cloud PnL records: PNL_REPORT.md (with v3 vs v4 PK), data/daily_pnl.json, docs/data/trades.csv
+    try:
+        v5_res = run_v5_challenger_cycle(
+            b1=b1,
+            b1_low=b1_low,
+            smart_money=smart_money,
+            v3_total_equity=total_equity,
+            v4_total_equity=float(v4_res["summary"]["v4_equity_usd"]),
+            now_utc=now_utc,
+            auto_trade=auto_trade,
+        )
+        v5_pnl_stats = write_v5_pnl_artifacts(v5_res=v5_res, runs=runs)
+    except Exception as exc:
+        print(f"[Challenger-v5] Warning: {exc}", flush=True)
+        v5_res = {
+            "meta": {"version": "v5_scholar_fusion", "started_at": now_utc.isoformat()},
+            "summary": {"v5_equity_usd": INITIAL_BANKROLL_USD, "v5_ret_pct": 0.0, "alpha_v5_vs_v3_pct": 0.0, "alpha_v5_vs_v4_pct": 0.0, "lock_total": 0, "tp_total": 0},
+            "paper": {},
+            "equity_curve": [],
+            "comparison_curve": [],
+            "approved": [],
+            "vetoed": [],
+            "placed_now": [],
+            "lock_total": 0,
+            "tp_total": 0,
+            "channel_breakdown": {},
+        }
+        v5_pnl_stats = {"total_equity_usd": INITIAL_BANKROLL_USD, "realized_pnl_usd": 0.0, "unrealized_pnl_usd": 0.0, "max_drawdown_pct": 0.0, "effective_win_rate_pct": None, "profit_factor": None, "brier": {"count": 0, "brier_skill_pct": None}, "lock_trades": 0, "tp_trades": 0}
+
+    # Generate structured cloud PnL records: PNL_REPORT.md (3-way PK), data/daily_pnl.json, docs/data/trades*.csv
     pnl_stats = write_cloud_pnl_artifacts(
         paper=paper,
         mm_sim=mm_sim,
@@ -244,6 +280,8 @@ def run_autopilot_cycle(auto_trade: bool = True, export_docs: bool = True) -> di
         runs=runs,
         v4_res=v4_res,
         v4_stats=v4_pnl_stats,
+        v5_res=v5_res,
+        v5_stats=v5_pnl_stats,
     )
 
     snapshot = {
@@ -252,6 +290,7 @@ def run_autopilot_cycle(auto_trade: bool = True, export_docs: bool = True) -> di
         "refreshing": {"b1": False, "b3": False, "a4": False},
         "last_error": {},
         "b1": b1,
+        "b1_low": b1_low,
         "b3": b3,
         "a4": a4,
         "paper": paper,
@@ -270,6 +309,20 @@ def run_autopilot_cycle(auto_trade: bool = True, export_docs: bool = True) -> di
             "placed_now": v4_res["placed_now"],
             "tp_total": v4_res["tp_total"],
         },
+        "v5": {
+            "meta": v5_res["meta"],
+            "summary": v5_res["summary"],
+            "paper": v5_res["paper"],
+            "equity_curve": v5_res["equity_curve"],
+            "comparison_curve": v5_res["comparison_curve"],
+            "pnl_report": {k: v for k, v in v5_pnl_stats.items() if k != "all_trades"},
+            "approved": v5_res["approved"],
+            "vetoed": v5_res["vetoed"],
+            "placed_now": v5_res["placed_now"],
+            "lock_total": v5_res["lock_total"],
+            "tp_total": v5_res["tp_total"],
+            "channel_breakdown": v5_res["channel_breakdown"],
+        },
         "autopilot": {
             "total_runs": len(runs),
             "last_run": runs[-1],
@@ -284,9 +337,11 @@ def run_autopilot_cycle(auto_trade: bool = True, export_docs: bool = True) -> di
         export_static_site(snapshot)
 
     s4 = v4_res["summary"]
+    s5 = v5_res["summary"]
     print(
         f"[Autopilot] Done | v3=${total_equity:.2f} (B1={b1_pnl:+.2f}, B3={b3_pnl:+.2f}, A4={a4_pnl:+.2f}, New={len(placed)}) "
-        f"| v4=${s4['v4_equity_usd']:.2f} (New={len(v4_res['placed_now'])}, Alpha={s4['alpha_v4_vs_v3_pct']:+.2f}%) "
+        f"| v4=${s4['v4_equity_usd']:.2f} (New={len(v4_res['placed_now'])}) "
+        f"| v5=${s5['v5_equity_usd']:.2f} (New={len(v5_res['placed_now'])}, Lock={s5['lock_total']}, Tmin={len(b1_low.get('verified_signals') or [])}) "
         f"| SettledNow={paper.get('settled_now', 0)}",
         flush=True,
     )
@@ -294,4 +349,4 @@ def run_autopilot_cycle(auto_trade: bool = True, export_docs: bool = True) -> di
 
 
 if __name__ == "__main__":
-    run_autopilot_cycle(auto_trade=True, export_docs=True)
+    run_autopilot_cycle(auto_trade=("--no-trade" not in sys.argv), export_docs=True)

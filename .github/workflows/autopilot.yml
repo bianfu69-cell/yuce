@@ -26,14 +26,14 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Run v3 + v4 Dual Autopilot (Champion vs Challenger)
+      - name: Run v3 + v4 + v5 Quant Autopilot
         run: python autopilot.py
 
       - name: Commit updated ledger, equity curve & GitHub Pages snapshot
         run: |
           git config user.name "polymarket-autopilot[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/ docs/ PNL_REPORT.md PNL_REPORT_V4.md SMART_MONEY.md
+          git add data/ docs/ PNL_REPORT.md PNL_REPORT_V4.md PNL_REPORT_V5.md SMART_MONEY.md
           if git diff --cached --quiet; then
             echo "No changes to commit."
             exit 0

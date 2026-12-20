@@ -111,16 +111,18 @@ function killBadge(status) {
   return '<span class="pill pill-kill">🔴 红灯熔断</span>';
 }
 
-function renderCompareChart(compCurve) {
+function renderCompareChart(compCurve, v5CompCurve) {
   const wrap = $("equityChartWrap");
   const legend = $("chartLegend");
-  if (!compCurve || compCurve.length === 0) {
+  const hasV5Pts = Array.isArray(v5CompCurve) && v5CompCurve.length > 0;
+  if ((!compCurve || compCurve.length === 0) && !hasV5Pts) {
     legend.innerHTML = "";
-    wrap.innerHTML = '<div class="muted" style="padding:28px 0;text-align:center;">尚无 v3 vs v4 对比采样点，等待云端首次双线运行后自动绘制。</div>';
+    wrap.innerHTML = '<div class="muted" style="padding:28px 0;text-align:center;">尚无多版本对比采样点，等待云端首次运行后自动绘制。</div>';
     return;
   }
 
-  const pts = compCurve.length === 1 ? [compCurve[0], compCurve[0]] : compCurve;
+  const baseCurve = compCurve && compCurve.length > 0 ? compCurve : v5CompCurve;
+  const pts = baseCurve.length === 1 ? [baseCurve[0], baseCurve[0]] : baseCurve;
   const W = 960;
   const H = 205;
   const padL = 56;
@@ -128,20 +130,42 @@ function renderCompareChart(compCurve) {
   const padT = 18;
   const padB = 28;
 
-  const v3Vals = pts.map((p) => Number(p.v3_synced_pct || 0));
-  const v4Vals = pts.map((p) => Number(p.v4_pct || 0));
-  const allVals = [0, ...v3Vals, ...v4Vals];
+  const v3Vals = pts.map((p) => Number(p.v3_synced_pct ?? p.v3_ret_pct ?? 0));
+  const v4Vals = pts.map((p) => Number(p.v4_pct ?? p.v4_ret_pct ?? 0));
+  const v5Pts = hasV5Pts ? (v5CompCurve.length === 1 ? [v5CompCurve[0], v5CompCurve[0]] : v5CompCurve) : [];
+  const v5Vals = v5Pts.map((p) => Number(p.v5_ret_pct || 0));
+  const allVals = [0, ...v3Vals, ...v4Vals, ...v5Vals];
   const rawMin = Math.min(...allVals);
   const rawMax = Math.max(...allVals);
   const minV = rawMin === rawMax ? rawMin - 2 : rawMin - Math.max(0.8, (rawMax - rawMin) * 0.15);
   const maxV = rawMin === rawMax ? rawMax + 2 : rawMax + Math.max(0.8, (rawMax - rawMin) * 0.15);
   const span = Math.max(1, maxV - minV);
 
-  const xOf = (i) => padL + (i / Math.max(1, pts.length - 1)) * (W - padL - padR);
+  const xOf = (i, len) => padL + (i / Math.max(1, len - 1)) * (W - padL - padR);
   const yOf = (v) => padT + (1 - (v - minV) / span) * (H - padT - padB);
 
-  const v3Path = pts.map((p, i) => `${i === 0 ? "M" : "L"}${xOf(i).toFixed(1)},${yOf(Number(p.v3_synced_pct || 0)).toFixed(1)}`).join(" ");
-  const v4Path = pts.map((p, i) => `${i === 0 ? "M" : "L"}${xOf(i).toFixed(1)},${yOf(Number(p.v4_pct || 0)).toFixed(1)}`).join(" ");
+  // Align v5 points onto the exact same timestamp X-axis as v3/v4
+  const parseTs = (iso) => {
+    const ms = Date.parse(iso || "");
+    return Number.isFinite(ms) ? ms : null;
+  };
+  const allTs = [...pts, ...v5Pts].map((p) => parseTs(p.t)).filter((v) => v !== null);
+  const tMin = allTs.length ? Math.min(...allTs) : 0;
+  const tMax = allTs.length ? Math.max(...allTs) : 1;
+  const tSpan = Math.max(1, tMax - tMin);
+  const xByTime = (p, i, len) => {
+    const ts = parseTs(p.t);
+    if (ts !== null && allTs.length >= 2 && tMax > tMin) {
+      return padL + ((ts - tMin) / tSpan) * (W - padL - padR);
+    }
+    return xOf(i, len);
+  };
+
+  const v3Path = pts.map((p, i) => `${i === 0 ? "M" : "L"}${xByTime(p, i, pts.length).toFixed(1)},${yOf(Number(p.v3_synced_pct ?? p.v3_ret_pct ?? 0)).toFixed(1)}`).join(" ");
+  const v4Path = pts.map((p, i) => `${i === 0 ? "M" : "L"}${xByTime(p, i, pts.length).toFixed(1)},${yOf(Number(p.v4_pct ?? p.v4_ret_pct ?? 0)).toFixed(1)}`).join(" ");
+  const v5Path = v5Pts.length
+    ? v5Pts.map((p, i) => `${i === 0 ? "M" : "L"}${xByTime(p, i, v5Pts.length).toFixed(1)},${yOf(Number(p.v5_ret_pct || 0)).toFixed(1)}`).join(" ")
+    : "";
   const y0 = yOf(0);
 
   const yTicks = [minV, (minV + maxV) / 2, maxV];
@@ -155,25 +179,37 @@ function renderCompareChart(compCurve) {
 
   const xLabels = [0, Math.floor((pts.length - 1) / 2), pts.length - 1]
     .filter((v, idx, arr) => arr.indexOf(v) === idx)
-    .map((i) => `<text x="${xOf(i).toFixed(1)}" y="${H - 6}" fill="#8ea1c2" font-size="11" text-anchor="middle">${fmtTimeLocal(pts[i].t)}</text>`)
+    .map((i) => `<text x="${xByTime(pts[i], i, pts.length).toFixed(1)}" y="${H - 6}" fill="#8ea1c2" font-size="11" text-anchor="middle">${fmtTimeLocal(pts[i].t)}</text>`)
     .join("");
 
   const v3Dots = pts
-    .map((p, i) => `<circle cx="${xOf(i).toFixed(1)}" cy="${yOf(Number(p.v3_synced_pct || 0)).toFixed(1)}" r="${i === pts.length - 1 ? 4 : 2}" fill="#38bdf8"><title>${fmtTimeLocal(p.t)} | v3 同期 ${Number(p.v3_synced_pct) >= 0 ? "+" : ""}${Number(p.v3_synced_pct).toFixed(2)}% (净值 $${Number(p.v3_equity).toFixed(2)})</title></circle>`)
+    .map((p, i) => {
+      const v = Number(p.v3_synced_pct ?? p.v3_ret_pct ?? 0);
+      return `<circle cx="${xByTime(p, i, pts.length).toFixed(1)}" cy="${yOf(v).toFixed(1)}" r="${i === pts.length - 1 ? 4 : 2}" fill="#38bdf8"><title>${fmtTimeLocal(p.t)} | v3 ${v >= 0 ? "+" : ""}${v.toFixed(2)}% ($${Number(p.v3_equity).toFixed(2)})</title></circle>`;
+    })
     .join("");
   const v4Dots = pts
-    .map((p, i) => `<circle cx="${xOf(i).toFixed(1)}" cy="${yOf(Number(p.v4_pct || 0)).toFixed(1)}" r="${i === pts.length - 1 ? 4.5 : 2.2}" fill="#10b981"><title>${fmtTimeLocal(p.t)} | v4 独立 ${Number(p.v4_pct) >= 0 ? "+" : ""}${Number(p.v4_pct).toFixed(2)}% (净值 $${Number(p.v4_equity).toFixed(2)} | Alpha ${Number(p.alpha_pct) >= 0 ? "+" : ""}${Number(p.alpha_pct).toFixed(2)}%)</title></circle>`)
+    .map((p, i) => {
+      const v = Number(p.v4_pct ?? p.v4_ret_pct ?? 0);
+      return `<circle cx="${xByTime(p, i, pts.length).toFixed(1)}" cy="${yOf(v).toFixed(1)}" r="${i === pts.length - 1 ? 4.2 : 2.1}" fill="#10b981"><title>${fmtTimeLocal(p.t)} | v4 ${v >= 0 ? "+" : ""}${v.toFixed(2)}% ($${Number(p.v4_equity).toFixed(2)})</title></circle>`;
+    })
+    .join("");
+  const v5Dots = v5Pts
+    .map((p, i) => {
+      const v = Number(p.v5_ret_pct || 0);
+      return `<circle cx="${xByTime(p, i, v5Pts.length).toFixed(1)}" cy="${yOf(v).toFixed(1)}" r="${i === v5Pts.length - 1 ? 4.5 : 2.3}" fill="#a855f7"><title>${fmtTimeLocal(p.t)} | v5 学霸版 ${v >= 0 ? "+" : ""}${v.toFixed(2)}% ($${Number(p.v5_equity).toFixed(2)})</title></circle>`;
+    })
     .join("");
 
   const last = pts[pts.length - 1];
-  const v3Last = Number(last.v3_synced_pct || 0);
-  const v4Last = Number(last.v4_pct || 0);
-  const alphaLast = Number(last.alpha_pct || 0);
+  const v3Last = Number(last.v3_synced_pct ?? last.v3_ret_pct ?? 0);
+  const v4Last = Number(last.v4_pct ?? last.v4_ret_pct ?? 0);
+  const v5Last = v5Pts.length ? Number(v5Pts[v5Pts.length - 1].v5_ret_pct || 0) : null;
   legend.innerHTML = `
-    <span class="legend-item"><span class="legend-dot" style="background:#38bdf8"></span>冠军版 v3 同期：<strong class="${v3Last >= 0 ? "text-cyan" : "text-red"}">${v3Last >= 0 ? "+" : ""}${v3Last.toFixed(2)}%</strong></span>
-    <span class="legend-item"><span class="legend-dot" style="background:#10b981"></span>挑战者版 v4 独立：<strong class="${v4Last >= 0 ? "text-green" : "text-red"}">${v4Last >= 0 ? "+" : ""}${v4Last.toFixed(2)}%</strong></span>
-    <span class="legend-item"><span class="legend-dot" style="background:#f59e0b"></span>0.0% 同起跑基准</span>
-    <span class="pill ${alphaLast >= 0 ? "pill-safe" : "pill-a"}">Alpha (v4−v3): ${alphaLast >= 0 ? "+" : ""}${alphaLast.toFixed(2)}%</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#38bdf8"></span>冠军 v3：<strong class="${v3Last >= 0 ? "text-cyan" : "text-red"}">${v3Last >= 0 ? "+" : ""}${v3Last.toFixed(2)}%</strong></span>
+    <span class="legend-item"><span class="legend-dot" style="background:#10b981"></span>挑战者 v4：<strong class="${v4Last >= 0 ? "text-green" : "text-red"}">${v4Last >= 0 ? "+" : ""}${v4Last.toFixed(2)}%</strong></span>
+    ${v5Last !== null ? `<span class="legend-item"><span class="legend-dot" style="background:#a855f7"></span>学霸融合 v5：<strong class="${v5Last >= 0 ? "text-purple" : "text-red"}">${v5Last >= 0 ? "+" : ""}${v5Last.toFixed(2)}%</strong></span>` : ""}
+    <span class="legend-item"><span class="legend-dot" style="background:#f59e0b"></span>0.0% 基准</span>
   `;
 
   wrap.innerHTML = `
@@ -181,9 +217,11 @@ function renderCompareChart(compCurve) {
       ${gridSvg}
       <line x1="${padL}" y1="${y0.toFixed(1)}" x2="${W - padR}" y2="${y0.toFixed(1)}" stroke="#f59e0b" stroke-width="1" stroke-dasharray="5,4" opacity="0.7" />
       <path d="${v3Path}" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linejoin="round" stroke-dasharray="4,2" />
-      <path d="${v4Path}" fill="none" stroke="#10b981" stroke-width="2.6" stroke-linejoin="round" />
+      <path d="${v4Path}" fill="none" stroke="#10b981" stroke-width="2.3" stroke-linejoin="round" />
+      ${v5Path ? `<path d="${v5Path}" fill="none" stroke="#a855f7" stroke-width="2.7" stroke-linejoin="round" />` : ""}
       ${v3Dots}
       ${v4Dots}
+      ${v5Dots}
       ${xLabels}
     </svg>
   `;
@@ -311,30 +349,64 @@ function renderHeaderAndKpis() {
 }
 
 function renderOverview() {
-  const { b1, b3, a4, equity_curve, v4 } = DATA;
+  const { b1, b3, a4, equity_curve, v4, v5 } = DATA;
   const hasV4 = Boolean(v4 && v4.summary);
+  const hasV5 = Boolean(v5 && v5.summary);
 
-  // Render Champion v3 vs Challenger v4 side-by-side PK cards
+  // Render 3-way PK cards (Champion v3 vs Challenger v4 vs Scholar Fusion v5)
   if (hasV4) {
     const s4 = v4.summary;
     const v3r = DATA.pnl_report || {};
     const v4r = v4.pnl_report || {};
+    const s5 = hasV5 ? v5.summary : null;
+    const v5r = hasV5 ? (v5.pnl_report || {}) : {};
     const alpha = Number(s4.alpha_v4_vs_v3_pct || 0);
     const alphaBadge = alpha > 0.05
-      ? `<span class="pill pill-safe">🟢 v4 暂时领先 ${alpha >= 0 ? "+" : ""}${alpha.toFixed(2)}%</span>`
+      ? `<span class="pill pill-safe">🟢 v4 领先 v3 +${alpha.toFixed(2)}%</span>`
       : alpha < -0.05
-      ? `<span class="pill pill-a">🔵 v3 暂时领先 ${(alpha * -1).toFixed(2)}%</span>`
-      : `<span class="pill pill-neutral">⚪ 同起跑线持平 (0.00%)</span>`;
+      ? `<span class="pill pill-a">🔵 v3 领先 v4 ${(alpha * -1).toFixed(2)}%</span>`
+      : `<span class="pill pill-neutral">⚪ v3/v4 持平</span>`;
 
     $("versionPkHeader").style.display = "flex";
     $("versionPkGrid").style.display = "grid";
-    $("versionPkMeta").textContent = `自 ${fmtTimeLocal(v4.meta && v4.meta.started_at)} 起平行运行 ｜ v3 锚定 $${Number(s4.v3_anchor_equity_usd || 100).toFixed(2)} ｜ v4 独立本金 $100.00`;
-    $("versionPkAlphaPill").innerHTML = alphaBadge;
+    $("versionPkGrid").classList.toggle("three-col", hasV5);
+    $("versionPkMeta").textContent = hasV5
+      ? `投委会三版本同台 PK ｜ v3 冻结基准 · v4 独立 $100 · v5 学霸融合独立 $100（最低温 + 纯NO + 低价YES + 跨时锁利）`
+      : `自 ${fmtTimeLocal(v4.meta && v4.meta.started_at)} 起平行运行 ｜ v3 锚定 $${Number(s4.v3_anchor_equity_usd || 100).toFixed(2)} ｜ v4 独立本金 $100.00`;
+    $("versionPkAlphaPill").innerHTML = hasV5
+      ? `${alphaBadge} <span class="pill pill-v5">🟣 v5 ${Number(s5.v5_ret_pct || 0) >= 0 ? "+" : ""}${Number(s5.v5_ret_pct || 0).toFixed(2)}%</span>`
+      : alphaBadge;
 
     const v3EffWr = v3r.effective_win_rate_pct !== null && v3r.effective_win_rate_pct !== undefined ? `${v3r.effective_win_rate_pct}%` : "-";
     const v4EffWr = v4r.effective_win_rate_pct !== null && v4r.effective_win_rate_pct !== undefined ? `${v4r.effective_win_rate_pct}%` : "-";
+    const v3Bss = v3r.brier && v3r.brier.brier_skill_pct !== null && v3r.brier.brier_skill_pct !== undefined ? `${v3r.brier.brier_skill_pct >= 0 ? "+" : ""}${v3r.brier.brier_skill_pct}%` : "-";
+    const v4Bss = v4r.brier && v4r.brier.brier_skill_pct !== null && v4r.brier.brier_skill_pct !== undefined ? `${v4r.brier.brier_skill_pct >= 0 ? "+" : ""}${v4r.brier.brier_skill_pct}%` : "-";
     const v3Sync = Number(s4.v3_synced_return_pct || 0);
     const v4Ret = Number(s4.v4_return_pct || 0);
+
+    const v5CardHtml = hasV5
+      ? (() => {
+          const v5Ret = Number(s5.v5_ret_pct || 0);
+          const v5EffWr = v5r.effective_win_rate_pct !== null && v5r.effective_win_rate_pct !== undefined ? `${v5r.effective_win_rate_pct}%` : "-";
+          const v5Bss = v5r.brier && v5r.brier.brier_skill_pct !== null && v5r.brier.brier_skill_pct !== undefined ? `${v5r.brier.brier_skill_pct >= 0 ? "+" : ""}${v5r.brier.brier_skill_pct}%` : "待累积";
+          return `
+            <div class="pk-card v5">
+              <div class="pk-head">
+                <div class="pk-title">🟣 学霸融合 v5（SmartMoney DNA）</div>
+                <span class="pill pill-v5">独立本金 $100</span>
+              </div>
+              <div class="pk-metrics">
+                <div><div class="m-lbl">独立净值</div><div class="m-val text-purple">$${Number(s5.v5_equity_usd || 100).toFixed(2)}</div></div>
+                <div><div class="m-lbl">累计收益率</div><div class="m-val ${v5Ret >= 0 ? "text-green" : "text-red"}">${v5Ret >= 0 ? "+" : ""}${v5Ret.toFixed(2)}%</div></div>
+                <div><div class="m-lbl">最大回撤</div><div class="m-val text-amber">-${Number(v5r.max_drawdown_pct || 0).toFixed(2)}%</div></div>
+                <div><div class="m-lbl">准结算胜率</div><div class="m-val">${v5EffWr}</div></div>
+                <div><div class="m-lbl">Brier 技巧分</div><div class="m-val text-cyan">${v5Bss}</div></div>
+                <div><div class="m-lbl">锁利 / 止盈</div><div class="m-val text-cyan">${Number(v5.lock_total || 0)} / ${Number(v5.tp_total || 0)}</div></div>
+              </div>
+            </div>
+          `;
+        })()
+      : "";
 
     $("versionPkGrid").innerHTML = `
       <div class="pk-card">
@@ -347,8 +419,8 @@ function renderOverview() {
           <div><div class="m-lbl">同期收益率</div><div class="m-val ${v3Sync >= 0 ? "text-green" : "text-red"}">${v3Sync >= 0 ? "+" : ""}${v3Sync.toFixed(2)}%</div></div>
           <div><div class="m-lbl">最大回撤</div><div class="m-val text-amber">-${Number(v3r.max_drawdown_pct || 0).toFixed(2)}%</div></div>
           <div><div class="m-lbl">准结算胜率</div><div class="m-val">${v3EffWr}</div></div>
+          <div><div class="m-lbl">Brier 技巧分</div><div class="m-val text-cyan">${v3Bss}</div></div>
           <div><div class="m-lbl">盈亏比 (PF)</div><div class="m-val">${v3r.profit_factor ? Number(v3r.profit_factor).toFixed(2) : "-"}</div></div>
-          <div><div class="m-lbl">含 A4 做市</div><div class="m-val">是 (3槽)</div></div>
         </div>
       </div>
       <div class="pk-card challenger">
@@ -361,10 +433,11 @@ function renderOverview() {
           <div><div class="m-lbl">累计收益率</div><div class="m-val ${v4Ret >= 0 ? "text-green" : "text-red"}">${v4Ret >= 0 ? "+" : ""}${v4Ret.toFixed(2)}%</div></div>
           <div><div class="m-lbl">最大回撤</div><div class="m-val text-amber">-${Number(v4r.max_drawdown_pct || 0).toFixed(2)}%</div></div>
           <div><div class="m-lbl">准结算胜率</div><div class="m-val">${v4EffWr}</div></div>
-          <div><div class="m-lbl">盈亏比 (PF)</div><div class="m-val">${v4r.profit_factor ? Number(v4r.profit_factor).toFixed(2) : "-"}</div></div>
+          <div><div class="m-lbl">Brier 技巧分</div><div class="m-val text-cyan">${v4Bss}</div></div>
           <div><div class="m-lbl">自动止盈(≥95¢)</div><div class="m-val text-cyan">${Number(v4.tp_total || 0)} 笔</div></div>
         </div>
       </div>
+      ${v5CardHtml}
     `;
 
     const vetoed = v4.vetoed_b1 || [];
@@ -384,18 +457,20 @@ function renderOverview() {
   }
 
   // Render chart according to selected mode
-  if (chartMode === "compare" && hasV4) {
-    renderCompareChart(v4.comparison_curve || []);
+  if (chartMode === "compare" && (hasV4 || hasV5)) {
+    renderCompareChart(hasV4 ? (v4.comparison_curve || []) : [], hasV5 ? (v5.comparison_curve || []) : []);
+  } else if (chartMode === "v5_equity" && hasV5) {
+    renderEquityChart(v5.equity_curve || [], "v5 学霸融合独立净值 ($)");
   } else if (chartMode === "v4_equity" && hasV4) {
     renderEquityChart(v4.equity_curve || [], "v4 独立净值 ($)");
   } else {
     renderEquityChart(equity_curve || [], "v3 冠军版历史净值 ($)");
   }
 
-  // Select active ledger & PnL report based on ledgerVer toggle (v3 vs v4)
-  const activeVer = ledgerVer === "v4" && hasV4 ? "v4" : "v3";
-  const paper = activeVer === "v4" ? v4.paper : DATA.paper;
-  const pnl_report = activeVer === "v4" ? v4.pnl_report : DATA.pnl_report;
+  // Select active ledger & PnL report based on ledgerVer toggle (v3 / v4 / v5)
+  const activeVer = ledgerVer === "v5" && hasV5 ? "v5" : (ledgerVer === "v4" && hasV4 ? "v4" : "v3");
+  const paper = activeVer === "v5" ? (v5.paper || {}) : (activeVer === "v4" ? (v4.paper || {}) : (DATA.paper || {}));
+  const pnl_report = activeVer === "v5" ? v5.pnl_report : (activeVer === "v4" ? v4.pnl_report : DATA.pnl_report);
 
   // Render 6-metric PnL risk strip & daily PnL table
   if (pnl_report) {
@@ -546,7 +621,9 @@ function renderOverview() {
         const mp = Number(t.mark_price ?? 0.5);
         const exitR = String((t.meta && t.meta.exit_reason) || "");
         const stBadge =
-          t.status === "WON" && exitR.startsWith("TAKE_PROFIT_")
+          t.status === "WON" && exitR.startsWith("SYNTHETIC_LOCK_")
+            ? `<span class="pill pill-lock">🔒 跨时锁利(${esc(exitR.replace("SYNTHETIC_LOCK_", ""))})</span>`
+            : t.status === "WON" && exitR.startsWith("TAKE_PROFIT_")
             ? `<span class="pill pill-aplus">自动止盈(${esc(exitR.replace("TAKE_PROFIT_", ""))})</span>`
             : t.status === "WON"
             ? '<span class="pill pill-safe">已结算 · 胜</span>'
@@ -669,6 +746,54 @@ function renderB1() {
         })
         .join("")
     : '<div class="card muted">当前筛选条件下无城市数据</div>';
+
+  // Render Lowest-Temperature Blue-Ocean Radar (EMOS ceiling engine)
+  const b1Low = DATA.b1_low || {};
+  const lowSigs = b1Low.verified_signals || [];
+  const lowCities = b1Low.cities || [];
+  if ($("b1LowMeta")) {
+    $("b1LowMeta").textContent = `已扫描 ${b1Low.cities_analyzed || 0} 城 · 可执行信号 ${lowSigs.length} 个`;
+  }
+  if ($("b1LowSignals")) {
+    $("b1LowSignals").innerHTML = lowSigs.length
+      ? lowSigs.slice(0, 6).map((s) => {
+          const biasNum = Number(s.station_bias || 0);
+          return `
+          <div class="sig-card">
+            <div class="sig-head">
+              <div><span class="pill pill-v5">最低温蓝海</span> ${gradeBadge(s.grade)} <span class="pill pill-neutral">${esc(s.icao)}</span></div>
+              <span class="muted">${esc(s.local_time)}</span>
+            </div>
+            <div class="sig-title">${esc(s.event_title)}</div>
+            <div class="muted">档位 <strong>${esc(s.bucket)}</strong> · <strong class="${s.side === "YES" ? "text-green" : "text-red"}">${s.side}</strong> · 实测低 ${esc(s.obs_min)} · 夜间偏差 ${biasNum >= 0 ? "+" : ""}${biasNum}°${s.unit} · EMOS σ=${s.dress_sigma}${s.evening_drop_risk ? " · ⚠️冷锋风险" : ""}</div>
+            <div class="sig-metrics">
+              <div><div class="m-lbl">EMOS 校准概率</div><div class="m-val text-purple">${(s.cal_prob * 100).toFixed(1)}%</div></div>
+              <div><div class="m-lbl">CLOB实盘卖价</div><div class="m-val">${(s.clob_ask * 100).toFixed(1)}¢</div></div>
+              <div><div class="m-lbl">净优势</div><div class="m-val text-green">+${s.net_edge_pct}%</div></div>
+            </div>
+          </div>`;
+        }).join("")
+      : '<div class="card muted">当前最低温蓝海暂无 ≥7% 净优势信号（持续扫描中...）</div>';
+  }
+  if ($("b1LowCities")) {
+    $("b1LowCities").innerHTML = lowCities.slice(0, 8).map((c) => `
+      <div class="card">
+        <div class="sig-head">
+          <div>
+            <div class="sig-title">${esc(c.event_title)}</div>
+            <div class="muted">站点 ${esc(c.icao)} · 当地 ${esc(c.local_time)} · 24h ${fmtUsd(c.vol24)} · EMOS σ=${c.dress_sigma ?? "-"}°${c.unit} (离散 ${c.ens_spread ?? "-"})</div>
+          </div>
+          ${c.evening_drop_risk ? '<span class="pill pill-warn">⚠️冷锋风险</span>' : '<span class="pill pill-v5">天花板锁定</span>'}
+        </div>
+        <div class="city-meta-grid">
+          <div><div class="m-lbl">夜间辐射偏差</div><div class="m-val text-cyan">${Number(c.station_bias || 0) >= 0 ? "+" : ""}${Number(c.station_bias || 0)}°${c.unit}</div></div>
+          <div><div class="m-lbl">原始 → 校准低点</div><div class="m-val">${c.raw_ens_mean ?? "-"} → <span class="text-purple">${c.cal_mean ?? "-"}°${c.unit}</span></div></div>
+          <div><div class="m-lbl">METAR 实测低</div><div class="m-val">${esc(c.obs_min)}</div></div>
+          <div><div class="m-lbl">信号数</div><div class="m-val">${(c.signals || []).length}</div></div>
+        </div>
+      </div>
+    `).join("");
+  }
 }
 
 function renderB3() {
@@ -875,15 +1000,82 @@ function renderA4() {
 function renderSmartMoney() {
   const sm = DATA.smart_money || {};
   const ins = sm.dna_insights || {};
+  const clusters = sm.clusters || [];
+  const race = sm.metar_race_group || {};
+  const cons = sm.weather_consensus || [];
   let wallets = sm.wallets || [];
-  if (smartFilter !== "all") wallets = wallets.filter((w) => w.category === smartFilter);
+
+  if (smartFilter === "HEDGE_WARN") {
+    wallets = wallets.filter((w) => w.dna && w.dna.is_warning_hedge);
+  } else if (smartFilter === "EARLY_ASYMMETRIC") {
+    wallets = wallets.filter((w) => w.dna && w.dna.archetype === "EARLY_ASYMMETRIC");
+  } else if (smartFilter === "WEATHER_TMIN_PRO") {
+    wallets = wallets.filter((w) => (w.tier === "WEATHER_TMIN_PRO") || (w.dna && w.dna.archetype === "WEATHER_TMIN_PRO"));
+  } else if (smartFilter === "WEATHER_CLUSTER") {
+    wallets = wallets.filter((w) => Boolean(w.cluster_id));
+  } else if (smartFilter !== "all") {
+    wallets = wallets.filter((w) => w.tier === smartFilter || w.category === smartFilter);
+  }
 
   const avgNo = ins.avg_no_ratio_pct !== null && ins.avg_no_ratio_pct !== undefined ? `${ins.avg_no_ratio_pct}%` : "-";
   if ($("smartBanner")) {
-    $("smartBanner").innerHTML = `<strong>聪明钱追踪（Smart Money Lab）：</strong>已筛选 <strong>${sm.tracked_count || 0}</strong> 个高 ROI 顶级钱包（平均 ROI <strong>${Number(ins.avg_roi_pct || 0).toFixed(1)}%</strong> · 平均 NO 方向占比 <strong>${avgNo}</strong> · 主流风格 <strong>${esc(ins.dominant_style || "-")}</strong>）。连续追踪 30 天即可验证真实持久胜率并反推其交易 DNA。`;
+    $("smartBanner").innerHTML = `<strong>情报部雷达（Smart Money v2）：</strong>已监控 <strong>${sm.tracked_count || 0}</strong> 个代表性钱包（含腰部高ROI <strong>${ins.stealth_count || 0}</strong> 个 · 抓获老鼠仓集群 <strong>${clusters.length}</strong> 组 · 独立共识 <strong>${cons.length}</strong> 条 · 红标对冲警示 <strong>${ins.hedge_warn_count || 0}</strong> 个）。非对冲群体 ROI 中位数 <strong>${Number(ins.avg_roi_pct || 0).toFixed(1)}%</strong> · 平均 NO 占比 <strong>${avgNo}</strong>。`;
   }
   if ($("smartMeta")) {
-    $("smartMeta").textContent = `最近同步：${sm.updated_at_cn || fmtTimeLocal(sm.updated_at)} · 每轮托管自动沉淀 30 天跟踪库 (data/smart_money/tracker.json)`;
+    $("smartMeta").textContent = `最近同步：${sm.updated_at_cn || fmtTimeLocal(sm.updated_at)} · 天气 Top 50 扫描 + 单城多档 X 光透视 + 30天滚动库`;
+  }
+
+  // Sybil Cluster Radar Panel
+  if ($("smartClusterPanel")) {
+    const clusterCards = clusters.map((c) => {
+      const memHtml = (c.members || []).map((m) =>
+        `<span class="pill pill-neutral">${esc(m.user_name)} (#${m.rank} · $${Number(m.pnl_30d || 0).toLocaleString()} · 均价${m.avg_entry_cents ?? "-"}¢ · 中位$${m.median_trade_usd ?? "-"})</span>`
+      ).join(" ");
+      const coHtml = (c.sample_cotrades || []).slice(0, 3).map((co) =>
+        `<div class="sm-pos-row"><span class="muted">dt=${co.dt_s}s · ${esc(co.side)} ${esc(co.outcome)} · ${esc(co.title)}</span><span>${co.p_a}¢/$${co.usd_a} ↔ ${co.p_b}¢/$${co.usd_b}</span></div>`
+      ).join("");
+      return `
+        <div class="card cluster-card">
+          <div class="sig-head">
+            <div><span class="pill pill-warn">🕵️ ${esc(c.cluster_type)}</span> <span class="sig-title" style="margin-left:6px;">${esc(c.label)}</span></div>
+            <strong class="text-green">合计 $${Number(c.combined_pnl_30d).toLocaleString()}/月</strong>
+          </div>
+          <div class="muted" style="margin-top:6px;font-size:12px;">${esc(c.evidence_cn)}</div>
+          <div class="dna-pills">${memHtml}</div>
+          ${coHtml ? `<div class="linked-box"><div class="linked-title">同步成交样本（中价 5¢–92¢）</div>${coHtml}</div>` : ""}
+        </div>
+      `;
+    });
+    if (race.members && race.members.length) {
+      clusterCards.push(`
+        <div class="card">
+          <div class="sig-head">
+            <span class="pill pill-neutral">⚡ 防误报隔离 · METAR 公共竞速组</span>
+            <span class="muted">${race.hit_market_pairs || 0} 组高价并发</span>
+          </div>
+          <div class="muted" style="margin-top:8px;font-size:12px;">${esc(race.explanation_cn || "")}</div>
+          <div class="dna-pills">${race.members.slice(0, 8).map((n) => `<span class="pill pill-neutral">${esc(n)}</span>`).join("")}</div>
+        </div>
+      `);
+    }
+    $("smartClusterPanel").innerHTML = clusterCards.length
+      ? clusterCards.join("")
+      : '<div class="card muted">本轮暂未检测到满足 3 重门槛的中价同步老鼠仓集群</div>';
+  }
+
+  // Cluster-deduplicated Weather Consensus Strip
+  if ($("smartConsensusStrip")) {
+    if (cons.length) {
+      $("smartConsensusStrip").style.display = "block";
+      $("smartConsensusStrip").innerHTML = `
+        <div><strong>🤝 独立派系共识信号（${cons.length} 条，多号集群只算 1 票）：</strong></div>
+        <div class="veto-list">${cons.slice(0, 6).map((cs) =>
+          `<span class="pill pill-lock">${cs.independent_votes}票 · ${esc(cs.outcome)} [${esc(cs.bucket)}] · ${esc(String(cs.event_title || "").slice(0, 28))} (${cs.avg_entry_cents}¢ / $${Number(cs.total_usd || 0).toLocaleString()})</span>`
+        ).join("")}</div>
+      `;
+    } else {
+      $("smartConsensusStrip").style.display = "none";
+    }
   }
 
   $("smartMoneyCards").innerHTML = wallets.length
@@ -891,45 +1083,52 @@ function renderSmartMoney() {
         .map((w) => {
           const dna = w.dna || {};
           const noTxt = dna.no_ratio_pct !== null && dna.no_ratio_pct !== undefined ? `NO占比 ${dna.no_ratio_pct.toFixed(0)}%` : "NO占比 -";
-          const avgTxt = dna.avg_entry_cents !== null && dna.avg_entry_cents !== undefined ? `均买价 ${dna.avg_entry_cents.toFixed(0)}¢` : "均买价 -";
+          const avgTxt = dna.avg_entry_cents !== null && dna.avg_entry_cents !== undefined ? `均买 ${dna.avg_entry_cents.toFixed(0)}¢` : "均买 -";
+          const medTxt = dna.median_trade_usd ? `中位单 $${Number(dna.median_trade_usd).toLocaleString()}` : "中位单 -";
+          const hrsTxt = (dna.top_utc_hours || []).length ? `UTC ${dna.top_utc_hours.slice(0, 3).join("/")} (发报${Number(dna.nwp_aligned_pct || 0).toFixed(0)}%)` : "";
           const chg = Number(w.pnl_change_since_tracked || 0);
           const chgTxt = chg > 0 ? `+$${chg.toLocaleString()}` : chg < 0 ? `-$${Math.abs(chg).toLocaleString()}` : "$0";
-          const posHtml = (w.active_positions || [])
-            .map(
-              (p) => `
+          const archCls = dna.is_warning_hedge ? "pill-warn-hedge" : (dna.archetype === "WEATHER_TMIN_PRO" ? "pill-v5" : (dna.archetype === "EARLY_ASYMMETRIC" ? "pill-aplus" : "pill-safe"));
+
+          const xrayHtml = (w.city_xray || []).slice(0, 3).map((ev) => {
+            const lockBadge = ev.has_synthetic_lock
+              ? `<span class="pill pill-lock">🔒 锁利 ${ev.lock_cost_cents}¢ (+${ev.locked_roi_pct}%)</span>`
+              : (ev.is_multi_bucket_spread ? `<span class="pill pill-neutral">${ev.leg_count}档组合</span>` : "");
+            const legsHtml = (ev.legs || []).slice(0, 4).map((l) => `
               <div class="sm-pos-row">
                 <span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
-                  <span class="pill ${String(p.outcome).toLowerCase() === "no" ? "pill-trap" : "pill-a"}">${esc(p.outcome)}</span>
-                  ${esc(p.title)}
+                  <span class="pill ${String(l.outcome).toLowerCase() === "no" ? "pill-trap" : "pill-a"}">${esc(l.outcome)}</span>
+                  ${esc(l.bucket)}
                 </span>
-                <span style="white-space:nowrap;">${p.avg_price}→${p.current_price}¢ · <strong>$${Number(p.current_value).toLocaleString()}</strong> <span class="${p.percent_pnl >= 0 ? "text-green" : "text-red"}">(${p.percent_pnl >= 0 ? "+" : ""}${p.percent_pnl}%)</span></span>
+                <span style="white-space:nowrap;">${l.avg_price}→${l.current_price}¢ · <strong>$${Number(l.current_value).toLocaleString()}</strong> <span class="${l.percent_pnl >= 0 ? "text-green" : "text-red"}">(${l.percent_pnl >= 0 ? "+" : ""}${l.percent_pnl}%)</span></span>
               </div>
-            `
-            )
-            .join("");
-          const trdHtml = (w.recent_trades || [])
-            .slice(0, 3)
-            .map(
-              (tr) => `
-              <div class="sm-pos-row">
-                <span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
-                  <span class="pill ${tr.side === "BUY" ? "pill-safe" : "pill-neutral"}">${esc(tr.side)}</span>
-                  ${esc(tr.outcome)} · ${esc(tr.title)}
-                </span>
-                <span class="muted" style="white-space:nowrap;">${esc(tr.time_cn)} · ${tr.price_cents}¢ ($${tr.usd})</span>
-              </div>
-            `
-            )
-            .join("");
+            `).join("");
+            return `<div class="xray-city"><div class="xray-head"><span>${esc(ev.event_title)}</span><span>${lockBadge} $${Number(ev.total_value).toLocaleString()}</span></div>${legsHtml}</div>`;
+          }).join("");
+
+          const trdHtml = (w.recent_trades || []).slice(0, 3).map((tr) => `
+            <div class="sm-pos-row">
+              <span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+                <span class="pill ${tr.side === "BUY" ? "pill-safe" : "pill-neutral"}">${esc(tr.side)}</span>
+                ${esc(tr.outcome)} · ${esc(tr.title)}
+              </span>
+              <span class="muted" style="white-space:nowrap;">${esc(tr.time_cn)} · ${tr.price_cents}¢ ($${tr.usd})</span>
+            </div>
+          `).join("");
+
           const catBadge = w.category === "WEATHER" ? "pill-a" : w.category === "TECH" ? "pill-b" : "pill-aplus";
           return `
             <div class="card">
               <div class="sig-head">
-                <div>
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
                   <span class="pill ${catBadge}">${esc(w.category)} #${w.rank}</span>
-                  <span class="sig-title" style="margin-left:6px;">${esc(w.user_name)}</span>
+                  <span class="sig-title">${esc(w.user_name)}</span>
+                  ${w.cluster_id ? `<span class="pill pill-warn">关联集群</span>` : ""}
                 </div>
                 <a href="${esc(w.profile_url)}" target="_blank" style="color:var(--cyan);font-size:12px;text-decoration:none;">链上主页 ↗</a>
+              </div>
+              <div class="dna-pills" style="margin-top:6px;">
+                <span class="pill ${archCls}">${esc(dna.archetype_label || dna.style_tag || "-")}</span>
               </div>
               <div class="sig-metrics" style="margin-top:10px;">
                 <div><div class="m-lbl">30天净盈利</div><div class="m-val text-green">$${Number(w.pnl_30d).toLocaleString()}</div></div>
@@ -937,15 +1136,16 @@ function renderSmartMoney() {
                 <div><div class="m-lbl">追踪 ${w.days_tracked || 1} 天变化</div><div class="m-val">${chgTxt}</div></div>
               </div>
               <div class="dna-pills">
-                <span class="pill pill-safe">${esc(dna.style_tag || "-")}</span>
                 <span class="pill pill-neutral">${noTxt}</span>
                 <span class="pill pill-neutral">${avgTxt}</span>
-                <span class="pill pill-neutral">均单 $${Number(dna.avg_trade_usd || 0).toLocaleString()}</span>
-                <span class="pill pill-neutral">买${dna.buy_count || 0} / 卖${dna.sell_count || 0}</span>
+                <span class="pill pill-neutral">${medTxt}</span>
+                <span class="pill pill-neutral">均${dna.legs_per_city || 0}档/城</span>
+                ${hrsTxt ? `<span class="pill pill-neutral">${esc(hrsTxt)}</span>` : ""}
+                <span class="pill pill-neutral">买${dna.buy_count || 0}/卖${dna.sell_count || 0}</span>
               </div>
               <div class="linked-box">
-                <div class="linked-title">当前重仓（前 5 笔）</div>
-                <div class="mini-list" style="margin:4px 0 0;">${posHtml || '<div class="muted">暂无活跃持仓</div>'}</div>
+                <div class="linked-title">🔍 单城多档 X 光透视（前 3 城）</div>
+                ${xrayHtml || '<div class="muted">暂无活跃持仓</div>'}
               </div>
               <div class="linked-box">
                 <div class="linked-title">最新链上买卖（近 3 笔）</div>
@@ -955,7 +1155,7 @@ function renderSmartMoney() {
           `;
         })
         .join("")
-    : '<div class="card muted">当前筛选赛道暂无聪明钱记录（将在下次云端托管自动拉取更新）</div>';
+    : '<div class="card muted">当前筛选条件下暂无聪明钱记录</div>';
 }
 
 function renderAll() {

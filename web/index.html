@@ -82,9 +82,10 @@
         </div>
         <div class="row-actions">
           <div class="filter-group" id="chartModeSwitch">
-            <button class="chip active" data-mode="compare">同起跑线对比 %</button>
+            <button class="chip active" data-mode="compare">三版本同台对比 %</button>
             <button class="chip" data-mode="v3_equity">v3 历史净值 $</button>
             <button class="chip" data-mode="v4_equity">v4 独立净值 $</button>
+            <button class="chip" data-mode="v5_equity">v5 独立净值 $</button>
           </div>
           <div class="pk-pills" id="strategyPkPills"></div>
         </div>
@@ -104,11 +105,14 @@
           <div class="filter-group" id="ledgerVersionSwitch">
             <button class="chip active" data-ver="v3">冠军版 v3</button>
             <button class="chip" data-ver="v4">挑战者版 v4</button>
+            <button class="chip" data-ver="v5">学霸融合 v5</button>
           </div>
           <a class="btn btn-sm btn-ghost" href="./data/trades.csv" download="polymarket_trades_v3.csv" style="text-decoration:none;">下载 v3 CSV</a>
           <a class="btn btn-sm btn-ghost" href="./data/trades_v4.csv" download="polymarket_trades_v4.csv" style="text-decoration:none;">下载 v4 CSV</a>
+          <a class="btn btn-sm btn-ghost" href="./data/trades_v5.csv" download="polymarket_trades_v5.csv" style="text-decoration:none;">下载 v5 CSV</a>
           <a class="btn btn-sm btn-ghost" href="https://github.com/bianfu69-cell/yuce/blob/main/PNL_REPORT.md" target="_blank" style="text-decoration:none;">v3 总账 ↗</a>
           <a class="btn btn-sm btn-ghost" href="https://github.com/bianfu69-cell/yuce/blob/main/PNL_REPORT_V4.md" target="_blank" style="text-decoration:none;">v4 总账 ↗</a>
+          <a class="btn btn-sm btn-ghost" href="https://github.com/bianfu69-cell/yuce/blob/main/PNL_REPORT_V5.md" target="_blank" style="text-decoration:none;">v5 总账 ↗</a>
         </div>
       </div>
       <div class="card table-wrap">
@@ -202,6 +206,16 @@
         </div>
       </div>
       <div class="city-grid" id="b1CityCards"></div>
+
+      <div class="section-header" style="margin-top:32px;">
+        <div>
+          <h2>🌙 最低温蓝海雷达（Lowest Temperature · EMOS 天花板校准）</h2>
+          <p class="muted">与最高温完全镜像物理建模：METAR 实测低温即<strong>全天上限天花板</strong>，加权夜间辐射降温偏差 + 晚间冷锋二次探底预警（供 v5 学霸版采集）</p>
+        </div>
+        <span class="pill pill-v5" id="b1LowMeta">扫描中...</span>
+      </div>
+      <div class="signal-grid" id="b1LowSignals"></div>
+      <div class="city-grid" id="b1LowCities" style="margin-top:14px;"></div>
     </section>
 
     <!-- TAB 3: B3 OFFICIAL SOURCE & ORNN QUANT V3 -->
@@ -270,22 +284,36 @@
       <div class="mm-grid" id="a4MarketCards"></div>
     </section>
 
-    <!-- TAB 5: SMART MONEY WALLET TRACKING & STRATEGY DNA -->
+    <!-- TAB 5: SMART MONEY V2 INTELLIGENCE & SYBIL RADAR -->
     <section class="panel" id="tab-smart">
       <div class="info-banner" id="smartBanner">
-        <strong>聪明钱追踪（Smart Money Lab）：</strong>通过 Polymarket Data API v2 自动筛选近 30 天高盈利、高 ROI（已过滤高频刷量号）的链上顶级钱包，持续沉淀 30 天跟踪曲线并自动画像其<strong>策略 DNA</strong>（NO 占比、赔率偏好、均单仓位），方便观察高手打法与后续反推自学习。
+        <strong>情报部雷达（Smart Money v2）：</strong>扫描天气 Top 50 + 科技/全站 Top 15，自动挖出<strong>腰部高 ROI 纯血大神</strong>、剥离 <strong>≥95¢ METAR 公共竞速误报</strong> 抓取真<strong>老鼠仓集群</strong>，并给 50/50 做市对冲与体育跨所对冲号贴红色警示标签。
       </div>
 
       <div class="section-header">
         <div>
-          <h2>精选聪明钱白名单 &amp; 策略 DNA 画像</h2>
-          <p class="muted" id="smartMeta">每轮云端托管自动同步链上最新持仓、近 5 笔买卖与 30 天追踪记录</p>
+          <h2>🕵️ 老鼠仓 / 多钱包关联集群雷达</h2>
+          <p class="muted">3 重证据去假阳性：中价(5¢–92¢)跨城 ≤30s 同步 · 命名编号分号农场 · 孪生 DNA 机器人（已隔离 ≥95¢ METAR 竞速群）</p>
+        </div>
+      </div>
+      <div class="mm-grid" id="smartClusterPanel">
+        <div class="card muted">正在等待云端首次拉取集群侦测数据...</div>
+      </div>
+      <div class="veto-strip card" id="smartConsensusStrip" style="display:none;margin-top:12px;"></div>
+
+      <div class="section-header" style="margin-top:24px;">
+        <div>
+          <h2>精选聪明钱白名单 &amp; 单城多档 X 光透视</h2>
+          <p class="muted" id="smartMeta">每轮云端托管自动同步 30 天跟踪库、发报窗口同步率与跨时双边锁利捕获</p>
         </div>
         <div class="filter-group" id="smartFilters">
-          <button class="chip active" data-filter="all">全部赛道</button>
-          <button class="chip" data-filter="WEATHER">天气</button>
-          <button class="chip" data-filter="TECH">科技/AI</button>
-          <button class="chip" data-filter="OVERALL">全站综合</button>
+          <button class="chip active" data-filter="all">全部</button>
+          <button class="chip" data-filter="WEATHER_TOP">天气头部</button>
+          <button class="chip" data-filter="WEATHER_STEALTH_ROI">腰部高ROI(≥15%)</button>
+          <button class="chip" data-filter="WEATHER_CLUSTER">老鼠仓关联</button>
+          <button class="chip" data-filter="WEATHER_TMIN_PRO">最低温专精</button>
+          <button class="chip" data-filter="EARLY_ASYMMETRIC">低价长线潜伏</button>
+          <button class="chip" data-filter="HEDGE_WARN">⚠️对冲机构(勿盲跟)</button>
         </div>
       </div>
       <div class="mm-grid" id="smartMoneyCards">

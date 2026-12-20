@@ -5,6 +5,8 @@ from __future__ import annotations
 import datetime as dt
 import math
 import re
+import threading
+import time
 import urllib.parse
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from typing import Any
@@ -169,18 +171,30 @@ def fetch_metar_json(icao: str, hours: int = 48) -> list[dict[str, Any]]:
         return []
 
 
+_ENS_CACHE: dict[tuple[float, float, str, int], tuple[float, dict[str, Any]]] = {}
+_ENS_LOCK = threading.Lock()
+_ENS_TTL_SEC = 300.0
+
+
 def fetch_open_meteo_ensemble(
     lat: float,
     lon: float,
     unit: str,
     forecast_days: int = 4,
 ) -> dict[str, Any] | None:
+    key = (round(lat, 3), round(lon, 3), unit, int(forecast_days))
+    now_m = time.monotonic()
+    with _ENS_LOCK:
+        hit = _ENS_CACHE.get(key)
+        if hit and (now_m - hit[0]) < _ENS_TTL_SEC:
+            return hit[1]
+
     temp_unit = "fahrenheit" if unit == "F" else "celsius"
     params = urllib.parse.urlencode(
         {
             "latitude": f"{lat:.4f}",
             "longitude": f"{lon:.4f}",
-            "daily": "temperature_2m_max",
+            "daily": "temperature_2m_max,temperature_2m_min",
             "models": "ecmwf_ifs025,gfs_seamless,icon_seamless",
             "temperature_unit": temp_unit,
             "timezone": "auto",
@@ -188,10 +202,17 @@ def fetch_open_meteo_ensemble(
         }
     )
     url = f"https://ensemble-api.open-meteo.com/v1/ensemble?{params}"
-    try:
-        return http_get_json(url, timeout=12)
-    except Exception:
-        return None
+    for attempt in range(2):
+        try:
+            data = http_get_json(url, timeout=12)
+            if isinstance(data, dict) and "daily" in data:
+                with _ENS_LOCK:
+                    _ENS_CACHE[key] = (time.monotonic(), data)
+                return data
+        except Exception:
+            if attempt == 0:
+                time.sleep(1.2)
+    return None
 
 
 def analyze_single_weather_event(ev: dict[str, Any], now_utc: dt.datetime) -> dict[str, Any] | None:

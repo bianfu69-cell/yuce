@@ -10,7 +10,9 @@
         "roi_pct": 23.38,
         "rank": 1
       }
-    ]
+    ],
+    "archetype": "METAR_SWEEPER",
+    "cluster_id": null
   },
   "0xad5353afe30c2da57709e2704ef3ccdcf67eef24": {
     "user_name": "xtxpleasecallme",
@@ -23,7 +25,9 @@
         "roi_pct": 33.85,
         "rank": 2
       }
-    ]
+    ],
+    "archetype": "EARLY_ASYMMETRIC",
+    "cluster_id": null
   },
   "0xd218e474776403a330142299f7796e8ba32eb5c9": {
     "user_name": "cigarettes",
@@ -36,7 +40,9 @@
         "roi_pct": 12.84,
         "rank": 3
       }
-    ]
+    ],
+    "archetype": "DIRECTIONAL_WHALE",
+    "cluster_id": null
   },
   "0x2e3ecedec4b004c61670f0dcda382ec0da1f0f92": {
     "user_name": "hello.67",
@@ -49,7 +55,9 @@
         "roi_pct": 13.4,
         "rank": 5
       }
-    ]
+    ],
+    "archetype": "WEATHER_MODEL_PRO",
+    "cluster_id": "cluster_1"
   },
   "0x6a8d1709bfb718d8555d315a983c4816278350f9": {
     "user_name": "OnlyLuckNoBrain",
@@ -75,7 +83,9 @@
         "roi_pct": 11.45,
         "rank": 2
       }
-    ]
+    ],
+    "archetype": "DIRECTIONAL_WHALE",
+    "cluster_id": null
   },
   "0x99518fa0d201e7542ea2b852809da5a5c8d811bd": {
     "user_name": "imnice",
@@ -88,7 +98,9 @@
         "roi_pct": 21.49,
         "rank": 3
       }
-    ]
+    ],
+    "archetype": "DIRECTIONAL_WHALE",
+    "cluster_id": null
   },
   "0xeaab5847277e54bac3b3c63d4306f08208fdb786": {
     "user_name": "0xEaab5847277E54bAC3b3c63d4306F08208Fdb786-1795660926723",
@@ -101,7 +113,9 @@
         "roi_pct": 14288.86,
         "rank": 2
       }
-    ]
+    ],
+    "archetype": "EARLY_ASYMMETRIC",
+    "cluster_id": null
   },
   "0x629c2844d5c0e36774a67fe10dcd43ca31a76c01": {
     "user_name": "CoffeeDespiser",
@@ -114,7 +128,9 @@
         "roi_pct": 396.4,
         "rank": 4
       }
-    ]
+    ],
+    "archetype": "EARLY_ASYMMETRIC",
+    "cluster_id": null
   },
   "0x492442eab586f242b53bda933fd5de859c8a3782": {
     "user_name": "0x492442EaB586F242B53bDa933fD5dE859c8A3782-1766317541188",
@@ -140,6 +156,178 @@
         "roi_pct": 43.3,
         "rank": 4
       }
-    ]
-  }
+    ],
+    "archetype": "WEATHER_MODEL_PRO",
+    "cluster_id": "cluster_2"
+  },
+  "0x604640601895b678fe76d0e2a06d5cd1985f3f9d": {
+    "user_name": "UltimaWe4pon",
+    "category": "WEATHER",
+    "history": [
+      {
+        "date": "2026-12-20",
+        "pnl": 12772.0,
+        "volume": 18413.0,
+        "roi_pct": 69.36,
+        "rank": 9
+      }
+    ],
+    "archetype": "WEATHER_MODEL_PRO",
+    "cluster_id": null
+  },
+  "0x6dfbcad2e9b057a0188a6ffac5465c72ee8e8186": {
+    "user_name": "tuopushi",
+    "category": "WEATHER",
+    "history": [
+      {
+        "date": "2026-12-20",
+        "pnl": 10726.0,
+        "volume": 44307.0,
+        "roi_pct": 24.21,
+        "rank": 13
+      }
+    ],
+    "archetype": "WEATHER_MODEL_PRO",
+    "cluster_id": null
+  },
+  "0x1c5ffac27dcb6bf6ad8e60a23fa9daf2c3cffca2": {
+    "user_name": "BryceAlmighty",
+    "category": "WEATHER",
+    "history": [
+      {
+        "date": "2026-12-20",
+        "pnl": 10092.0,
+        "volume": 12904.0,
+        "roi_pct": 78.21,
+        "rank": 14
+      }
+    ],
+    "archetype": "WEATHER_PURE_NO",
+    "cluster_id": null
+  },
+  "0xecfffc9a5561ca7588740d47d7da43ea473b5645": {
+    "user_name": "HWReborn",
+    "category": "WEATHER",
+    "history": [
+      {
+        "date": "2026-12-20",
+        "pnl": 8821.0,
+        "volume": 34235.0,
+        "roi_pct": 25.77,
+        "rank": 18
+      }
+    ],
+    "archetype": "WEATHER_MODEL_PRO",
+    "cluster_id": null
+  },
+  "0x1d5e0de9cef9c2df5b24ae3ca7828a749cbe64dd": {
+    "user_name": "bigfunky",
+    "category": "WEATHER",
+    "history": [
+      {
+        "date": "2026-12-20",
+        "pnl": 4626.0,
+        "volume": 15154.0,
+        "roi_pct": 30.53,
+        "rank": 41
+      }
+    ],
+    "archetype": "WEATHER_MODEL_PRO",
+    "cluster_id": null
+  },
+  "0x6cd2a3a01603eb9b0b18d2d17a330f7521508eaa": {
+    "user_name": "METARNostradamus",
+    "category": "WEATHER",
+    "history": [
+      {
+        "date": "2026-12-20",
+        "pnl": 4525.0,
+        "volume": 14747.0,
+        "roi_pct": 30.68,
+        "rank": 43
+      }
+    ],
+    "archetype": "WEATHER_TMIN_PRO",
+    "cluster_id": null
+  },
+  "0x65f7226a82e093e5115e47ec2f4f7e733cd28b98": {
+    "user_name": "0x65f7226a82e093e5115e47ec2f4f7e733cd28b98",
+    "category": "WEATHER",
+    "history": [
+      {
+        "date": "2026-12-20",
+        "pnl": 10944.0,
+        "volume": 220955.0,
+        "roi_pct": 4.95,
+        "rank": 12
+      }
+    ],
+    "archetype": "WEATHER_MODEL_PRO",
+    "cluster_id": "cluster_1"
+  },
+  "0xeb1b3ef2729ab7be83e1337ec81f24467c7f87c0": {
+    "user_name": "0xeb1b3ef2729ab7be83e1337ec81f24467c7f87c0",
+    "category": "WEATHER",
+    "history": [
+      {
+        "date": "2026-12-20",
+        "pnl": 9716.0,
+        "volume": 257698.0,
+        "roi_pct": 3.77,
+        "rank": 15
+      }
+    ],
+    "archetype": "WEATHER_MODEL_PRO",
+    "cluster_id": "cluster_1"
+  },
+  "0x6ac5bb06a9eb05641fd5e82640268b92f3ab4b6e": {
+    "user_name": "Robloxlegend2008",
+    "category": "OVERALL",
+    "history": [
+      {
+        "date": "2026-12-20",
+        "pnl": 2456754.0,
+        "volume": 69194402.0,
+        "roi_pct": 3.55,
+        "rank": 3
+      }
+    ],
+    "archetype": "MM_HEDGE",
+    "cluster_id": null
+  },
+  "0x2c335066fe58fe9237c3d3dc7b275c2a034a0563": {
+    "user_name": "0x2c335066FE58fe9237c3d3Dc7b275C2a034a0563-1759935795465",
+    "category": "OVERALL",
+    "history": [
+      {
+        "date": "2026-12-20",
+        "pnl": 1819232.0,
+        "volume": 210634382.0,
+        "roi_pct": 0.86,
+        "rank": 5
+      }
+    ],
+    "archetype": "MM_HEDGE",
+    "cluster_id": null
+  },
+  "_meta_last_clusters": [
+    {
+      "date": "2026-12-20",
+      "label": "hello.67 + 0x65f7226a82e093e5115e + 0xeb1b3ef2729ab7be83e1",
+      "type": "多钱包并发矩阵",
+      "combined_pnl": 36564.0
+    },
+    {
+      "date": "2026-12-20",
+      "label": "WeatherClown + vaguetrader + mashuuuu",
+      "type": "多钱包并发矩阵",
+      "combined_pnl": 31760.0
+    },
+    {
+      "date": "2026-12-20",
+      "label": "OnlyLuckNoBrain + OnlyLuckNoBrain5",
+      "type": "明牌编号分号农场",
+      "combined_pnl": 28238.0
+    }
+  ]
 }

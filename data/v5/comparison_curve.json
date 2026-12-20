@@ -1,0 +1,46 @@
+[
+  {
+    "t": "2026-12-20T07:38:24.228979+00:00",
+    "v3_equity": 120.48,
+    "v4_equity": 105.12,
+    "v5_equity": 100.0,
+    "v3_ret_pct": 20.48,
+    "v4_ret_pct": 5.12,
+    "v5_ret_pct": 0.0,
+    "alpha_v5_vs_v3_pct": -20.48,
+    "alpha_v5_vs_v4_pct": -5.12
+  },
+  {
+    "t": "2026-12-20T07:40:22.106803+00:00",
+    "v3_equity": 120.77,
+    "v4_equity": 105.12,
+    "v5_equity": 100.0,
+    "v3_ret_pct": 20.77,
+    "v4_ret_pct": 5.12,
+    "v5_ret_pct": 0.0,
+    "alpha_v5_vs_v3_pct": -20.77,
+    "alpha_v5_vs_v4_pct": -5.12
+  },
+  {
+    "t": "2026-12-20T07:43:13.754571+00:00",
+    "v3_equity": 120.77,
+    "v4_equity": 105.79,
+    "v5_equity": 100.0,
+    "v3_ret_pct": 20.77,
+    "v4_ret_pct": 5.79,
+    "v5_ret_pct": 0.0,
+    "alpha_v5_vs_v3_pct": -20.77,
+    "alpha_v5_vs_v4_pct": -5.79
+  },
+  {
+    "t": "2026-12-20T07:44:57.719901+00:00",
+    "v3_equity": 120.59,
+    "v4_equity": 105.27,
+    "v5_equity": 100.0,
+    "v3_ret_pct": 20.59,
+    "v4_ret_pct": 5.27,
+    "v5_ret_pct": 0.0,
+    "alpha_v5_vs_v3_pct": -20.59,
+    "alpha_v5_vs_v4_pct": -5.27
+  }
+]
