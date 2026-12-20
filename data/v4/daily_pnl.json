@@ -1,5 +1,5 @@
 {
-  "updated_at_cn": "2026-12-20 07:49:09 (UTC+8)",
+  "updated_at_cn": "2026-12-20 08:18:38 (UTC+8)",
   "meta": {
     "version": "v4.0-challenger",
     "started_at": "2026-12-19T13:41:49.094180+00:00",
@@ -7,13 +7,13 @@
     "v3_anchor_equity_usd": 127.25
   },
   "summary": {
-    "updated_at_cn": "2026-12-20 07:49:09 (UTC+8)",
+    "updated_at_cn": "2026-12-20 08:18:38 (UTC+8)",
     "initial_bankroll_usd": 100.0,
-    "total_equity_usd": 93.24,
-    "total_pnl_usd": -6.76,
-    "total_return_pct": -6.76,
+    "total_equity_usd": 93.69,
+    "total_pnl_usd": -6.31,
+    "total_return_pct": -6.31,
     "realized_pnl_usd": 0.0,
-    "unrealized_pnl_usd": -6.76,
+    "unrealized_pnl_usd": -6.31,
     "peak_equity_usd": 100.0,
     "max_drawdown_usd": 6.76,
     "max_drawdown_pct": 6.76,
@@ -29,7 +29,7 @@
     "avg_win_usd": 0.0,
     "avg_loss_usd": 0.0,
     "profit_factor": null,
-    "total_cloud_runs": 93,
+    "total_cloud_runs": 94,
     "attribution": {
       "grade_aplus": {
         "won": 0,
@@ -64,8 +64,8 @@
         "lost": 0,
         "win_rate_pct": null,
         "realized_pnl": 0.0,
-        "unrealized_pnl": -6.58,
-        "total_pnl": -6.58
+        "unrealized_pnl": -6.13,
+        "total_pnl": -6.13
       },
       {
         "strategy": "B3_ORNN_V4",
@@ -83,20 +83,20 @@
     {
       "date": "2026-12-20",
       "start_equity": 98.49,
-      "end_equity": 93.24,
+      "end_equity": 93.69,
       "high_equity": 98.66,
       "low_equity": 93.24,
-      "runs": 15,
+      "runs": 16,
       "trades_opened": 2,
       "trades_won": 0,
       "trades_lost": 0,
-      "b1_pnl": -6.58,
+      "b1_pnl": -6.13,
       "b3_pnl": -0.18,
       "a4_pnl": 0.0,
       "open_equity": 96.26,
-      "close_equity": 93.24,
-      "day_pnl_usd": -3.02,
-      "day_return_pct": -3.14
+      "close_equity": 93.69,
+      "day_pnl_usd": -2.57,
+      "day_return_pct": -2.67
     },
     {
       "date": "2026-12-19",

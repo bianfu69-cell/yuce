@@ -8,5 +8,6 @@
   "KSEA": "https://api.weather.gov/gridpoints/SEW/124,60/forecast",
   "KATL": "https://api.weather.gov/gridpoints/FFC/49,81/forecast",
   "KDEN": "https://api.weather.gov/gridpoints/BOU/75,66/forecast",
-  "KLAX": "https://api.weather.gov/gridpoints/LOX/149,41/forecast"
+  "KLAX": "https://api.weather.gov/gridpoints/LOX/149,41/forecast",
+  "KORD": "https://api.weather.gov/gridpoints/LOT/65,76/forecast"
 }
