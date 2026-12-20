@@ -26,40 +26,26 @@
       "unrealized_pnl": 0.0,
       "live_status": "SAFE_MM"
     },
-    "7362309": {
-      "opened_at": "2026-12-20T15:59:14.766777+00:00",
-      "updated_at": "2026-12-20T20:31:34.970658+00:00",
-      "market_id": "7362309",
-      "question": "Will the average Ornn H200 rental price in December 2026 be above $5.50?",
+    "7917327": {
+      "opened_at": "2026-12-20T22:30:55.829655+00:00",
+      "updated_at": "2026-12-20T22:30:55.829655+00:00",
+      "market_id": "7917327",
+      "question": "Will the highest temperature in Lucknow be 21°C on December 21?",
       "inv_shares": 0.0,
       "avg_cost": 0.0,
-      "my_bid": 0.665,
-      "my_ask": 0.696,
-      "live_mid": 0.6805,
+      "my_bid": 0.26,
+      "my_ask": 0.29,
+      "live_mid": 0.275,
       "unrealized_pnl": 0.0,
-      "live_status": "CAUTION"
+      "live_status": "SAFE_MM"
     }
   },
   "realized_pnl_usd": -5.74,
   "unrealized_pnl_usd": 0.0,
   "est_rewards_usd": 0.42,
   "total_fills": 19,
-  "kill_saves": 10,
+  "kill_saves": 11,
   "events": [
-    {
-      "t": "2026-12-17T07:30:50.966989+00:00",
-      "type": "MM_START",
-      "question": "Will Perplexity be acquired or acquihired bef",
-      "detail": "启动双边挂单 0.270/0.300 (点差 5.0¢)",
-      "pnl": 0.0
-    },
-    {
-      "t": "2026-12-17T22:27:46.652106+00:00",
-      "type": "KILL_FLATTEN",
-      "question": "Will Dejan Šoškić be the next Prime Minister ",
-      "detail": "触发熔断强平 0 股 @ 0.479",
-      "pnl": 0.0
-    },
     {
       "t": "2026-12-17T22:27:46.652106+00:00",
       "type": "MM_START",
@@ -324,6 +310,20 @@
       "type": "MM_START",
       "question": "Will the average Ornn H200 rental price in De",
       "detail": "启动双边挂单 0.609/0.681 (点差 7.4¢)",
+      "pnl": 0.0
+    },
+    {
+      "t": "2026-12-20T22:30:55.829655+00:00",
+      "type": "KILL_FLATTEN",
+      "question": "Will the average Ornn H200 rental price in De",
+      "detail": "触发熔断强平 0 股 @ 0.692",
+      "pnl": 0.0
+    },
+    {
+      "t": "2026-12-20T22:30:55.829655+00:00",
+      "type": "MM_START",
+      "question": "Will the highest temperature in Lucknow be 21",
+      "detail": "启动双边挂单 0.260/0.290 (点差 5.0¢)",
       "pnl": 0.0
     }
   ]
