@@ -1,17 +1,17 @@
 ﻿开仓时间(UTC+8),结算时间(UTC+8),策略,市场标的,方向,买入价,最新价/结算价,仓位($),股数,状态,退出方式,盈亏($)
-2026-12-20 20:25,-,B1_WEATHER_V4,Highest temperature in Munich on December 21? [6°C],NO,0.6224,0.61,5.0,8.0334,OPEN,,-0.1
+2026-12-20 20:25,-,B1_WEATHER_V4,Highest temperature in Munich on December 21? [6°C],NO,0.6224,0.595,5.0,8.0334,OPEN,,-0.22
 2026-12-20 19:54,-,B1_WEATHER_V4,Highest temperature in Lucknow on December 21? [22°C],NO,0.6523,0.665,4.14,6.3468,OPEN,,0.08
-2026-12-20 18:26,-,B1_WEATHER_V4,Highest temperature in Paris on December 21? [10°C],NO,0.4224,0.405,5.0,11.8371,OPEN,,-0.21
-2026-12-20 17:24,-,B1_WEATHER_V4,Highest temperature in Amsterdam on December 20? [9°C],NO,0.272,0.16,5.0,18.3824,OPEN,,-2.06
-2026-12-20 17:24,-,B1_WEATHER_V4,Highest temperature in Madrid on December 20? [12°C],NO,0.3824,0.25,5.0,13.0753,OPEN,,-1.73
+2026-12-20 18:26,-,B1_WEATHER_V4,Highest temperature in Paris on December 21? [10°C],NO,0.4224,0.4,5.0,11.8371,OPEN,,-0.27
+2026-12-20 17:24,2026-12-20 21:19,B1_WEATHER_V4,Highest temperature in Amsterdam on December 20? [9°C],NO,0.272,0.99,5.0,18.3824,WON,TAKE_PROFIT_99C,13.2
+2026-12-20 17:24,-,B1_WEATHER_V4,Highest temperature in Madrid on December 20? [12°C],NO,0.3824,0.16,5.0,13.0753,OPEN,,-2.91
 2026-12-20 12:10,2026-12-20 15:40,B1_WEATHER_V4,Highest temperature in Seoul (Incheon) on December 20? [2°C],NO,0.4224,0.988,5.0,11.8371,WON,TAKE_PROFIT_98C,6.7
-2026-12-20 10:34,-,B1_WEATHER_V4,Highest temperature in Miami on December 20? [74°F to 75°F],NO,0.5924,0.715,10.0,16.8805,OPEN,,2.07
-2026-12-20 09:59,-,B1_WEATHER_V4,Highest temperature in Wellington on December 21? [21°C],NO,0.65,0.555,4.39,6.7538,OPEN,,-0.64
+2026-12-20 10:34,-,B1_WEATHER_V4,Highest temperature in Miami on December 20? [74°F to 75°F],NO,0.5924,0.72,10.0,16.8805,OPEN,,2.15
+2026-12-20 09:59,-,B1_WEATHER_V4,Highest temperature in Wellington on December 21? [21°C],NO,0.65,0.58,4.39,6.7538,OPEN,,-0.47
 2026-12-20 07:15,2026-12-20 20:25,B1_WEATHER_V4,Highest temperature in Munich on December 20? [6°C],NO,0.72,0.968,5.0,6.9444,WON,TAKE_PROFIT_96C,1.72
 2026-12-20 03:53,-,B1_WEATHER_V4,Highest temperature in Beijing on December 20? [2°C],NO,0.44,0.0005,5.0,11.3636,OPEN,,-4.99
 2026-12-19 23:56,-,B3_ORNN_V4,H100 average rental price in March 2027? [Above $2.60],NO,0.47,0.445,4.86,10.3404,OPEN,,-0.26
 2026-12-19 23:56,2026-12-20 16:26,B1_WEATHER_V4,Highest temperature in Lucknow on December 20? [21°C],NO,0.56,0.98,5.0,8.9286,WON,TAKE_PROFIT_98C,3.75
 2026-12-19 22:56,2026-12-20 15:40,B1_WEATHER_V4,Highest temperature in Wellington on December 20? [19°C],NO,0.6,0.99,3.95,6.5833,WON,TAKE_PROFIT_99C,2.57
 2026-12-19 22:24,2026-12-20 14:33,B1_WEATHER_V4,Highest temperature in NYC on December 19? [40°F to 41°F],NO,0.43,0.0,5.99,13.9302,LOST,OFFICIAL_RESOLUTION,-5.99
-2026-12-19 21:42,-,B3_ORNN_V4,H100 average rental price in January 2027? [Above $2.70],NO,0.58,0.535,5.0,8.6207,OPEN,,-0.39
+2026-12-19 21:42,-,B3_ORNN_V4,H100 average rental price in January 2027? [Above $2.70],NO,0.58,0.505,5.0,8.6207,OPEN,,-0.65
 2026-12-19 21:42,2026-12-20 14:33,B1_WEATHER_V4,Highest temperature in Hong Kong on December 20? [15°C],NO,0.6,0.972,5.0,8.3333,WON,TAKE_PROFIT_97C,3.1
