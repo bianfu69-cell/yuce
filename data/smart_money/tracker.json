@@ -27,7 +27,7 @@
         "rank": 1
       }
     ],
-    "archetype": "EARLY_ASYMMETRIC",
+    "archetype": "DIRECTIONAL_WHALE",
     "cluster_id": null,
     "execution_mode": "HYBRID"
   },
@@ -608,7 +608,7 @@
       }
     ],
     "archetype": "WEATHER_MODEL_PRO",
-    "execution_mode": "MAKER_PASSIVE",
+    "execution_mode": "HYBRID",
     "cluster_id": null
   },
   "0x6011655c4afb76f36dd1b08a137a1ba73466b31e": {
