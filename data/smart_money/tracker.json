@@ -121,7 +121,7 @@
         "rank": 2
       }
     ],
-    "archetype": "EARLY_ASYMMETRIC",
+    "archetype": "REDEEM_FARM",
     "cluster_id": null,
     "execution_mode": "UNKNOWN"
   },
@@ -332,9 +332,9 @@
   "_meta_last_clusters": [
     {
       "date": "2026-12-20",
-      "label": "241532532432 + hello.67 + 0x65f7226a82e093e5115e 等7号",
+      "label": "241532532432 + cigarettes + hello.67 等8号",
       "type": "多钱包并发矩阵",
-      "combined_pnl": 97839.0
+      "combined_pnl": 114052.0
     },
     {
       "date": "2026-12-20",
