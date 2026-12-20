@@ -111,7 +111,7 @@ def _fetch_wallet_detail(wallet: dict[str, Any]) -> dict[str, Any]:
                 "avg_price": round((to_float(p.get("avg_price"), 0.0) or 0.0) * 100.0, 1),
                 "current_price": round((to_float(p.get("current_price"), 0.0) or 0.0) * 100.0, 1),
                 "current_value": round(cur_val, 0),
-                "percent_pnl": round((to_float(p.get("percent_pnl"), 0.0) or 0.0) * 100.0, 1),
+                "percent_pnl": round(to_float(p.get("percent_pnl"), 0.0) or 0.0, 1),
             }
         )
     active_positions.sort(key=lambda x: -x["current_value"])
@@ -215,7 +215,7 @@ def _write_smart_money_md(result: dict[str, Any]) -> None:
         "## 一、全局策略 DNA 统计洞察",
         "",
         f"- 追踪优质聪明钱总数：**{result['tracked_count']} 个**（天气 {insights.get('weather_count', 0)} · 科技 {insights.get('tech_count', 0)} · 全站综合 {insights.get('overall_count', 0)}）",
-        f"- 平均资金效率（PnL/成交额 ROI）：**{insights.get('avg_roi_pct', 0):.2f}%**",
+        f"- 资金效率中位数（PnL/成交额 ROI）：**{insights.get('avg_roi_pct', 0):.2f}%**",
         f"- 买单平均 NO 方向占比：**{insights.get('avg_no_ratio_pct', '-')}%**（验证是否普遍存在“反情绪买 NO”规律）",
         f"- 主流风格标签：**{insights.get('dominant_style', '-')}**",
         "",
@@ -284,8 +284,9 @@ def run_smart_money_engine() -> dict[str, Any]:
         w["history_7d"] = hist[-7:]
     _save_json(TRACKER_PATH, tracker)
 
-    # Aggregate global DNA insights
-    rois = [w["roi_pct"] for w in wallets]
+    # Aggregate global DNA insights (use median ROI to avoid single-wallet outlier distortion)
+    rois = sorted(w["roi_pct"] for w in wallets)
+    median_roi = rois[len(rois) // 2] if rois else 0.0
     no_ratios = [w["dna"]["no_ratio_pct"] for w in wallets if w["dna"]["no_ratio_pct"] is not None]
     style_counts: dict[str, int] = {}
     for w in wallets:
@@ -301,7 +302,7 @@ def run_smart_money_engine() -> dict[str, Any]:
             "weather_count": sum(1 for w in wallets if w["category"] == "WEATHER"),
             "tech_count": sum(1 for w in wallets if w["category"] == "TECH"),
             "overall_count": sum(1 for w in wallets if w["category"] == "OVERALL"),
-            "avg_roi_pct": round(sum(rois) / len(rois), 2) if rois else 0.0,
+            "avg_roi_pct": round(median_roi, 2),
             "avg_no_ratio_pct": round(sum(no_ratios) / len(no_ratios), 1) if no_ratios else None,
             "dominant_style": dominant_style,
         },
