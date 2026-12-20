@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-20T10:25:45.291062+00:00",
-  "updated_at_cn": "2026-12-20 18:25:45 (UTC+8)",
+  "updated_at": "2026-12-20T10:56:34.289777+00:00",
+  "updated_at_cn": "2026-12-20 18:56:34 (UTC+8)",
   "tracked_count": 27,
   "stale_fallback": false,
   "dna_insights": {
@@ -10,14 +10,14 @@
     "overall_count": 4,
     "stealth_count": 4,
     "deep_roi_count": 4,
-    "maker_count": 8,
+    "maker_count": 9,
     "tmin_count": 2,
     "hedge_warn_count": 2,
     "family_count": 3,
-    "cluster_count": 2,
+    "cluster_count": 3,
     "consensus_count": 10,
     "avg_roi_pct": 31.33,
-    "avg_no_ratio_pct": 58.8,
+    "avg_no_ratio_pct": 58.9,
     "dominant_style": "中段赔率价值派"
   },
   "family_dossiers": [
@@ -81,8 +81,8 @@
           "execution_mode": "MAKER_PASSIVE",
           "execution_label": "🧱 被动Maker限价",
           "exact_1c_pct": 98.7,
-          "resting_limit_ratio": 0.75,
-          "median_lead_hours": 13.8,
+          "resting_limit_ratio": 0.781,
+          "median_lead_hours": 13.5,
           "lead_window_tag": "T-1 提前铺网",
           "portfolio_structure": "DIST_SHIFT_SPREAD",
           "portfolio_structure_label": "📐 概率平移组合(左NO+右YES)",
@@ -91,9 +91,9 @@
           "sample_realized_roi_pct": null,
           "reward_usd": 2253.59,
           "maker_rebate_usd": 567.15,
-          "highest_temp_count": 230,
+          "highest_temp_count": 233,
           "lowest_temp_count": 0,
-          "buy_count": 230,
+          "buy_count": 233,
           "weather_ratio_pct": 100.0,
           "is_redeem_only": false,
           "is_dormant": false,
@@ -397,33 +397,24 @@
   "clusters": [
     {
       "cluster_id": "cluster_1",
-      "label": "WeatherClown + 241532532432 + hello.67 等10号",
+      "label": "241532532432 + hello.67 + OnlyLuckNoBrain 等7号",
       "cluster_type": "多钱包并发矩阵",
       "reasons": [
         "mid_cotime",
         "name_farm"
       ],
-      "combined_pnl_30d": 121371.0,
-      "combined_vol_30d": 2055252.0,
-      "evidence_cn": "中价(5¢–92¢)跨城<=30s同步命中（中位时差 0s，共201次/20+盘口）；昵称去除末尾数字前缀完全一致（分号轮换农场）",
+      "combined_pnl_30d": 87538.0,
+      "combined_vol_30d": 1801172.0,
+      "evidence_cn": "中价(5¢–92¢)跨城<=30s同步命中（中位时差 0s，共208次/12+盘口）；昵称去除末尾数字前缀完全一致（分号轮换农场）",
       "members": [
-        {
-          "user_id": "0xf393323ccc3136b4d385eb5e2d80db2aea890459",
-          "user_name": "WeatherClown",
-          "rank": 3,
-          "pnl_30d": 18018.0,
-          "roi_pct": 48.27,
-          "median_trade_usd": 14.2,
-          "avg_entry_cents": 55.4
-        },
         {
           "user_id": "0xce0b1054a2adb61a3efe8bcd42acc8d40154b974",
           "user_name": "241532532432",
           "rank": 5,
           "pnl_30d": 17351.0,
           "roi_pct": 2.34,
-          "median_trade_usd": 5.6,
-          "avg_entry_cents": 50.3
+          "median_trade_usd": 6.5,
+          "avg_entry_cents": 52.1
         },
         {
           "user_id": "0x2e3ecedec4b004c61670f0dcda382ec0da1f0f92",
@@ -431,8 +422,8 @@
           "rank": 7,
           "pnl_30d": 14601.0,
           "roi_pct": 12.3,
-          "median_trade_usd": 11.5,
-          "avg_entry_cents": 48.1
+          "median_trade_usd": 9.7,
+          "avg_entry_cents": 46.5
         },
         {
           "user_id": "0x6a8d1709bfb718d8555d315a983c4816278350f9",
@@ -441,7 +432,7 @@
           "pnl_30d": 14375.0,
           "roi_pct": 8.3,
           "median_trade_usd": 5.1,
-          "avg_entry_cents": 40.6
+          "avg_entry_cents": 40.3
         },
         {
           "user_id": "0x0a0c42f6b1da5a633ec1a4d45ba76eb486c1a853",
@@ -458,8 +449,8 @@
           "rank": 15,
           "pnl_30d": 9999.0,
           "roi_pct": 7.88,
-          "median_trade_usd": 6.9,
-          "avg_entry_cents": 52.9
+          "median_trade_usd": 8.3,
+          "avg_entry_cents": 52.7
         },
         {
           "user_id": "0x65f7226a82e093e5115e47ec2f4f7e733cd28b98",
@@ -467,8 +458,8 @@
           "rank": 16,
           "pnl_30d": 9783.0,
           "roi_pct": 4.43,
-          "median_trade_usd": 17.4,
-          "avg_entry_cents": 54.6
+          "median_trade_usd": 17.7,
+          "avg_entry_cents": 53.1
         },
         {
           "user_id": "0xeb1b3ef2729ab7be83e1337ec81f24467c7f87c0",
@@ -476,8 +467,80 @@
           "rank": 19,
           "pnl_30d": 8830.0,
           "roi_pct": 3.43,
-          "median_trade_usd": 14.5,
-          "avg_entry_cents": 55.3
+          "median_trade_usd": 17.8,
+          "avg_entry_cents": 55.8
+        }
+      ],
+      "sample_cotrades": [
+        {
+          "dt_s": 0,
+          "cid": "0x02ff5c9b42caedaa70cdf6753448db1d63000b00000000000000000000000800",
+          "city": "milan",
+          "outcome": "No",
+          "side": "BUY",
+          "title": "Will the highest temperature in Milan be 10°C on Decembe",
+          "p_a": 69.0,
+          "p_b": 68.0,
+          "usd_a": 23.0,
+          "usd_b": 4.0
+        },
+        {
+          "dt_s": 0,
+          "cid": "0x02ff5c9b42caedaa70cdf6753448db1d63000b00000000000000000000000800",
+          "city": "milan",
+          "outcome": "No",
+          "side": "BUY",
+          "title": "Will the highest temperature in Milan be 10°C on Decembe",
+          "p_a": 69.0,
+          "p_b": 68.0,
+          "usd_a": 23.0,
+          "usd_b": 7.0
+        },
+        {
+          "dt_s": 0,
+          "cid": "0x02ff5c9b42caedaa70cdf6753448db1d63000b00000000000000000000000800",
+          "city": "milan",
+          "outcome": "No",
+          "side": "BUY",
+          "title": "Will the highest temperature in Milan be 10°C on Decembe",
+          "p_a": 69.0,
+          "p_b": 68.0,
+          "usd_a": 23.0,
+          "usd_b": 22.0
+        },
+        {
+          "dt_s": 0,
+          "cid": "0x02ff5c9b42caedaa70cdf6753448db1d63000b00000000000000000000000800",
+          "city": "milan",
+          "outcome": "No",
+          "side": "BUY",
+          "title": "Will the highest temperature in Milan be 10°C on Decembe",
+          "p_a": 70.0,
+          "p_b": 68.0,
+          "usd_a": 16.0,
+          "usd_b": 4.0
+        }
+      ]
+    },
+    {
+      "cluster_id": "cluster_2",
+      "label": "WeatherClown + mashuuuu + vaguetrader",
+      "cluster_type": "多钱包并发矩阵",
+      "reasons": [
+        "mid_cotime"
+      ],
+      "combined_pnl_30d": 33832.0,
+      "combined_vol_30d": 254081.0,
+      "evidence_cn": "中价(5¢–92¢)跨城<=30s同步命中（中位时差 8s，共9次/5+盘口）",
+      "members": [
+        {
+          "user_id": "0xf393323ccc3136b4d385eb5e2d80db2aea890459",
+          "user_name": "WeatherClown",
+          "rank": 3,
+          "pnl_30d": 18018.0,
+          "roi_pct": 48.27,
+          "median_trade_usd": 14.4,
+          "avg_entry_cents": 54.9
         },
         {
           "user_id": "0x72da12d9e58123844505c82448a172018386a89e",
@@ -486,7 +549,7 @@
           "pnl_30d": 8328.0,
           "roi_pct": 9.8,
           "median_trade_usd": 21.3,
-          "avg_entry_cents": 72.7
+          "avg_entry_cents": 72.4
         },
         {
           "user_id": "0xcace3c3c93bc5b7aca5127763a582f2ed0d6d266",
@@ -495,62 +558,62 @@
           "pnl_30d": 7487.0,
           "roi_pct": 5.68,
           "median_trade_usd": 10.6,
-          "avg_entry_cents": 50.7
+          "avg_entry_cents": 50.0
         }
       ],
       "sample_cotrades": [
         {
-          "dt_s": 0,
-          "cid": "0x02036191d14f8e582644e3c36ba46b214d000b00000000000000000000000700",
-          "city": "shenzhen",
+          "dt_s": 4,
+          "cid": "0x028171367baa4f7abbc7686fe1dc267c4c000b00000000000000000000000600",
+          "city": "wuhan",
           "outcome": "No",
           "side": "BUY",
-          "title": "Will the highest temperature in Shenzhen be 16°C on Dece",
-          "p_a": 89.0,
-          "p_b": 87.0,
-          "usd_a": 21.0,
-          "usd_b": 27.0
+          "title": "Will the highest temperature in Wuhan be 9°C on December",
+          "p_a": 77.0,
+          "p_b": 78.0,
+          "usd_a": 23.0,
+          "usd_b": 23.0
         },
         {
-          "dt_s": 0,
-          "cid": "0x02036191d14f8e582644e3c36ba46b214d000b00000000000000000000000700",
-          "city": "shenzhen",
+          "dt_s": 4,
+          "cid": "0x028171367baa4f7abbc7686fe1dc267c4c000b00000000000000000000000400",
+          "city": "wuhan",
+          "outcome": "Yes",
+          "side": "BUY",
+          "title": "Will the highest temperature in Wuhan be 7°C on December",
+          "p_a": 23.0,
+          "p_b": 24.0,
+          "usd_a": 7.0,
+          "usd_b": 7.0
+        },
+        {
+          "dt_s": 8,
+          "cid": "0x028171367baa4f7abbc7686fe1dc267c4c000b00000000000000000000000400",
+          "city": "wuhan",
+          "outcome": "Yes",
+          "side": "BUY",
+          "title": "Will the highest temperature in Wuhan be 7°C on December",
+          "p_a": 24.0,
+          "p_b": 24.0,
+          "usd_a": 7.0,
+          "usd_b": 7.0
+        },
+        {
+          "dt_s": 8,
+          "cid": "0x02889fddf0998cfc2d32be49d33885d7ee000b00000000000000000000000300",
+          "city": "munich",
           "outcome": "No",
           "side": "BUY",
-          "title": "Will the highest temperature in Shenzhen be 16°C on Dece",
-          "p_a": 89.5,
-          "p_b": 88.0,
-          "usd_a": 9.0,
-          "usd_b": 9.0
-        },
-        {
-          "dt_s": 0,
-          "cid": "0x02b19ba7da03bd3efecee4983dd10ba331000b00000000000000000000000600",
-          "city": "london",
-          "outcome": "Yes",
-          "side": "BUY",
-          "title": "Will the highest temperature in London be 9°C on Decembe",
-          "p_a": 71.8,
-          "p_b": 70.0,
-          "usd_a": 65.0,
-          "usd_b": 36.0
-        },
-        {
-          "dt_s": 0,
-          "cid": "0x02e79a630cdf2909b1a3f9f615deb8a50a000b00000000000000000000000600",
-          "city": "singapore",
-          "outcome": "Yes",
-          "side": "BUY",
-          "title": "Will the highest temperature in Singapore be 32°C on Dec",
-          "p_a": 52.0,
-          "p_b": 50.0,
-          "usd_a": 16.0,
-          "usd_b": 0.0
+          "title": "Will the highest temperature in Munich be 2°C on Decembe",
+          "p_a": 88.0,
+          "p_b": 90.0,
+          "usd_a": 53.0,
+          "usd_b": 21.0
         }
       ]
     },
     {
-      "cluster_id": "cluster_2",
+      "cluster_id": "cluster_3",
       "label": "Weather-Guru + pcocoa",
       "cluster_type": "多钱包并发矩阵",
       "reasons": [
@@ -566,8 +629,8 @@
           "rank": 20,
           "pnl_30d": 8530.0,
           "roi_pct": 0.0,
-          "median_trade_usd": 15.4,
-          "avg_entry_cents": 45.8
+          "median_trade_usd": 15.2,
+          "avg_entry_cents": 45.6
         },
         {
           "user_id": "0xb12c46cff64e257a07928c1ff974a8a248e10e9f",
@@ -576,7 +639,7 @@
           "pnl_30d": 2042.0,
           "roi_pct": 28.66,
           "median_trade_usd": 10.0,
-          "avg_entry_cents": 49.0
+          "avg_entry_cents": 49.6
         }
       ],
       "sample_cotrades": [
@@ -678,18 +741,6 @@
       "avg_entry_cents": 99.1
     },
     {
-      "event_title": "Highest temperature in Warsaw on December 21?",
-      "bucket": "11°C",
-      "outcome": "NO",
-      "independent_votes": 2,
-      "wallets": [
-        "WeatherClown",
-        "UltimaWe4pon"
-      ],
-      "total_usd": 777.0,
-      "avg_entry_cents": 55.0
-    },
-    {
       "event_title": "Highest temperature in Hong Kong on December 18?",
       "bucket": "21°C",
       "outcome": "NO",
@@ -700,6 +751,18 @@
       ],
       "total_usd": 737.0,
       "avg_entry_cents": 87.9
+    },
+    {
+      "event_title": "Highest temperature in Warsaw on December 21?",
+      "bucket": "11°C",
+      "outcome": "NO",
+      "independent_votes": 2,
+      "wallets": [
+        "WeatherClown",
+        "UltimaWe4pon"
+      ],
+      "total_usd": 716.0,
+      "avg_entry_cents": 55.0
     },
     {
       "event_title": "Highest temperature in Chengdu on December 20?",
@@ -734,7 +797,7 @@
         "UltimaWe4pon",
         "OnlyLuckNoBrain"
       ],
-      "total_usd": 480.0,
+      "total_usd": 487.0,
       "avg_entry_cents": 32.7
     },
     {
@@ -758,8 +821,8 @@
         "241532532432",
         "BryceAlmighty"
       ],
-      "total_usd": 433.0,
-      "avg_entry_cents": 69.5
+      "total_usd": 458.0,
+      "avg_entry_cents": 69.6
     }
   ],
   "wallets": [
@@ -1036,7 +1099,7 @@
       "user_name": "WeatherClown",
       "category": "WEATHER",
       "tier": "WEATHER_TOP",
-      "cluster_id": "cluster_1",
+      "cluster_id": "cluster_2",
       "rank": 3,
       "verified": false,
       "pnl_30d": 18018.0,
@@ -1055,15 +1118,15 @@
         "days_since_last_trade": 0,
         "execution_mode": "MAKER_PASSIVE",
         "execution_label": "🧱 被动Maker限价",
-        "exact_1c_pct": 87.8,
-        "resting_limit_ratio": 0.5,
+        "exact_1c_pct": 88.2,
+        "resting_limit_ratio": 0.457,
         "reward_usd": 0,
         "maker_rebate_usd": 0,
-        "median_lead_hours": 33.9,
+        "median_lead_hours": 34.1,
         "lead_window_tag": "T-1 提前铺网",
         "portfolio_structure": "DIST_SHIFT_SPREAD",
         "portfolio_structure_label": "📐 概率平移组合(左NO+右YES)",
-        "dist_shift_events": 25,
+        "dist_shift_events": 24,
         "merge_count": 0,
         "settled_cities": 0,
         "city_win_rate_pct": null,
@@ -1074,29 +1137,29 @@
           "tail_risk": "中",
           "summary_cn": "具备可学习结构优势，适合观察复刻DNA"
         },
-        "no_ratio_pct": 55.8,
-        "yes_ratio_pct": 44.2,
-        "avg_entry_cents": 55.4,
+        "no_ratio_pct": 55.3,
+        "yes_ratio_pct": 44.7,
+        "avg_entry_cents": 54.9,
         "p25_price_cents": 30.0,
-        "p50_price_cents": 55.0,
+        "p50_price_cents": 52.0,
         "p75_price_cents": 83.0,
-        "avg_trade_usd": 19.7,
-        "median_trade_usd": 14.2,
+        "avg_trade_usd": 19.8,
+        "median_trade_usd": 14.4,
         "p25_trade_usd": 7.0,
         "p90_trade_usd": 49.6,
-        "legs_per_city": 2.38,
+        "legs_per_city": 2.54,
         "weather_ratio_pct": 100.0,
-        "highest_temp_count": 217,
+        "highest_temp_count": 215,
         "lowest_temp_count": 0,
         "top_utc_hours": [
           "06Z",
           "08Z",
           "09Z",
-          "07Z"
+          "10Z"
         ],
-        "nwp_aligned_pct": 66.8,
-        "buy_count": 217,
-        "sell_count": 28
+        "nwp_aligned_pct": 63.3,
+        "buy_count": 215,
+        "sell_count": 30
       },
       "city_xray": [
         {
@@ -1137,7 +1200,7 @@
         {
           "event_title": "Highest temperature in Wellington on December 21?",
           "leg_count": 3,
-          "total_value": 556.0,
+          "total_value": 548.0,
           "is_multi_bucket_spread": true,
           "has_synthetic_lock": false,
           "lock_cost_cents": null,
@@ -1155,51 +1218,51 @@
               "outcome": "No",
               "bucket": "20°C",
               "avg_price": 87.6,
-              "current_price": 70.0,
-              "current_value": 175.0,
-              "percent_pnl": -20.1
+              "current_price": 67.5,
+              "current_value": 169.0,
+              "percent_pnl": -22.9
             },
             {
               "outcome": "No",
               "bucket": "19°C",
               "avg_price": 92.5,
-              "current_price": 92.2,
-              "current_value": 143.0,
-              "percent_pnl": -0.4
+              "current_price": 91.1,
+              "current_value": 141.0,
+              "percent_pnl": -1.6
             }
           ]
         },
         {
           "event_title": "Highest temperature in Helsinki on December 20?",
           "leg_count": 2,
-          "total_value": 413.0,
+          "total_value": 423.0,
           "is_multi_bucket_spread": true,
           "has_synthetic_lock": false,
           "lock_cost_cents": null,
           "locked_roi_pct": null,
           "legs": [
             {
-              "outcome": "No",
-              "bucket": "4°C",
-              "avg_price": 76.9,
-              "current_price": 83.0,
-              "current_value": 207.0,
-              "percent_pnl": 7.9
-            },
-            {
               "outcome": "Yes",
               "bucket": "3°C",
               "avg_price": 64.0,
-              "current_price": 82.5,
-              "current_value": 206.0,
-              "percent_pnl": 28.9
+              "current_price": 85.5,
+              "current_value": 214.0,
+              "percent_pnl": 33.6
+            },
+            {
+              "outcome": "No",
+              "bucket": "4°C",
+              "avg_price": 76.9,
+              "current_price": 83.5,
+              "current_value": 209.0,
+              "percent_pnl": 8.6
             }
           ]
         },
         {
           "event_title": "Highest temperature in Munich on December 20?",
           "leg_count": 2,
-          "total_value": 409.0,
+          "total_value": 412.0,
           "is_multi_bucket_spread": true,
           "has_synthetic_lock": false,
           "lock_cost_cents": null,
@@ -1209,24 +1272,24 @@
               "outcome": "No",
               "bucket": "8°C",
               "avg_price": 88.6,
-              "current_price": 99.9,
+              "current_price": 99.8,
               "current_value": 250.0,
-              "percent_pnl": 12.7
+              "percent_pnl": 12.6
             },
             {
               "outcome": "No",
               "bucket": "7°C",
               "avg_price": 78.8,
-              "current_price": 94.7,
-              "current_value": 159.0,
-              "percent_pnl": 20.2
+              "current_price": 96.4,
+              "current_value": 162.0,
+              "percent_pnl": 22.3
             }
           ]
         },
         {
           "event_title": "Highest temperature in Warsaw on December 21?",
           "leg_count": 2,
-          "total_value": 395.0,
+          "total_value": 382.0,
           "is_multi_bucket_spread": true,
           "has_synthetic_lock": false,
           "lock_cost_cents": null,
@@ -1244,9 +1307,9 @@
               "outcome": "No",
               "bucket": "11°C",
               "avg_price": 58.2,
-              "current_price": 65.0,
-              "current_value": 163.0,
-              "percent_pnl": 11.7
+              "current_price": 60.0,
+              "current_value": 150.0,
+              "percent_pnl": 3.1
             }
           ]
         }
@@ -1259,6 +1322,14 @@
           "current_price": 100.0,
           "current_value": 250.0,
           "percent_pnl": 264.8
+        },
+        {
+          "title": "Will the highest temperature in Chengdu be 10°C on December 20?",
+          "outcome": "No",
+          "avg_price": 80.7,
+          "current_price": 100.0,
+          "current_value": 250.0,
+          "percent_pnl": 23.8
         },
         {
           "title": "Will the highest temperature in Busan be 6°C on December 20?",
@@ -1283,56 +1354,48 @@
           "current_price": 100.0,
           "current_value": 250.0,
           "percent_pnl": 29.8
-        },
-        {
-          "title": "Will the highest temperature in Chengdu be 10°C on December 20?",
-          "outcome": "No",
-          "avg_price": 80.7,
-          "current_price": 99.9,
-          "current_value": 250.0,
-          "percent_pnl": 23.7
         }
       ],
       "recent_trades": [
         {
-          "time_cn": "12-20 18:25",
+          "time_cn": "12-20 18:53",
           "side": "BUY",
           "outcome": "Yes",
-          "price_cents": 24.8,
-          "usd": 19.0,
-          "title": "Will the highest temperature in Munich be 5°C on December 22?"
+          "price_cents": 46.0,
+          "usd": 51.0,
+          "title": "Will the highest temperature in Tokyo be 10°C on December 22?"
         },
         {
-          "time_cn": "12-20 18:19",
+          "time_cn": "12-20 18:53",
           "side": "BUY",
           "outcome": "No",
-          "price_cents": 83.0,
-          "usd": 4.0,
-          "title": "Will the highest temperature in Shenzhen be 20°C on December 22?"
+          "price_cents": 46.0,
+          "usd": 3.0,
+          "title": "Will the highest temperature in Helsinki be 6°C on December 22?"
         },
         {
-          "time_cn": "12-20 18:19",
+          "time_cn": "12-20 18:52",
           "side": "BUY",
-          "outcome": "Yes",
-          "price_cents": 40.0,
-          "usd": 8.0,
-          "title": "Will the highest temperature in Singapore be 32°C on December 22"
+          "outcome": "No",
+          "price_cents": 46.0,
+          "usd": 15.0,
+          "title": "Will the highest temperature in Helsinki be 6°C on December 22?"
         },
         {
-          "time_cn": "12-20 18:18",
+          "time_cn": "12-20 18:52",
           "side": "BUY",
           "outcome": "Yes",
-          "price_cents": 39.5,
-          "usd": 16.0,
-          "title": "Will the highest temperature in Shanghai be 12°C on December 22?"
+          "price_cents": 35.0,
+          "usd": 7.0,
+          "title": "Will the highest temperature in Helsinki be 5°C on December 22?"
         },
         {
-          "time_cn": "12-20 18:18",
+          "time_cn": "12-20 18:52",
           "side": "BUY",
           "outcome": "Yes",
-          "price_cents": 34.0,
-          "usd": 50.0,
-          "title": "Will the highest temperature in Milan be 9°C on December 22?"
+          "price_cents": 45.0,
+          "usd": 18.0,
+          "title": "Will the highest temperature in Tokyo be 10°C on December 22?"
         }
       ],
       "days_tracked": 1,
@@ -1371,7 +1434,7 @@
         "days_since_last_trade": 0,
         "execution_mode": "HYBRID",
         "execution_label": "🔀 混合执行",
-        "exact_1c_pct": 21.6,
+        "exact_1c_pct": 21.2,
         "resting_limit_ratio": 0.65,
         "reward_usd": 88.48,
         "maker_rebate_usd": 0,
@@ -1379,7 +1442,7 @@
         "lead_window_tag": "T-0 当日盘中",
         "portfolio_structure": "MERGE_ARB",
         "portfolio_structure_label": "♻️ 链上Merge套利",
-        "dist_shift_events": 11,
+        "dist_shift_events": 10,
         "merge_count": 4,
         "settled_cities": 0,
         "city_win_rate_pct": null,
@@ -1390,17 +1453,17 @@
           "tail_risk": "中",
           "summary_cn": "具备可学习结构优势，适合观察复刻DNA"
         },
-        "no_ratio_pct": 48.8,
-        "yes_ratio_pct": 51.2,
+        "no_ratio_pct": 48.4,
+        "yes_ratio_pct": 51.6,
         "avg_entry_cents": 89.0,
         "p25_price_cents": 97.1,
         "p50_price_cents": 99.5,
         "p75_price_cents": 99.7,
-        "avg_trade_usd": 88.4,
+        "avg_trade_usd": 88.5,
         "median_trade_usd": 24.9,
         "p25_trade_usd": 7.8,
         "p90_trade_usd": 254.0,
-        "legs_per_city": 2.56,
+        "legs_per_city": 2.5,
         "weather_ratio_pct": 100.0,
         "highest_temp_count": 215,
         "lowest_temp_count": 0,
@@ -1408,9 +1471,9 @@
           "08Z",
           "06Z",
           "02Z",
-          "07Z"
+          "10Z"
         ],
-        "nwp_aligned_pct": 67.4,
+        "nwp_aligned_pct": 67.0,
         "buy_count": 215,
         "sell_count": 7
       },
@@ -1418,7 +1481,7 @@
         {
           "event_title": "Highest temperature in Hong Kong on December 19?",
           "leg_count": 3,
-          "total_value": 8692.0,
+          "total_value": 8689.0,
           "is_multi_bucket_spread": true,
           "has_synthetic_lock": false,
           "lock_cost_cents": null,
@@ -1429,7 +1492,7 @@
               "bucket": "21°C",
               "avg_price": 99.8,
               "current_price": 99.9,
-              "current_value": 5102.0,
+              "current_value": 5099.0,
               "percent_pnl": 0.1
             },
             {
@@ -1547,7 +1610,7 @@
         {
           "event_title": "Highest temperature in Chengdu on December 20?",
           "leg_count": 6,
-          "total_value": 898.0,
+          "total_value": 930.0,
           "is_multi_bucket_spread": true,
           "has_synthetic_lock": false,
           "lock_cost_cents": null,
@@ -1572,10 +1635,10 @@
             {
               "outcome": "Yes",
               "bucket": "9°C",
-              "avg_price": 64.4,
-              "current_price": 99.9,
-              "current_value": 87.0,
-              "percent_pnl": 55.1
+              "avg_price": 73.9,
+              "current_price": 99.8,
+              "current_value": 119.0,
+              "percent_pnl": 35.0
             },
             {
               "outcome": "No",
@@ -1589,9 +1652,9 @@
               "outcome": "No",
               "bucket": "10°C",
               "avg_price": 99.6,
-              "current_price": 99.9,
+              "current_price": 100.0,
               "current_value": 17.0,
-              "percent_pnl": 0.3
+              "percent_pnl": 0.4
             },
             {
               "outcome": "No",
@@ -1629,7 +1692,7 @@
           "outcome": "Yes",
           "avg_price": 99.8,
           "current_price": 99.9,
-          "current_value": 5102.0,
+          "current_value": 5099.0,
           "percent_pnl": 0.1
         },
         {
@@ -1667,6 +1730,14 @@
       ],
       "recent_trades": [
         {
+          "time_cn": "12-20 18:49",
+          "side": "BUY",
+          "outcome": "Yes",
+          "price_cents": 99.6,
+          "usd": 32.0,
+          "title": "Will the highest temperature in Chengdu be 9°C on December 20?"
+        },
+        {
           "time_cn": "12-20 17:58",
           "side": "BUY",
           "outcome": "No",
@@ -1697,14 +1768,6 @@
           "price_cents": 99.6,
           "usd": 34.0,
           "title": "Will the highest temperature in Guangzhou be 10°C on December 20"
-        },
-        {
-          "time_cn": "12-20 17:02",
-          "side": "BUY",
-          "outcome": "No",
-          "price_cents": 99.6,
-          "usd": 5.0,
-          "title": "Will the highest temperature in Guangzhou be 11°C on December 20"
         }
       ],
       "days_tracked": 1,
@@ -1743,16 +1806,16 @@
         "days_since_last_trade": 0,
         "execution_mode": "MAKER_PASSIVE",
         "execution_label": "🧱 被动Maker限价",
-        "exact_1c_pct": 82.8,
-        "resting_limit_ratio": 0.214,
+        "exact_1c_pct": 85.6,
+        "resting_limit_ratio": 0.276,
         "reward_usd": 4973.53,
         "maker_rebate_usd": 312.34,
-        "median_lead_hours": -10.0,
+        "median_lead_hours": -9.8,
         "lead_window_tag": "T-0 当日盘中",
         "portfolio_structure": "MERGE_ARB",
         "portfolio_structure_label": "♻️ 链上Merge套利",
-        "dist_shift_events": 20,
-        "merge_count": 35,
+        "dist_shift_events": 17,
+        "merge_count": 48,
         "settled_cities": 0,
         "city_win_rate_pct": null,
         "sample_realized_roi_pct": null,
@@ -1762,34 +1825,33 @@
           "tail_risk": "中",
           "summary_cn": "具备可学习结构优势，适合观察复刻DNA"
         },
-        "no_ratio_pct": 47.9,
-        "yes_ratio_pct": 52.1,
-        "avg_entry_cents": 50.3,
-        "p25_price_cents": 28.0,
-        "p50_price_cents": 51.0,
+        "no_ratio_pct": 50.5,
+        "yes_ratio_pct": 49.5,
+        "avg_entry_cents": 52.1,
+        "p25_price_cents": 34.0,
+        "p50_price_cents": 57.0,
         "p75_price_cents": 71.0,
-        "avg_trade_usd": 11.2,
-        "median_trade_usd": 5.6,
-        "p25_trade_usd": 2.6,
-        "p90_trade_usd": 30.3,
-        "legs_per_city": 2.45,
+        "avg_trade_usd": 12.9,
+        "median_trade_usd": 6.5,
+        "p25_trade_usd": 3.1,
+        "p90_trade_usd": 35.5,
+        "legs_per_city": 2.08,
         "weather_ratio_pct": 100.0,
-        "highest_temp_count": 215,
+        "highest_temp_count": 202,
         "lowest_temp_count": 0,
         "top_utc_hours": [
           "09Z",
-          "10Z",
-          "08Z"
+          "10Z"
         ],
-        "nwp_aligned_pct": 18.1,
-        "buy_count": 215,
+        "nwp_aligned_pct": 0.0,
+        "buy_count": 202,
         "sell_count": 0
       },
       "city_xray": [
         {
           "event_title": "Highest temperature in Lucknow on December 20?",
-          "leg_count": 4,
-          "total_value": 1259.0,
+          "leg_count": 3,
+          "total_value": 1132.0,
           "is_multi_bucket_spread": true,
           "has_synthetic_lock": false,
           "lock_cost_cents": null,
@@ -1818,14 +1880,41 @@
               "current_price": 99.8,
               "current_value": 262.0,
               "percent_pnl": 6.0
+            }
+          ]
+        },
+        {
+          "event_title": "Highest temperature in Lucknow on December 21?",
+          "leg_count": 3,
+          "total_value": 585.0,
+          "is_multi_bucket_spread": true,
+          "has_synthetic_lock": false,
+          "lock_cost_cents": null,
+          "locked_roi_pct": null,
+          "legs": [
+            {
+              "outcome": "No",
+              "bucket": "22°C",
+              "avg_price": 66.9,
+              "current_price": 68.0,
+              "current_value": 316.0,
+              "percent_pnl": 1.7
             },
             {
               "outcome": "No",
-              "bucket": "20°C",
-              "avg_price": 97.0,
-              "current_price": 95.0,
-              "current_value": 127.0,
-              "percent_pnl": -2.1
+              "bucket": "23°C",
+              "avg_price": 90.1,
+              "current_price": 90.5,
+              "current_value": 167.0,
+              "percent_pnl": 0.4
+            },
+            {
+              "outcome": "No",
+              "bucket": "21°C",
+              "avg_price": 66.8,
+              "current_price": 64.5,
+              "current_value": 102.0,
+              "percent_pnl": -3.5
             }
           ]
         },
@@ -1884,36 +1973,9 @@
           ]
         },
         {
-          "event_title": "Highest temperature in Lucknow on December 21?",
-          "leg_count": 2,
-          "total_value": 414.0,
-          "is_multi_bucket_spread": true,
-          "has_synthetic_lock": false,
-          "lock_cost_cents": null,
-          "locked_roi_pct": null,
-          "legs": [
-            {
-              "outcome": "No",
-              "bucket": "22°C",
-              "avg_price": 66.7,
-              "current_price": 69.5,
-              "current_value": 288.0,
-              "percent_pnl": 4.1
-            },
-            {
-              "outcome": "No",
-              "bucket": "23°C",
-              "avg_price": 89.8,
-              "current_price": 94.0,
-              "current_value": 126.0,
-              "percent_pnl": 4.7
-            }
-          ]
-        },
-        {
           "event_title": "Highest temperature in Munich on December 20?",
           "leg_count": 3,
-          "total_value": 351.0,
+          "total_value": 395.0,
           "is_multi_bucket_spread": true,
           "has_synthetic_lock": false,
           "lock_cost_cents": null,
@@ -1921,27 +1983,27 @@
           "legs": [
             {
               "outcome": "No",
-              "bucket": "5°C",
-              "avg_price": 62.7,
-              "current_price": 66.5,
-              "current_value": 139.0,
-              "percent_pnl": 6.1
+              "bucket": "4°C",
+              "avg_price": 61.3,
+              "current_price": 64.1,
+              "current_value": 148.0,
+              "percent_pnl": 4.5
             },
             {
               "outcome": "No",
               "bucket": "3°C",
               "avg_price": 85.5,
-              "current_price": 91.6,
-              "current_value": 127.0,
-              "percent_pnl": 7.2
+              "current_price": 89.5,
+              "current_value": 124.0,
+              "percent_pnl": 4.6
             },
             {
               "outcome": "No",
-              "bucket": "4°C",
-              "avg_price": 68.1,
-              "current_price": 68.0,
-              "current_value": 85.0,
-              "percent_pnl": -0.0
+              "bucket": "5°C",
+              "avg_price": 62.7,
+              "current_price": 59.0,
+              "current_value": 123.0,
+              "percent_pnl": -5.9
             }
           ]
         }
@@ -1982,52 +2044,52 @@
         {
           "title": "Will the highest temperature in Lucknow be 22°C on December 21?",
           "outcome": "No",
-          "avg_price": 66.7,
-          "current_price": 69.5,
-          "current_value": 288.0,
-          "percent_pnl": 4.1
+          "avg_price": 66.9,
+          "current_price": 68.0,
+          "current_value": 316.0,
+          "percent_pnl": 1.7
         }
       ],
       "recent_trades": [
         {
-          "time_cn": "12-20 18:25",
-          "side": "BUY",
-          "outcome": "Yes",
-          "price_cents": 6.0,
-          "usd": 1.0,
-          "title": "Will the highest temperature in Helsinki be 7°C on December 21?"
-        },
-        {
-          "time_cn": "12-20 18:24",
-          "side": "BUY",
-          "outcome": "Yes",
-          "price_cents": 19.0,
-          "usd": 7.0,
-          "title": "Will the highest temperature in Warsaw be 9°C on December 20?"
-        },
-        {
-          "time_cn": "12-20 18:20",
+          "time_cn": "12-20 18:55",
           "side": "BUY",
           "outcome": "No",
-          "price_cents": 68.0,
-          "usd": 3.0,
-          "title": "Will the highest temperature in Lucknow be 21°C on December 21?"
+          "price_cents": 60.0,
+          "usd": 7.0,
+          "title": "Will the highest temperature in Munich be 4°C on December 20?"
         },
         {
-          "time_cn": "12-20 18:20",
+          "time_cn": "12-20 18:53",
           "side": "BUY",
           "outcome": "No",
-          "price_cents": 34.0,
-          "usd": 7.0,
-          "title": "Will the highest temperature in Warsaw be 10°C on December 20?"
+          "price_cents": 64.0,
+          "usd": 4.0,
+          "title": "Will the highest temperature in Chengdu be 8°C on December 21?"
         },
         {
-          "time_cn": "12-20 18:20",
+          "time_cn": "12-20 18:53",
+          "side": "BUY",
+          "outcome": "No",
+          "price_cents": 64.0,
+          "usd": 15.0,
+          "title": "Will the highest temperature in Chengdu be 8°C on December 21?"
+        },
+        {
+          "time_cn": "12-20 18:51",
           "side": "BUY",
           "outcome": "Yes",
-          "price_cents": 15.0,
-          "usd": 2.0,
-          "title": "Will the highest temperature in Milan be 9°C on December 21?"
+          "price_cents": 66.0,
+          "usd": 17.0,
+          "title": "Will the highest temperature in Shanghai be 7°C on December 21?"
+        },
+        {
+          "time_cn": "12-20 18:50",
+          "side": "BUY",
+          "outcome": "No",
+          "price_cents": 50.4,
+          "usd": 42.0,
+          "title": "Will the highest temperature in Munich be 4°C on December 20?"
         }
       ],
       "days_tracked": 1,
@@ -2066,11 +2128,11 @@
         "days_since_last_trade": 0,
         "execution_mode": "TAKER_SWEEPER",
         "execution_label": "⚡ 主动Taker扫盘",
-        "exact_1c_pct": 10.4,
+        "exact_1c_pct": 11.2,
         "resting_limit_ratio": 0.0,
         "reward_usd": 0,
         "maker_rebate_usd": 0,
-        "median_lead_hours": 14.5,
+        "median_lead_hours": 14.3,
         "lead_window_tag": "T-1 提前铺网",
         "portfolio_structure": "DIST_SHIFT_SPREAD",
         "portfolio_structure_label": "📐 概率平移组合(左NO+右YES)",
@@ -2085,19 +2147,19 @@
           "tail_risk": "中",
           "summary_cn": "具备可学习结构优势，适合观察复刻DNA"
         },
-        "no_ratio_pct": 29.2,
-        "yes_ratio_pct": 70.8,
-        "avg_entry_cents": 34.5,
+        "no_ratio_pct": 28.8,
+        "yes_ratio_pct": 71.2,
+        "avg_entry_cents": 34.2,
         "p25_price_cents": 10.1,
-        "p50_price_cents": 25.8,
-        "p75_price_cents": 57.1,
-        "avg_trade_usd": 45.1,
-        "median_trade_usd": 24.5,
+        "p50_price_cents": 23.6,
+        "p75_price_cents": 55.6,
+        "avg_trade_usd": 45.4,
+        "median_trade_usd": 24.9,
         "p25_trade_usd": 12.0,
         "p90_trade_usd": 93.9,
         "legs_per_city": 2.0,
         "weather_ratio_pct": 100.0,
-        "highest_temp_count": 212,
+        "highest_temp_count": 215,
         "lowest_temp_count": 0,
         "top_utc_hours": [
           "07Z",
@@ -2105,15 +2167,15 @@
           "08Z",
           "04Z"
         ],
-        "nwp_aligned_pct": 49.5,
-        "buy_count": 212,
+        "nwp_aligned_pct": 46.5,
+        "buy_count": 215,
         "sell_count": 0
       },
       "city_xray": [
         {
           "event_title": "Highest temperature in Warsaw on December 21?",
           "leg_count": 2,
-          "total_value": 800.0,
+          "total_value": 750.0,
           "is_multi_bucket_spread": true,
           "has_synthetic_lock": false,
           "lock_cost_cents": null,
@@ -2123,24 +2185,24 @@
               "outcome": "No",
               "bucket": "11°C",
               "avg_price": 51.9,
-              "current_price": 65.0,
-              "current_value": 614.0,
-              "percent_pnl": 25.2
+              "current_price": 60.0,
+              "current_value": 566.0,
+              "percent_pnl": 15.6
             },
             {
               "outcome": "Yes",
               "bucket": "10°C",
               "avg_price": 33.0,
-              "current_price": 45.5,
-              "current_value": 186.0,
-              "percent_pnl": 37.9
+              "current_price": 45.0,
+              "current_value": 184.0,
+              "percent_pnl": 36.4
             }
           ]
         },
         {
           "event_title": "Highest temperature in Taipei on December 21?",
           "leg_count": 3,
-          "total_value": 704.0,
+          "total_value": 709.0,
           "is_multi_bucket_spread": true,
           "has_synthetic_lock": false,
           "lock_cost_cents": null,
@@ -2150,9 +2212,9 @@
               "outcome": "Yes",
               "bucket": "16°C",
               "avg_price": 32.6,
-              "current_price": 31.5,
-              "current_value": 346.0,
-              "percent_pnl": -3.5
+              "current_price": 32.0,
+              "current_value": 351.0,
+              "percent_pnl": -2.0
             },
             {
               "outcome": "No",
@@ -2166,16 +2228,16 @@
               "outcome": "No",
               "bucket": "18°C",
               "avg_price": 86.0,
-              "current_price": 85.0,
+              "current_price": 85.5,
               "current_value": 103.0,
-              "percent_pnl": -1.2
+              "percent_pnl": -0.6
             }
           ]
         },
         {
           "event_title": "Highest temperature in Wellington on December 20?",
           "leg_count": 2,
-          "total_value": 482.0,
+          "total_value": 483.0,
           "is_multi_bucket_spread": true,
           "has_synthetic_lock": false,
           "lock_cost_cents": null,
@@ -2185,9 +2247,9 @@
               "outcome": "Yes",
               "bucket": "18°C",
               "avg_price": 9.2,
-              "current_price": 99.6,
-              "current_value": 244.0,
-              "percent_pnl": 985.5
+              "current_price": 100.0,
+              "current_value": 245.0,
+              "percent_pnl": 989.3
             },
             {
               "outcome": "No",
@@ -2196,6 +2258,33 @@
               "current_price": 100.0,
               "current_value": 238.0,
               "percent_pnl": 76.2
+            }
+          ]
+        },
+        {
+          "event_title": "Highest temperature in Munich on December 21?",
+          "leg_count": 2,
+          "total_value": 462.0,
+          "is_multi_bucket_spread": true,
+          "has_synthetic_lock": false,
+          "lock_cost_cents": null,
+          "locked_roi_pct": null,
+          "legs": [
+            {
+              "outcome": "No",
+              "bucket": "5°C",
+              "avg_price": 80.4,
+              "current_price": 70.0,
+              "current_value": 353.0,
+              "percent_pnl": -12.9
+            },
+            {
+              "outcome": "Yes",
+              "bucket": "7°C",
+              "avg_price": 24.6,
+              "current_price": 19.0,
+              "current_value": 109.0,
+              "percent_pnl": -22.6
             }
           ]
         },
@@ -2225,41 +2314,6 @@
               "percent_pnl": 93.1
             }
           ]
-        },
-        {
-          "event_title": "Highest temperature in Munich on December 20?",
-          "leg_count": 3,
-          "total_value": 424.0,
-          "is_multi_bucket_spread": true,
-          "has_synthetic_lock": false,
-          "lock_cost_cents": null,
-          "locked_roi_pct": null,
-          "legs": [
-            {
-              "outcome": "No",
-              "bucket": "4°C",
-              "avg_price": 87.8,
-              "current_price": 68.0,
-              "current_value": 192.0,
-              "percent_pnl": -22.5
-            },
-            {
-              "outcome": "No",
-              "bucket": "5°C",
-              "avg_price": 79.1,
-              "current_price": 66.5,
-              "current_value": 125.0,
-              "percent_pnl": -15.9
-            },
-            {
-              "outcome": "Yes",
-              "bucket": "6°C",
-              "avg_price": 31.2,
-              "current_price": 19.5,
-              "current_value": 107.0,
-              "percent_pnl": -37.5
-            }
-          ]
         }
       ],
       "active_positions": [
@@ -2267,33 +2321,33 @@
           "title": "Will the highest temperature in Warsaw be 11°C on December 21?",
           "outcome": "No",
           "avg_price": 51.9,
-          "current_price": 65.0,
-          "current_value": 614.0,
-          "percent_pnl": 25.2
+          "current_price": 60.0,
+          "current_value": 566.0,
+          "percent_pnl": 15.6
         },
         {
           "title": "Will the highest temperature in Munich be 5°C on December 21?",
           "outcome": "No",
           "avg_price": 80.4,
-          "current_price": 71.0,
-          "current_value": 358.0,
-          "percent_pnl": -11.7
+          "current_price": 70.0,
+          "current_value": 353.0,
+          "percent_pnl": -12.9
         },
         {
           "title": "Will the highest temperature in Taipei be 16°C on December 21?",
           "outcome": "Yes",
           "avg_price": 32.6,
-          "current_price": 31.5,
-          "current_value": 346.0,
-          "percent_pnl": -3.5
+          "current_price": 32.0,
+          "current_value": 351.0,
+          "percent_pnl": -2.0
         },
         {
           "title": "Will the highest temperature in Milan be 10°C on December 21?",
           "outcome": "No",
           "avg_price": 69.7,
-          "current_price": 66.0,
-          "current_value": 340.0,
-          "percent_pnl": -5.3
+          "current_price": 66.5,
+          "current_value": 342.0,
+          "percent_pnl": -4.6
         },
         {
           "title": "Will the highest temperature in Seoul (Incheon) be 1°C on December 20?",
@@ -2306,44 +2360,44 @@
       ],
       "recent_trades": [
         {
-          "time_cn": "12-20 17:28",
+          "time_cn": "12-20 18:34",
           "side": "BUY",
           "outcome": "Yes",
-          "price_cents": 15.8,
-          "usd": 12.0,
+          "price_cents": 29.1,
+          "usd": 48.0,
+          "title": "Will the highest temperature in Karachi be 28°C on December 21?"
+        },
+        {
+          "time_cn": "12-20 18:34",
+          "side": "BUY",
+          "outcome": "Yes",
+          "price_cents": 10.6,
+          "usd": 30.0,
+          "title": "Will the highest temperature in Busan be 9°C on December 21?"
+        },
+        {
+          "time_cn": "12-20 18:33",
+          "side": "BUY",
+          "outcome": "No",
+          "price_cents": 62.8,
+          "usd": 42.0,
+          "title": "Will the highest temperature in Busan be 7°C on December 21?"
+        },
+        {
+          "time_cn": "12-20 18:33",
+          "side": "BUY",
+          "outcome": "Yes",
+          "price_cents": 13.0,
+          "usd": 30.0,
           "title": "Will the highest temperature in Warsaw be 9°C on December 21?"
         },
         {
-          "time_cn": "12-20 17:28",
+          "time_cn": "12-20 18:33",
           "side": "BUY",
           "outcome": "Yes",
-          "price_cents": 9.7,
-          "usd": 15.0,
-          "title": "Will the highest temperature in Lucknow be 23°C on December 21?"
-        },
-        {
-          "time_cn": "12-20 17:28",
-          "side": "BUY",
-          "outcome": "Yes",
-          "price_cents": 31.0,
-          "usd": 38.0,
-          "title": "Will the highest temperature in Lucknow be 22°C on December 21?"
-        },
-        {
-          "time_cn": "12-20 17:28",
-          "side": "BUY",
-          "outcome": "No",
-          "price_cents": 81.5,
-          "usd": 94.0,
-          "title": "Will the highest temperature in Lucknow be 20°C on December 21?"
-        },
-        {
-          "time_cn": "12-20 17:28",
-          "side": "BUY",
-          "outcome": "No",
-          "price_cents": 94.3,
-          "usd": 45.0,
-          "title": "Will the highest temperature in Lucknow be 19°C on December 21?"
+          "price_cents": 22.5,
+          "usd": 88.0,
+          "title": "Will the highest temperature in Munich be 7°C on December 21?"
         }
       ],
       "days_tracked": 1,
@@ -2429,7 +2483,7 @@
         {
           "event_title": "Highest temperature in Singapore on December 20?",
           "leg_count": 3,
-          "total_value": 612.0,
+          "total_value": 614.0,
           "is_multi_bucket_spread": true,
           "has_synthetic_lock": false,
           "lock_cost_cents": null,
@@ -2439,9 +2493,9 @@
               "outcome": "No",
               "bucket": "30°C",
               "avg_price": 77.1,
-              "current_price": 99.9,
-              "current_value": 258.0,
-              "percent_pnl": 29.5
+              "current_price": 100.0,
+              "current_value": 259.0,
+              "percent_pnl": 29.6
             },
             {
               "outcome": "No",
@@ -2455,9 +2509,9 @@
               "outcome": "No",
               "bucket": "29°C",
               "avg_price": 70.6,
-              "current_price": 99.8,
-              "current_value": 169.0,
-              "percent_pnl": 41.3
+              "current_price": 100.0,
+              "current_value": 170.0,
+              "percent_pnl": 41.5
             }
           ]
         },
@@ -2553,7 +2607,7 @@
         {
           "event_title": "Highest temperature in Lucknow on December 21?",
           "leg_count": 2,
-          "total_value": 435.0,
+          "total_value": 437.0,
           "is_multi_bucket_spread": true,
           "has_synthetic_lock": false,
           "lock_cost_cents": null,
@@ -2563,17 +2617,17 @@
               "outcome": "No",
               "bucket": "19°C",
               "avg_price": 94.7,
-              "current_price": 91.5,
-              "current_value": 290.0,
-              "percent_pnl": -3.4
+              "current_price": 93.0,
+              "current_value": 295.0,
+              "percent_pnl": -1.8
             },
             {
               "outcome": "No",
               "bucket": "22°C",
               "avg_price": 72.3,
-              "current_price": 69.5,
-              "current_value": 145.0,
-              "percent_pnl": -3.8
+              "current_price": 68.0,
+              "current_value": 142.0,
+              "percent_pnl": -5.9
             }
           ]
         }
@@ -2599,9 +2653,9 @@
           "title": "Will the highest temperature in Lucknow be 19°C on December 21?",
           "outcome": "No",
           "avg_price": 94.7,
-          "current_price": 91.5,
-          "current_value": 290.0,
-          "percent_pnl": -3.4
+          "current_price": 93.0,
+          "current_value": 295.0,
+          "percent_pnl": -1.8
         },
         {
           "title": "Will the highest temperature in Busan be 8°C on December 20?",
@@ -2615,9 +2669,9 @@
           "title": "Will the highest temperature in Singapore be 30°C on December 20?",
           "outcome": "No",
           "avg_price": 77.1,
-          "current_price": 99.9,
-          "current_value": 258.0,
-          "percent_pnl": 29.5
+          "current_price": 100.0,
+          "current_value": 259.0,
+          "percent_pnl": 29.6
         }
       ],
       "recent_trades": [
@@ -2780,7 +2834,7 @@
         {
           "event_title": "Highest temperature in Chicago on December 21?",
           "leg_count": 2,
-          "total_value": 174.0,
+          "total_value": 177.0,
           "is_multi_bucket_spread": true,
           "has_synthetic_lock": false,
           "lock_cost_cents": null,
@@ -2790,24 +2844,24 @@
               "outcome": "Yes",
               "bucket": "between 44°F and 45°F",
               "avg_price": 25.7,
-              "current_price": 49.0,
-              "current_value": 104.0,
-              "percent_pnl": 90.8
+              "current_price": 50.0,
+              "current_value": 106.0,
+              "percent_pnl": 94.7
             },
             {
               "outcome": "Yes",
               "bucket": "between 46°F and 47°F",
               "avg_price": 47.4,
-              "current_price": 34.5,
-              "current_value": 70.0,
-              "percent_pnl": -27.3
+              "current_price": 35.0,
+              "current_value": 71.0,
+              "percent_pnl": -26.2
             }
           ]
         },
         {
           "event_title": "Highest temperature in Tokyo on December 21?",
           "leg_count": 2,
-          "total_value": 171.0,
+          "total_value": 172.0,
           "is_multi_bucket_spread": true,
           "has_synthetic_lock": false,
           "lock_cost_cents": null,
@@ -2817,17 +2871,17 @@
               "outcome": "No",
               "bucket": "7°C",
               "avg_price": 90.2,
-              "current_price": 95.5,
+              "current_price": 94.8,
               "current_value": 97.0,
-              "percent_pnl": 5.8
+              "percent_pnl": 5.0
             },
             {
               "outcome": "No",
               "bucket": "6°C",
               "avg_price": 74.8,
-              "current_price": 79.0,
-              "current_value": 74.0,
-              "percent_pnl": 5.6
+              "current_price": 79.5,
+              "current_value": 75.0,
+              "percent_pnl": 6.2
             }
           ]
         },
@@ -2852,16 +2906,16 @@
               "outcome": "Yes",
               "bucket": "18°C",
               "avg_price": 10.6,
-              "current_price": 99.6,
+              "current_price": 100.0,
               "current_value": 54.0,
-              "percent_pnl": 836.3
+              "percent_pnl": 839.6
             }
           ]
         },
         {
           "event_title": "Highest temperature in NYC on December 21?",
           "leg_count": 2,
-          "total_value": 156.0,
+          "total_value": 153.0,
           "is_multi_bucket_spread": true,
           "has_synthetic_lock": false,
           "lock_cost_cents": null,
@@ -2871,17 +2925,17 @@
               "outcome": "No",
               "bucket": "between 50°F and 51°F",
               "avg_price": 81.5,
-              "current_price": 75.0,
+              "current_price": 74.5,
               "current_value": 92.0,
-              "percent_pnl": -8.0
+              "percent_pnl": -8.6
             },
             {
               "outcome": "Yes",
               "bucket": "between 52°F and 53°F",
               "avg_price": 61.4,
-              "current_price": 65.5,
-              "current_value": 64.0,
-              "percent_pnl": 6.7
+              "current_price": 62.5,
+              "current_value": 61.0,
+              "percent_pnl": 1.8
             }
           ]
         }
@@ -2907,9 +2961,9 @@
           "title": "Will the highest temperature in Chicago be between 42°F and 43°F on Dece",
           "outcome": "No",
           "avg_price": 93.0,
-          "current_price": 98.0,
-          "current_value": 150.0,
-          "percent_pnl": 5.3
+          "current_price": 99.4,
+          "current_value": 152.0,
+          "percent_pnl": 6.9
         },
         {
           "title": "Will the highest temperature in Wellington be 21°C on December 20?",
@@ -2923,9 +2977,9 @@
           "title": "Will the highest temperature in Chicago be between 44°F and 45°F on Dece",
           "outcome": "Yes",
           "avg_price": 25.7,
-          "current_price": 49.0,
-          "current_value": 104.0,
-          "percent_pnl": 90.8
+          "current_price": 50.0,
+          "current_value": 106.0,
+          "percent_pnl": 94.7
         }
       ],
       "recent_trades": [
@@ -3071,9 +3125,28 @@
               "outcome": "Yes",
               "bucket": "7°C",
               "avg_price": 57.0,
-              "current_price": 77.0,
+              "current_price": 76.5,
               "current_value": 34.0,
-              "percent_pnl": 35.1
+              "percent_pnl": 34.2
+            }
+          ]
+        },
+        {
+          "event_title": "Lowest temperature in NYC on December 20?",
+          "leg_count": 1,
+          "total_value": 66.0,
+          "is_multi_bucket_spread": false,
+          "has_synthetic_lock": false,
+          "lock_cost_cents": null,
+          "locked_roi_pct": null,
+          "legs": [
+            {
+              "outcome": "Yes",
+              "bucket": "between 32°F and 33°F",
+              "avg_price": 32.8,
+              "current_price": 86.5,
+              "current_value": 66.0,
+              "percent_pnl": 163.4
             }
           ]
         },
@@ -3117,9 +3190,9 @@
               "outcome": "No",
               "bucket": "-6°C",
               "avg_price": 71.0,
-              "current_price": 98.4,
+              "current_price": 98.2,
               "current_value": 35.0,
-              "percent_pnl": 38.5
+              "percent_pnl": 38.4
             },
             {
               "outcome": "No",
@@ -3128,33 +3201,6 @@
               "current_price": 100.0,
               "current_value": 27.0,
               "percent_pnl": 43.8
-            }
-          ]
-        },
-        {
-          "event_title": "Lowest temperature in Munich on December 20?",
-          "leg_count": 2,
-          "total_value": 60.0,
-          "is_multi_bucket_spread": true,
-          "has_synthetic_lock": false,
-          "lock_cost_cents": null,
-          "locked_roi_pct": null,
-          "legs": [
-            {
-              "outcome": "No",
-              "bucket": "0°C",
-              "avg_price": 72.0,
-              "current_price": 100.0,
-              "current_value": 35.0,
-              "percent_pnl": 38.8
-            },
-            {
-              "outcome": "No",
-              "bucket": "-3°C",
-              "avg_price": 89.0,
-              "current_price": 100.0,
-              "current_value": 25.0,
-              "percent_pnl": 12.3
             }
           ]
         },
@@ -3171,29 +3217,37 @@
               "outcome": "No",
               "bucket": "1°C",
               "avg_price": 67.0,
-              "current_price": 78.0,
+              "current_price": 79.0,
               "current_value": 29.0,
-              "percent_pnl": 16.4
+              "percent_pnl": 17.9
             },
             {
               "outcome": "No",
               "bucket": "2°C",
               "avg_price": 84.0,
-              "current_price": 91.0,
+              "current_price": 91.5,
               "current_value": 27.0,
-              "percent_pnl": 8.3
+              "percent_pnl": 8.9
             }
           ]
         }
       ],
       "active_positions": [
         {
+          "title": "Will the lowest temperature in New York City be between 32°F and 33°F on",
+          "outcome": "Yes",
+          "avg_price": 32.8,
+          "current_price": 86.5,
+          "current_value": 66.0,
+          "percent_pnl": 163.4
+        },
+        {
           "title": "Will the lowest temperature in New York City be between 40°F and 41°F on",
           "outcome": "No",
           "avg_price": 69.8,
-          "current_price": 76.0,
-          "current_value": 54.0,
-          "percent_pnl": 8.9
+          "current_price": 76.5,
+          "current_value": 55.0,
+          "percent_pnl": 9.6
         },
         {
           "title": "Will the lowest temperature in London be 6°C on December 20?",
@@ -3207,25 +3261,17 @@
           "title": "Will the lowest temperature in Seoul (Incheon) be -3°C on December 21?",
           "outcome": "No",
           "avg_price": 66.8,
-          "current_price": 84.0,
-          "current_value": 53.0,
-          "percent_pnl": 25.7
+          "current_price": 81.0,
+          "current_value": 51.0,
+          "percent_pnl": 21.2
         },
         {
           "title": "Will the lowest temperature in Tokyo be 3°C on December 21?",
           "outcome": "No",
           "avg_price": 72.4,
-          "current_price": 67.5,
-          "current_value": 47.0,
-          "percent_pnl": -6.8
-        },
-        {
-          "title": "Will the lowest temperature in New York City be between 32°F and 33°F on",
-          "outcome": "Yes",
-          "avg_price": 32.8,
-          "current_price": 59.5,
-          "current_value": 45.0,
-          "percent_pnl": 81.2
+          "current_price": 72.0,
+          "current_value": 50.0,
+          "percent_pnl": -0.6
         }
       ],
       "recent_trades": [
@@ -3514,7 +3560,7 @@
         {
           "event_title": "Highest temperature in Dallas on December 21?",
           "leg_count": 2,
-          "total_value": 228.0,
+          "total_value": 221.0,
           "is_multi_bucket_spread": true,
           "has_synthetic_lock": false,
           "lock_cost_cents": null,
@@ -3524,24 +3570,24 @@
               "outcome": "No",
               "bucket": "between 66°F and 67°F",
               "avg_price": 67.0,
-              "current_price": 72.0,
-              "current_value": 166.0,
-              "percent_pnl": 7.5
+              "current_price": 70.0,
+              "current_value": 161.0,
+              "percent_pnl": 4.5
             },
             {
               "outcome": "Yes",
               "bucket": "between 70°F and 71°F",
               "avg_price": 18.6,
-              "current_price": 20.0,
-              "current_value": 62.0,
-              "percent_pnl": 7.6
+              "current_price": 19.5,
+              "current_value": 60.0,
+              "percent_pnl": 5.0
             }
           ]
         },
         {
           "event_title": "Venezuela leader end of 2026?",
           "leg_count": 1,
-          "total_value": 178.0,
+          "total_value": 177.0,
           "is_multi_bucket_spread": false,
           "has_synthetic_lock": false,
           "lock_cost_cents": null,
@@ -3552,8 +3598,8 @@
               "bucket": "the leader of Venezuela end of 2026",
               "avg_price": 8.9,
               "current_price": 14.1,
-              "current_value": 178.0,
-              "percent_pnl": 57.7
+              "current_value": 177.0,
+              "percent_pnl": 57.1
             }
           ]
         },
@@ -3578,9 +3624,9 @@
               "outcome": "No",
               "bucket": "ow than average this winter?",
               "avg_price": 51.0,
-              "current_price": 63.5,
+              "current_price": 64.5,
               "current_value": 32.0,
-              "percent_pnl": 24.5
+              "percent_pnl": 26.5
             }
           ]
         }
@@ -3607,24 +3653,24 @@
           "outcome": "Yes",
           "avg_price": 8.9,
           "current_price": 14.1,
-          "current_value": 178.0,
-          "percent_pnl": 57.7
+          "current_value": 177.0,
+          "percent_pnl": 57.1
         },
         {
           "title": "Will the highest temperature in Dallas be between 66°F and 67°F on Decem",
           "outcome": "No",
           "avg_price": 67.0,
-          "current_price": 72.0,
-          "current_value": 166.0,
-          "percent_pnl": 7.5
+          "current_price": 70.0,
+          "current_value": 161.0,
+          "percent_pnl": 4.5
         },
         {
           "title": "Will the highest temperature in Dallas be between 68°F and 69°F on Decem",
           "outcome": "Yes",
           "avg_price": 36.0,
-          "current_price": 57.0,
-          "current_value": 114.0,
-          "percent_pnl": 58.3
+          "current_price": 56.5,
+          "current_value": 113.0,
+          "percent_pnl": 56.9
         }
       ],
       "recent_trades": [
@@ -3838,7 +3884,7 @@
         {
           "event_title": "2027 French Presidential Election: who will be on the ballot?",
           "leg_count": 3,
-          "total_value": 491.0,
+          "total_value": 497.0,
           "is_multi_bucket_spread": true,
           "has_synthetic_lock": false,
           "lock_cost_cents": null,
@@ -3848,17 +3894,17 @@
               "outcome": "No",
               "bucket": "on the ballot for the 2027 French presidential election",
               "avg_price": 83.7,
-              "current_price": 95.8,
-              "current_value": 431.0,
-              "percent_pnl": 14.5
+              "current_price": 96.6,
+              "current_value": 435.0,
+              "percent_pnl": 15.5
             },
             {
               "outcome": "Yes",
               "bucket": "on the ballot for the 2027 French presidential election",
               "avg_price": 78.0,
-              "current_price": 52.0,
-              "current_value": 52.0,
-              "percent_pnl": -33.3
+              "current_price": 53.5,
+              "current_value": 54.0,
+              "percent_pnl": -31.4
             },
             {
               "outcome": "Yes",
@@ -3946,9 +3992,9 @@
           "title": "Will Sarah Knafo be on the ballot for the 2027 French presidential elect",
           "outcome": "No",
           "avg_price": 83.7,
-          "current_price": 95.8,
-          "current_value": 431.0,
-          "percent_pnl": 14.5
+          "current_price": 96.6,
+          "current_value": 435.0,
+          "percent_pnl": 15.5
         }
       ],
       "recent_trades": [
@@ -4904,15 +4950,15 @@
         "days_since_last_trade": 0,
         "execution_mode": "HYBRID",
         "execution_label": "🔀 混合执行",
-        "exact_1c_pct": 73.9,
+        "exact_1c_pct": 72.9,
         "resting_limit_ratio": 0.462,
         "reward_usd": 0,
         "maker_rebate_usd": 0,
-        "median_lead_hours": 21.5,
+        "median_lead_hours": 21.7,
         "lead_window_tag": "T-1 提前铺网",
         "portfolio_structure": "DIST_SHIFT_SPREAD",
         "portfolio_structure_label": "📐 概率平移组合(左NO+右YES)",
-        "dist_shift_events": 16,
+        "dist_shift_events": 21,
         "merge_count": 0,
         "settled_cities": 0,
         "city_win_rate_pct": null,
@@ -4923,28 +4969,28 @@
           "tail_risk": "中",
           "summary_cn": "常规盈利样本，需继续累积30天稳定性"
         },
-        "no_ratio_pct": 37.4,
-        "yes_ratio_pct": 62.6,
-        "avg_entry_cents": 48.1,
-        "p25_price_cents": 29.0,
-        "p50_price_cents": 43.1,
+        "no_ratio_pct": 36.0,
+        "yes_ratio_pct": 64.0,
+        "avg_entry_cents": 46.5,
+        "p25_price_cents": 27.5,
+        "p50_price_cents": 43.0,
         "p75_price_cents": 70.9,
-        "avg_trade_usd": 24.8,
-        "median_trade_usd": 11.5,
-        "p25_trade_usd": 2.6,
-        "p90_trade_usd": 54.9,
-        "legs_per_city": 1.59,
+        "avg_trade_usd": 22.5,
+        "median_trade_usd": 9.7,
+        "p25_trade_usd": 2.3,
+        "p90_trade_usd": 51.7,
+        "legs_per_city": 1.65,
         "weather_ratio_pct": 100.0,
-        "highest_temp_count": 210,
+        "highest_temp_count": 213,
         "lowest_temp_count": 1,
         "top_utc_hours": [
-          "09Z",
           "10Z",
+          "09Z",
           "01Z",
           "05Z"
         ],
-        "nwp_aligned_pct": 38.9,
-        "buy_count": 211,
+        "nwp_aligned_pct": 24.3,
+        "buy_count": 214,
         "sell_count": 0
       },
       "city_xray": [
@@ -5006,29 +5052,21 @@
           ]
         },
         {
-          "event_title": "Highest temperature in Paris on December 20?",
-          "leg_count": 2,
-          "total_value": 484.0,
-          "is_multi_bucket_spread": true,
+          "event_title": "Highest temperature in Munich on December 21?",
+          "leg_count": 1,
+          "total_value": 536.0,
+          "is_multi_bucket_spread": false,
           "has_synthetic_lock": false,
           "lock_cost_cents": null,
           "locked_roi_pct": null,
           "legs": [
             {
               "outcome": "No",
-              "bucket": "11°C",
-              "avg_price": 87.1,
-              "current_price": 97.7,
-              "current_value": 365.0,
-              "percent_pnl": 12.1
-            },
-            {
-              "outcome": "No",
-              "bucket": "9°C",
-              "avg_price": 84.1,
-              "current_price": 100.0,
-              "current_value": 119.0,
-              "percent_pnl": 18.9
+              "bucket": "7°C",
+              "avg_price": 76.5,
+              "current_price": 81.0,
+              "current_value": 536.0,
+              "percent_pnl": 5.9
             }
           ]
         },
@@ -5088,60 +5126,60 @@
         {
           "title": "Will the highest temperature in Munich be 7°C on December 21?",
           "outcome": "No",
-          "avg_price": 76.1,
-          "current_price": 79.5,
-          "current_value": 457.0,
-          "percent_pnl": 4.4
+          "avg_price": 76.5,
+          "current_price": 81.0,
+          "current_value": 536.0,
+          "percent_pnl": 5.9
         },
         {
           "title": "Will the highest temperature in Paris be 11°C on December 20?",
           "outcome": "No",
           "avg_price": 87.1,
-          "current_price": 97.7,
-          "current_value": 365.0,
-          "percent_pnl": 12.1
+          "current_price": 97.4,
+          "current_value": 364.0,
+          "percent_pnl": 11.7
         }
       ],
       "recent_trades": [
         {
-          "time_cn": "12-20 18:25",
+          "time_cn": "12-20 18:53",
           "side": "BUY",
           "outcome": "Yes",
-          "price_cents": 32.6,
-          "usd": 23.0,
-          "title": "Will the highest temperature in London be 8°C on December 22?"
+          "price_cents": 6.4,
+          "usd": 1.0,
+          "title": "Will the highest temperature in Munich be 3°C on December 20?"
         },
         {
-          "time_cn": "12-20 18:22",
+          "time_cn": "12-20 18:53",
           "side": "BUY",
-          "outcome": "No",
-          "price_cents": 62.0,
+          "outcome": "Yes",
+          "price_cents": 56.0,
+          "usd": 8.0,
+          "title": "Will the highest temperature in Helsinki be 6°C on December 22?"
+        },
+        {
+          "time_cn": "12-20 18:52",
+          "side": "BUY",
+          "outcome": "Yes",
+          "price_cents": 63.3,
           "usd": 11.0,
-          "title": "Will the highest temperature in Mexico City be 23°C on December "
+          "title": "Will the highest temperature in Los Angeles be between 58°F and "
         },
         {
-          "time_cn": "12-20 18:21",
+          "time_cn": "12-20 18:50",
           "side": "BUY",
           "outcome": "No",
-          "price_cents": 72.0,
-          "usd": 10.0,
-          "title": "Will the highest temperature in Kuala Lumpur be 33°C on December"
+          "price_cents": 82.0,
+          "usd": 7.0,
+          "title": "Will the highest temperature in Dallas be between 74°F and 75°F "
         },
         {
-          "time_cn": "12-20 18:21",
+          "time_cn": "12-20 18:50",
           "side": "BUY",
           "outcome": "Yes",
-          "price_cents": 32.7,
-          "usd": 9.0,
-          "title": "Will the highest temperature in Paris be 8°C on December 22?"
-        },
-        {
-          "time_cn": "12-20 18:20",
-          "side": "BUY",
-          "outcome": "No",
-          "price_cents": 91.0,
-          "usd": 45.0,
-          "title": "Will the highest temperature in Guangzhou be 13°C on December 21"
+          "price_cents": 10.6,
+          "usd": 1.0,
+          "title": "Will the highest temperature in Chicago be between 50°F and 51°F"
         }
       ],
       "days_tracked": 1,
@@ -5181,14 +5219,14 @@
         "execution_mode": "MAKER_PASSIVE",
         "execution_label": "🧱 被动Maker限价",
         "exact_1c_pct": 98.7,
-        "resting_limit_ratio": 0.75,
+        "resting_limit_ratio": 0.781,
         "reward_usd": 2253.59,
         "maker_rebate_usd": 567.15,
-        "median_lead_hours": 13.8,
+        "median_lead_hours": 13.5,
         "lead_window_tag": "T-1 提前铺网",
         "portfolio_structure": "DIST_SHIFT_SPREAD",
         "portfolio_structure_label": "📐 概率平移组合(左NO+右YES)",
-        "dist_shift_events": 21,
+        "dist_shift_events": 20,
         "merge_count": 0,
         "settled_cities": 0,
         "city_win_rate_pct": null,
@@ -5199,29 +5237,29 @@
           "tail_risk": "中",
           "summary_cn": "具备可学习结构优势，适合观察复刻DNA"
         },
-        "no_ratio_pct": 54.8,
-        "yes_ratio_pct": 45.2,
-        "avg_entry_cents": 40.6,
+        "no_ratio_pct": 54.9,
+        "yes_ratio_pct": 45.1,
+        "avg_entry_cents": 40.3,
         "p25_price_cents": 24.0,
-        "p50_price_cents": 38.0,
+        "p50_price_cents": 37.0,
         "p75_price_cents": 55.0,
-        "avg_trade_usd": 14.1,
+        "avg_trade_usd": 13.8,
         "median_trade_usd": 5.1,
-        "p25_trade_usd": 1.7,
-        "p90_trade_usd": 42.4,
-        "legs_per_city": 1.54,
+        "p25_trade_usd": 1.8,
+        "p90_trade_usd": 40.0,
+        "legs_per_city": 1.56,
         "weather_ratio_pct": 100.0,
-        "highest_temp_count": 230,
+        "highest_temp_count": 233,
         "lowest_temp_count": 0,
         "top_utc_hours": [
-          "08Z",
           "10Z",
+          "08Z",
           "02Z",
           "06Z"
         ],
-        "nwp_aligned_pct": 55.2,
-        "buy_count": 230,
-        "sell_count": 1
+        "nwp_aligned_pct": 53.6,
+        "buy_count": 233,
+        "sell_count": 3
       },
       "city_xray": [
         {
@@ -5281,7 +5319,7 @@
         {
           "event_title": "Highest temperature in Los Angeles on December 20?",
           "leg_count": 2,
-          "total_value": 284.0,
+          "total_value": 286.0,
           "is_multi_bucket_spread": true,
           "has_synthetic_lock": false,
           "lock_cost_cents": null,
@@ -5291,9 +5329,9 @@
               "outcome": "No",
               "bucket": "between 68°F and 69°F",
               "avg_price": 55.5,
-              "current_price": 57.0,
-              "current_value": 144.0,
-              "percent_pnl": 2.7
+              "current_price": 58.0,
+              "current_value": 146.0,
+              "percent_pnl": 4.5
             },
             {
               "outcome": "Yes",
@@ -5306,9 +5344,9 @@
           ]
         },
         {
-          "event_title": "Highest temperature in Tel Aviv on December 20?",
+          "event_title": "Highest temperature in Taipei on December 21?",
           "leg_count": 2,
-          "total_value": 277.0,
+          "total_value": 271.0,
           "is_multi_bucket_spread": true,
           "has_synthetic_lock": false,
           "lock_cost_cents": null,
@@ -5316,24 +5354,24 @@
           "legs": [
             {
               "outcome": "Yes",
-              "bucket": "21°C",
-              "avg_price": 22.9,
-              "current_price": 29.5,
-              "current_value": 180.0,
-              "percent_pnl": 29.0
+              "bucket": "16°C",
+              "avg_price": 32.8,
+              "current_price": 32.0,
+              "current_value": 136.0,
+              "percent_pnl": -2.5
             },
             {
               "outcome": "No",
-              "bucket": "20°C",
-              "avg_price": 44.1,
-              "current_price": 30.5,
-              "current_value": 97.0,
-              "percent_pnl": -30.9
+              "bucket": "17°C",
+              "avg_price": 57.0,
+              "current_price": 55.0,
+              "current_value": 135.0,
+              "percent_pnl": -3.5
             }
           ]
         },
         {
-          "event_title": "Highest temperature in Taipei on December 21?",
+          "event_title": "Highest temperature in Karachi on December 21?",
           "leg_count": 2,
           "total_value": 269.0,
           "is_multi_bucket_spread": true,
@@ -5342,20 +5380,20 @@
           "locked_roi_pct": null,
           "legs": [
             {
-              "outcome": "No",
-              "bucket": "17°C",
-              "avg_price": 57.0,
-              "current_price": 55.0,
-              "current_value": 135.0,
-              "percent_pnl": -3.5
+              "outcome": "Yes",
+              "bucket": "28°C",
+              "avg_price": 30.0,
+              "current_price": 30.5,
+              "current_value": 142.0,
+              "percent_pnl": 1.5
             },
             {
-              "outcome": "Yes",
-              "bucket": "16°C",
-              "avg_price": 32.8,
-              "current_price": 31.5,
-              "current_value": 134.0,
-              "percent_pnl": -4.1
+              "outcome": "No",
+              "bucket": "27°C",
+              "avg_price": 45.6,
+              "current_price": 41.5,
+              "current_value": 127.0,
+              "percent_pnl": -8.9
             }
           ]
         }
@@ -5386,62 +5424,62 @@
           "percent_pnl": 71.1
         },
         {
+          "title": "Will the highest temperature in Moscow be 1°C on December 20?",
+          "outcome": "No",
+          "avg_price": 39.0,
+          "current_price": 70.5,
+          "current_value": 237.0,
+          "percent_pnl": 80.7
+        },
+        {
           "title": "Will the highest temperature in Wellington be 19°C on December 20?",
           "outcome": "No",
           "avg_price": 54.7,
           "current_price": 100.0,
           "current_value": 236.0,
           "percent_pnl": 82.8
-        },
-        {
-          "title": "Will the highest temperature in Tokyo be 10°C on December 20?",
-          "outcome": "No",
-          "avg_price": 46.0,
-          "current_price": 100.0,
-          "current_value": 233.0,
-          "percent_pnl": 117.3
         }
       ],
       "recent_trades": [
         {
-          "time_cn": "12-20 18:22",
+          "time_cn": "12-20 18:49",
           "side": "BUY",
           "outcome": "No",
-          "price_cents": 30.0,
-          "usd": 1.0,
+          "price_cents": 29.0,
+          "usd": 11.0,
           "title": "Will the highest temperature in London be 9°C on December 21?"
         },
         {
-          "time_cn": "12-20 18:22",
-          "side": "BUY",
+          "time_cn": "12-20 18:49",
+          "side": "SELL",
           "outcome": "No",
-          "price_cents": 30.0,
-          "usd": 1.0,
-          "title": "Will the highest temperature in London be 9°C on December 21?"
+          "price_cents": 75.0,
+          "usd": 109.0,
+          "title": "Will the highest temperature in Helsinki be 5°C on December 21?"
         },
         {
-          "time_cn": "12-20 18:22",
-          "side": "BUY",
+          "time_cn": "12-20 18:49",
+          "side": "SELL",
           "outcome": "No",
-          "price_cents": 30.0,
-          "usd": 2.0,
-          "title": "Will the highest temperature in London be 9°C on December 21?"
+          "price_cents": 75.0,
+          "usd": 14.0,
+          "title": "Will the highest temperature in Helsinki be 5°C on December 21?"
         },
         {
-          "time_cn": "12-20 18:22",
-          "side": "BUY",
-          "outcome": "No",
-          "price_cents": 30.0,
-          "usd": 1.0,
-          "title": "Will the highest temperature in London be 9°C on December 21?"
-        },
-        {
-          "time_cn": "12-20 18:20",
+          "time_cn": "12-20 18:47",
           "side": "BUY",
           "outcome": "Yes",
           "price_cents": 21.0,
-          "usd": 14.0,
-          "title": "Will the highest temperature in Munich be 7°C on December 21?"
+          "usd": 3.0,
+          "title": "Will the highest temperature in London be 10°C on December 21?"
+        },
+        {
+          "time_cn": "12-20 18:41",
+          "side": "BUY",
+          "outcome": "No",
+          "price_cents": 29.0,
+          "usd": 24.0,
+          "title": "Will the highest temperature in Moscow be 1°C on December 21?"
         }
       ],
       "days_tracked": 1,
@@ -5480,16 +5518,16 @@
         "days_since_last_trade": 0,
         "execution_mode": "MAKER_PASSIVE",
         "execution_label": "🧱 被动Maker限价",
-        "exact_1c_pct": 96.8,
-        "resting_limit_ratio": 0.5,
+        "exact_1c_pct": 94.2,
+        "resting_limit_ratio": 0.4,
         "reward_usd": 4390.09,
         "maker_rebate_usd": 9895.81,
-        "median_lead_hours": 36.6,
+        "median_lead_hours": 29.7,
         "lead_window_tag": "T-1 提前铺网",
         "portfolio_structure": "MERGE_ARB",
         "portfolio_structure_label": "♻️ 链上Merge套利",
-        "dist_shift_events": 11,
-        "merge_count": 54,
+        "dist_shift_events": 9,
+        "merge_count": 67,
         "settled_cities": 0,
         "city_win_rate_pct": null,
         "sample_realized_roi_pct": null,
@@ -5499,26 +5537,26 @@
           "tail_risk": "中",
           "summary_cn": "具备可学习结构优势，适合观察复刻DNA"
         },
-        "no_ratio_pct": 54.4,
-        "yes_ratio_pct": 45.6,
-        "avg_entry_cents": 52.9,
-        "p25_price_cents": 37.0,
-        "p50_price_cents": 55.0,
-        "p75_price_cents": 69.0,
-        "avg_trade_usd": 10.3,
-        "median_trade_usd": 6.9,
-        "p25_trade_usd": 3.0,
-        "p90_trade_usd": 17.3,
-        "legs_per_city": 1.57,
-        "weather_ratio_pct": 96.6,
-        "highest_temp_count": 164,
-        "lowest_temp_count": 7,
+        "no_ratio_pct": 59.7,
+        "yes_ratio_pct": 40.3,
+        "avg_entry_cents": 52.7,
+        "p25_price_cents": 30.0,
+        "p50_price_cents": 54.0,
+        "p75_price_cents": 73.0,
+        "avg_trade_usd": 12.7,
+        "median_trade_usd": 8.3,
+        "p25_trade_usd": 3.2,
+        "p90_trade_usd": 18.8,
+        "legs_per_city": 1.45,
+        "weather_ratio_pct": 85.9,
+        "highest_temp_count": 114,
+        "lowest_temp_count": 20,
         "top_utc_hours": [
           "10Z"
         ],
         "nwp_aligned_pct": 0.0,
-        "buy_count": 177,
-        "sell_count": 12
+        "buy_count": 156,
+        "sell_count": 16
       },
       "city_xray": [
         {
@@ -5553,41 +5591,6 @@
               "current_price": 64.5,
               "current_value": 61.0,
               "percent_pnl": -9.7
-            }
-          ]
-        },
-        {
-          "event_title": "Highest temperature in Shenzhen on December 22?",
-          "leg_count": 3,
-          "total_value": 206.0,
-          "is_multi_bucket_spread": true,
-          "has_synthetic_lock": false,
-          "lock_cost_cents": null,
-          "locked_roi_pct": null,
-          "legs": [
-            {
-              "outcome": "No",
-              "bucket": "17°C",
-              "avg_price": 89.0,
-              "current_price": 92.5,
-              "current_value": 76.0,
-              "percent_pnl": 4.0
-            },
-            {
-              "outcome": "Yes",
-              "bucket": "19°C",
-              "avg_price": 20.7,
-              "current_price": 36.0,
-              "current_value": 69.0,
-              "percent_pnl": 73.7
-            },
-            {
-              "outcome": "No",
-              "bucket": "18°C",
-              "avg_price": 72.9,
-              "current_price": 72.0,
-              "current_value": 61.0,
-              "percent_pnl": -1.2
             }
           ]
         },
@@ -5639,9 +5642,36 @@
               "outcome": "Yes",
               "bucket": "7°C",
               "avg_price": 35.6,
-              "current_price": 77.0,
+              "current_price": 76.5,
               "current_value": 69.0,
-              "percent_pnl": 115.9
+              "percent_pnl": 114.5
+            }
+          ]
+        },
+        {
+          "event_title": "Lowest temperature in Moscow on December 20?",
+          "leg_count": 2,
+          "total_value": 145.0,
+          "is_multi_bucket_spread": true,
+          "has_synthetic_lock": false,
+          "lock_cost_cents": null,
+          "locked_roi_pct": null,
+          "legs": [
+            {
+              "outcome": "No",
+              "bucket": "-1°C",
+              "avg_price": 71.8,
+              "current_price": 73.5,
+              "current_value": 73.0,
+              "percent_pnl": 2.3
+            },
+            {
+              "outcome": "Yes",
+              "bucket": "0°C",
+              "avg_price": 75.4,
+              "current_price": 71.5,
+              "current_value": 72.0,
+              "percent_pnl": -5.1
             }
           ]
         },
@@ -5675,28 +5705,20 @@
       ],
       "active_positions": [
         {
-          "title": "Counter-Strike: Phantom vs GLITCH (BO3) - European Pro League Playoffs",
-          "outcome": "GLITCH",
-          "avg_price": 51.4,
-          "current_price": 50.5,
-          "current_value": 139.0,
-          "percent_pnl": -1.7
-        },
-        {
           "title": "Will the highest temperature in Ankara be 9°C on December 20?",
           "outcome": "Yes",
           "avg_price": 14.3,
-          "current_price": 38.5,
-          "current_value": 100.0,
-          "percent_pnl": 168.6
+          "current_price": 44.0,
+          "current_value": 114.0,
+          "percent_pnl": 207.0
         },
         {
           "title": "Will the highest temperature in Karachi be 27°C on December 21?",
           "outcome": "Yes",
           "avg_price": 31.9,
-          "current_price": 59.0,
-          "current_value": 95.0,
-          "percent_pnl": 84.9
+          "current_price": 58.5,
+          "current_value": 94.0,
+          "percent_pnl": 83.3
         },
         {
           "title": "Will the highest temperature in Guangzhou be 13°C on December 21?",
@@ -5713,48 +5735,56 @@
           "current_price": 91.5,
           "current_value": 84.0,
           "percent_pnl": -0.5
+        },
+        {
+          "title": "Will the lowest temperature in London be 6°C on December 20?",
+          "outcome": "No",
+          "avg_price": 86.2,
+          "current_price": 81.5,
+          "current_value": 79.0,
+          "percent_pnl": -5.4
         }
       ],
       "recent_trades": [
         {
-          "time_cn": "12-20 18:25",
+          "time_cn": "12-20 18:56",
           "side": "BUY",
           "outcome": "No",
-          "price_cents": 64.0,
-          "usd": 3.0,
-          "title": "Will the highest temperature in Toronto be 5°C on December 22?"
+          "price_cents": 73.0,
+          "usd": 22.0,
+          "title": "Will the highest temperature in Buenos Aires be 32°C on December"
         },
         {
-          "time_cn": "12-20 18:25",
+          "time_cn": "12-20 18:55",
           "side": "BUY",
-          "outcome": "Yes",
-          "price_cents": 41.0,
-          "usd": 7.0,
-          "title": "Will the highest temperature in Los Angeles be between 58°F and "
-        },
-        {
-          "time_cn": "12-20 18:25",
-          "side": "BUY",
-          "outcome": "Yes",
-          "price_cents": 47.0,
+          "outcome": "No",
+          "price_cents": 64.1,
           "usd": 8.0,
-          "title": "Will the highest temperature in Los Angeles be between 60°F and "
+          "title": "Will the highest temperature in Munich be 5°C on December 20?"
         },
         {
-          "time_cn": "12-20 18:25",
-          "side": "BUY",
-          "outcome": "No",
-          "price_cents": 94.0,
-          "usd": 19.0,
-          "title": "Will the highest temperature in Helsinki be 7°C on December 21?"
+          "time_cn": "12-20 18:55",
+          "side": "SELL",
+          "outcome": "Yes",
+          "price_cents": 17.0,
+          "usd": 2.0,
+          "title": "Will the highest temperature in Cape Town be 27°C on December 20"
         },
         {
-          "time_cn": "12-20 18:24",
+          "time_cn": "12-20 18:54",
           "side": "BUY",
           "outcome": "No",
-          "price_cents": 75.0,
-          "usd": 3.0,
-          "title": "Will the highest temperature in Madrid be 13°C on December 22?"
+          "price_cents": 70.0,
+          "usd": 14.0,
+          "title": "Will the highest temperature in Seoul (Incheon) be 8°C on Decemb"
+        },
+        {
+          "time_cn": "12-20 18:54",
+          "side": "BUY",
+          "outcome": "No",
+          "price_cents": 70.0,
+          "usd": 12.0,
+          "title": "Will the highest temperature in Toronto be 5°C on December 22?"
         }
       ],
       "days_tracked": 1,
@@ -5783,7 +5813,7 @@
       "roi_pct": 74.41,
       "profile_url": "https://polymarket.com/profile/0xa1637e689a20a163ff07daab425c610c5ea44dd3",
       "dna": {
-        "style_tag": "高确定性错价派",
+        "style_tag": "中段赔率价值派",
         "archetype": "CRYPTO_BARRIER_PRO",
         "archetype_label": "📊 加密期权障碍定价派",
         "is_warning_hedge": false,
@@ -5793,8 +5823,8 @@
         "days_since_last_trade": 0,
         "execution_mode": "MAKER_PASSIVE",
         "execution_label": "🧱 被动Maker限价",
-        "exact_1c_pct": 87.6,
-        "resting_limit_ratio": 0.417,
+        "exact_1c_pct": 83.2,
+        "resting_limit_ratio": 0.385,
         "reward_usd": 0,
         "maker_rebate_usd": 0,
         "median_lead_hours": null,
@@ -5812,17 +5842,17 @@
           "tail_risk": "低–中",
           "summary_cn": "有外部客观定价锚、高ROI且低雷同"
         },
-        "no_ratio_pct": 58.4,
-        "yes_ratio_pct": 41.6,
-        "avg_entry_cents": 67.2,
-        "p25_price_cents": 36.0,
-        "p50_price_cents": 78.0,
-        "p75_price_cents": 83.0,
-        "avg_trade_usd": 112.8,
-        "median_trade_usd": 35.9,
+        "no_ratio_pct": 52.6,
+        "yes_ratio_pct": 47.4,
+        "avg_entry_cents": 63.6,
+        "p25_price_cents": 35.0,
+        "p50_price_cents": 77.0,
+        "p75_price_cents": 82.0,
+        "avg_trade_usd": 115.3,
+        "median_trade_usd": 33.2,
         "p25_trade_usd": 7.2,
-        "p90_trade_usd": 336.7,
-        "legs_per_city": 2.19,
+        "p90_trade_usd": 381.4,
+        "legs_per_city": 1.9,
         "weather_ratio_pct": 0.0,
         "highest_temp_count": 0,
         "lowest_temp_count": 0,
@@ -5831,7 +5861,7 @@
           "08Z",
           "10Z"
         ],
-        "nwp_aligned_pct": 32.8,
+        "nwp_aligned_pct": 23.4,
         "buy_count": 137,
         "sell_count": 0
       },
@@ -5839,7 +5869,7 @@
         {
           "event_title": "What price will Bitcoin hit in December?",
           "leg_count": 12,
-          "total_value": 198224.0,
+          "total_value": 198668.0,
           "is_multi_bucket_spread": true,
           "has_synthetic_lock": false,
           "lock_cost_cents": null,
@@ -5865,40 +5895,40 @@
               "outcome": "No",
               "bucket": "n reach $52,500 in December?",
               "avg_price": 79.8,
-              "current_price": 73.5,
-              "current_value": 20328.0,
-              "percent_pnl": -7.9
+              "current_price": 74.5,
+              "current_value": 20604.0,
+              "percent_pnl": -6.7
             },
             {
               "outcome": "No",
               "bucket": "n reach $60,000 in December?",
               "avg_price": 90.3,
-              "current_price": 96.5,
-              "current_value": 19489.0,
-              "percent_pnl": 6.8
+              "current_price": 96.4,
+              "current_value": 19469.0,
+              "percent_pnl": 6.7
             },
             {
               "outcome": "Yes",
               "bucket": "n reach $47,500 in December?",
               "avg_price": 83.0,
-              "current_price": 80.1,
-              "current_value": 19023.0,
-              "percent_pnl": -3.5
+              "current_price": 81.1,
+              "current_value": 19261.0,
+              "percent_pnl": -2.3
             },
             {
               "outcome": "No",
               "bucket": "n reach $62,500 in December?",
               "avg_price": 96.4,
-              "current_price": 97.3,
-              "current_value": 16036.0,
-              "percent_pnl": 0.9
+              "current_price": 97.4,
+              "current_value": 16052.0,
+              "percent_pnl": 1.0
             }
           ]
         },
         {
           "event_title": "What price will Bitcoin hit in 2026?",
           "leg_count": 7,
-          "total_value": 112940.0,
+          "total_value": 112971.0,
           "is_multi_bucket_spread": true,
           "has_synthetic_lock": false,
           "lock_cost_cents": null,
@@ -5916,9 +5946,9 @@
               "outcome": "No",
               "bucket": "60,000 by December 31, 2026?",
               "avg_price": 93.2,
-              "current_price": 96.6,
-              "current_value": 27733.0,
-              "percent_pnl": 3.6
+              "current_price": 96.7,
+              "current_value": 27761.0,
+              "percent_pnl": 3.7
             },
             {
               "outcome": "No",
@@ -5932,8 +5962,8 @@
               "outcome": "No",
               "bucket": "65,000 by December 31, 2026?",
               "avg_price": 97.2,
-              "current_price": 98.5,
-              "current_value": 9285.0,
+              "current_price": 98.4,
+              "current_value": 9280.0,
               "percent_pnl": 1.2
             },
             {
@@ -5955,9 +5985,52 @@
           ]
         },
         {
+          "event_title": "Bitcoin above ___ on December 20?",
+          "leg_count": 4,
+          "total_value": 48303.0,
+          "is_multi_bucket_spread": true,
+          "has_synthetic_lock": false,
+          "lock_cost_cents": null,
+          "locked_roi_pct": null,
+          "legs": [
+            {
+              "outcome": "No",
+              "bucket": "above $50,000",
+              "avg_price": 95.4,
+              "current_price": 100.0,
+              "current_value": 14899.0,
+              "percent_pnl": 4.8
+            },
+            {
+              "outcome": "Yes",
+              "bucket": "above $44,000",
+              "avg_price": 86.2,
+              "current_price": 99.4,
+              "current_value": 12653.0,
+              "percent_pnl": 15.2
+            },
+            {
+              "outcome": "No",
+              "bucket": "above $48,000",
+              "avg_price": 89.5,
+              "current_price": 98.2,
+              "current_value": 11741.0,
+              "percent_pnl": 9.7
+            },
+            {
+              "outcome": "Yes",
+              "bucket": "above $46,000",
+              "avg_price": 68.8,
+              "current_price": 74.5,
+              "current_value": 9010.0,
+              "percent_pnl": 8.4
+            }
+          ]
+        },
+        {
           "event_title": "What price will Ethereum hit in December?",
-          "leg_count": 6,
-          "total_value": 52690.0,
+          "leg_count": 5,
+          "total_value": 45654.0,
           "is_multi_bucket_spread": true,
           "has_synthetic_lock": false,
           "lock_cost_cents": null,
@@ -5967,17 +6040,17 @@
               "outcome": "No",
               "bucket": "um reach $1,800 in December?",
               "avg_price": 80.5,
-              "current_price": 76.3,
-              "current_value": 12550.0,
-              "percent_pnl": -5.2
+              "current_price": 76.5,
+              "current_value": 12574.0,
+              "percent_pnl": -5.0
             },
             {
               "outcome": "No",
               "bucket": "m dip to $1,300 in December?",
               "avg_price": 51.4,
-              "current_price": 78.8,
-              "current_value": 9659.0,
-              "percent_pnl": 53.4
+              "current_price": 78.6,
+              "current_value": 9641.0,
+              "percent_pnl": 53.1
             },
             {
               "outcome": "No",
@@ -5999,67 +6072,16 @@
               "outcome": "No",
               "bucket": "um reach $2,000 in December?",
               "avg_price": 89.6,
-              "current_price": 93.3,
-              "current_value": 7529.0,
-              "percent_pnl": 4.2
-            },
-            {
-              "outcome": "No",
-              "bucket": "um reach $1,900 in December?",
-              "avg_price": 85.7,
-              "current_price": 88.2,
-              "current_value": 7050.0,
-              "percent_pnl": 2.9
-            }
-          ]
-        },
-        {
-          "event_title": "Bitcoin above ___ on December 20?",
-          "leg_count": 4,
-          "total_value": 47761.0,
-          "is_multi_bucket_spread": true,
-          "has_synthetic_lock": false,
-          "lock_cost_cents": null,
-          "locked_roi_pct": null,
-          "legs": [
-            {
-              "outcome": "No",
-              "bucket": "above $50,000",
-              "avg_price": 95.4,
-              "current_price": 99.9,
-              "current_value": 14884.0,
-              "percent_pnl": 4.7
-            },
-            {
-              "outcome": "Yes",
-              "bucket": "above $44,000",
-              "avg_price": 86.2,
-              "current_price": 99.2,
-              "current_value": 12640.0,
-              "percent_pnl": 15.1
-            },
-            {
-              "outcome": "No",
-              "bucket": "above $48,000",
-              "avg_price": 89.5,
-              "current_price": 98.0,
-              "current_value": 11711.0,
-              "percent_pnl": 9.5
-            },
-            {
-              "outcome": "Yes",
-              "bucket": "above $46,000",
-              "avg_price": 68.8,
-              "current_price": 70.5,
-              "current_value": 8526.0,
-              "percent_pnl": 2.5
+              "current_price": 93.5,
+              "current_value": 7537.0,
+              "percent_pnl": 4.3
             }
           ]
         },
         {
           "event_title": "Bitcoin above ___ on December 24?",
           "leg_count": 2,
-          "total_value": 18612.0,
+          "total_value": 18689.0,
           "is_multi_bucket_spread": true,
           "has_synthetic_lock": false,
           "lock_cost_cents": null,
@@ -6069,17 +6091,17 @@
               "outcome": "Yes",
               "bucket": "above $42,000",
               "avg_price": 81.1,
-              "current_price": 88.5,
-              "current_value": 10196.0,
-              "percent_pnl": 9.2
+              "current_price": 89.0,
+              "current_value": 10254.0,
+              "percent_pnl": 9.8
             },
             {
               "outcome": "No",
               "bucket": "above $52,000",
               "avg_price": 93.5,
-              "current_price": 93.0,
-              "current_value": 8416.0,
-              "percent_pnl": -0.6
+              "current_price": 93.2,
+              "current_value": 8435.0,
+              "percent_pnl": -0.4
             }
           ]
         }
@@ -6105,9 +6127,9 @@
           "title": "Will Bitcoin reach $60,000 by December 31, 2026?",
           "outcome": "No",
           "avg_price": 93.2,
-          "current_price": 96.6,
-          "current_value": 27733.0,
-          "percent_pnl": 3.6
+          "current_price": 96.7,
+          "current_value": 27761.0,
+          "percent_pnl": 3.7
         },
         {
           "title": "Will Bitcoin reach $55,000 in December?",
@@ -6121,51 +6143,51 @@
           "title": "Will Bitcoin reach $52,500 in December?",
           "outcome": "No",
           "avg_price": 79.8,
-          "current_price": 73.5,
-          "current_value": 20328.0,
-          "percent_pnl": -7.9
+          "current_price": 74.5,
+          "current_value": 20604.0,
+          "percent_pnl": -6.7
         }
       ],
       "recent_trades": [
         {
-          "time_cn": "12-20 18:23",
+          "time_cn": "12-20 18:55",
           "side": "BUY",
           "outcome": "No",
-          "price_cents": 67.7,
-          "usd": 48.0,
-          "title": "Will the price of Solana be above $60 on December 20?"
+          "price_cents": 60.0,
+          "usd": 5.0,
+          "title": "Will the price of Ethereum be between $1,500 and $1,600 on Decem"
         },
         {
-          "time_cn": "12-20 18:17",
+          "time_cn": "12-20 18:55",
           "side": "BUY",
           "outcome": "No",
-          "price_cents": 18.0,
-          "usd": 29.0,
-          "title": "Will the price of Bitcoin be above $44,000 on December 23?"
+          "price_cents": 63.0,
+          "usd": 647.0,
+          "title": "Will the price of Ethereum be between $1,500 and $1,600 on Decem"
         },
         {
-          "time_cn": "12-20 18:14",
+          "time_cn": "12-20 18:53",
           "side": "BUY",
           "outcome": "No",
-          "price_cents": 27.0,
-          "usd": 40.0,
-          "title": "Will Bitcoin dip to $46,000 on December 20?"
+          "price_cents": 40.0,
+          "usd": 348.0,
+          "title": "Will the price of Bitcoin be above $46,000 on December 21?"
         },
         {
-          "time_cn": "12-20 18:14",
+          "time_cn": "12-20 18:44",
           "side": "BUY",
           "outcome": "Yes",
-          "price_cents": 74.0,
-          "usd": 549.0,
-          "title": "Will the price of Bitcoin be above $46,000 on December 20?"
+          "price_cents": 41.0,
+          "usd": 3.0,
+          "title": "Will XRP reach $0.80 on December 20?"
         },
         {
-          "time_cn": "12-20 18:14",
+          "time_cn": "12-20 18:40",
           "side": "BUY",
-          "outcome": "No",
-          "price_cents": 76.3,
-          "usd": 52.0,
-          "title": "Will the price of Bitcoin be between $44,000 and $46,000 on Dece"
+          "outcome": "Yes",
+          "price_cents": 18.0,
+          "usd": 7.0,
+          "title": "Will the price of Ethereum be between $1,400 and $1,500 on Decem"
         }
       ],
       "days_tracked": 1,
@@ -6327,9 +6349,36 @@
           ]
         },
         {
+          "event_title": "Iran leadership change by...?",
+          "leg_count": 2,
+          "total_value": 27759.0,
+          "is_multi_bucket_spread": true,
+          "has_synthetic_lock": false,
+          "lock_cost_cents": null,
+          "locked_roi_pct": null,
+          "legs": [
+            {
+              "outcome": "Yes",
+              "bucket": "ge by December 31, 2027?",
+              "avg_price": 32.6,
+              "current_price": 33.5,
+              "current_value": 14153.0,
+              "percent_pnl": 2.6
+            },
+            {
+              "outcome": "Yes",
+              "bucket": "change by June 30, 2027?",
+              "avg_price": 20.9,
+              "current_price": 21.5,
+              "current_value": 13606.0,
+              "percent_pnl": 2.8
+            }
+          ]
+        },
+        {
           "event_title": "Israel x Iran ceasefire continues through...?",
           "leg_count": 6,
-          "total_value": 28335.0,
+          "total_value": 25275.0,
           "is_multi_bucket_spread": true,
           "has_synthetic_lock": false,
           "lock_cost_cents": null,
@@ -6337,19 +6386,19 @@
           "legs": [
             {
               "outcome": "No",
-              "bucket": "ues through December 31?",
-              "avg_price": 27.5,
-              "current_price": 7.5,
-              "current_value": 11473.0,
-              "percent_pnl": -72.7
-            },
-            {
-              "outcome": "No",
               "bucket": "ough September 30, 2027?",
               "avg_price": 53.5,
               "current_price": 59.0,
               "current_value": 8644.0,
               "percent_pnl": 10.3
+            },
+            {
+              "outcome": "No",
+              "bucket": "ues through December 31?",
+              "avg_price": 27.5,
+              "current_price": 5.5,
+              "current_value": 8413.0,
+              "percent_pnl": -80.0
             },
             {
               "outcome": "No",
@@ -6382,33 +6431,6 @@
               "current_price": 47.0,
               "current_value": 1130.0,
               "percent_pnl": 4.4
-            }
-          ]
-        },
-        {
-          "event_title": "Iran leadership change by...?",
-          "leg_count": 2,
-          "total_value": 27759.0,
-          "is_multi_bucket_spread": true,
-          "has_synthetic_lock": false,
-          "lock_cost_cents": null,
-          "locked_roi_pct": null,
-          "legs": [
-            {
-              "outcome": "Yes",
-              "bucket": "ge by December 31, 2027?",
-              "avg_price": 32.6,
-              "current_price": 33.5,
-              "current_value": 14153.0,
-              "percent_pnl": 2.6
-            },
-            {
-              "outcome": "Yes",
-              "bucket": "change by June 30, 2027?",
-              "avg_price": 20.9,
-              "current_price": 21.5,
-              "current_value": 13606.0,
-              "percent_pnl": 2.8
             }
           ]
         },
@@ -6599,7 +6621,7 @@
         {
           "event_title": "What price will Bitcoin hit in 2026?",
           "leg_count": 16,
-          "total_value": 424701.0,
+          "total_value": 424876.0,
           "is_multi_bucket_spread": true,
           "has_synthetic_lock": false,
           "lock_cost_cents": null,
@@ -6617,9 +6639,9 @@
               "outcome": "No",
               "bucket": "00,000 by December 31, 2026?",
               "avg_price": 96.1,
-              "current_price": 99.7,
-              "current_value": 80786.0,
-              "percent_pnl": 3.7
+              "current_price": 99.8,
+              "current_value": 80827.0,
+              "percent_pnl": 3.8
             },
             {
               "outcome": "No",
@@ -6633,32 +6655,32 @@
               "outcome": "No",
               "bucket": "60,000 by December 31, 2026?",
               "avg_price": 95.0,
-              "current_price": 96.5,
-              "current_value": 34937.0,
-              "percent_pnl": 1.7
+              "current_price": 96.7,
+              "current_value": 34991.0,
+              "percent_pnl": 1.8
             },
             {
               "outcome": "No",
               "bucket": "25,000 by December 31, 2026?",
               "avg_price": 91.8,
-              "current_price": 99.2,
-              "current_value": 32415.0,
-              "percent_pnl": 8.2
+              "current_price": 99.4,
+              "current_value": 32448.0,
+              "percent_pnl": 8.3
             },
             {
               "outcome": "No",
               "bucket": "40,000 by December 31, 2026?",
               "avg_price": 93.7,
-              "current_price": 76.1,
-              "current_value": 17478.0,
-              "percent_pnl": -18.8
+              "current_price": 76.3,
+              "current_value": 17524.0,
+              "percent_pnl": -18.6
             }
           ]
         },
         {
           "event_title": "What price will Bitcoin hit in December?",
           "leg_count": 6,
-          "total_value": 194919.0,
+          "total_value": 194856.0,
           "is_multi_bucket_spread": true,
           "has_synthetic_lock": false,
           "lock_cost_cents": null,
@@ -6668,9 +6690,9 @@
               "outcome": "No",
               "bucket": "n reach $60,000 in December?",
               "avg_price": 94.7,
-              "current_price": 96.5,
-              "current_value": 74331.0,
-              "percent_pnl": 1.8
+              "current_price": 96.4,
+              "current_value": 74254.0,
+              "percent_pnl": 1.7
             },
             {
               "outcome": "No",
@@ -6692,9 +6714,9 @@
               "outcome": "No",
               "bucket": "n reach $62,500 in December?",
               "avg_price": 96.7,
-              "current_price": 97.3,
-              "current_value": 13182.0,
-              "percent_pnl": 0.6
+              "current_price": 97.4,
+              "current_value": 13196.0,
+              "percent_pnl": 0.7
             },
             {
               "outcome": "No",
@@ -6717,7 +6739,7 @@
         {
           "event_title": "What price will Ethereum hit in December?",
           "leg_count": 6,
-          "total_value": 131026.0,
+          "total_value": 131067.0,
           "is_multi_bucket_spread": true,
           "has_synthetic_lock": false,
           "lock_cost_cents": null,
@@ -6735,8 +6757,8 @@
               "outcome": "No",
               "bucket": "um reach $2,500 in December?",
               "avg_price": 93.5,
-              "current_price": 98.9,
-              "current_value": 38620.0,
+              "current_price": 99.0,
+              "current_value": 38639.0,
               "percent_pnl": 5.8
             },
             {
@@ -6744,7 +6766,7 @@
               "bucket": "um reach $2,400 in December?",
               "avg_price": 94.0,
               "current_price": 98.4,
-              "current_value": 20323.0,
+              "current_value": 20334.0,
               "percent_pnl": 4.7
             },
             {
@@ -6759,9 +6781,9 @@
               "outcome": "No",
               "bucket": "um reach $2,000 in December?",
               "avg_price": 96.9,
-              "current_price": 93.3,
-              "current_value": 10307.0,
-              "percent_pnl": -3.6
+              "current_price": 93.5,
+              "current_value": 10318.0,
+              "percent_pnl": -3.5
             },
             {
               "outcome": "No",
@@ -6827,7 +6849,7 @@
         {
           "event_title": "What price will Bitcoin hit December 14-20?",
           "leg_count": 2,
-          "total_value": 36202.0,
+          "total_value": 36184.0,
           "is_multi_bucket_spread": true,
           "has_synthetic_lock": false,
           "lock_cost_cents": null,
@@ -6838,16 +6860,16 @@
               "bucket": "each $50,000 December 14-20?",
               "avg_price": 94.0,
               "current_price": 98.2,
-              "current_value": 23457.0,
-              "percent_pnl": 4.5
+              "current_value": 23433.0,
+              "percent_pnl": 4.4
             },
             {
               "outcome": "No",
               "bucket": "each $52,000 December 14-20?",
               "avg_price": 98.2,
               "current_price": 99.2,
-              "current_value": 12745.0,
-              "percent_pnl": 0.9
+              "current_value": 12751.0,
+              "percent_pnl": 1.0
             }
           ]
         }
@@ -6865,17 +6887,17 @@
           "title": "Will Bitcoin reach $100,000 by December 31, 2026?",
           "outcome": "No",
           "avg_price": 96.1,
-          "current_price": 99.7,
-          "current_value": 80786.0,
-          "percent_pnl": 3.7
+          "current_price": 99.8,
+          "current_value": 80827.0,
+          "percent_pnl": 3.8
         },
         {
           "title": "Will Bitcoin reach $60,000 in December?",
           "outcome": "No",
           "avg_price": 94.7,
-          "current_price": 96.5,
-          "current_value": 74331.0,
-          "percent_pnl": 1.8
+          "current_price": 96.4,
+          "current_value": 74254.0,
+          "percent_pnl": 1.7
         },
         {
           "title": "Will Bitcoin reach $57,500 in December?",
@@ -7019,7 +7041,7 @@
         {
           "event_title": "What price will Bitcoin hit in 2026?",
           "leg_count": 10,
-          "total_value": 311360.0,
+          "total_value": 311439.0,
           "is_multi_bucket_spread": true,
           "has_synthetic_lock": false,
           "lock_cost_cents": null,
@@ -7037,25 +7059,25 @@
               "outcome": "No",
               "bucket": "30,000 by December 31, 2026?",
               "avg_price": 94.3,
-              "current_price": 97.6,
-              "current_value": 31769.0,
-              "percent_pnl": 3.5
+              "current_price": 97.7,
+              "current_value": 31785.0,
+              "percent_pnl": 3.6
             },
             {
               "outcome": "No",
               "bucket": "25,000 by December 31, 2026?",
               "avg_price": 96.2,
-              "current_price": 99.2,
-              "current_value": 29775.0,
-              "percent_pnl": 3.2
+              "current_price": 99.4,
+              "current_value": 29805.0,
+              "percent_pnl": 3.3
             },
             {
               "outcome": "No",
               "bucket": "60,000 by December 31, 2026?",
               "avg_price": 94.3,
-              "current_price": 96.5,
-              "current_value": 21329.0,
-              "percent_pnl": 2.4
+              "current_price": 96.7,
+              "current_value": 21362.0,
+              "percent_pnl": 2.5
             },
             {
               "outcome": "No",
@@ -7078,7 +7100,7 @@
         {
           "event_title": "What price will Bitcoin hit in December?",
           "leg_count": 13,
-          "total_value": 231487.0,
+          "total_value": 231504.0,
           "is_multi_bucket_spread": true,
           "has_synthetic_lock": false,
           "lock_cost_cents": null,
@@ -7112,17 +7134,17 @@
               "outcome": "No",
               "bucket": "n reach $62,500 in December?",
               "avg_price": 85.7,
-              "current_price": 97.3,
-              "current_value": 29190.0,
-              "percent_pnl": 13.6
+              "current_price": 97.4,
+              "current_value": 29220.0,
+              "percent_pnl": 13.7
             },
             {
               "outcome": "No",
               "bucket": "n reach $60,000 in December?",
               "avg_price": 91.5,
-              "current_price": 96.5,
-              "current_value": 28935.0,
-              "percent_pnl": 5.4
+              "current_price": 96.4,
+              "current_value": 28905.0,
+              "percent_pnl": 5.3
             },
             {
               "outcome": "No",
@@ -7320,8 +7342,8 @@
         "days_since_last_trade": 0,
         "execution_mode": "HYBRID",
         "execution_label": "🔀 混合执行",
-        "exact_1c_pct": 69.1,
-        "resting_limit_ratio": 0.5,
+        "exact_1c_pct": 61.4,
+        "resting_limit_ratio": 0.0,
         "reward_usd": 0,
         "maker_rebate_usd": 0,
         "median_lead_hours": null,
@@ -7329,7 +7351,7 @@
         "portfolio_structure": "SINGLE_LEG",
         "portfolio_structure_label": "常规单腿",
         "dist_shift_events": 0,
-        "merge_count": 154,
+        "merge_count": 156,
         "settled_cities": 0,
         "city_win_rate_pct": null,
         "sample_realized_roi_pct": null,
@@ -7339,17 +7361,17 @@
           "tail_risk": "中",
           "summary_cn": "常规盈利样本，需继续累积30天稳定性"
         },
-        "no_ratio_pct": 46.0,
-        "yes_ratio_pct": 54.0,
-        "avg_entry_cents": 44.7,
-        "p25_price_cents": 18.0,
-        "p50_price_cents": 47.0,
-        "p75_price_cents": 71.0,
-        "avg_trade_usd": 16.4,
-        "median_trade_usd": 5.0,
-        "p25_trade_usd": 1.0,
-        "p90_trade_usd": 59.2,
-        "legs_per_city": 1.3,
+        "no_ratio_pct": 55.8,
+        "yes_ratio_pct": 44.2,
+        "avg_entry_cents": 48.9,
+        "p25_price_cents": 24.0,
+        "p50_price_cents": 51.0,
+        "p75_price_cents": 77.0,
+        "avg_trade_usd": 17.5,
+        "median_trade_usd": 9.6,
+        "p25_trade_usd": 3.2,
+        "p90_trade_usd": 43.8,
+        "legs_per_city": 1.23,
         "weather_ratio_pct": 0.0,
         "highest_temp_count": 0,
         "lowest_temp_count": 0,
@@ -7357,14 +7379,14 @@
           "10Z"
         ],
         "nwp_aligned_pct": 0.0,
-        "buy_count": 68,
+        "buy_count": 57,
         "sell_count": 0
       },
       "city_xray": [
         {
           "event_title": "Venezuela leader end of 2026?",
           "leg_count": 2,
-          "total_value": 25694.0,
+          "total_value": 25709.0,
           "is_multi_bucket_spread": true,
           "has_synthetic_lock": false,
           "lock_cost_cents": null,
@@ -7374,9 +7396,9 @@
               "outcome": "No",
               "bucket": "the leader of Venezuela end of 2026",
               "avg_price": 94.3,
-              "current_price": 85.9,
-              "current_value": 25080.0,
-              "percent_pnl": -8.9
+              "current_price": 86.0,
+              "current_value": 25095.0,
+              "percent_pnl": -8.8
             },
             {
               "outcome": "Yes",
@@ -7391,7 +7413,7 @@
         {
           "event_title": "How many Jensen Huang affairs will be reported by December 31?",
           "leg_count": 4,
-          "total_value": 4120.0,
+          "total_value": 4232.0,
           "is_multi_bucket_spread": true,
           "has_synthetic_lock": false,
           "lock_cost_cents": null,
@@ -7400,41 +7422,41 @@
             {
               "outcome": "Yes",
               "bucket": "reported by December 31",
-              "avg_price": 18.2,
-              "current_price": 43.1,
-              "current_value": 1522.0,
-              "percent_pnl": 136.9
+              "avg_price": 18.4,
+              "current_price": 43.2,
+              "current_value": 1536.0,
+              "percent_pnl": 134.7
             },
             {
               "outcome": "Yes",
               "bucket": "reported by December 31",
               "avg_price": 9.0,
               "current_price": 9.6,
-              "current_value": 1028.0,
-              "percent_pnl": 6.3
+              "current_value": 1034.0,
+              "percent_pnl": 6.9
             },
             {
               "outcome": "Yes",
               "bucket": "reported by December 31",
               "avg_price": 10.5,
-              "current_price": 10.4,
-              "current_value": 970.0,
-              "percent_pnl": -0.5
+              "current_price": 10.5,
+              "current_value": 978.0,
+              "percent_pnl": 0.0
             },
             {
               "outcome": "Yes",
               "bucket": "reported by December 31",
-              "avg_price": 34.1,
+              "avg_price": 34.3,
               "current_price": 36.0,
-              "current_value": 600.0,
-              "percent_pnl": 5.7
+              "current_value": 684.0,
+              "percent_pnl": 5.0
             }
           ]
         },
         {
           "event_title": "Next Senate Majority Leader?",
           "leg_count": 2,
-          "total_value": 2320.0,
+          "total_value": 2319.0,
           "is_multi_bucket_spread": true,
           "has_synthetic_lock": false,
           "lock_cost_cents": null,
@@ -7444,9 +7466,9 @@
               "outcome": "Yes",
               "bucket": "the next Senate Majority Leader",
               "avg_price": 18.7,
-              "current_price": 99.5,
-              "current_value": 1360.0,
-              "percent_pnl": 431.6
+              "current_price": 99.4,
+              "current_value": 1359.0,
+              "percent_pnl": 431.4
             },
             {
               "outcome": "No",
@@ -7461,7 +7483,7 @@
         {
           "event_title": "Next Prime Minister of Serbia?",
           "leg_count": 1,
-          "total_value": 2203.0,
+          "total_value": 2189.0,
           "is_multi_bucket_spread": false,
           "has_synthetic_lock": false,
           "lock_cost_cents": null,
@@ -7470,10 +7492,10 @@
             {
               "outcome": "Yes",
               "bucket": "the next Prime Minister of Serbia",
-              "avg_price": 57.5,
-              "current_price": 62.6,
-              "current_value": 2203.0,
-              "percent_pnl": 8.9
+              "avg_price": 57.6,
+              "current_price": 61.4,
+              "current_value": 2189.0,
+              "percent_pnl": 6.6
             }
           ]
         },
@@ -7510,17 +7532,17 @@
           "title": "Will Delcy Rodríguez be the leader of Venezuela end of 2026?",
           "outcome": "No",
           "avg_price": 94.3,
-          "current_price": 85.9,
-          "current_value": 25080.0,
-          "percent_pnl": -8.9
+          "current_price": 86.0,
+          "current_value": 25095.0,
+          "percent_pnl": -8.8
         },
         {
           "title": "Will Dejan Šoškić be the next Prime Minister of Serbia?",
           "outcome": "Yes",
-          "avg_price": 57.5,
-          "current_price": 62.6,
-          "current_value": 2203.0,
-          "percent_pnl": 8.9
+          "avg_price": 57.6,
+          "current_price": 61.4,
+          "current_value": 2189.0,
+          "percent_pnl": 6.6
         },
         {
           "title": "Will NVIDIA be the largest company in the world by market cap on Decembe",
@@ -7533,60 +7555,60 @@
         {
           "title": "Will 5 Jensen Huang affairs be reported by December 31?",
           "outcome": "Yes",
-          "avg_price": 18.2,
-          "current_price": 43.1,
-          "current_value": 1522.0,
-          "percent_pnl": 136.9
+          "avg_price": 18.4,
+          "current_price": 43.2,
+          "current_value": 1536.0,
+          "percent_pnl": 134.7
         },
         {
           "title": "AI labs announce 2 Millennium solutions in 2026?",
           "outcome": "Yes",
           "avg_price": 34.1,
-          "current_price": 77.8,
-          "current_value": 1423.0,
-          "percent_pnl": 127.9
+          "current_price": 77.9,
+          "current_value": 1425.0,
+          "percent_pnl": 128.2
         }
       ],
       "recent_trades": [
         {
-          "time_cn": "12-20 18:25",
-          "side": "BUY",
-          "outcome": "No",
-          "price_cents": 92.2,
-          "usd": 36.0,
-          "title": "Will the 7-day average ship traffic through the Bab el-Mandeb St"
-        },
-        {
-          "time_cn": "12-20 18:24",
-          "side": "BUY",
-          "outcome": "No",
-          "price_cents": 83.0,
-          "usd": 87.0,
-          "title": "Will Canada’s December 2026 unemployment rate be 6.6%?"
-        },
-        {
-          "time_cn": "12-20 18:24",
-          "side": "BUY",
-          "outcome": "No",
-          "price_cents": 79.0,
-          "usd": 61.0,
-          "title": "Will Canada’s December 2026 unemployment rate be 6.6%?"
-        },
-        {
-          "time_cn": "12-20 18:24",
+          "time_cn": "12-20 18:55",
           "side": "BUY",
           "outcome": "Yes",
-          "price_cents": 67.0,
+          "price_cents": 43.0,
+          "usd": 1.0,
+          "title": "Will MrBeast Gaming's next video get between 17 and 19 million v"
+        },
+        {
+          "time_cn": "12-20 18:53",
+          "side": "BUY",
+          "outcome": "No",
+          "price_cents": 86.1,
+          "usd": 17.0,
+          "title": "Will South African inflation be between 4.4% and 4.7% in 2026?"
+        },
+        {
+          "time_cn": "12-20 18:53",
+          "side": "BUY",
+          "outcome": "No",
+          "price_cents": 85.4,
           "usd": 13.0,
-          "title": "Will China GDP growth in Q4 2026 be between 4.3% and 4.6%?"
+          "title": "AI lab announces Hodge Conjecture solution in 2026?"
         },
         {
-          "time_cn": "12-20 18:24",
+          "time_cn": "12-20 18:52",
           "side": "BUY",
-          "outcome": "Yes",
-          "price_cents": 15.0,
-          "usd": 15.0,
-          "title": "Will MrBeast Gaming's next video get between 15 and 17 million v"
+          "outcome": "Over",
+          "price_cents": 66.0,
+          "usd": 13.0,
+          "title": "CD Teruel vs. FC Cartagena: O/U 1.5"
+        },
+        {
+          "time_cn": "12-20 18:51",
+          "side": "BUY",
+          "outcome": "Aberdeen FC",
+          "price_cents": 56.0,
+          "usd": 1.0,
+          "title": "Spread: Celtic FC (-1.5)"
         }
       ],
       "days_tracked": 1,
@@ -7625,8 +7647,8 @@
         "days_since_last_trade": 0,
         "execution_mode": "HYBRID",
         "execution_label": "🔀 混合执行",
-        "exact_1c_pct": 56.8,
-        "resting_limit_ratio": 0.286,
+        "exact_1c_pct": 56.4,
+        "resting_limit_ratio": 0.545,
         "reward_usd": 0,
         "maker_rebate_usd": 0,
         "median_lead_hours": null,
@@ -7634,7 +7656,7 @@
         "portfolio_structure": "SINGLE_LEG",
         "portfolio_structure_label": "常规单腿",
         "dist_shift_events": 0,
-        "merge_count": 5,
+        "merge_count": 4,
         "settled_cities": 0,
         "city_win_rate_pct": null,
         "sample_realized_roi_pct": null,
@@ -7644,29 +7666,29 @@
           "tail_risk": "中",
           "summary_cn": "常规盈利样本，需继续累积30天稳定性"
         },
-        "no_ratio_pct": 31.1,
-        "yes_ratio_pct": 68.9,
-        "avg_entry_cents": 41.6,
+        "no_ratio_pct": 26.3,
+        "yes_ratio_pct": 73.7,
+        "avg_entry_cents": 36.6,
         "p25_price_cents": 5.2,
-        "p50_price_cents": 38.0,
-        "p75_price_cents": 80.0,
-        "avg_trade_usd": 83.0,
-        "median_trade_usd": 6.6,
-        "p25_trade_usd": 2.3,
-        "p90_trade_usd": 44.7,
+        "p50_price_cents": 22.0,
+        "p75_price_cents": 77.8,
+        "avg_trade_usd": 87.4,
+        "median_trade_usd": 5.6,
+        "p25_trade_usd": 2.2,
+        "p90_trade_usd": 69.7,
         "legs_per_city": 1.08,
         "weather_ratio_pct": 0.0,
         "highest_temp_count": 0,
         "lowest_temp_count": 0,
         "top_utc_hours": [
           "09Z",
-          "05Z",
+          "10Z",
           "06Z",
           "07Z"
         ],
-        "nwp_aligned_pct": 31.1,
-        "buy_count": 61,
-        "sell_count": 78
+        "nwp_aligned_pct": 33.3,
+        "buy_count": 57,
+        "sell_count": 83
       },
       "city_xray": [
         {
@@ -7729,7 +7751,7 @@
         {
           "event_title": "Where will the next US-Iran senior diplomatic meeting take place...?",
           "leg_count": 1,
-          "total_value": 14824.0,
+          "total_value": 14809.0,
           "is_multi_bucket_spread": false,
           "has_synthetic_lock": false,
           "lock_cost_cents": null,
@@ -7739,9 +7761,9 @@
               "outcome": "Yes",
               "bucket": " place by December 31, 2026?",
               "avg_price": 86.5,
-              "current_price": 96.7,
-              "current_value": 14824.0,
-              "percent_pnl": 11.7
+              "current_price": 96.5,
+              "current_value": 14809.0,
+              "percent_pnl": 11.6
             }
           ]
         },
@@ -7794,9 +7816,9 @@
           "title": "Will no qualifying US-Iran senior diplomatic meeting take place by Decem",
           "outcome": "Yes",
           "avg_price": 86.5,
-          "current_price": 96.7,
-          "current_value": 14824.0,
-          "percent_pnl": 11.7
+          "current_price": 96.5,
+          "current_value": 14809.0,
+          "percent_pnl": 11.6
         },
         {
           "title": "Marco Rubio out as Secretary of State by March 31, 2027?",
@@ -7809,44 +7831,44 @@
       ],
       "recent_trades": [
         {
-          "time_cn": "12-20 18:25",
-          "side": "SELL",
-          "outcome": "No",
-          "price_cents": 11.0,
-          "usd": 1.0,
-          "title": "Will SpaceX Starship Flight Test 16 launch by December 31, 2026?"
-        },
-        {
-          "time_cn": "12-20 18:21",
+          "time_cn": "12-20 18:55",
           "side": "BUY",
           "outcome": "No",
-          "price_cents": 80.0,
-          "usd": 4.0,
-          "title": "Will Flávio Bolsonaro return to Brazil by June 30, 2027?"
+          "price_cents": 76.0,
+          "usd": 46.0,
+          "title": "Will 320+ ships transit the Suez Canal week of December 21?"
         },
         {
-          "time_cn": "12-20 18:18",
+          "time_cn": "12-20 18:54",
           "side": "SELL",
           "outcome": "No",
-          "price_cents": 95.8,
-          "usd": 58.0,
-          "title": "Will Solana dip to $40 by December 31, 2026?"
+          "price_cents": 78.0,
+          "usd": 8.0,
+          "title": "Will Export-control chip security become law this year?"
         },
         {
-          "time_cn": "12-20 18:16",
-          "side": "BUY",
-          "outcome": "Yes",
-          "price_cents": 20.1,
-          "usd": 2.0,
-          "title": "Will AI-chip export licensing become law this year?"
-        },
-        {
-          "time_cn": "12-20 18:15",
+          "time_cn": "12-20 18:54",
           "side": "SELL",
-          "outcome": "Yes",
-          "price_cents": 33.0,
-          "usd": 2.0,
-          "title": "Will the RSA-1024 challenge number be factored by December 31, 2"
+          "outcome": "No",
+          "price_cents": 78.0,
+          "usd": 39.0,
+          "title": "Will Export-control chip security become law this year?"
+        },
+        {
+          "time_cn": "12-20 18:54",
+          "side": "SELL",
+          "outcome": "No",
+          "price_cents": 78.0,
+          "usd": 39.0,
+          "title": "Will Export-control chip security become law this year?"
+        },
+        {
+          "time_cn": "12-20 18:54",
+          "side": "SELL",
+          "outcome": "No",
+          "price_cents": 78.0,
+          "usd": 8.0,
+          "title": "Will Export-control chip security become law this year?"
         }
       ],
       "days_tracked": 1,
@@ -7894,7 +7916,7 @@
         "portfolio_structure": "REDEEM_ONLY",
         "portfolio_structure_label": "仅兑付",
         "dist_shift_events": 0,
-        "merge_count": 112,
+        "merge_count": 118,
         "settled_cities": 0,
         "city_win_rate_pct": null,
         "sample_realized_roi_pct": null,
@@ -7927,7 +7949,7 @@
         {
           "event_title": "Who will sing the national anthem at the 2027 Big Game?",
           "leg_count": 4,
-          "total_value": 133.0,
+          "total_value": 126.0,
           "is_multi_bucket_spread": true,
           "has_synthetic_lock": false,
           "lock_cost_cents": null,
@@ -7937,25 +7959,25 @@
               "outcome": "Yes",
               "bucket": "anthem at the 2027 Big Game?",
               "avg_price": 0.9,
-              "current_price": 26.2,
-              "current_value": 44.0,
-              "percent_pnl": 2808.5
+              "current_price": 23.8,
+              "current_value": 40.0,
+              "percent_pnl": 2536.5
             },
             {
               "outcome": "Yes",
               "bucket": "anthem at the 2027 Big Game?",
               "avg_price": 0.9,
-              "current_price": 24.9,
-              "current_value": 42.0,
-              "percent_pnl": 2664.2
+              "current_price": 23.4,
+              "current_value": 39.0,
+              "percent_pnl": 2497.7
             },
             {
               "outcome": "Yes",
               "bucket": "anthem at the 2027 Big Game?",
               "avg_price": 0.9,
-              "current_price": 36.3,
+              "current_price": 35.5,
               "current_value": 36.0,
-              "percent_pnl": 3929.7
+              "percent_pnl": 3840.9
             },
             {
               "outcome": "Yes",
@@ -7969,8 +7991,8 @@
         },
         {
           "event_title": "Next Muse Spark Model (1.4+) released on...?",
-          "leg_count": 7,
-          "total_value": 128.0,
+          "leg_count": 6,
+          "total_value": 112.0,
           "is_multi_bucket_spread": true,
           "has_synthetic_lock": false,
           "lock_cost_cents": null,
@@ -7982,15 +8004,15 @@
               "avg_price": 3.1,
               "current_price": 24.1,
               "current_value": 31.0,
-              "percent_pnl": 681.7
+              "percent_pnl": 678.5
             },
             {
               "outcome": "Yes",
               "bucket": "released",
               "avg_price": 3.1,
-              "current_price": 27.6,
+              "current_price": 27.5,
               "current_value": 30.0,
-              "percent_pnl": 794.9
+              "percent_pnl": 791.7
             },
             {
               "outcome": "Yes",
@@ -8003,18 +8025,18 @@
             {
               "outcome": "Yes",
               "bucket": "released",
-              "avg_price": 3.0,
-              "current_price": 11.9,
-              "current_value": 17.0,
-              "percent_pnl": 301.4
-            },
-            {
-              "outcome": "Yes",
-              "bucket": "released",
               "avg_price": 3.1,
               "current_price": 12.6,
               "current_value": 13.0,
               "percent_pnl": 306.9
+            },
+            {
+              "outcome": "Yes",
+              "bucket": "released",
+              "avg_price": 3.0,
+              "current_price": 6.0,
+              "current_value": 8.0,
+              "percent_pnl": 103.2
             },
             {
               "outcome": "Yes",
@@ -8142,28 +8164,28 @@
           "percent_pnl": -98.7
         },
         {
-          "title": "Will Alicia Keys sing the national anthem at the 2027 Big Game?",
-          "outcome": "Yes",
-          "avg_price": 0.9,
-          "current_price": 26.2,
-          "current_value": 44.0,
-          "percent_pnl": 2808.5
-        },
-        {
           "title": "Will Lady Gaga sing the national anthem at the 2027 Big Game?",
           "outcome": "Yes",
           "avg_price": 0.9,
-          "current_price": 24.9,
-          "current_value": 42.0,
-          "percent_pnl": 2664.2
+          "current_price": 23.8,
+          "current_value": 40.0,
+          "percent_pnl": 2536.5
+        },
+        {
+          "title": "Will Alicia Keys sing the national anthem at the 2027 Big Game?",
+          "outcome": "Yes",
+          "avg_price": 0.9,
+          "current_price": 23.4,
+          "current_value": 39.0,
+          "percent_pnl": 2497.7
         },
         {
           "title": "Will Usher sing the national anthem at the 2027 Big Game?",
           "outcome": "Yes",
           "avg_price": 0.9,
-          "current_price": 36.3,
+          "current_price": 35.5,
           "current_value": 36.0,
-          "percent_pnl": 3929.7
+          "percent_pnl": 3840.9
         }
       ],
       "recent_trades": [],
@@ -8277,7 +8299,7 @@
         {
           "event_title": "NBA: 2026-27 Rookie of the Year",
           "leg_count": 5,
-          "total_value": 4073.0,
+          "total_value": 4075.0,
           "is_multi_bucket_spread": true,
           "has_synthetic_lock": false,
           "lock_cost_cents": null,
@@ -8303,9 +8325,9 @@
               "outcome": "No",
               "bucket": "6-27 NBA Rookie of the Year?",
               "avg_price": 92.0,
-              "current_price": 82.0,
-              "current_value": 260.0,
-              "percent_pnl": -10.9
+              "current_price": 82.5,
+              "current_value": 262.0,
+              "percent_pnl": -10.3
             },
             {
               "outcome": "Yes",
@@ -8319,9 +8341,9 @@
               "outcome": "Yes",
               "bucket": "6-27 NBA Rookie of the Year?",
               "avg_price": 7.8,
-              "current_price": 1.8,
+              "current_price": 1.9,
               "current_value": 18.0,
-              "percent_pnl": -76.4
+              "percent_pnl": -75.8
             }
           ]
         },
@@ -8881,7 +8903,7 @@
       "roi_pct": 0.89,
       "profile_url": "https://polymarket.com/profile/0x2c335066fe58fe9237c3d3dc7b275c2a034a0563",
       "dna": {
-        "style_tag": "高确定性错价派",
+        "style_tag": "中段赔率价值派",
         "archetype": "MM_HEDGE",
         "archetype_label": "⚠️ 机构50/50做市对冲·勿盲跟",
         "is_warning_hedge": true,
@@ -8889,10 +8911,10 @@
         "is_dormant": false,
         "last_trade_date": "2026-12-20",
         "days_since_last_trade": 0,
-        "execution_mode": "HYBRID",
-        "execution_label": "🔀 混合执行",
-        "exact_1c_pct": 59.5,
-        "resting_limit_ratio": 0.6,
+        "execution_mode": "MAKER_PASSIVE",
+        "execution_label": "🧱 被动Maker限价",
+        "exact_1c_pct": 92.5,
+        "resting_limit_ratio": 0.75,
         "reward_usd": 0,
         "maker_rebate_usd": 0,
         "median_lead_hours": null,
@@ -8912,26 +8934,26 @@
         },
         "no_ratio_pct": 88.9,
         "yes_ratio_pct": 11.1,
-        "avg_entry_cents": 71.0,
-        "p25_price_cents": 48.0,
-        "p50_price_cents": 62.0,
-        "p75_price_cents": 99.9,
-        "avg_trade_usd": 2314.3,
-        "median_trade_usd": 83.2,
-        "p25_trade_usd": 11.4,
-        "p90_trade_usd": 3673.7,
-        "legs_per_city": 1.41,
+        "avg_entry_cents": 50.1,
+        "p25_price_cents": 38.0,
+        "p50_price_cents": 47.0,
+        "p75_price_cents": 52.0,
+        "avg_trade_usd": 1878.1,
+        "median_trade_usd": 13.9,
+        "p25_trade_usd": 1.9,
+        "p90_trade_usd": 3112.3,
+        "legs_per_city": 1.48,
         "weather_ratio_pct": 0.0,
         "highest_temp_count": 0,
         "lowest_temp_count": 0,
         "top_utc_hours": [
-          "04Z",
+          "10Z",
           "06Z",
           "05Z",
           "09Z"
         ],
-        "nwp_aligned_pct": 30.5,
-        "buy_count": 131,
+        "nwp_aligned_pct": 29.9,
+        "buy_count": 134,
         "sell_count": 0
       },
       "city_xray": [
@@ -8948,24 +8970,24 @@
               "outcome": "No",
               "bucket": "28 US Presidential Election?",
               "avg_price": 50.0,
-              "current_price": 84.2,
-              "current_value": 4207500.0,
-              "percent_pnl": 68.3
+              "current_price": 84.1,
+              "current_value": 4205000.0,
+              "percent_pnl": 68.2
             },
             {
               "outcome": "Yes",
               "bucket": "28 US Presidential Election?",
               "avg_price": 50.0,
-              "current_price": 15.8,
-              "current_value": 792500.0,
-              "percent_pnl": -68.3
+              "current_price": 15.9,
+              "current_value": 795000.0,
+              "percent_pnl": -68.2
             }
           ]
         },
         {
           "event_title": "Pro Football: NFC East Champion",
           "leg_count": 1,
-          "total_value": 110166.0,
+          "total_value": 110281.0,
           "is_multi_bucket_spread": false,
           "has_synthetic_lock": false,
           "lock_cost_cents": null,
@@ -8976,8 +8998,8 @@
               "bucket": "wboys win the 2026 NFC East?",
               "avg_price": 51.0,
               "current_price": 96.0,
-              "current_value": 110166.0,
-              "percent_pnl": 88.1
+              "current_value": 110281.0,
+              "percent_pnl": 88.3
             }
           ]
         },
@@ -9003,7 +9025,7 @@
         {
           "event_title": "What price will Bitcoin hit in 2026?",
           "leg_count": 3,
-          "total_value": 55028.0,
+          "total_value": 54750.0,
           "is_multi_bucket_spread": true,
           "has_synthetic_lock": false,
           "lock_cost_cents": null,
@@ -9013,9 +9035,9 @@
               "outcome": "Yes",
               "bucket": "40,000 by December 31, 2026?",
               "avg_price": 35.9,
-              "current_price": 23.8,
-              "current_value": 33483.0,
-              "percent_pnl": -33.6
+              "current_price": 23.6,
+              "current_value": 33202.0,
+              "percent_pnl": -34.2
             },
             {
               "outcome": "No",
@@ -9029,9 +9051,9 @@
               "outcome": "No",
               "bucket": "25,000 by December 31, 2026?",
               "avg_price": 92.0,
-              "current_price": 99.2,
-              "current_value": 2949.0,
-              "percent_pnl": 7.9
+              "current_price": 99.4,
+              "current_value": 2952.0,
+              "percent_pnl": 8.0
             }
           ]
         },
@@ -9060,25 +9082,25 @@
           "title": "Will Jon Ossoff win the 2028 US Presidential Election?",
           "outcome": "No",
           "avg_price": 50.0,
-          "current_price": 84.2,
-          "current_value": 4207500.0,
-          "percent_pnl": 68.3
+          "current_price": 84.1,
+          "current_value": 4205000.0,
+          "percent_pnl": 68.2
         },
         {
           "title": "Will Jon Ossoff win the 2028 US Presidential Election?",
           "outcome": "Yes",
           "avg_price": 50.0,
-          "current_price": 15.8,
-          "current_value": 792500.0,
-          "percent_pnl": -68.3
+          "current_price": 15.9,
+          "current_value": 795000.0,
+          "percent_pnl": -68.2
         },
         {
           "title": "Will Dallas Cowboys win the 2026 NFC East?",
           "outcome": "No",
           "avg_price": 51.0,
           "current_price": 96.0,
-          "current_value": 110166.0,
-          "percent_pnl": 88.1
+          "current_value": 110281.0,
+          "percent_pnl": 88.3
         },
         {
           "title": "Spread: Bengals (-3.5)",
@@ -9092,51 +9114,51 @@
           "title": "Will Bitcoin dip to $40,000 by December 31, 2026?",
           "outcome": "Yes",
           "avg_price": 35.9,
-          "current_price": 23.8,
-          "current_value": 33483.0,
-          "percent_pnl": -33.6
+          "current_price": 23.6,
+          "current_value": 33202.0,
+          "percent_pnl": -34.2
         }
       ],
       "recent_trades": [
         {
-          "time_cn": "12-20 18:13",
+          "time_cn": "12-20 18:45",
           "side": "BUY",
-          "outcome": "Panthers",
-          "price_cents": 52.0,
-          "usd": 15.0,
-          "title": "Spread: Bengals (-3.5)"
+          "outcome": "BC.Game Esports",
+          "price_cents": 82.0,
+          "usd": 20.0,
+          "title": "Counter-Strike: TYLOO vs BC.Game Esports (BO3) - eXTREMESLAND St"
         },
         {
-          "time_cn": "12-20 18:05",
-          "side": "BUY",
-          "outcome": "Aris Thessaloniki",
-          "price_cents": 70.0,
-          "usd": 954.0,
-          "title": "Spread: AEK Athens (-1.5)"
-        },
-        {
-          "time_cn": "12-20 17:52",
+          "time_cn": "12-20 18:32",
           "side": "BUY",
           "outcome": "TYLOO",
-          "price_cents": 48.0,
-          "usd": 1817.0,
-          "title": "Counter-Strike: TYLOO vs BC.Game Esports - Map 1 Winner"
+          "price_cents": 38.0,
+          "usd": 9.0,
+          "title": "Counter-Strike: TYLOO vs BC.Game Esports - Map 2 Winner"
         },
         {
-          "time_cn": "12-20 17:52",
-          "side": "BUY",
-          "outcome": "Yes",
-          "price_cents": 2.0,
-          "usd": 122.0,
-          "title": "Will Newcastle United Jets FC win on 2026-12-20?"
-        },
-        {
-          "time_cn": "12-20 17:51",
+          "time_cn": "12-20 18:32",
           "side": "BUY",
           "outcome": "TYLOO",
-          "price_cents": 48.0,
-          "usd": 51.0,
-          "title": "Counter-Strike: TYLOO vs BC.Game Esports - Map 1 Winner"
+          "price_cents": 38.0,
+          "usd": 2.0,
+          "title": "Counter-Strike: TYLOO vs BC.Game Esports - Map 2 Winner"
+        },
+        {
+          "time_cn": "12-20 18:32",
+          "side": "BUY",
+          "outcome": "TYLOO",
+          "price_cents": 38.0,
+          "usd": 76.0,
+          "title": "Counter-Strike: TYLOO vs BC.Game Esports - Map 2 Winner"
+        },
+        {
+          "time_cn": "12-20 18:32",
+          "side": "BUY",
+          "outcome": "TYLOO",
+          "price_cents": 38.0,
+          "usd": 368.0,
+          "title": "Counter-Strike: TYLOO vs BC.Game Esports - Map 2 Winner"
         }
       ],
       "days_tracked": 1,

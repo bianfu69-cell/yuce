@@ -167,7 +167,7 @@
       }
     ],
     "archetype": "WEATHER_MODEL_PRO",
-    "cluster_id": "cluster_1",
+    "cluster_id": "cluster_2",
     "execution_mode": "MAKER_PASSIVE"
   },
   "0x604640601895b678fe76d0e2a06d5cd1985f3f9d": {
@@ -327,14 +327,20 @@
     ],
     "archetype": "MM_HEDGE",
     "cluster_id": null,
-    "execution_mode": "HYBRID"
+    "execution_mode": "MAKER_PASSIVE"
   },
   "_meta_last_clusters": [
     {
       "date": "2026-12-20",
-      "label": "WeatherClown + 241532532432 + hello.67 等10号",
+      "label": "241532532432 + hello.67 + OnlyLuckNoBrain 等7号",
       "type": "多钱包并发矩阵",
-      "combined_pnl": 121371.0
+      "combined_pnl": 87538.0
+    },
+    {
+      "date": "2026-12-20",
+      "label": "WeatherClown + mashuuuu + vaguetrader",
+      "type": "多钱包并发矩阵",
+      "combined_pnl": 33832.0
     },
     {
       "date": "2026-12-20",
