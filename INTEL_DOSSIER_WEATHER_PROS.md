@@ -1,7 +1,7 @@
 # 情报部专题取证档案：`OnlyLuckNoBrain` 1–5 全家族发家史 & 天气高手排雷报告
 
 > **取证时间**：2026-12-20  
-> **独立案例档案馆**：[intel_cases/README.md](./intel_cases/README.md)（含 [CASE_01_OnlyLuckNoBrain](./intel_cases/CASE_01_OnlyLuckNoBrain.md) · [CASE_02_HighTempTation](./intel_cases/CASE_02_HighTempTation.md) · [CASE_03_Protrade](./intel_cases/CASE_03_Protrade.md) 三大宗师完整编年史档案）  
+> **独立案例档案馆**：[intel_cases/README.md](./intel_cases/README.md)（含 [CASE_01_OnlyLuckNoBrain](./intel_cases/CASE_01_OnlyLuckNoBrain.md) · [CASE_02_HighTempTation](./intel_cases/CASE_02_HighTempTation.md) · [CASE_03_Protrade](./intel_cases/CASE_03_Protrade.md) · [CASE_04_241532532432](./intel_cases/CASE_04_241532532432.md) 四大宗师完整编年史档案）  
 > **数据源**：Polymarket Gamma `/public-profile`、`/public-search` 及 Data API v2 实时 `/v2/activity`（TRADE / REDEEM / REWARD / MAKER_REBATE / MERGE）  
 > **核心结论**：`OnlyLuckNoBrain` 并非“怕被抓开马甲抄作业的老鼠仓”，而是一套高度工业化、经历 11 个月实盘 A/B 迭代的 **「5 轨纯天气策略实验矩阵」**。全家族 5 个号历史纯天气累计净盈利 **`+$168,928`**（总成交额 **`$7,856,008`**，全周期综合 ROI **`2.15%`**），且最近 100 笔记录内额外白赚官方流动性奖励 + 做市返佣 **`$9,658+`**。
 
