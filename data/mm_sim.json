@@ -26,40 +26,26 @@
       "unrealized_pnl": 0.0,
       "live_status": "SAFE_MM"
     },
-    "7746098": {
-      "opened_at": "2026-12-19T19:04:46.518925+00:00",
-      "updated_at": "2026-12-20T00:18:36.313843+00:00",
-      "market_id": "7746098",
-      "question": "Will there be at least 10500 measles cases in the U.S. in 2026?",
-      "inv_shares": 30.0,
-      "avg_cost": 0.4367,
-      "my_bid": 0.43,
-      "my_ask": 0.46,
-      "live_mid": 0.465,
-      "unrealized_pnl": 0.85,
+    "7362309": {
+      "opened_at": "2026-12-20T15:59:14.766777+00:00",
+      "updated_at": "2026-12-20T15:59:14.766777+00:00",
+      "market_id": "7362309",
+      "question": "Will the average Ornn H200 rental price in December 2026 be above $5.50?",
+      "inv_shares": 0.0,
+      "avg_cost": 0.0,
+      "my_bid": 0.609,
+      "my_ask": 0.681,
+      "live_mid": 0.645,
+      "unrealized_pnl": 0.0,
       "live_status": "SAFE_MM"
     }
   },
-  "realized_pnl_usd": -4.64,
-  "unrealized_pnl_usd": 0.85,
+  "realized_pnl_usd": -5.74,
+  "unrealized_pnl_usd": 0.0,
   "est_rewards_usd": 0.41,
   "total_fills": 19,
-  "kill_saves": 9,
+  "kill_saves": 10,
   "events": [
-    {
-      "t": "2026-12-17T02:23:47.556598+00:00",
-      "type": "MM_START",
-      "question": "Will Dejan Šoškić be the next Prime Minister ",
-      "detail": "启动双边挂单 0.395/0.424 (点差 3.1¢)",
-      "pnl": 0.0
-    },
-    {
-      "t": "2026-12-17T05:11:08.134141+00:00",
-      "type": "MM_START",
-      "question": "Next Claude Opus (5.6+) released by December ",
-      "detail": "启动双边挂单 0.110/0.190 (点差 10.0¢)",
-      "pnl": 0.0
-    },
     {
       "t": "2026-12-17T07:30:50.966989+00:00",
       "type": "MM_START",
@@ -324,6 +310,20 @@
       "type": "MAKER_BUY",
       "question": "Will there be at least 10500 measles cases in",
       "detail": "买单成交 10 股 @ 0.437",
+      "pnl": 0.0
+    },
+    {
+      "t": "2026-12-20T15:59:14.766777+00:00",
+      "type": "KILL_FLATTEN",
+      "question": "Will there be at least 10500 measles cases in",
+      "detail": "触发熔断强平 30 股 @ 0.400",
+      "pnl": -1.1
+    },
+    {
+      "t": "2026-12-20T15:59:14.766777+00:00",
+      "type": "MM_START",
+      "question": "Will the average Ornn H200 rental price in De",
+      "detail": "启动双边挂单 0.609/0.681 (点差 7.4¢)",
       "pnl": 0.0
     }
   ]
