@@ -1,0 +1,132 @@
+{
+  "0xeb1d1cd1b31070fb34b1d1de20d700f59c9959b0": {
+    "user_name": "1DVSBSTD",
+    "category": "WEATHER",
+    "history": [
+      {
+        "date": "2026-12-20",
+        "pnl": 85154.0,
+        "volume": 319912.0,
+        "roi_pct": 26.62,
+        "rank": 1
+      }
+    ]
+  },
+  "0xad5353afe30c2da57709e2704ef3ccdcf67eef24": {
+    "user_name": "xtxpleasecallme",
+    "category": "WEATHER",
+    "history": [
+      {
+        "date": "2026-12-20",
+        "pnl": 48795.0,
+        "volume": 151666.0,
+        "roi_pct": 32.17,
+        "rank": 2
+      }
+    ]
+  },
+  "0xd218e474776403a330142299f7796e8ba32eb5c9": {
+    "user_name": "cigarettes",
+    "category": "WEATHER",
+    "history": [
+      {
+        "date": "2026-12-20",
+        "pnl": 20291.0,
+        "volume": 142436.0,
+        "roi_pct": 14.25,
+        "rank": 3
+      }
+    ]
+  },
+  "0x2e3ecedec4b004c61670f0dcda382ec0da1f0f92": {
+    "user_name": "hello.67",
+    "category": "WEATHER",
+    "history": [
+      {
+        "date": "2026-12-20",
+        "pnl": 15718.0,
+        "volume": 118703.0,
+        "roi_pct": 13.24,
+        "rank": 4
+      }
+    ]
+  },
+  "0x6a8d1709bfb718d8555d315a983c4816278350f9": {
+    "user_name": "OnlyLuckNoBrain",
+    "category": "WEATHER",
+    "history": [
+      {
+        "date": "2026-12-20",
+        "pnl": 14518.0,
+        "volume": 173103.0,
+        "roi_pct": 8.39,
+        "rank": 5
+      }
+    ]
+  },
+  "0x17b8dd10eb8657c495fe04a469c956fcc301d5d1": {
+    "user_name": "TheWindKnowsmyName",
+    "category": "TECH",
+    "history": [
+      {
+        "date": "2026-12-20",
+        "pnl": 86304.0,
+        "volume": 752015.0,
+        "roi_pct": 11.48,
+        "rank": 2
+      }
+    ]
+  },
+  "0x99518fa0d201e7542ea2b852809da5a5c8d811bd": {
+    "user_name": "imnice",
+    "category": "TECH",
+    "history": [
+      {
+        "date": "2026-12-20",
+        "pnl": 55206.0,
+        "volume": 260860.0,
+        "roi_pct": 21.16,
+        "rank": 3
+      }
+    ]
+  },
+  "0xeaab5847277e54bac3b3c63d4306f08208fdb786": {
+    "user_name": "0xEaab5847277E54bAC3b3c63d4306F08208Fdb786-1795660926723",
+    "category": "OVERALL",
+    "history": [
+      {
+        "date": "2026-12-20",
+        "pnl": 3125631.0,
+        "volume": 21900.0,
+        "roi_pct": 14272.28,
+        "rank": 2
+      }
+    ]
+  },
+  "0x629c2844d5c0e36774a67fe10dcd43ca31a76c01": {
+    "user_name": "CoffeeDespiser",
+    "category": "OVERALL",
+    "history": [
+      {
+        "date": "2026-12-20",
+        "pnl": 1925179.0,
+        "volume": 485660.0,
+        "roi_pct": 396.4,
+        "rank": 4
+      }
+    ]
+  },
+  "0x492442eab586f242b53bda933fd5de859c8a3782": {
+    "user_name": "0x492442EaB586F242B53bDa933fD5dE859c8A3782-1766317541188",
+    "category": "OVERALL",
+    "history": [
+      {
+        "date": "2026-12-20",
+        "pnl": 1862348.0,
+        "volume": 12772207.0,
+        "roi_pct": 14.58,
+        "rank": 6
+      }
+    ]
+  }
+}

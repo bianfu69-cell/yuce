@@ -18,9 +18,10 @@
 
     <nav class="tabs" id="navTabs">
       <button class="tab active" data-tab="overview">总览 &amp; 收益曲线</button>
-      <button class="tab" data-tab="b1">B1 天气校准 v3 <span class="tab-badge" id="badgeB1">0</span></button>
+      <button class="tab" data-tab="b1">B1 天气校准 <span class="tab-badge" id="badgeB1">0</span></button>
       <button class="tab" data-tab="b3">B3 官方源 &amp; 量化 <span class="tab-badge" id="badgeB3">0</span></button>
-      <button class="tab" data-tab="a4">A4 自动做市 &amp; 熔断 <span class="tab-badge" id="badgeA4">0</span></button>
+      <button class="tab" data-tab="a4">A4 自动做市 <span class="tab-badge" id="badgeA4">0</span></button>
+      <button class="tab" data-tab="smart">聪明钱追踪 <span class="tab-badge" id="badgeSmart">0</span></button>
     </nav>
 
     <div class="actions">
@@ -267,6 +268,29 @@
         </div>
       </div>
       <div class="mm-grid" id="a4MarketCards"></div>
+    </section>
+
+    <!-- TAB 5: SMART MONEY WALLET TRACKING & STRATEGY DNA -->
+    <section class="panel" id="tab-smart">
+      <div class="info-banner" id="smartBanner">
+        <strong>聪明钱追踪（Smart Money Lab）：</strong>通过 Polymarket Data API v2 自动筛选近 30 天高盈利、高 ROI（已过滤高频刷量号）的链上顶级钱包，持续沉淀 30 天跟踪曲线并自动画像其<strong>策略 DNA</strong>（NO 占比、赔率偏好、均单仓位），方便观察高手打法与后续反推自学习。
+      </div>
+
+      <div class="section-header">
+        <div>
+          <h2>精选聪明钱白名单 &amp; 策略 DNA 画像</h2>
+          <p class="muted" id="smartMeta">每轮云端托管自动同步链上最新持仓、近 5 笔买卖与 30 天追踪记录</p>
+        </div>
+        <div class="filter-group" id="smartFilters">
+          <button class="chip active" data-filter="all">全部赛道</button>
+          <button class="chip" data-filter="WEATHER">天气</button>
+          <button class="chip" data-filter="TECH">科技/AI</button>
+          <button class="chip" data-filter="OVERALL">全站综合</button>
+        </div>
+      </div>
+      <div class="mm-grid" id="smartMoneyCards">
+        <div class="card muted">正在等待云端首次拉取聪明钱数据...</div>
+      </div>
     </section>
   </main>
 

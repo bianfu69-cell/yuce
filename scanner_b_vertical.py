@@ -52,18 +52,36 @@ def norm_cdf(x: float) -> float:
 
 
 def parse_target_date_from_event(ev: dict[str, Any]) -> dt.date | None:
-    text = f"{ev.get('title', '')} {ev.get('slug', '')}".lower()
-    # Try slug pattern "...-december-17-2026"
-    m = re.search(
+    """Parse target date safely across year boundaries (check slug with explicit year first)."""
+    today = dt.datetime.now(dt.timezone.utc).date()
+    date_pat = (
         r"(january|february|march|april|may|june|july|august|september|october|november|december)"
-        r"[\s-]+(\d{1,2})(?:[\s,-]+(202\d))?",
-        text,
+        r"[\s-]+(\d{1,2})(?:[\s,-]+(202\d))?"
     )
+    slug = (ev.get("slug") or "").lower()
+    title = (ev.get("title") or "").lower()
+
+    # 1) Prefer slug (Polymarket slugs almost always include the explicit 4-digit year, e.g. ...-january-1-2027)
+    m = re.search(date_pat, slug)
+    if not m or not m.group(3):
+        m_title = re.search(date_pat, title)
+        if m_title and (m_title.group(3) or not m):
+            m = m_title
     if not m:
         return None
+
     month = MONTH_MAP[m.group(1)]
     day = int(m.group(2))
-    year = int(m.group(3)) if m.group(3) else 2026
+    if m.group(3):
+        year = int(m.group(3))
+    else:
+        # Dynamic rollover relative to current UTC date (never hardcode 2026!)
+        if month < today.month - 2:
+            year = today.year + 1
+        elif month > today.month + 9:
+            year = today.year - 1
+        else:
+            year = today.year
     try:
         return dt.date(year, month, day)
     except ValueError:
@@ -132,8 +150,8 @@ def parse_metar_temp_c(raw_ob: str) -> float | None:
     if mt:
         sign = -1.0 if mt.group(1) == "1" else 1.0
         return sign * (int(mt.group(2)) / 10.0)
-    # Fallback body temp/dewpoint
-    mb = re.search(r"\b(M?\d{2})/(M?\d{2})\b", s)
+    # Fallback body temp/dewpoint (accept missing dewpoint like 18/// followed by space or end)
+    mb = re.search(r"\b(M?\d{2})/(M?\d{2}|/{2})(?=\s|$)", s)
     if mb:
         t_str = mb.group(1)
         if t_str.startswith("M"):

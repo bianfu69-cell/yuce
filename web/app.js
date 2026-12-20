@@ -4,6 +4,7 @@ let b1Filter = "all";
 let a4Filter = "all";
 let chartMode = "compare";
 let ledgerVer = "v3";
+let smartFilter = "all";
 
 const $ = (id) => document.getElementById(id);
 
@@ -80,6 +81,22 @@ async function placePaperTrade(payload) {
     showToast("该标的已有同方向模拟持仓，跳过重复下单");
   }
   await loadOverview();
+}
+
+function buildTradeReason(t) {
+  const m = t.meta || {};
+  if (m.reason_cn) return m.reason_cn;
+  const parts = [];
+  if (m.grade) parts.push(`等级 ${m.grade}`);
+  if (m.spot_info) parts.push(m.spot_info);
+  if (m.cal_prob !== undefined) parts.push(`校准胜率 ${(Number(m.cal_prob) * 100).toFixed(1)}%`);
+  if (m.p_blend !== undefined) parts.push(`贝叶斯融合 ${(Number(m.p_blend) * 100).toFixed(1)}%`);
+  if (m.model_prob !== undefined) parts.push(`保守模型 ${(Number(m.model_prob) * 100).toFixed(1)}%`);
+  if (m.net_edge_pct !== undefined) parts.push(`净优势 +${m.net_edge_pct}%`);
+  if (m.station_bias !== undefined) parts.push(`站点偏差 ${Number(m.station_bias) >= 0 ? "+" : ""}${m.station_bias}°`);
+  if (m.dress_sigma !== undefined) parts.push(`σ=${m.dress_sigma}`);
+  if (m.fee_pct) parts.push(`手续费 ${m.fee_pct}%`);
+  return parts.length ? parts.join(" · ") : "历史模拟单";
 }
 
 function gradeBadge(grade) {
@@ -266,6 +283,8 @@ function renderHeaderAndKpis() {
   $("badgeB1").textContent = b1Count;
   $("badgeB3").textContent = b3Quant + (b3.recent_alerts || []).length;
   $("badgeA4").textContent = a4Safe;
+  const smCount = (DATA.smart_money && DATA.smart_money.tracked_count) || 0;
+  if ($("badgeSmart")) $("badgeSmart").textContent = smCount;
 
   const combinedEq = Number(autopilot.combined_equity_usd || paper.equity_usd || 100);
   const sp = autopilot.strategy_pnl || { b1: 0, b3: 0, a4: 0 };
@@ -539,11 +558,12 @@ function renderOverview() {
             ? '<span class="pill pill-kill">锁负待结算</span>'
             : '<span class="pill pill-a">持仓中</span>';
         const autoTag = t.meta && t.meta.auto ? ' <span class="pill pill-aplus">自动</span>' : "";
+        const reasonTxt = buildTradeReason(t);
         return `
           <tr>
             <td>${fmtTimeLocal(t.opened_at)}</td>
             <td><span class="pill pill-neutral">${esc(t.strategy)}</span>${autoTag}</td>
-            <td>${esc(t.title)}</td>
+            <td><div>${esc(t.title)}</div><div class="trade-reason">白盒依据：${esc(reasonTxt)}</div></td>
             <td><strong class="${t.side === "YES" ? "text-green" : "text-red"}">${t.side}</strong></td>
             <td>${(Number(t.entry_ask) * 100).toFixed(1)}¢</td>
             <td>${t.mark_price !== undefined ? (Number(t.mark_price) * 100).toFixed(1) + "¢" : "-"}</td>
@@ -852,6 +872,92 @@ function renderA4() {
     : '<div class="card muted">当前风控筛选条件下无盘口</div>';
 }
 
+function renderSmartMoney() {
+  const sm = DATA.smart_money || {};
+  const ins = sm.dna_insights || {};
+  let wallets = sm.wallets || [];
+  if (smartFilter !== "all") wallets = wallets.filter((w) => w.category === smartFilter);
+
+  const avgNo = ins.avg_no_ratio_pct !== null && ins.avg_no_ratio_pct !== undefined ? `${ins.avg_no_ratio_pct}%` : "-";
+  if ($("smartBanner")) {
+    $("smartBanner").innerHTML = `<strong>聪明钱追踪（Smart Money Lab）：</strong>已筛选 <strong>${sm.tracked_count || 0}</strong> 个高 ROI 顶级钱包（平均 ROI <strong>${Number(ins.avg_roi_pct || 0).toFixed(1)}%</strong> · 平均 NO 方向占比 <strong>${avgNo}</strong> · 主流风格 <strong>${esc(ins.dominant_style || "-")}</strong>）。连续追踪 30 天即可验证真实持久胜率并反推其交易 DNA。`;
+  }
+  if ($("smartMeta")) {
+    $("smartMeta").textContent = `最近同步：${sm.updated_at_cn || fmtTimeLocal(sm.updated_at)} · 每轮托管自动沉淀 30 天跟踪库 (data/smart_money/tracker.json)`;
+  }
+
+  $("smartMoneyCards").innerHTML = wallets.length
+    ? wallets
+        .map((w) => {
+          const dna = w.dna || {};
+          const noTxt = dna.no_ratio_pct !== null && dna.no_ratio_pct !== undefined ? `NO占比 ${dna.no_ratio_pct.toFixed(0)}%` : "NO占比 -";
+          const avgTxt = dna.avg_entry_cents !== null && dna.avg_entry_cents !== undefined ? `均买价 ${dna.avg_entry_cents.toFixed(0)}¢` : "均买价 -";
+          const chg = Number(w.pnl_change_since_tracked || 0);
+          const chgTxt = chg > 0 ? `+$${chg.toLocaleString()}` : chg < 0 ? `-$${Math.abs(chg).toLocaleString()}` : "$0";
+          const posHtml = (w.active_positions || [])
+            .map(
+              (p) => `
+              <div class="sm-pos-row">
+                <span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+                  <span class="pill ${String(p.outcome).toLowerCase() === "no" ? "pill-trap" : "pill-a"}">${esc(p.outcome)}</span>
+                  ${esc(p.title)}
+                </span>
+                <span style="white-space:nowrap;">${p.avg_price}→${p.current_price}¢ · <strong>$${Number(p.current_value).toLocaleString()}</strong> <span class="${p.percent_pnl >= 0 ? "text-green" : "text-red"}">(${p.percent_pnl >= 0 ? "+" : ""}${p.percent_pnl}%)</span></span>
+              </div>
+            `
+            )
+            .join("");
+          const trdHtml = (w.recent_trades || [])
+            .slice(0, 3)
+            .map(
+              (tr) => `
+              <div class="sm-pos-row">
+                <span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+                  <span class="pill ${tr.side === "BUY" ? "pill-safe" : "pill-neutral"}">${esc(tr.side)}</span>
+                  ${esc(tr.outcome)} · ${esc(tr.title)}
+                </span>
+                <span class="muted" style="white-space:nowrap;">${esc(tr.time_cn)} · ${tr.price_cents}¢ ($${tr.usd})</span>
+              </div>
+            `
+            )
+            .join("");
+          const catBadge = w.category === "WEATHER" ? "pill-a" : w.category === "TECH" ? "pill-b" : "pill-aplus";
+          return `
+            <div class="card">
+              <div class="sig-head">
+                <div>
+                  <span class="pill ${catBadge}">${esc(w.category)} #${w.rank}</span>
+                  <span class="sig-title" style="margin-left:6px;">${esc(w.user_name)}</span>
+                </div>
+                <a href="${esc(w.profile_url)}" target="_blank" style="color:var(--cyan);font-size:12px;text-decoration:none;">链上主页 ↗</a>
+              </div>
+              <div class="sig-metrics" style="margin-top:10px;">
+                <div><div class="m-lbl">30天净盈利</div><div class="m-val text-green">$${Number(w.pnl_30d).toLocaleString()}</div></div>
+                <div><div class="m-lbl">资金效率 (ROI)</div><div class="m-val text-cyan">${w.roi_pct}%</div></div>
+                <div><div class="m-lbl">追踪 ${w.days_tracked || 1} 天变化</div><div class="m-val">${chgTxt}</div></div>
+              </div>
+              <div class="dna-pills">
+                <span class="pill pill-safe">${esc(dna.style_tag || "-")}</span>
+                <span class="pill pill-neutral">${noTxt}</span>
+                <span class="pill pill-neutral">${avgTxt}</span>
+                <span class="pill pill-neutral">均单 $${Number(dna.avg_trade_usd || 0).toLocaleString()}</span>
+                <span class="pill pill-neutral">买${dna.buy_count || 0} / 卖${dna.sell_count || 0}</span>
+              </div>
+              <div class="linked-box">
+                <div class="linked-title">当前重仓（前 5 笔）</div>
+                <div class="mini-list" style="margin:4px 0 0;">${posHtml || '<div class="muted">暂无活跃持仓</div>'}</div>
+              </div>
+              <div class="linked-box">
+                <div class="linked-title">最新链上买卖（近 3 笔）</div>
+                <div class="mini-list" style="margin:4px 0 0;">${trdHtml || '<div class="muted">暂无近期成交</div>'}</div>
+              </div>
+            </div>
+          `;
+        })
+        .join("")
+    : '<div class="card muted">当前筛选赛道暂无聪明钱记录（将在下次云端托管自动拉取更新）</div>';
+}
+
 function renderAll() {
   if (!DATA) return;
   renderHeaderAndKpis();
@@ -859,6 +965,7 @@ function renderAll() {
   renderB1();
   renderB3();
   renderA4();
+  renderSmartMoney();
 }
 
 async function loadOverview() {
@@ -897,6 +1004,14 @@ document.addEventListener("DOMContentLoaded", () => {
     a4Filter = chip.dataset.filter;
     $("a4Filters").querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c === chip));
     renderA4();
+  });
+
+  $("smartFilters").addEventListener("click", (e) => {
+    const chip = e.target.closest(".chip");
+    if (!chip) return;
+    smartFilter = chip.dataset.filter;
+    $("smartFilters").querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c === chip));
+    if (DATA) renderSmartMoney();
   });
 
   $("chartModeSwitch").addEventListener("click", (e) => {

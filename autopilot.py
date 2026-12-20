@@ -19,6 +19,7 @@ from typing import Any
 from engine_a4_mm import run_a4_mm_engine
 from engine_b1_weather import run_b1_weather_engine
 from engine_b3_monitors import run_b3_monitor_engine
+from engine_smart_money import run_smart_money_engine
 from paper_ledger import (
     INITIAL_BANKROLL_USD,
     load_trades,
@@ -95,11 +96,15 @@ def _auto_place_paper_trades(b1: dict[str, Any], b3: dict[str, Any]) -> list[dic
             meta={
                 "auto": True,
                 "event_title": sig["event_title"],
+                "token_id": str(sig.get("token_id") or ""),
+                "fee_rate": float(sig.get("fee_rate") or 0.0),
+                "fee_pct": float(sig.get("fee_pct") or 0.0),
                 "grade": sig["grade"],
                 "cal_prob": sig["cal_prob"],
                 "net_edge_pct": sig["net_edge_pct"],
                 "station_bias": sig["station_bias"],
                 "dress_sigma": sig.get("dress_sigma"),
+                "reason_cn": sig.get("reason_cn", ""),
             },
         )
         if ok:
@@ -172,9 +177,14 @@ def run_autopilot_cycle(auto_trade: bool = True, export_docs: bool = True) -> di
     now_utc = dt.datetime.now(dt.timezone.utc)
     print(f"[Autopilot] Starting cycle at {now_utc.isoformat()}", flush=True)
 
-    b1 = run_b1_weather_engine(max_events=18)
+    b1 = run_b1_weather_engine(max_events=30)
     b3 = run_b3_monitor_engine()
     a4 = run_a4_mm_engine(top_n=16, step_sim=True)
+    try:
+        smart_money = run_smart_money_engine()
+    except Exception as exc:
+        print(f"[SmartMoney] Warning: {exc}", flush=True)
+        smart_money = {"updated_at": now_utc.isoformat(), "tracked_count": 0, "dna_insights": {}, "wallets": []}
 
     placed = _auto_place_paper_trades(b1, b3) if auto_trade else []
     paper = settle_open_trades(mark_to_market=True)
@@ -247,6 +257,7 @@ def run_autopilot_cycle(auto_trade: bool = True, export_docs: bool = True) -> di
         "paper": paper,
         "equity_curve": curve,
         "pnl_report": {k: v for k, v in pnl_stats.items() if k != "all_trades"},
+        "smart_money": smart_money,
         "v4": {
             "meta": v4_res["meta"],
             "summary": v4_res["summary"],

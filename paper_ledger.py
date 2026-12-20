@@ -59,7 +59,9 @@ def record_paper_trade(
             and r.get("side") == side
         ):
             return False
-    shares = round(size_usd / entry_ask, 4) if entry_ask > 0 else 0.0
+    fee_rate = float((meta or {}).get("fee_rate") or 0.0)
+    eff_cost = entry_ask * (1.0 + max(0.0, fee_rate))
+    shares = round(size_usd / eff_cost, 4) if eff_cost > 0 else 0.0
     rows.append(
         {
             "opened_at": dt.datetime.now(dt.timezone.utc).isoformat(),

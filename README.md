@@ -3,6 +3,8 @@
 - **在线可视化看盘页**：https://bianfu69-cell.github.io/yuce/
 - **冠军版 v3 收益总账（含 PK 表）**：[PNL_REPORT.md](./PNL_REPORT.md)（Git 版本快照标签：`v3.0-champion`）
 - **挑战者版 v4 独立收益总账**：[PNL_REPORT_V4.md](./PNL_REPORT_V4.md)（独立存储于 `data/v4/`，完全不影响 v3）
+- **链上聪明钱追踪 & 策略 DNA**：[SMART_MONEY.md](./SMART_MONEY.md)（Data API v2，30 天滚动追踪）
+- **未来本地服务器架构规划**：[SERVER_ROADMAP.md](./SERVER_ROADMAP.md)
 - **Excel 收益流水 CSV**：[v3 流水 (trades.csv)](./docs/data/trades.csv) / [v4 流水 (trades_v4.csv)](./docs/data/trades_v4.csv)
 
 ## 双版本平行 A/B 测试架构

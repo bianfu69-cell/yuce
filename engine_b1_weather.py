@@ -109,14 +109,15 @@ def compute_station_bias_v3(
     station_tz: dt.timezone,
     local_today: dt.date,
     prior_history: list[dict[str, Any]] | None = None,
-) -> tuple[float, float, int]:
-    """Daytime-peak weighted airport station bias (METAR - OpenMeteo) blended with 30-day rolling memory.
+    today_utc_str: str = "",
+) -> tuple[float, float, float, int]:
+    """Daytime-peak weighted airport station bias (METAR - OpenMeteo) blended with prior days' rolling memory.
 
-    Weight daytime hours (10:00-17:00 local) 2.5x vs overnight 0.5x, and blend yesterday's
-    actual daily-max residual (METAR Tmax - Model Tmax) so Tmax tarmac bias is captured cleanly.
+    Returns (blended_bias, raw_live_bias, bias_std, paired_samples).
+    Saving `raw_live_bias` (excluding today's prior entry) prevents same-day recursive self-blending!
     """
     if not metar_rows or not hourly_utc or "hourly" not in hourly_utc:
-        return 0.0, 0.0, 0
+        return 0.0, 0.0, 0.0, 0
     times = hourly_utc["hourly"].get("time") or []
     temps = hourly_utc["hourly"].get("temperature_2m") or []
     model_by_hour: dict[str, float] = {}
@@ -163,30 +164,33 @@ def compute_station_bias_v3(
         raw_diffs.append(diff)
 
     if len(raw_diffs) < 3:
-        return 0.0, 0.0, len(raw_diffs)
+        return 0.0, 0.0, 0.0, len(raw_diffs)
 
     w_sum = sum(w for _, w in weighted_diffs)
     hourly_bias = sum(d * w for d, w in weighted_diffs) / max(1e-6, w_sum)
 
     # Blend yesterday's actual daily-max bias if we have enough observations from yesterday
-    live_bias = hourly_bias
+    raw_live_bias = hourly_bias
     if len(metar_yest_temps) >= 12 and len(model_yest_temps) >= 18:
         yest_tmax_bias = max(metar_yest_temps) - max(model_yest_temps)
-        live_bias = 0.55 * yest_tmax_bias + 0.45 * hourly_bias
+        raw_live_bias = 0.55 * yest_tmax_bias + 0.45 * hourly_bias
 
-    # Blend with exponentially decayed 30-day rolling station history if available
-    if prior_history:
-        hist_vals = [float(x["bias"]) for x in prior_history[-14:] if x.get("bias") is not None]
-        if hist_vals:
-            weights = [0.85 ** (len(hist_vals) - 1 - i) for i in range(len(hist_vals))]
-            hist_mean = sum(v * w for v, w in zip(hist_vals, weights)) / sum(weights)
-            live_bias = 0.65 * live_bias + 0.35 * hist_mean
+    cap = 5.5 if unit == "F" else 3.2
+    raw_live_bias = max(-cap, min(cap, raw_live_bias))
+    blended_bias = raw_live_bias
+
+    # Only blend with STRICTLY PRIOR days (exclude today_utc_str so 30-min ticks never double-blend!)
+    prior_only = [x for x in (prior_history or []) if x.get("date") != today_utc_str and x.get("bias") is not None]
+    if prior_only:
+        hist_vals = [float(x["bias"]) for x in prior_only[-14:]]
+        weights = [0.85 ** (len(hist_vals) - 1 - i) for i in range(len(hist_vals))]
+        hist_mean = sum(v * w for v, w in zip(hist_vals, weights)) / sum(weights)
+        blended_bias = 0.65 * raw_live_bias + 0.35 * hist_mean
 
     mean_raw = sum(raw_diffs) / len(raw_diffs)
     var_raw = sum((d - mean_raw) ** 2 for d in raw_diffs) / max(1, len(raw_diffs) - 1)
-    cap = 5.5 if unit == "F" else 3.2
-    live_bias = max(-cap, min(cap, live_bias))
-    return round(live_bias, 2), round(math.sqrt(var_raw), 2), len(raw_diffs)
+    blended_bias = max(-cap, min(cap, blended_bias))
+    return round(blended_bias, 2), round(raw_live_bias, 2), round(math.sqrt(var_raw), 2), len(raw_diffs)
 
 
 def remaining_day_delta(
@@ -321,9 +325,11 @@ def analyze_weather_event_v3(
     local_today = local_now.date()
 
     prior_samples = (bias_history.get(icao or "") or {}).get("samples") if icao else None
-    bias_mean, bias_std, bias_samples = compute_station_bias_v3(
-        metar_rows, hourly_utc, unit, station_tz, local_today, prior_samples
+    today_utc_str = now_utc.strftime("%Y-%m-%d")
+    bias_mean, raw_live_bias, bias_std, bias_samples = compute_station_bias_v3(
+        metar_rows, hourly_utc, unit, station_tz, local_today, prior_samples, today_utc_str=today_utc_str
     )
+    precision_mode = "0.1C" if "one decimal place" in desc.lower() else "1DEG"
     nws_high, nws_summary = fetch_nws_day_high(icao or "", lat, lon, target_date, unit, grid_cache)
 
     obs_temps_unit: list[float] = []
@@ -371,15 +377,23 @@ def analyze_weather_event_v3(
     if not ens_members and day_status != "COMPLETED_METAR":
         return None
 
-    rem_delta = remaining_day_delta(hourly_utc, target_date, station_tz, local_now) if day_status == "IN_PROGRESS" else 0.0
+    # Only apply remaining-day diurnal adjustment when we have an official METAR floor!
+    # Prevents non-METAR stations (e.g., Hong Kong HKO) from collapsing to -99C in the evening.
+    if day_status == "IN_PROGRESS" and is_metar_official and obs_max_raw is not None:
+        rem_delta = remaining_day_delta(hourly_utc, target_date, station_tz, local_now)
+        if rem_delta <= -90.0:
+            rem_delta = 0.0
+    else:
+        rem_delta = 0.0
     raw_ens_mean = round(sum(ens_members) / len(ens_members), 1) if ens_members else None
 
     effective_shift = bias_mean
     nws_disagreement = 0.0
     if nws_high is not None and raw_ens_mean is not None:
+        # Measure genuine NWS vs Bias-Calibrated Model disagreement BEFORE blending!
+        nws_disagreement = abs((raw_ens_mean + bias_mean) - nws_high)
         nws_shift = nws_high - raw_ens_mean
         effective_shift = (0.5 * bias_mean + 0.5 * nws_shift) if bias_samples >= 6 else (0.65 * nws_shift)
-        nws_disagreement = abs((raw_ens_mean + effective_shift) - nws_high)
 
     # Calibrated members BEFORE floor (floor handled analytically inside dressed_bucket_prob)
     cal_members_pre_floor = [
@@ -400,6 +414,8 @@ def analyze_weather_event_v3(
         base_lead_sigma = 0.8 if (day_status == "IN_PROGRESS" and local_now.hour >= 17) else (1.5 if days_ahead <= 0 else (2.1 if days_ahead == 1 else 2.8))
     else:
         base_lead_sigma = 0.45 if (day_status == "IN_PROGRESS" and local_now.hour >= 17) else (0.85 if days_ahead <= 0 else (1.15 if days_ahead == 1 else 1.55))
+        if not is_metar_official:
+            base_lead_sigma += 0.15
     dress_sigma = round(
         math.sqrt(base_lead_sigma**2 + (0.5 * min(bias_std, 3.0)) ** 2 + (0.45 * nws_disagreement) ** 2), 2
     )
@@ -470,6 +486,8 @@ def analyze_weather_event_v3(
             if is_det and not (0.02 <= ask <= 0.985):
                 continue
             fee = estimate_taker_fee_rate(q["raw"], ask)
+            if fee <= 0.0 and q["raw"].get("feesEnabled"):
+                fee = 0.01
             eff = ask * (1.0 + fee)
             net_edge = prob - eff
             if net_edge < min_edge:
@@ -490,10 +508,18 @@ def analyze_weather_event_v3(
             # Apply 0.85x shrinkage haircut to edge before Quarter-Kelly sizing
             shrunk_edge = net_edge * (1.0 if is_det else 0.85)
             kelly_usd = round(min(10.0, max(2.0, 100.0 * 0.25 * (shrunk_edge / max(0.08, 1.0 - eff)))), 2)
+            nws_str = f"{nws_high}°{unit}({'同向' if nws_agrees else '反向'})" if nws_high is not None else "无"
+            obs_str = f"{obs_max_raw:.1f}°{unit}" if obs_max_raw is not None else "暂无"
+            reason_cn = (
+                f"实测高 {obs_str} | 偏差 {bias_mean:+.2f}°{unit}(n={bias_samples}) | "
+                f"原始{raw_ens_mean}→校准{cal_mean}°{unit}(σ={dress_sigma}) | NWS:{nws_str} | "
+                f"胜率{prob*100:.1f}% vs 含费{eff*100:.1f}¢(费{fee*100:.1f}%) → 净优势+{net_edge*100:.1f}%"
+            )
             signals.append(
                 {
                     "grade": grade,
                     "kind": kind,
+                    "precision_mode": precision_mode,
                     "event_title": ev.get("title"),
                     "event_slug": ev.get("slug"),
                     "market_id": q["market_id"],
@@ -504,7 +530,7 @@ def analyze_weather_event_v3(
                     "unit": unit,
                     "day_status": day_status,
                     "local_time": local_now.strftime("%m-%d %H:%M"),
-                    "obs_max": f"{obs_max_raw:.1f}°{unit}" if obs_max_raw is not None else "暂无",
+                    "obs_max": obs_str,
                     "raw_mean": raw_ens_mean,
                     "cal_mean": cal_mean,
                     "station_bias": bias_mean,
@@ -515,11 +541,16 @@ def analyze_weather_event_v3(
                     "raw_prob": round(raw_p if side == "YES" else 1.0 - raw_p, 3),
                     "cal_prob": round(prob, 3),
                     "ask": round(ask, 4),
+                    "fee_rate": round(fee, 4),
+                    "eff_ask": round(eff, 4),
+                    "fee_pct": round(fee * 100, 2),
                     "net_edge_pct": round(net_edge * 100, 1),
                     "ev_roi_pct": round(((prob / eff) - 1.0) * 100, 1),
                     "kelly_usd": kelly_usd,
                     "vol24": round(to_float(ev.get("volume24hr"), 0.0) or 0.0, 0),
                     "is_city_top_pick": False,
+                    "reason_cn": reason_cn,
+                    "raw_market": None,
                 }
             )
 
@@ -542,8 +573,10 @@ def analyze_weather_event_v3(
         "raw_ens_mean": raw_ens_mean,
         "cal_mean": cal_mean,
         "station_bias": bias_mean,
+        "raw_live_bias": raw_live_bias,
         "bias_std": bias_std,
         "bias_samples": bias_samples,
+        "precision_mode": precision_mode,
         "dress_sigma": dress_sigma,
         "effective_shift": round(effective_shift, 2),
         "nws_high": nws_high,
@@ -556,7 +589,7 @@ def analyze_weather_event_v3(
     }
 
 
-def run_b1_weather_engine(max_events: int = 20) -> dict[str, Any]:
+def run_b1_weather_engine(max_events: int = 30) -> dict[str, Any]:
     now_utc = dt.datetime.now(dt.timezone.utc)
     grid_cache = _load_json(NWS_GRID_CACHE_PATH)
     bias_history = _load_json(BIAS_CACHE_PATH)
@@ -577,7 +610,8 @@ def run_b1_weather_engine(max_events: int = 20) -> dict[str, Any]:
                         entry = bias_history.setdefault(res["icao"], {"unit": res["unit"], "samples": []})
                         day_key = now_utc.strftime("%Y-%m-%d")
                         samples = [x for x in entry["samples"] if x.get("date") != day_key]
-                        samples.append({"date": day_key, "bias": res["station_bias"], "n": res["bias_samples"]})
+                        # Save UNBLENDED raw_live_bias to prevent recursive double-EWMA snowball!
+                        samples.append({"date": day_key, "bias": res["raw_live_bias"], "n": res["bias_samples"]})
                         entry["samples"] = samples[-30:]
             except Exception:
                 continue
@@ -595,14 +629,26 @@ def run_b1_weather_engine(max_events: int = 20) -> dict[str, Any]:
         if book_ask is None or depth_usd < 15.0:
             continue
         is_det = s["kind"] in ("METAR_FINAL", "METAR_DEAD_BUCKET")
-        net_edge = s["cal_prob"] - book_ask
+        fee_rate = float(s.get("fee_rate") or 0.0)
+        eff_ask = book_ask * (1.0 + fee_rate)
+        net_edge = s["cal_prob"] - eff_ask
         min_edge = 0.015 if is_det else 0.08
         if net_edge < min_edge:
             continue
+        shrunk_edge = net_edge * (1.0 if is_det else 0.85)
         s["clob_ask"] = round(book_ask, 4)
+        s["eff_ask"] = round(eff_ask, 4)
+        s["fee_pct"] = round(fee_rate * 100, 2)
         s["clob_depth_usd"] = depth_usd
         s["net_edge_pct"] = round(net_edge * 100, 1)
-        s["ev_roi_pct"] = round(((s["cal_prob"] / book_ask) - 1.0) * 100, 1) if book_ask > 0 else 0.0
+        s["ev_roi_pct"] = round(((s["cal_prob"] / eff_ask) - 1.0) * 100, 1) if eff_ask > 0 else 0.0
+        s["kelly_usd"] = round(min(10.0, max(2.0, 100.0 * 0.25 * (shrunk_edge / max(0.08, 1.0 - eff_ask)))), 2)
+        nws_str = f"{s['nws_high']}°{s['unit']}({'同向' if s['nws_agrees'] else '反向'})" if s.get("nws_high") is not None else "无"
+        s["reason_cn"] = (
+            f"实测高 {s['obs_max']} | 偏差 {s['station_bias']:+.2f}°{s['unit']}(n={s['bias_samples']}) | "
+            f"原始{s['raw_mean']}→校准{s['cal_mean']}°{s['unit']}(σ={s['dress_sigma']}) | NWS:{nws_str} | "
+            f"胜率{s['cal_prob']*100:.1f}% vs 含费{eff_ask*100:.1f}¢(费{fee_rate*100:.1f}%) → 净优势+{net_edge*100:.1f}%"
+        )
         verified.append(s)
 
     cities.sort(key=lambda c: (-len(c["signals"]), -c["vol24"]))

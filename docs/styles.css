@@ -248,6 +248,18 @@ body.static-mode .local-only { display: none !important; }
   border-color: rgba(245, 158, 11, 0.3);
 }
 .veto-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+
+.trade-reason {
+  margin-top: 3px;
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.35;
+}
+.dna-pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.sm-pos-row {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  font-size: 12px; padding: 5px 8px; background: rgba(255,255,255,0.03); border-radius: 6px;
+}
 .pnl-strip {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
