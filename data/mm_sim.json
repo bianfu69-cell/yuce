@@ -28,16 +28,16 @@
     },
     "7362309": {
       "opened_at": "2026-12-20T15:59:14.766777+00:00",
-      "updated_at": "2026-12-20T16:47:35.415998+00:00",
+      "updated_at": "2026-12-20T20:31:34.970658+00:00",
       "market_id": "7362309",
       "question": "Will the average Ornn H200 rental price in December 2026 be above $5.50?",
       "inv_shares": 0.0,
       "avg_cost": 0.0,
-      "my_bid": 0.617,
-      "my_ask": 0.652,
-      "live_mid": 0.6345,
+      "my_bid": 0.665,
+      "my_ask": 0.696,
+      "live_mid": 0.6805,
       "unrealized_pnl": 0.0,
-      "live_status": "SAFE_MM"
+      "live_status": "CAUTION"
     }
   },
   "realized_pnl_usd": -5.74,

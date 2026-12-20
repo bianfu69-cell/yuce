@@ -1,6 +1,7 @@
 ﻿开仓时间(UTC+8),结算时间(UTC+8),策略,市场标的,方向,买入价,最新价/结算价,仓位($),股数,状态,退出方式,盈亏($)
+2026-12-21 04:31,-,B1_WEATHER_V3,Highest temperature in Helsinki on December 21? [6°C],NO,0.34,0.325,8.0,23.3751,OPEN,,-0.4
 2026-12-21 01:41,-,B1_WEATHER_V3,Highest temperature in NYC on December 21? [52°F to 53°F],NO,0.34,0.355,8.0,23.3751,OPEN,,0.3
-2026-12-20 15:40,-,B1_WEATHER_V3,Highest temperature in Paris on December 21? [10°C],NO,0.46,0.36,8.0,17.2945,OPEN,,-1.77
+2026-12-20 15:40,-,B1_WEATHER_V3,Highest temperature in Paris on December 21? [10°C],NO,0.46,0.375,8.0,17.2945,OPEN,,-1.51
 2026-12-20 04:55,2026-12-21 00:47,B1_WEATHER_V3,Highest temperature in Beijing on December 20? [2°C],NO,0.47,0.0,8.0,17.0213,LOST,,-8.0
 2026-12-20 01:23,2026-12-21 03:31,B1_WEATHER_V3,Highest temperature in Lucknow on December 20? [21°C],NO,0.55,1.0,8.0,14.5455,WON,,6.55
 2026-12-19 21:14,-,B1_WEATHER_V3,Highest temperature in Hong Kong on December 20? [15°C],NO,0.6,0.9995,8.0,13.3333,OPEN,,5.33
