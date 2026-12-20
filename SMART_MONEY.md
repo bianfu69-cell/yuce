@@ -1,14 +1,14 @@
 # Polymarket 情报部雷达：Smart Money v3 · 家族矩阵解剖 & 执行DNA（自动更新）
 
-> **最后更新时间**：2026-12-20 22:21:07 (UTC+8)  
+> **最后更新时间**：2026-12-20 23:07:17 (UTC+8)  
 > **数据来源**：Polymarket Data API v2 实时 `/v2/activity`（天气月榜 Top 150 + 总榜 Top 100 + 加密 Top 30 + 科技/全站 Top 15；已全自动隔离仅兑付号、`≥95¢` METAR 公共竞速与休眠/转赛道号）  
 > **在线可视化页**：https://bianfu69-cell.github.io/yuce/ → 切换 **`聪明钱追踪`** 标签页
 
 ## 一、全局策略 DNA 洞察
 
-- 精选监控钱包：**28 个**（天气 18 · 深榜腰部 4 · 被动Maker 7 · 加密 4 · 科技 2 · 全站综合 4 · 红标对冲警示 2）
-- 自动扩列多号家族：**3 组** · 老鼠仓集群：**2 组** · 独立共识预警：**8 条**
-- 资金效率中位数（ROI）：**31.65%** · 买单平均 NO 占比：**56.6%** · 主流风格：**中段赔率价值派**
+- 精选监控钱包：**28 个**（天气 18 · 深榜腰部 4 · 被动Maker 8 · 加密 4 · 科技 2 · 全站综合 4 · 红标对冲警示 2）
+- 自动扩列多号家族：**3 组** · 老鼠仓集群：**2 组** · 独立共识预警：**7 条**
+- 资金效率中位数（ROI）：**31.65%** · 买单平均 NO 占比：**57.7%** · 主流风格：**中段赔率价值派**
 
 ## 二、🧬 天气高手家族分号矩阵解剖（全自动动态扩列）
 
@@ -41,10 +41,10 @@
 
 | 集群类型 | 成员 | 合计30天盈利 | 合计成交额 | 判定证据 |
 | :---: | :--- | :---: | :---: | :--- |
-| `多钱包并发矩阵` | 241532532432(#3) / hello.67(#4) / 0x65f7226a82e093e5115e47ec2f4f7e733cd28b98(#8) / OnlyLuckNoBrain(#9) / UltimaWe4pon(#10) / 0xeb1b3ef2729ab7be83e1337ec81f24467c7f87c0(#13) / OnlyLuckNoBrain5(#14) / 0x51DBDd2b19427DC8e88Bb15a4046a38d8427f9b3-1769514699917(#19) / HWReborn(#20) / Weather-Guru(#22) / pcocoa(#85) | **$143,758** | $1,860,944 | 中价(5¢–92¢)跨城<=30s同步命中（中位时差 0s，共212次/23+盘口）；昵称去除末尾数字前缀完全一致（分号轮换农场） |
+| `多钱包并发矩阵` | 241532532432(#3) / hello.67(#4) / cigarettes(#6) / 0x65f7226a82e093e5115e47ec2f4f7e733cd28b98(#8) / OnlyLuckNoBrain(#9) / UltimaWe4pon(#10) / 0xeb1b3ef2729ab7be83e1337ec81f24467c7f87c0(#13) / OnlyLuckNoBrain5(#14) / 0x51DBDd2b19427DC8e88Bb15a4046a38d8427f9b3-1769514699917(#19) / HWReborn(#20) / Weather-Guru(#22) / pcocoa(#85) | **$162,378** | $2,003,380 | 中价(5¢–92¢)跨城<=30s同步命中（中位时差 0s，共207次/25+盘口）；昵称去除末尾数字前缀完全一致（分号轮换农场） |
 | `多钱包并发矩阵` | WeatherClown(#7) / mashuuuu(#21) / vaguetrader(#23) | **$34,125** | $254,081 | 中价(5¢–92¢)跨城<=30s同步命中（中位时差 8s，共9次/5+盘口） |
 
-> **防误报隔离说明（METAR 公共竞速组）**：已将 0x3970ce, BeginnersLuck2, Sylar012, quadratic1, win20260726 等 `≥95¢` 同抢账号与真老鼠仓隔离（26 组高价并发）。
+> **防误报隔离说明（METAR 公共竞速组）**：已将 0x3970ce, BeginnersLuck2, Sylar012, quadratic1, win20260726 等 `≥95¢` 同抢账号与真老鼠仓隔离（25 组高价并发）。
 
 ## 四、🤝 独立集群去重 · 天气聪明钱共识
 
@@ -53,18 +53,18 @@
 - **Highest temperature in Hong Kong on December 18?** `[22°C]` **`YES`** — **2 个独立派系共识**（tuopushi, LebronTheGoat）· 合计持仓 `$831` · 均价 `99.1¢`
 - **Highest temperature in Hong Kong on December 18?** `[21°C]` **`NO`** — **2 个独立派系共识**（tuopushi, LebronTheGoat）· 合计持仓 `$737` · 均价 `87.9¢`
 - **Highest temperature in Chengdu on December 20?** `[11°C]` **`NO`** — **2 个独立派系共识**（tuopushi, BryceAlmighty）· 合计持仓 `$648` · 均价 `93.8¢`
-- **Highest temperature in Ankara on December 20?** `[10°C]` **`YES`** — **2 个独立派系共识**（UltimaWe4pon, bigfunky）· 合计持仓 `$514` · 均价 `11.4¢`
+- **Highest temperature in Lucknow on December 21?** `[19°C]` **`NO`** — **2 个独立派系共识**（241532532432, BryceAlmighty）· 合计持仓 `$447` · 均价 `94.8¢`
 
 ## 五、精选聪明钱白名单（含深榜腰部、Maker/Taker 执行DNA & 巨鲸祛魅）
 
 | 分层 | 排名 | 昵称 | 原型标签 | 执行模式(提前量) | 组合结构 | 30天盈利 | ROI | NO占比 | 中位单笔 | 追踪 |
 | :---: | :---: | :--- | :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
-| `WEATHER_TOP` | #1 | [1DVSBSTD](https://polymarket.com/profile/0xeb1d1cd1b31070fb34b1d1de20d700f59c9959b0) | ⚡ 99¢ METAR扫尾派 | 🔀 混合执行 (+8.5h) | 📐 概率平移组合(左NO+右YES) | **$86,135** | **26.9%** | 98% | $49 | 1天 |
-| `WEATHER_TOP` | #3 | [241532532432](https://polymarket.com/profile/0xce0b1054a2adb61a3efe8bcd42acc8d40154b974) | 🌤️ 气象模型纯血派 | 🧱 被动Maker限价 (+7.6h) | ♻️ 链上Merge套利 | **$19,523** | **2.6%** | 55% | $6 | 1天 |
-| `WEATHER_TOP` | #4 | [hello.67](https://polymarket.com/profile/0x2e3ecedec4b004c61670f0dcda382ec0da1f0f92) | 🌤️ 气象模型纯血派 | 🔀 混合执行 (+26.1h) | 📐 概率平移组合(左NO+右YES) | **$19,061** | **16.1%** | 38% | $9 | 1天 |
-| `WEATHER_TOP` | #5 | [tuopushi](https://polymarket.com/profile/0x6dfbcad2e9b057a0188a6ffac5465c72ee8e8186) | 🌤️ 气象模型纯血派 | 🔀 混合执行 (-14.2h) | 📐 概率平移组合(左NO+右YES) | **$18,697** | **42.2%** | 43% | $24 | 1天 |
-| `WEATHER_STEALTH_ROI` | #7 | [WeatherClown](https://polymarket.com/profile/0xf393323ccc3136b4d385eb5e2d80db2aea890459) | 🌤️ 气象模型纯血派 | 🧱 被动Maker限价 (+35.0h) | 📐 概率平移组合(左NO+右YES) | **$17,776** | **47.6%** | 53% | $14 | 1天 |
-| `WEATHER_STEALTH_ROI` | #10 | [UltimaWe4pon](https://polymarket.com/profile/0x604640601895b678fe76d0e2a06d5cd1985f3f9d) | 🌤️ 气象模型纯血派 | ⚡ 主动Taker扫盘 (+14.5h) | 📐 概率平移组合(左NO+右YES) | **$15,281** | **83.0%** | 29% | $30 | 1天 |
+| `WEATHER_TOP` | #1 | [1DVSBSTD](https://polymarket.com/profile/0xeb1d1cd1b31070fb34b1d1de20d700f59c9959b0) | ⚡ 99¢ METAR扫尾派 | 🔀 混合执行 (+8.5h) | 🛡️ 纯NO狙击 | **$86,135** | **26.9%** | 99% | $49 | 1天 |
+| `WEATHER_TOP` | #3 | [241532532432](https://polymarket.com/profile/0xce0b1054a2adb61a3efe8bcd42acc8d40154b974) | 🌤️ 气象模型纯血派 | 🧱 被动Maker限价 (+7.2h) | ♻️ 链上Merge套利 | **$19,523** | **2.6%** | 62% | $8 | 1天 |
+| `WEATHER_TOP` | #4 | [hello.67](https://polymarket.com/profile/0x2e3ecedec4b004c61670f0dcda382ec0da1f0f92) | 🌤️ 气象模型纯血派 | 🔀 混合执行 (+26.1h) | 📐 概率平移组合(左NO+右YES) | **$19,061** | **16.1%** | 39% | $9 | 1天 |
+| `WEATHER_TOP` | #5 | [tuopushi](https://polymarket.com/profile/0x6dfbcad2e9b057a0188a6ffac5465c72ee8e8186) | 🌤️ 气象模型纯血派 | 🔀 混合执行 (-14.3h) | 📐 概率平移组合(左NO+右YES) | **$18,697** | **42.2%** | 43% | $24 | 1天 |
+| `WEATHER_STEALTH_ROI` | #7 | [WeatherClown](https://polymarket.com/profile/0xf393323ccc3136b4d385eb5e2d80db2aea890459) | 🌤️ 气象模型纯血派 | 🧱 被动Maker限价 (+35.0h) | 📐 概率平移组合(左NO+右YES) | **$17,776** | **47.6%** | 52% | $14 | 1天 |
+| `WEATHER_STEALTH_ROI` | #10 | [UltimaWe4pon](https://polymarket.com/profile/0x604640601895b678fe76d0e2a06d5cd1985f3f9d) | 🌤️ 气象模型纯血派 | ⚡ 主动Taker扫盘 (+13.5h) | 📐 概率平移组合(左NO+右YES) | **$15,281** | **83.0%** | 29% | $28 | 1天 |
 | `WEATHER_STEALTH_ROI` | #18 | [BryceAlmighty](https://polymarket.com/profile/0x1c5ffac27dcb6bf6ad8e60a23fa9daf2c3cffca2) | 🛡️ 纯血高胜率NO狙击 | 🔀 混合执行 (+1.0h) | 🛡️ 纯NO狙击 | **$10,157** | **78.7%** | 100% | $24 | 1天 |
 | `WEATHER_STEALTH_ROI` | #20 | [HWReborn](https://polymarket.com/profile/0xecfffc9a5561ca7588740d47d7da43ea473b5645) | 🌤️ 气象模型纯血派 | 🔀 混合执行 (+22.0h) | 📐 概率平移组合(左NO+右YES) | **$9,471** | **27.7%** | 46% | $6 | 1天 |
 | `WEATHER_STEALTH_ROI` | #44 | [METARNostradamus](https://polymarket.com/profile/0x6cd2a3a01603eb9b0b18d2d17a330f7521508eaa) | 🌙 最低温蓝海专精 | 🔀 混合执行 (+17.7h) | 📐 概率平移组合(左NO+右YES) | **$4,667** | **31.6%** | 78% | $9 | 1天 |
@@ -74,19 +74,19 @@
 | `WEATHER_DEEP_ROI` | #114 | [LebronTheGoat](https://polymarket.com/profile/0xde0590f52e781635508b6d09af33e320f23ce126) | 🌤️ 气象模型纯血派 | 🔀 混合执行 (-1.5h) | 📐 概率平移组合(左NO+右YES) | **$1,868** | **30.4%** | 74% | $14 | 1天 |
 | `WEATHER_TMIN_PRO` | #38 | [bigfunky](https://polymarket.com/profile/0x1d5e0de9cef9c2df5b24ae3ca7828a749cbe64dd) | 🌤️ 气象模型纯血派 | 🧱 被动Maker限价 (+19.9h) | 📐 概率平移组合(左NO+右YES) | **$5,131** | **33.9%** | 30% | $4 | 1天 |
 | `WEATHER_TMIN_PRO` | #67 | [WeatherBettss](https://polymarket.com/profile/0x79ad3e890dc870bf48d9bbf3f226a77746db4eed) | 🌙 最低温蓝海专精 | 🔀 混合执行 (-1.4h) | 📐 概率平移组合(左NO+右YES) | **$3,182** | **35.1%** | 88% | $50 | 1天 |
-| `WEATHER_CLUSTER` | #8 | [0x65f7226a82e093e5115e47ec2f4f7e733cd28b98](https://polymarket.com/profile/0x65f7226a82e093e5115e47ec2f4f7e733cd28b98) | 🌤️ 气象模型纯血派 | 🔀 混合执行 (+23.9h) | ♻️ 链上Merge套利 | **$17,612** | **8.0%** | 47% | $29 | 1天 |
-| `WEATHER_CLUSTER` | #9 | [OnlyLuckNoBrain](https://polymarket.com/profile/0x6a8d1709bfb718d8555d315a983c4816278350f9) | 🌤️ 气象模型纯血派 | 🧱 被动Maker限价 (+12.9h) | 📐 概率平移组合(左NO+右YES) | **$16,115** | **9.3%** | 50% | $6 | 1天 |
-| `WEATHER_CLUSTER` | #13 | [0xeb1b3ef2729ab7be83e1337ec81f24467c7f87c0](https://polymarket.com/profile/0xeb1b3ef2729ab7be83e1337ec81f24467c7f87c0) | 🌤️ 气象模型纯血派 | 🔀 混合执行 (+16.8h) | ♻️ 链上Merge套利 | **$13,603** | **5.3%** | 50% | $16 | 1天 |
-| `CRYPTO` | #1 | [cornboy](https://polymarket.com/profile/0xa1637e689a20a163ff07daab425c610c5ea44dd3) | 📊 加密期权障碍定价派 | 🔀 混合执行 (-) | 常规单腿 | **$824,370** | **71.8%** | 36% | $44 | 1天 |
+| `WEATHER_CLUSTER` | #8 | [0x65f7226a82e093e5115e47ec2f4f7e733cd28b98](https://polymarket.com/profile/0x65f7226a82e093e5115e47ec2f4f7e733cd28b98) | 🌤️ 气象模型纯血派 | 🔀 混合执行 (+24.2h) | ♻️ 链上Merge套利 | **$17,612** | **8.0%** | 47% | $21 | 1天 |
+| `WEATHER_CLUSTER` | #9 | [OnlyLuckNoBrain](https://polymarket.com/profile/0x6a8d1709bfb718d8555d315a983c4816278350f9) | 🌤️ 气象模型纯血派 | 🧱 被动Maker限价 (+12.9h) | 📐 概率平移组合(左NO+右YES) | **$16,115** | **9.3%** | 51% | $6 | 1天 |
+| `WEATHER_CLUSTER` | #13 | [0xeb1b3ef2729ab7be83e1337ec81f24467c7f87c0](https://polymarket.com/profile/0xeb1b3ef2729ab7be83e1337ec81f24467c7f87c0) | 🌤️ 气象模型纯血派 | 🧱 被动Maker限价 (+17.2h) | ♻️ 链上Merge套利 | **$13,603** | **5.3%** | 48% | $14 | 1天 |
+| `CRYPTO` | #1 | [cornboy](https://polymarket.com/profile/0xa1637e689a20a163ff07daab425c610c5ea44dd3) | 📊 加密期权障碍定价派 | 🔀 混合执行 (-) | 常规单腿 | **$824,370** | **71.8%** | 43% | $7 | 1天 |
 | `CRYPTO` | #3 | [LlamaLoco0000](https://polymarket.com/profile/0x93fb8127a1b21a112b11af936361225df0563e4a) | 🧭 综合方向巨鲸 | 🔀 混合执行 (-) | 常规单腿 | **$471,266** | **107.1%** | 31% | $14 | 1天 |
 | `CRYPTO` | #4 | [Sharky6999](https://polymarket.com/profile/0x751a2b86cab503496efd325c8344e10159349ea1) | ⏱️ 加密短周期波动派 | 🧱 被动Maker限价 (-) | 🛡️ 纯NO狙击 | **$427,998** | **26.4%** | 97% | $3 | 1天 |
 | `CRYPTO` | #6 | [soft4never](https://polymarket.com/profile/0xd1049158a102840ce595efc6ab683a0cb6fbacef) | 🛡️ 加密错价NO收割 | 🔀 混合执行 (-) | 🛡️ 纯NO狙击 | **$377,924** | **31.2%** | 100% | $44 | 1天 |
-| `TECH` | #1 | [xtxpleasecallme](https://polymarket.com/profile/0xad5353afe30c2da57709e2704ef3ccdcf67eef24) | 🧭 综合方向巨鲸 | 🔀 混合执行 (-) | 常规单腿 | **$138,222** | **36.3%** | 40% | $2 | 1天 |
-| `TECH` | #2 | [TheWindKnowsmyName](https://polymarket.com/profile/0x17b8dd10eb8657c495fe04a469c956fcc301d5d1) | 🧭 综合方向巨鲸 | 🔀 混合执行 (-) | 常规单腿 | **$86,989** | **11.4%** | 35% | $4 | 1天 |
-| `OVERALL` | #2 | [0xEaab5847277E54bAC3b3c63d4306F08208Fdb786-1795660926723](https://polymarket.com/profile/0xeaab5847277e54bac3b3c63d4306f08208fdb786) | 🎯 早期低价潜伏巨鲸 | 📦 仅兑付/待成交 (-) | 常规单腿 | **$3,148,553** | **14377.0%** | - | - | 1天 |
+| `TECH` | #1 | [xtxpleasecallme](https://polymarket.com/profile/0xad5353afe30c2da57709e2704ef3ccdcf67eef24) | 🎯 早期低价潜伏巨鲸 | 🔀 混合执行 (-) | 常规单腿 | **$138,222** | **36.3%** | 44% | $10 | 1天 |
+| `TECH` | #2 | [TheWindKnowsmyName](https://polymarket.com/profile/0x17b8dd10eb8657c495fe04a469c956fcc301d5d1) | 🧭 综合方向巨鲸 | 🔀 混合执行 (-) | 常规单腿 | **$86,989** | **11.4%** | 44% | $5 | 1天 |
+| `OVERALL` | #2 | [0xEaab5847277E54bAC3b3c63d4306F08208Fdb786-1795660926723](https://polymarket.com/profile/0xeaab5847277e54bac3b3c63d4306f08208fdb786) | 📦 仅兑付/无主动买入·隔离 | 📦 仅兑付/待成交 (-) | 仅兑付 | **$3,148,553** | **14377.0%** | - | - | 1天 |
 | `OVERALL` | #3 | [Robloxlegend2008](https://polymarket.com/profile/0x6ac5bb06a9eb05641fd5e82640268b92f3ab4b6e) | ⚠️ 机构50/50做市对冲·勿盲跟 | 🧱 被动Maker限价 (-) | 常规单腿 | **$2,456,589** | **3.5%** | 33% | $838 | 1天 |
 | `OVERALL` | #4 | [CoffeeDespiser](https://polymarket.com/profile/0x629c2844d5c0e36774a67fe10dcd43ca31a76c01) | 🎯 早期低价潜伏巨鲸 | 🔀 混合执行 (-) | 常规单腿 | **$1,925,010** | **396.4%** | 68% | $97 | 1天 |
-| `OVERALL` | #5 | [0x2c335066FE58fe9237c3d3Dc7b275C2a034a0563-1759935795465](https://polymarket.com/profile/0x2c335066fe58fe9237c3d3dc7b275c2a034a0563) | ⚠️ 机构50/50做市对冲·勿盲跟 | 🧱 被动Maker限价 (-) | 常规单腿 | **$1,853,906** | **0.9%** | 64% | $15 | 1天 |
+| `OVERALL` | #5 | [0x2c335066FE58fe9237c3d3Dc7b275C2a034a0563-1759935795465](https://polymarket.com/profile/0x2c335066fe58fe9237c3d3dc7b275c2a034a0563) | ⚠️ 机构50/50做市对冲·勿盲跟 | 🧱 被动Maker限价 (-) | 常规单腿 | **$1,853,906** | **0.9%** | 71% | $15 | 1天 |
 
 ## 六、单城多档 X 光透视（含跨时锁利捕获）
 
@@ -96,10 +96,10 @@
 
 ### [241532532432](https://polymarket.com/profile/0xce0b1054a2adb61a3efe8bcd42acc8d40154b974) — 🌤️ 气象模型纯血派 · 🧱 被动Maker限价
 - **Highest temperature in Lucknow on December 20?** ($1,133)：`No` 17°C(97.4→100.0¢) · `No` 18°C(95.4→100.0¢) · `No` 22°C(94.1→100.0¢)
-- **Highest temperature in Lucknow on December 21?** ($912)：`No` 22°C(66.7→63.0¢) · `No` 23°C(89.6→88.0¢) · `No` 19°C(94.9→94.0¢) · `No` 21°C(66.5→66.0¢)
+- **Highest temperature in Lucknow on December 21?** ($943)：`No` 22°C(66.1→57.5¢) · `No` 23°C(89.6→94.0¢) · `No` 19°C(94.9→94.5¢) · `No` 21°C(66.3→69.5¢)
 
 ### [hello.67](https://polymarket.com/profile/0x2e3ecedec4b004c61670f0dcda382ec0da1f0f92) — 🌤️ 气象模型纯血派 · 🔀 混合执行
-- **Highest temperature in Taipei on December 20?** ($758)：`No` 18°C(75.3→99.9¢)
+- **Highest temperature in Taipei on December 20?** ($758)：`No` 18°C(75.3→100.0¢)
 - **Highest temperature in Madrid on December 20?** ($688)：`No` 11°C(75.5→100.0¢)
 
 ### [tuopushi](https://polymarket.com/profile/0x6dfbcad2e9b057a0188a6ffac5465c72ee8e8186) — 🌤️ 气象模型纯血派 · 🔀 混合执行
@@ -108,11 +108,11 @@
 
 ### [WeatherClown](https://polymarket.com/profile/0xf393323ccc3136b4d385eb5e2d80db2aea890459) — 🌤️ 气象模型纯血派 · 🧱 被动Maker限价
 - **Highest temperature in Shanghai on December 20?** ($699)：`Yes` 8°C(27.4→100.0¢) · `No` 6°C(84.3→100.0¢) · `No` 7°C(47.9→100.0¢)
-- **Highest temperature in Wellington on December 21?** ($562)：`No` 23°C(85.0→95.0¢) · `No` 20°C(87.6→72.5¢) · `No` 19°C(92.5→92.5¢)
+- **Highest temperature in Wellington on December 21?** ($560)：`No` 23°C(85.0→95.0¢) · `No` 20°C(87.6→71.0¢) · `No` 19°C(92.5→92.9¢)
 
 ### [UltimaWe4pon](https://polymarket.com/profile/0x604640601895b678fe76d0e2a06d5cd1985f3f9d) — 🌤️ 气象模型纯血派 · ⚡ 主动Taker扫盘
-- **Highest temperature in Warsaw on December 21?** ($961)：`No` 11°C(51.9→66.5¢) · `Yes` 10°C(33.0→49.0¢) · `Yes` 9°C(11.7→13.0¢)
-- **Highest temperature in Tel Aviv on December 20?** ($812)：`Yes` 21°C(23.5→99.8¢)
+- **Highest temperature in Warsaw on December 21?** ($967)：`No` 11°C(51.9→67.0¢) · `Yes` 10°C(33.0→49.5¢) · `Yes` 9°C(11.7→13.0¢)
+- **Highest temperature in Tel Aviv on December 20?** ($813)：`Yes` 21°C(23.5→100.0¢)
 
 ### [BryceAlmighty](https://polymarket.com/profile/0x1c5ffac27dcb6bf6ad8e60a23fa9daf2c3cffca2) — 🛡️ 纯血高胜率NO狙击 · 🔀 混合执行
 - **Highest temperature in Singapore on December 20?** ($614)：`No` 30°C(77.1→100.0¢) · `No` 31°C(78.8→100.0¢) · `No` 29°C(70.6→100.0¢)
@@ -120,15 +120,15 @@
 
 ### [HWReborn](https://polymarket.com/profile/0xecfffc9a5561ca7588740d47d7da43ea473b5645) — 🌤️ 气象模型纯血派 · 🔀 混合执行
 - **Highest temperature in Hong Kong on December 20?** ($556)：`No` 17°C(93.8→100.0¢) · `No` 16°C(79.8→100.0¢) · `No` 15°C(60.9→99.8¢)
-- **Highest temperature in Lucknow on December 22?** ($260)：`No` 19°C(93.0→92.5¢) · `No` 20°C(88.6→86.5¢)
+- **Highest temperature in Lucknow on December 22?** ($262)：`No` 19°C(93.0→92.5¢) · `No` 20°C(88.6→88.5¢)
 
 ### [METARNostradamus](https://polymarket.com/profile/0x6cd2a3a01603eb9b0b18d2d17a330f7521508eaa) — 🌙 最低温蓝海专精 · 🔀 混合执行
-- **Lowest temperature in Shanghai on December 20?** ($113)：`Yes` 2°C(40.6→81.0¢)
-- **Lowest temperature in NYC on December 21?** ($85)：`No` between 40°F and 41°F(69.8→81.5¢) · `Yes` between 42°F and 43°F(39.1→41.5¢)
+- **Lowest temperature in Shanghai on December 20?** ($127)：`Yes` 2°C(40.6→91.0¢)
+- **Lowest temperature in London on December 20?** ($92)：`No` 6°C(75.9→88.5¢) · `Yes` 7°C(57.0→77.5¢)
 
 ### [BeefSlayer](https://polymarket.com/profile/0x331bf91c132af9d921e1908ca0979363fc47193f) — 🌤️ 气象模型纯血派 · 🔀 混合执行
 - **Precipitation in Seoul in December? (HIGHER STRIKES)** ($675)：`Yes` f precipitation in December?(98.0→98.1¢)
-- **Will any Category 4 hurricane make landfall in the US in before 2027?** ($519)：`No` n the US in before 2027?(87.7→99.1¢)
+- **Will any Category 4 hurricane make landfall in the US in before 2027?** ($515)：`No` n the US in before 2027?(87.7→98.4¢)
 
 ### [0x8743a7d90DfD12E310e501bD890E60bA950360F7-1769535151007](https://polymarket.com/profile/0xe031faf264c8ffb997740d4b11fdf78bb8d2cf1a) — 🌤️ 气象模型纯血派 · 🔀 混合执行
 - **Next French Presidential Election: who will advance to the 2nd round?** ($2,901)：`No` rench presidential election?(96.1→96.3¢) · `No` rench presidential election?(96.7→98.1¢) · `No` rench presidential election?(97.1→97.6¢) · `No` rench presidential election?(64.7→94.2¢)
@@ -151,44 +151,44 @@
 - **Highest temperature in Seoul (Incheon) on December 20?** ($1,573)：`Yes` 1°C(19.2→100.0¢)
 
 ### [OnlyLuckNoBrain](https://polymarket.com/profile/0x6a8d1709bfb718d8555d315a983c4816278350f9) — 🌤️ 气象模型纯血派 · 🧱 被动Maker限价
-- **Highest temperature in Tel Aviv on December 20?** ($927)：`Yes` 21°C(22.9→99.8¢) · `No` 20°C(44.1→100.0¢)
+- **Highest temperature in Tel Aviv on December 20?** ($928)：`Yes` 21°C(22.9→100.0¢) · `No` 20°C(44.1→100.0¢)
 - **Highest temperature in Taipei on December 20?** ($533)：`Yes` 17°C(34.0→100.0¢) · `No` 16°C(58.4→100.0¢)
 
-### [0xeb1b3ef2729ab7be83e1337ec81f24467c7f87c0](https://polymarket.com/profile/0xeb1b3ef2729ab7be83e1337ec81f24467c7f87c0) — 🌤️ 气象模型纯血派 · 🔀 混合执行
-- **Highest temperature in Milan on December 20?** ($1,573)：`Yes` 8°C(21.0→92.0¢)
-- **Highest temperature in Amsterdam on December 20?** ($1,342)：`Yes` 10°C(32.4→97.8¢) · `No` 9°C(31.0→100.0¢)
+### [0xeb1b3ef2729ab7be83e1337ec81f24467c7f87c0](https://polymarket.com/profile/0xeb1b3ef2729ab7be83e1337ec81f24467c7f87c0) — 🌤️ 气象模型纯血派 · 🧱 被动Maker限价
+- **Highest temperature in Milan on December 20?** ($1,658)：`Yes` 8°C(21.0→97.0¢)
+- **Highest temperature in Amsterdam on December 20?** ($1,345)：`Yes` 10°C(32.4→98.1¢) · `No` 9°C(31.0→100.0¢)
 
 ### [cornboy](https://polymarket.com/profile/0xa1637e689a20a163ff07daab425c610c5ea44dd3) — 📊 加密期权障碍定价派 · 🔀 混合执行
-- **What price will Bitcoin hit in December?** ($191,595)：`No` n reach $57,500 in December?(86.6→91.5¢) · `No` n reach $55,000 in December?(80.9→84.5¢) · `No` n reach $52,500 in December?(79.8→71.5¢) · `No` n reach $60,000 in December?(90.3→95.9¢)
-- **What price will Bitcoin hit in 2026?** ($106,100)：`No` 55,000 by December 31, 2026?(84.1→84.5¢) · `No` 60,000 by December 31, 2026?(93.2→95.2¢) · `No` 20,000 by December 31, 2026?(98.4→99.9¢) · `No` 65,000 by December 31, 2026?(97.2→98.2¢)
+- **What price will Bitcoin hit in December?** ($191,987)：`No` n reach $57,500 in December?(86.6→91.5¢) · `No` n reach $55,000 in December?(80.9→85.0¢) · `No` n reach $52,500 in December?(79.8→73.5¢) · `No` n reach $60,000 in December?(90.3→96.0¢)
+- **What price will Bitcoin hit in 2026?** ($106,659)：`No` 55,000 by December 31, 2026?(84.1→85.5¢) · `No` 60,000 by December 31, 2026?(93.2→95.5¢) · `No` 20,000 by December 31, 2026?(98.4→99.9¢) · `No` 65,000 by December 31, 2026?(97.2→98.4¢)
 
 ### [LlamaLoco0000](https://polymarket.com/profile/0x93fb8127a1b21a112b11af936361225df0563e4a) — 🧭 综合方向巨鲸 · 🔀 混合执行
 - **French Presidential Election Winner** ($771,940)：`No` rench presidential election?(59.1→53.8¢) · `No` rench presidential election?(89.8→68.8¢) · `Yes` rench presidential election?(11.6→9.5¢) · `Yes` rench presidential election?(3.8→0.4¢)
 - **Will the Iranian regime fall before 2028?** ($39,795)：`Yes` regime fall before 2028?(19.3→16.5¢)
 
 ### [Sharky6999](https://polymarket.com/profile/0x751a2b86cab503496efd325c8344e10159349ea1) — ⏱️ 加密短周期波动派 · 🧱 被动Maker限价
-- **What price will Bitcoin hit in 2026?** ($424,226)：`No` 90,000 by December 31, 2026?(95.4→99.8¢) · `No` 00,000 by December 31, 2026?(96.1→99.9¢) · `No` 95,000 by December 31, 2026?(96.7→99.9¢) · `No` 60,000 by December 31, 2026?(95.0→95.2¢)
-- **What price will Bitcoin hit in December?** ($193,732)：`No` n reach $60,000 in December?(94.7→95.9¢) · `No` n reach $57,500 in December?(90.1→91.5¢) · `No` n reach $65,000 in December?(97.4→98.0¢) · `No` n reach $62,500 in December?(96.7→97.2¢)
+- **What price will Bitcoin hit in 2026?** ($423,891)：`No` 90,000 by December 31, 2026?(95.4→99.8¢) · `No` 00,000 by December 31, 2026?(96.1→99.9¢) · `No` 95,000 by December 31, 2026?(96.7→99.9¢) · `No` 60,000 by December 31, 2026?(95.0→95.5¢)
+- **What price will Bitcoin hit in December?** ($193,928)：`No` n reach $60,000 in December?(94.7→96.0¢) · `No` n reach $57,500 in December?(90.1→91.5¢) · `No` n reach $65,000 in December?(97.4→98.0¢) · `No` n reach $62,500 in December?(96.7→97.5¢)
 
 ### [soft4never](https://polymarket.com/profile/0xd1049158a102840ce595efc6ab683a0cb6fbacef) — 🛡️ 加密错价NO收割 · 🔀 混合执行
-- **What price will Bitcoin hit in 2026?** ($310,810)：`No` 90,000 by December 31, 2026?(96.4→99.8¢) · `No` 30,000 by December 31, 2026?(94.3→97.8¢) · `No` 25,000 by December 31, 2026?(96.2→99.2¢) · `No` 60,000 by December 31, 2026?(94.3→95.2¢)
-- **What price will Bitcoin hit in December?** ($231,475)：`No` n reach $67,500 in December?(89.0→98.6¢) · `No` n reach $65,000 in December?(83.0→98.0¢) · `No` n reach $70,000 in December?(92.4→99.0¢) · `No` n reach $62,500 in December?(85.7→97.2¢)
+- **What price will Bitcoin hit in 2026?** ($311,001)：`No` 90,000 by December 31, 2026?(96.4→99.8¢) · `No` 30,000 by December 31, 2026?(94.3→97.7¢) · `No` 25,000 by December 31, 2026?(96.2→99.2¢) · `No` 60,000 by December 31, 2026?(94.3→95.5¢)
+- **What price will Bitcoin hit in December?** ($231,341)：`No` n reach $67,500 in December?(89.0→98.6¢) · `No` n reach $65,000 in December?(83.0→98.0¢) · `No` n reach $70,000 in December?(92.4→99.0¢) · `No` n reach $62,500 in December?(85.7→97.5¢)
 
-### [xtxpleasecallme](https://polymarket.com/profile/0xad5353afe30c2da57709e2704ef3ccdcf67eef24) — 🧭 综合方向巨鲸 · 🔀 混合执行
-- **Venezuela leader end of 2026?** ($25,743)：`No` the leader of Venezuela end of 2026(94.3→86.1¢) · `Yes` the leader of Venezuela end of 2026(1.8→85.8¢)
-- **How many Jensen Huang affairs will be reported by December 31?** ($4,231)：`Yes` reported by December 31(18.4→43.0¢) · `Yes` reported by December 31(9.0→9.6¢) · `Yes` reported by December 31(10.5→10.3¢) · `Yes` reported by December 31(34.3→36.5¢)
+### [xtxpleasecallme](https://polymarket.com/profile/0xad5353afe30c2da57709e2704ef3ccdcf67eef24) — 🎯 早期低价潜伏巨鲸 · 🔀 混合执行
+- **Venezuela leader end of 2026?** ($25,744)：`No` the leader of Venezuela end of 2026(94.3→86.1¢) · `Yes` the leader of Venezuela end of 2026(1.8→86.0¢)
+- **How many Jensen Huang affairs will be reported by December 31?** ($4,226)：`Yes` reported by December 31(18.4→43.0¢) · `Yes` reported by December 31(9.0→9.6¢) · `Yes` reported by December 31(10.5→10.3¢) · `Yes` reported by December 31(34.3→36.5¢)
 
 ### [TheWindKnowsmyName](https://polymarket.com/profile/0x17b8dd10eb8657c495fe04a469c956fcc301d5d1) — 🧭 综合方向巨鲸 · 🔀 混合执行
 - **Strait of Hormuz traffic returns to normal by December 31?** ($24,300)：`No` o normal by December 31?(88.7→99.8¢)
 - **Will Tiger Woods play in a PGA Tournament in 2026?** ($22,264)：`No`  PGA Tournament in 2026?(94.5→100.0¢)
 
-### [0xEaab5847277E54bAC3b3c63d4306F08208Fdb786-1795660926723](https://polymarket.com/profile/0xeaab5847277e54bac3b3c63d4306f08208fdb786) — 🎯 早期低价潜伏巨鲸 · 📦 仅兑付/待成交
-- **Who will sing the national anthem at the 2027 Big Game?** ($125)：`Yes` anthem at the 2027 Big Game?(0.9→23.4¢) · `Yes` anthem at the 2027 Big Game?(0.9→23.2¢) · `Yes` anthem at the 2027 Big Game?(0.9→36.4¢) · `Yes` anthem at the 2027 Big Game?(0.9→14.9¢)
-- **Next Muse Spark Model (1.4+) released on...?** ($113)：`Yes` released(3.1→23.4¢) · `Yes` released(3.1→27.1¢) · `Yes` released(3.1→21.6¢) · `Yes` released(3.1→12.6¢)
+### [0xEaab5847277E54bAC3b3c63d4306F08208Fdb786-1795660926723](https://polymarket.com/profile/0xeaab5847277e54bac3b3c63d4306f08208fdb786) — 📦 仅兑付/无主动买入·隔离 · 📦 仅兑付/待成交
+- **Next Muse Spark Model (1.4+) released on...?** ($113)：`Yes` released(3.1→23.2¢) · `Yes` released(3.1→27.3¢) · `Yes` released(3.1→21.6¢) · `Yes` released(3.1→12.6¢)
+- **Who will sing the national anthem at the 2027 Big Game?** ($112)：`Yes` anthem at the 2027 Big Game?(0.9→23.2¢) · `Yes` anthem at the 2027 Big Game?(0.9→23.0¢) · `Yes` anthem at the 2027 Big Game?(0.9→23.5¢) · `Yes` anthem at the 2027 Big Game?(0.9→14.9¢)
 
 ### [Robloxlegend2008](https://polymarket.com/profile/0x6ac5bb06a9eb05641fd5e82640268b92f3ab4b6e) — ⚠️ 机构50/50做市对冲·勿盲跟 · 🧱 被动Maker限价
 - **Republican Presidential Nominee 2028** ($4,473,208)：`No` can presidential nomination?(50.0→69.0¢) · `Yes` can presidential nomination?(50.0→31.1¢)
-- **NBA: 2026-27 Rookie of the Year** ($3,907)：`No` 6-27 NBA Rookie of the Year?(65.7→59.0¢) · `Yes` 6-27 NBA Rookie of the Year?(13.9→13.5¢) · `No` 6-27 NBA Rookie of the Year?(92.0→82.0¢) · `Yes` 6-27 NBA Rookie of the Year?(32.5→19.1¢)
+- **NBA: 2026-27 Rookie of the Year** ($3,905)：`No` 6-27 NBA Rookie of the Year?(65.7→59.0¢) · `Yes` 6-27 NBA Rookie of the Year?(13.9→13.5¢) · `No` 6-27 NBA Rookie of the Year?(92.0→81.0¢) · `Yes` 6-27 NBA Rookie of the Year?(32.5→19.4¢)
 
 ### [CoffeeDespiser](https://polymarket.com/profile/0x629c2844d5c0e36774a67fe10dcd43ca31a76c01) — 🎯 早期低价潜伏巨鲸 · 🔀 混合执行
 - **French Presidential Election Winner** ($8,163)：`No` rench presidential election?(56.8→53.8¢) · `Yes` rench presidential election?(0.5→9.5¢) · `Yes` rench presidential election?(0.7→31.1¢) · `Yes` rench presidential election?(1.1→2.9¢)
@@ -196,4 +196,4 @@
 
 ### [0x2c335066FE58fe9237c3d3Dc7b275C2a034a0563-1759935795465](https://polymarket.com/profile/0x2c335066fe58fe9237c3d3dc7b275c2a034a0563) — ⚠️ 机构50/50做市对冲·勿盲跟 · 🧱 被动Maker限价
 - **Presidential Election Winner 2028** ($5,000,000)：`No` 28 US Presidential Election?(50.0→84.2¢) · `Yes` 28 US Presidential Election?(50.0→15.8¢)
-- **Pro Football: NFC East Champion** ($110,339)：`No` wboys win the 2026 NFC East?(51.0→96.1¢)
+- **Pro Football: NFC East Champion** ($110,396)：`No` wboys win the 2026 NFC East?(51.0→96.2¢)

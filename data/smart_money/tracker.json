@@ -27,7 +27,7 @@
         "rank": 1
       }
     ],
-    "archetype": "DIRECTIONAL_WHALE",
+    "archetype": "EARLY_ASYMMETRIC",
     "cluster_id": null,
     "execution_mode": "HYBRID"
   },
@@ -121,7 +121,7 @@
         "rank": 2
       }
     ],
-    "archetype": "EARLY_ASYMMETRIC",
+    "archetype": "REDEEM_FARM",
     "cluster_id": null,
     "execution_mode": "UNKNOWN"
   },
@@ -296,7 +296,7 @@
     ],
     "archetype": "WEATHER_MODEL_PRO",
     "cluster_id": "cluster_1",
-    "execution_mode": "HYBRID"
+    "execution_mode": "MAKER_PASSIVE"
   },
   "0x6ac5bb06a9eb05641fd5e82640268b92f3ab4b6e": {
     "user_name": "Robloxlegend2008",
@@ -333,9 +333,9 @@
   "_meta_last_clusters": [
     {
       "date": "2026-12-20",
-      "label": "241532532432 + hello.67 + 0x65f7226a82e093e5115e 等11号",
+      "label": "241532532432 + hello.67 + cigarettes 等12号",
       "type": "多钱包并发矩阵",
-      "combined_pnl": 143758.0
+      "combined_pnl": 162378.0
     },
     {
       "date": "2026-12-20",
