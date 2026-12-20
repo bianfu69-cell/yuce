@@ -349,9 +349,100 @@ function renderHeaderAndKpis() {
 }
 
 function renderOverview() {
-  const { b1, b3, a4, equity_curve, v4, v5 } = DATA;
+  const { b1, b3, a4, equity_curve, v4, v5, v5_real, ic_review } = DATA;
   const hasV4 = Boolean(v4 && v4.summary);
   const hasV5 = Boolean(v5 && v5.summary);
+
+  // Render IC Strategic Direction Review Gate Banner
+  if ($("icReviewBanner")) {
+    if (ic_review && ic_review.headline_cn) {
+      $("icReviewBanner").style.display = "block";
+      $("icReviewBanner").className = "ic-banner card " + (ic_review.status === "EARLY_REVIEW_ALERT" ? "alert" : (ic_review.status === "READY_FOR_REVIEW" ? "ready" : ""));
+      const alHtml = (ic_review.alerts || []).length
+        ? `<div class="veto-list" style="margin-top:6px;">${ic_review.alerts.map((a) => `<span class="pill pill-warn">⚠️ ${esc(a)}</span>`).join("")}</div>`
+        : "";
+      $("icReviewBanner").innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <div><strong>🧭 投委会方向复评提醒：</strong>${esc(ic_review.headline_cn)}</div>
+          <span class="pill pill-neutral">运行 ${Number(ic_review.days_elapsed || 0).toFixed(1)}/${ic_review.target_days || 14} 天 · 进度 ${Number(ic_review.progress_pct || 0).toFixed(0)}%</span>
+        </div>
+        ${alHtml}
+      `;
+    } else {
+      $("icReviewBanner").style.display = "none";
+    }
+  }
+
+  // Render Real-World Execution & $10/$100/$1,000 Capacity Stress Lab
+  if ($("execRealityPanel")) {
+    if (v5_real && v5_real.taker && Object.keys(v5_real.taker).length > 0 && v5_real.maker && Object.keys(v5_real.maker).length > 0) {
+      const tk = v5_real.taker || {};
+      const mk = v5_real.maker || {};
+      const cap = v5_real.capacity || {};
+      const ct = cap.tiers || {};
+      const tkFr = tk.fill_rate_pct !== null && tk.fill_rate_pct !== undefined ? `${tk.fill_rate_pct}%` : "待尝试";
+      const tkSl = tk.avg_slip_cents !== null && tk.avg_slip_cents !== undefined ? `${Number(tk.avg_slip_cents) >= 0 ? "+" : ""}${tk.avg_slip_cents}¢` : "-";
+      const mkFr = mk.fill_rate_pct !== null && mk.fill_rate_pct !== undefined ? `${mk.fill_rate_pct}%` : "待验真";
+      const tierRows = ["10", "100", "1000"].filter((k) => ct[k]).map((k) => {
+        const t = ct[k];
+        return `<tr>
+          <td><strong>$${Number(k).toLocaleString()}</strong></td>
+          <td class="${t.viable_pct >= 70 ? "text-green" : (t.viable_pct >= 30 ? "text-amber" : "text-red")}"><strong>${t.viable_pct}%</strong></td>
+          <td>${t.avg_fill_pct}%</td>
+          <td>${t.avg_slip_cents}¢</td>
+          <td class="${t.avg_res_edge_pct >= 5 ? "text-green" : "text-red"}">${t.avg_res_edge_pct >= 0 ? "+" : ""}${t.avg_res_edge_pct}%</td>
+        </tr>`;
+      }).join("");
+      $("execRealityPanel").style.display = "grid";
+      $("execRealityPanel").innerHTML = `
+        <div class="card">
+          <div class="sig-head">
+            <div class="sig-title">🧪 实盘级成交仿真（理想 v5 vs 12s延迟抢单 vs 链上验真Maker）</div>
+            <span class="pill pill-safe">扣50% L1被抢</span>
+          </div>
+          <table class="cap-table">
+            <thead><tr><th>执行口径</th><th>净值</th><th>成交率</th><th>滑点 / 状态</th><th>vs 理想</th></tr></thead>
+            <tbody>
+              <tr>
+                <td>理想 v5（L1即时）</td>
+                <td class="text-purple"><strong>$${Number(v5_real.ideal_v5_equity || 100).toFixed(2)}</strong></td>
+                <td>100%</td>
+                <td class="muted">基准对照</td>
+                <td>-</td>
+              </tr>
+              <tr>
+                <td>12s延迟 Taker</td>
+                <td class="${Number(tk.ret_pct || 0) >= 0 ? "text-green" : "text-red"}"><strong>$${Number(tk.equity_usd || 100).toFixed(2)}</strong></td>
+                <td>${tkFr} (漏${tk.total_missed || 0})</td>
+                <td>${tkSl}</td>
+                <td>${Number(tk.gap_vs_ideal_pct || 0) >= 0 ? "+" : ""}${Number(tk.gap_vs_ideal_pct || 0).toFixed(2)}%</td>
+              </tr>
+              <tr>
+                <td>链上验真 Maker</td>
+                <td class="text-cyan"><strong>$${Number(mk.equity_usd || 100).toFixed(2)}</strong></td>
+                <td>${mkFr} (过${mk.total_expired || 0})</td>
+                <td>挂单 ${mk.pending_count || 0} (0%费)</td>
+                <td>${Number(mk.gap_vs_ideal_pct || 0) >= 0 ? "+" : ""}${Number(mk.gap_vs_ideal_pct || 0).toFixed(2)}%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card">
+          <div class="sig-head">
+            <div class="sig-title">📊 $10 / $100 / $1,000 容量压力实验室</div>
+            <span class="pill pill-lock">中位正EV容量 $${Number(cap.median_max_ev_usd || 0).toFixed(0)}</span>
+          </div>
+          <table class="cap-table">
+            <thead><tr><th>下单档位</th><th>可执行信号占比</th><th>平均成交度</th><th>VWAP滑点</th><th>剩余净优势</th></tr></thead>
+            <tbody>${tierRows || '<tr><td colspan="5" class="muted">等待本轮活信号采集盘口深度...</td></tr>'}</tbody>
+          </table>
+          <div class="muted" style="margin-top:6px;font-size:11.5px;">基于 ${cap.sample_count || 0} 个最新天气活信号 L1→Ln 真实深度（已扣除 50% 卖一被更快机器抢单）。</div>
+        </div>
+      `;
+    } else {
+      $("execRealityPanel").style.display = "none";
+    }
+  }
 
   // Render 3-way PK cards (Champion v3 vs Challenger v4 vs Scholar Fusion v5)
   if (hasV4) {
@@ -1116,7 +1207,9 @@ function renderSmartMoney() {
             </div>
           `).join("");
 
-          const catBadge = w.category === "WEATHER" ? "pill-a" : w.category === "TECH" ? "pill-b" : "pill-aplus";
+          const catBadge = w.category === "WEATHER" ? "pill-a" : w.category === "CRYPTO" ? "pill-v5" : w.category === "TECH" ? "pill-b" : "pill-aplus";
+          const vs = dna.value_score || {};
+          const vsCls = vs.grade === "S" ? "pill-grade-s" : vs.grade === "A" ? "pill-aplus" : vs.grade === "WARN" ? "pill-warn-hedge" : "pill-neutral";
           return `
             <div class="card">
               <div class="sig-head">
@@ -1129,6 +1222,7 @@ function renderSmartMoney() {
               </div>
               <div class="dna-pills" style="margin-top:6px;">
                 <span class="pill ${archCls}">${esc(dna.archetype_label || dna.style_tag || "-")}</span>
+                ${vs.grade ? `<span class="pill ${vsCls}" title="${esc(vs.summary_cn || "")}">价值评级 ${esc(vs.grade)} · 容量${esc(vs.capacity_tier || "-")} · 左尾${esc(vs.tail_risk || "-")}</span>` : ""}
               </div>
               <div class="sig-metrics" style="margin-top:10px;">
                 <div><div class="m-lbl">30天净盈利</div><div class="m-val text-green">$${Number(w.pnl_30d).toLocaleString()}</div></div>

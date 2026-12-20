@@ -601,6 +601,80 @@ def write_v5_pnl_artifacts(
     return v5_stats
 
 
+def compute_strategic_review_status(
+    v4_res: dict[str, Any] | None,
+    v4_stats: dict[str, Any] | None,
+    v5_res: dict[str, Any] | None,
+    v5_stats: dict[str, Any] | None,
+    v5_real: dict[str, Any] | None,
+    now_utc: dt.datetime,
+) -> dict[str, Any]:
+    """Track 14-day / 30-settled IC Strategic Direction Review Gate + early red-flag alerts."""
+    target_days = 14
+    target_settled = 30
+
+    start_iso = ((v5_res or {}).get("meta") or {}).get("started_at") or ((v4_res or {}).get("meta") or {}).get("started_at")
+    days_elapsed = 0.0
+    if start_iso:
+        try:
+            sdt = dt.datetime.fromisoformat(str(start_iso).replace("Z", "+00:00"))
+            if sdt.tzinfo is None:
+                sdt = sdt.replace(tzinfo=dt.timezone.utc)
+            days_elapsed = max(0.0, (now_utc - sdt).total_seconds() / 86400.0)
+        except Exception:
+            days_elapsed = 0.0
+
+    settled_v4 = int((v4_stats or {}).get("won_trades", 0)) + int((v4_stats or {}).get("lost_trades", 0))
+    settled_v5 = int((v5_stats or {}).get("won_trades", 0)) + int((v5_stats or {}).get("lost_trades", 0))
+    max_settled = max(settled_v4, settled_v5)
+
+    alerts: list[str] = []
+    if v5_real:
+        tk = v5_real.get("taker") or {}
+        mk = v5_real.get("maker") or {}
+        if int(tk.get("attempts") or 0) >= 10 and (tk.get("missed_rate_pct") or 0.0) > 40.0:
+            alerts.append(f"抢单漏单率 {tk['missed_rate_pct']:.1f}% (>40%)：云端延迟偏高，建议评估 Maker 挂单或本地/VPS 节点")
+        if int(tk.get("total_fills") or 0) >= 5 and (tk.get("avg_slip_cents") or 0.0) > 3.0:
+            alerts.append(f"延迟抢单平均滑点 +{tk['avg_slip_cents']:.2f}¢ (>3¢)：浅盘口侵蚀严重，建议缩仓或扩容至 CRYPTO")
+        combined_fills = int(tk.get("total_fills") or 0) + int(mk.get("total_fills") or 0)
+        if combined_fills >= 15 and float(mk.get("ret_pct") or 0.0) - float(tk.get("ret_pct") or 0.0) > 3.0:
+            alerts.append("链上验真 Maker 显著跑赢 Taker (>3%)：建议把主执行路径切换为 0 费率被动限价挂单")
+
+    for lbl, st in [("v4", v4_stats), ("v5", v5_stats)]:
+        br = (st or {}).get("brier") or {}
+        bss = br.get("brier_skill_pct")
+        if int(br.get("count") or 0) >= 20 and bss is not None and float(bss) < -5.0:
+            alerts.append(f"{lbl} 模型 Brier 校准技巧分 {bss:+.1f}% (<-5%)：概率劣于市场盘口，需回炉重校 EMOS")
+
+    if days_elapsed >= target_days or max_settled >= target_settled:
+        status = "READY_FOR_REVIEW"
+        headline = f"🔔 已达投委会方向复评节点（已运行 {days_elapsed:.1f} 天 / 最高结算 {max_settled} 笔），请召开全团队复评！"
+    elif alerts:
+        status = "EARLY_REVIEW_ALERT"
+        headline = f"⚠️ 触发 {len(alerts)} 条提前方向复评警报（距常规复评节点剩余 {max(0.0, target_days - days_elapsed):.1f} 天）"
+    else:
+        status = "ON_TRACK"
+        headline = f"🟢 实验按计划推进中（距 14 天 / 30 笔方向复评还剩 {max(0.0, target_days - days_elapsed):.1f} 天）"
+
+    return {
+        "status": status,
+        "headline_cn": headline,
+        "days_elapsed": round(days_elapsed, 1),
+        "target_days": target_days,
+        "settled_v4": settled_v4,
+        "settled_v5": settled_v5,
+        "target_settled": target_settled,
+        "progress_pct": round(min(100.0, max((days_elapsed / target_days) * 100.0, (max_settled / target_settled) * 100.0)), 1),
+        "alerts": alerts,
+        "next_review_checklist": [
+            "对比理想 v5 vs 12s延迟抢单 Taker vs 链上验真 Maker 净值差与滑点吞噬",
+            "复核 $10 / $100 / $1,000 容量压力曲线，确定实盘目标体量",
+            "基于 CRYPTO_PLAYBOOKS.md 决议是否立项 v6（周线期权障碍定价 C1 + 尾部纯 NO C2）",
+            "执行冠军/挑战者晋升、参数调优或淘汰回滚决议",
+        ],
+    }
+
+
 def write_cloud_pnl_artifacts(
     paper: dict[str, Any],
     mm_sim: dict[str, Any],
@@ -610,6 +684,8 @@ def write_cloud_pnl_artifacts(
     v4_stats: dict[str, Any] | None = None,
     v5_res: dict[str, Any] | None = None,
     v5_stats: dict[str, Any] | None = None,
+    v5_real: dict[str, Any] | None = None,
+    ic_review: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Write PNL_REPORT.md (Champion v3 + v3 vs v4 PK), data/daily_pnl.json, and docs/data/trades.csv."""
     stats = compute_pnl_analytics(paper, mm_sim, equity_curve, runs, ledger_path=DATA_DIR / "paper_trades.jsonl", include_a4=True)
@@ -638,9 +714,45 @@ def write_cloud_pnl_artifacts(
         "",
         f"> **最后更新时间**：{stats['updated_at_cn']}  ",
         f"> **在线可视化看板**：{PAGES_URL}  ",
-        f"> **版本对比账本**：[PNL_REPORT_V4.md](./PNL_REPORT_V4.md) · [PNL_REPORT_V5.md](./PNL_REPORT_V5.md) | **CSV 下载**：`docs/data/trades.csv` / `trades_v4.csv` / `trades_v5.csv`",
+        f"> **版本对比账本**：[PNL_REPORT_V4.md](./PNL_REPORT_V4.md) · [PNL_REPORT_V5.md](./PNL_REPORT_V5.md) | **加密研究**：[CRYPTO_PLAYBOOKS.md](./CRYPTO_PLAYBOOKS.md) | **CSV 下载**：`docs/data/trades.csv` / `trades_v4.csv` / `trades_v5.csv`",
         "",
     ]
+
+    if ic_review:
+        lines += [
+            f"> **投委会方向复评提醒**：{ic_review['headline_cn']}（进度 `{ic_review['progress_pct']}%` · `v4` 结算 {ic_review['settled_v4']} 笔 · `v5` 结算 {ic_review['settled_v5']} 笔）",
+            "",
+        ]
+        for al in ic_review.get("alerts") or []:
+            lines.append(f"> - ⚠️ {al}")
+        if ic_review.get("alerts"):
+            lines.append("")
+
+    if v5_real:
+        tk = v5_real.get("taker") or {}
+        mk = v5_real.get("maker") or {}
+        cap = v5_real.get("capacity") or {}
+        ct = cap.get("tiers") or {}
+        tk_fr = f"{tk['fill_rate_pct']}%" if tk.get("fill_rate_pct") is not None else "待成交"
+        tk_sl = f"{tk['avg_slip_cents']:+.2f}¢" if tk.get("avg_slip_cents") is not None else "-"
+        mk_fr = f"{mk['fill_rate_pct']}%" if mk.get("fill_rate_pct") is not None else "待成交"
+        lines += [
+            "## 实盘级成交仿真 & `$10 / $100 / $1,000` 容量压力测试（`v5_real`）",
+            "",
+            "| 执行口径 | 独立净值 | 收益率 | 成交率 | 平均滑点 / 挂单中 | vs 理想 v5 差距 |",
+            "| :--- | :---: | :---: | :---: | :---: | :---: |",
+            f"| 理想 v5（基准对照） | **${v5_real.get('ideal_v5_equity', 100):.2f}** | {_signed_pct(float(v5_real.get('ideal_v5_ret_pct') or 0.0))} | 100% | L1 即时价 | 基准 |",
+            f"| 12s延迟抢单 Taker (`v5_real_taker`) | **${tk.get('equity_usd', 100):.2f}** | {_signed_pct(float(tk.get('ret_pct') or 0.0))} | {tk_fr} (漏{tk.get('total_missed', 0)}) | {tk_sl} | {_signed_pct(float(tk.get('gap_vs_ideal_pct') or 0.0))} |",
+            f"| 链上成交验真 Maker (`v5_real_maker`) | **${mk.get('equity_usd', 100):.2f}** | {_signed_pct(float(mk.get('ret_pct') or 0.0))} | {mk_fr} (过期{mk.get('total_expired', 0)}) | 挂单 {mk.get('pending_count', 0)} 笔 (0%费) | {_signed_pct(float(mk.get('gap_vs_ideal_pct') or 0.0))} |",
+            "",
+            f"> **容量压力快照**（中位最大正 EV 容量 **`${cap.get('median_max_ev_usd', 0):.2f}`**，样本 {cap.get('sample_count', 0)} 个活信号）："
+            + " · ".join(
+                f"`${k}` 可行 `{ct[k]['viable_pct']}%` / 滑点 `{ct[k]['avg_slip_cents']}¢`"
+                for k in ("10", "100", "1000")
+                if k in ct
+            ),
+            "",
+        ]
 
     if v4_res and v4_stats:
         s4 = v4_res.get("summary") or {}

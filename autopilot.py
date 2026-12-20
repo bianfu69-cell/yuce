@@ -21,13 +21,19 @@ from engine_a4_mm import run_a4_mm_engine
 from engine_b1_weather import run_b1_lowest_temp_engine, run_b1_weather_engine
 from engine_b3_monitors import run_b3_monitor_engine
 from engine_smart_money import run_smart_money_engine
+from execution_sim import run_execution_reality_cycle
 from paper_ledger import (
     INITIAL_BANKROLL_USD,
     load_trades,
     record_paper_trade,
     settle_open_trades,
 )
-from pnl_reporter import write_cloud_pnl_artifacts, write_v4_pnl_artifacts, write_v5_pnl_artifacts
+from pnl_reporter import (
+    compute_strategic_review_status,
+    write_cloud_pnl_artifacts,
+    write_v4_pnl_artifacts,
+    write_v5_pnl_artifacts,
+)
 from strategy_v4 import run_v4_challenger_cycle
 from strategy_v5 import run_v5_challenger_cycle
 
@@ -272,7 +278,21 @@ def run_autopilot_cycle(auto_trade: bool = True, export_docs: bool = True) -> di
         }
         v5_pnl_stats = {"total_equity_usd": INITIAL_BANKROLL_USD, "realized_pnl_usd": 0.0, "unrealized_pnl_usd": 0.0, "max_drawdown_pct": 0.0, "effective_win_rate_pct": None, "profit_factor": None, "brier": {"count": 0, "brier_skill_pct": None}, "lock_trades": 0, "tp_trades": 0}
 
-    # Generate structured cloud PnL records: PNL_REPORT.md (3-way PK), data/daily_pnl.json, docs/data/trades*.csv
+    try:
+        v5_real = run_execution_reality_cycle(
+            b1=b1,
+            b1_low=b1_low,
+            v5_res=v5_res,
+            now_utc=now_utc,
+            auto_trade=auto_trade,
+        )
+    except Exception as exc:
+        print(f"[ExecReality] Warning: {exc}", flush=True)
+        v5_real = {"ideal_v5_equity": float(v5_res["summary"]["v5_equity_usd"]), "ideal_v5_ret_pct": float(v5_res["summary"]["v5_ret_pct"]), "taker": {}, "maker": {}, "capacity": {"tiers": {}, "median_max_ev_usd": 0.0, "signals": []}}
+
+    ic_review = compute_strategic_review_status(v4_res, v4_pnl_stats, v5_res, v5_pnl_stats, v5_real, now_utc)
+
+    # Generate structured cloud PnL records: PNL_REPORT.md (3-way PK + v5_real + IC Review), data/daily_pnl.json, docs/data/trades*.csv
     pnl_stats = write_cloud_pnl_artifacts(
         paper=paper,
         mm_sim=mm_sim,
@@ -282,6 +302,8 @@ def run_autopilot_cycle(auto_trade: bool = True, export_docs: bool = True) -> di
         v4_stats=v4_pnl_stats,
         v5_res=v5_res,
         v5_stats=v5_pnl_stats,
+        v5_real=v5_real,
+        ic_review=ic_review,
     )
 
     snapshot = {
@@ -323,6 +345,8 @@ def run_autopilot_cycle(auto_trade: bool = True, export_docs: bool = True) -> di
             "tp_total": v5_res["tp_total"],
             "channel_breakdown": v5_res["channel_breakdown"],
         },
+        "v5_real": v5_real,
+        "ic_review": ic_review,
         "autopilot": {
             "total_runs": len(runs),
             "last_run": runs[-1],
@@ -338,11 +362,14 @@ def run_autopilot_cycle(auto_trade: bool = True, export_docs: bool = True) -> di
 
     s4 = v4_res["summary"]
     s5 = v5_res["summary"]
+    tk_r = v5_real.get("taker") or {}
+    mk_r = v5_real.get("maker") or {}
     print(
         f"[Autopilot] Done | v3=${total_equity:.2f} (B1={b1_pnl:+.2f}, B3={b3_pnl:+.2f}, A4={a4_pnl:+.2f}, New={len(placed)}) "
         f"| v4=${s4['v4_equity_usd']:.2f} (New={len(v4_res['placed_now'])}) "
         f"| v5=${s5['v5_equity_usd']:.2f} (New={len(v5_res['placed_now'])}, Lock={s5['lock_total']}, Tmin={len(b1_low.get('verified_signals') or [])}) "
-        f"| SettledNow={paper.get('settled_now', 0)}",
+        f"| v5_real Taker=${tk_r.get('equity_usd', 100):.2f} (Fill={tk_r.get('fill_rate_pct')}, Slip={tk_r.get('avg_slip_cents')}c) Maker=${mk_r.get('equity_usd', 100):.2f} "
+        f"| IC={ic_review['status']} | SettledNow={paper.get('settled_now', 0)}",
         flush=True,
     )
     return snapshot

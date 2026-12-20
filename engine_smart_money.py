@@ -246,6 +246,18 @@ def _compute_wallet_dna(
                 has_5050_split = True
                 break
 
+    # Crypto sub-classification counts
+    crypto_barrier_cnt = 0
+    crypto_updown_cnt = 0
+    for t in buy_trades:
+        tl = str(t.get("title") or "").lower()
+        if any(k in tl for k in ("between", "reach", "dip", "above", "below")):
+            crypto_barrier_cnt += 1
+        if "up or down" in tl:
+            crypto_updown_cnt += 1
+    cat_upper = str(wallet.get("_category") or "").upper()
+    buy_n = max(1, len(buy_trades))
+
     sports_ratio = (sports_pos / len(active_pos)) if active_pos else 0.0
     is_warning_hedge = False
     if has_5050_split or (vol >= 10_000_000.0 and roi < 5.0):
@@ -274,12 +286,49 @@ def _compute_wallet_dna(
     elif weather_ratio_pct >= 75.0:
         archetype = "WEATHER_MODEL_PRO"
         archetype_label = "🌤️ 气象模型纯血派"
+    elif cat_upper == "CRYPTO" and (crypto_updown_cnt / buy_n) >= 0.50:
+        archetype = "CRYPTO_UPDOWN"
+        archetype_label = "⏱️ 加密短周期波动派"
+    elif cat_upper == "CRYPTO" and no_ratio is not None and no_ratio >= 75.0 and avg_entry_cents is not None and avg_entry_cents < 95.0:
+        archetype = "CRYPTO_PURE_NO"
+        archetype_label = "🛡️ 加密错价NO收割"
+    elif cat_upper == "CRYPTO" and (crypto_barrier_cnt / buy_n) >= 0.60:
+        archetype = "CRYPTO_BARRIER_PRO"
+        archetype_label = "📊 加密期权障碍定价派"
     elif early_win_pos >= 2:
         archetype = "EARLY_ASYMMETRIC"
         archetype_label = "🎯 早期低价潜伏巨鲸"
     else:
         archetype = "DIRECTIONAL_WHALE"
         archetype_label = "🧭 综合方向巨鲸"
+
+    # 6-Dimension Institutional Value Scorecard (summary badge)
+    if is_warning_hedge:
+        v_grade, v_tail, v_sum = "WARN", "未知(对冲)", "对手腿疑在外盘或50/50做市，禁止单腿盲跟"
+    elif avg_entry_cents is not None and avg_entry_cents >= 95.0:
+        v_grade, v_tail, v_sum = "C", "高(左尾)", "高胜率低盈亏比扫尾，单次黑天鹅回吐极大"
+    elif archetype in ("CRYPTO_BARRIER_PRO", "CRYPTO_PURE_NO", "WEATHER_TMIN_PRO") and roi >= 25.0:
+        v_grade, v_tail, v_sum = "S", "低–中", "有外部客观定价锚、高ROI且低雷同"
+    elif archetype in ("WEATHER_PURE_NO", "WEATHER_MODEL_PRO", "EARLY_ASYMMETRIC") and roi >= 20.0:
+        v_grade, v_tail, v_sum = "A", "中", "具备可学习结构优势，适合观察复刻DNA"
+    elif archetype == "CRYPTO_UPDOWN":
+        v_grade, v_tail, v_sum = "C", "高(延迟)", "短周期延迟极度敏感，不适合低频云端作业"
+    else:
+        v_grade, v_tail, v_sum = "B", "中", "常规盈利样本，需继续累积30天稳定性"
+
+    if cat_upper in ("CRYPTO", "OVERALL", "TECH"):
+        cap_tier = "高($1k+)"
+    elif median_trade_usd >= 50.0:
+        cap_tier = "中($100+)"
+    else:
+        cap_tier = "浅($10–$50)"
+
+    value_score = {
+        "grade": v_grade,
+        "capacity_tier": cap_tier,
+        "tail_risk": v_tail,
+        "summary_cn": v_sum,
+    }
 
     if avg_entry_cents is None:
         style_tag = "长线持仓/待观察"
@@ -297,6 +346,7 @@ def _compute_wallet_dna(
         "archetype": archetype,
         "archetype_label": archetype_label,
         "is_warning_hedge": is_warning_hedge,
+        "value_score": value_score,
         "no_ratio_pct": no_ratio,
         "yes_ratio_pct": yes_ratio,
         "avg_entry_cents": avg_entry_cents,
@@ -722,12 +772,12 @@ def _write_smart_money_md(result: dict[str, Any]) -> None:
         "# Polymarket 情报部雷达：Smart Money v2 · 老鼠仓集群 & 策略 DNA（自动更新）",
         "",
         f"> **最后更新时间**：{result['updated_at_cn']}  ",
-        f"> **数据来源**：Polymarket Data API v2（天气 Top 50 + 科技/全站 Top 15，已过滤 `vol=0` 假高 ROI 与 `≥95¢` METAR 公共竞速误报）  ",
+        f"> **数据来源**：Polymarket Data API v2（天气 Top 50 + 加密 Top 30 + 科技/全站 Top 15，已过滤 `vol=0` 假高 ROI 与 `≥95¢` METAR 公共竞速误报）  ",
         f"> **在线可视化页**：https://bianfu69-cell.github.io/yuce/ → 切换 **`聪明钱追踪`** 标签页",
         "",
         "## 一、全局策略 DNA 洞察",
         "",
-        f"- 精选监控钱包：**{result['tracked_count']} 个**（天气 {ins.get('weather_count', 0)} · 科技 {ins.get('tech_count', 0)} · 全站综合 {ins.get('overall_count', 0)} · 红标对冲警示 {ins.get('hedge_warn_count', 0)}）",
+        f"- 精选监控钱包：**{result['tracked_count']} 个**（天气 {ins.get('weather_count', 0)} · 加密 {ins.get('crypto_count', 0)} · 科技 {ins.get('tech_count', 0)} · 全站综合 {ins.get('overall_count', 0)} · 红标对冲警示 {ins.get('hedge_warn_count', 0)}）",
         f"- 抓获疑似老鼠仓 / 关联集群：**{len(clusters)} 组** · 独立共识预警：**{len(cons)} 条**",
         f"- 资金效率中位数（ROI）：**{ins.get('avg_roi_pct', 0):.2f}%** · 买单平均 NO 占比：**{ins.get('avg_no_ratio_pct', '-')}%** · 主流风格：**{ins.get('dominant_style', '-')}**",
         "",
@@ -798,8 +848,9 @@ def run_smart_money_engine() -> dict[str, Any]:
     now_cn = now_utc.astimezone(TZ_CN)
     today_str = now_cn.strftime("%Y-%m-%d")
 
-    # 1. Fetch monthly leaderboards (Weather Top 50, Tech/Overall Top 15)
+    # 1. Fetch monthly leaderboards (Weather Top 50, Crypto Top 30, Tech/Overall Top 15)
     w_rows = _fetch_leaderboard("WEATHER", limit=50)
+    c_rows = _fetch_leaderboard("CRYPTO", limit=30)
     t_rows = _fetch_leaderboard("TECH", limit=15)
     o_rows = _fetch_leaderboard("OVERALL", limit=15)
 
@@ -908,6 +959,17 @@ def run_smart_money_engine() -> dict[str, Any]:
             if wp and _add(wp["row"], "WEATHER_CLUSTER"):
                 cl_added += 1
 
+    # 4d-2. CRYPTO (up to 4 high-ROI non-zero-vol specialists, e.g. cornboy / hqb.prediction)
+    c_added = 0
+    for r in c_rows:
+        pnl = float(to_float(r.get("pnl"), 0.0) or 0.0)
+        vol = float(to_float(r.get("volume"), 0.0) or 0.0)
+        roi = (pnl / vol) * 100.0 if vol > 0 else 0.0
+        if pnl >= 50000.0 and vol >= 30000.0 and roi >= 15.0 and _add(r, "CRYPTO"):
+            c_added += 1
+            if c_added >= 4:
+                break
+
     # 4e. TECH (top 2)
     t_added = 0
     for r in t_rows:
@@ -973,8 +1035,9 @@ def run_smart_money_engine() -> dict[str, Any]:
         "WEATHER_STEALTH_ROI": 1,
         "WEATHER_TMIN_PRO": 2,
         "WEATHER_CLUSTER": 3,
-        "TECH": 4,
-        "OVERALL": 5,
+        "CRYPTO": 4,
+        "TECH": 5,
+        "OVERALL": 6,
     }
     wallets.sort(key=lambda w: (tier_order.get(w.get("tier", ""), 9), w["rank"]))
 
@@ -1020,6 +1083,7 @@ def run_smart_money_engine() -> dict[str, Any]:
         "tracked_count": len(wallets),
         "dna_insights": {
             "weather_count": sum(1 for w in wallets if w["category"] == "WEATHER"),
+            "crypto_count": sum(1 for w in wallets if w["category"] == "CRYPTO"),
             "tech_count": sum(1 for w in wallets if w["category"] == "TECH"),
             "overall_count": sum(1 for w in wallets if w["category"] == "OVERALL"),
             "stealth_count": sum(1 for w in wallets if w.get("tier") == "WEATHER_STEALTH_ROI"),
