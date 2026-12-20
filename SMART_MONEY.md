@@ -1,6 +1,6 @@
 # Polymarket 情报部雷达：Smart Money v2 · 老鼠仓集群 & 策略 DNA（自动更新）
 
-> **最后更新时间**：2026-12-20 16:27:43 (UTC+8)  
+> **最后更新时间**：2026-12-20 16:30:56 (UTC+8)  
 > **数据来源**：Polymarket Data API v2（天气 Top 50 + 加密 Top 30 + 科技/全站 Top 15，已过滤 `vol=0` 假高 ROI 与 `≥95¢` METAR 公共竞速误报）  
 > **在线可视化页**：https://bianfu69-cell.github.io/yuce/ → 切换 **`聪明钱追踪`** 标签页
 
@@ -15,7 +15,7 @@
 | 集群类型 | 成员 | 合计30天盈利 | 合计成交额 | 判定证据 |
 | :---: | :--- | :---: | :---: | :--- |
 | `多钱包并发矩阵` | hello.67(#6) / 0x65f7226a82e093e5115e47ec2f4f7e733cd28b98(#13) / 0xeb1b3ef2729ab7be83e1337ec81f24467c7f87c0(#16) | **$34,930** | $597,356 | 中价(5¢–92¢)跨城<=30s同步命中（中位时差 0s，共8次/7+盘口）；均买价/中位单笔金额/ROI高度孪生（同套代码并发特征） |
-| `多钱包并发矩阵` | WeatherClown(#3) / mashuuuu(#21) / vaguetrader(#23) | **$32,229** | $254,081 | 中价(5¢–92¢)跨城<=30s同步命中（中位时差 8s，共8次/6+盘口） |
+| `多钱包并发矩阵` | WeatherClown(#3) / mashuuuu(#21) / vaguetrader(#23) | **$32,229** | $254,081 | 中价(5¢–92¢)跨城<=30s同步命中（中位时差 8s，共7次/6+盘口） |
 | `明牌编号分号农场` | OnlyLuckNoBrain(#7) / OnlyLuckNoBrain5(#9) | **$27,183** | $335,284 | 昵称去除末尾数字前缀完全一致（分号轮换农场） |
 
 > **防误报隔离说明（METAR 公共竞速组）**：已将 0x3970ce, Sylar012 等 `≥95¢` 同抢账号与真老鼠仓隔离（4 组高价并发）。
@@ -24,7 +24,7 @@
 
 - **Highest temperature in Seoul (Incheon) on December 20?** `[1°C]` **`YES`** — **2 个独立派系共识**（UltimaWe4pon, 0x65f7226a82e093e5115e47ec2f4f7e733cd28b98）· 合计持仓 `$1,872` · 均价 `24.3¢`
 - **Highest temperature in Taipei on December 20?** `[18°C]` **`NO`** — **2 个独立派系共识**（BryceAlmighty, hello.67）· 合计持仓 `$1,014` · 均价 `83.5¢`
-- **Highest temperature in Warsaw on December 21?** `[11°C]` **`NO`** — **2 个独立派系共识**（WeatherClown, UltimaWe4pon）· 合计持仓 `$692` · 均价 `55.0¢`
+- **Highest temperature in Warsaw on December 21?** `[11°C]` **`NO`** — **2 个独立派系共识**（WeatherClown, UltimaWe4pon）· 合计持仓 `$746` · 均价 `55.0¢`
 - **Highest temperature in Chengdu on December 20?** `[11°C]` **`NO`** — **2 个独立派系共识**（tuopushi, BryceAlmighty）· 合计持仓 `$645` · 均价 `93.8¢`
 - **Highest temperature in Wellington on December 20?** `[18°C]` **`YES`** — **2 个独立派系共识**（UltimaWe4pon, HWReborn）· 合计持仓 `$297` · 均价 `9.9¢`
 - **Highest temperature in San Francisco on December 19?** `[between 58°F and 59°F]` **`YES`** — **2 个独立派系共识**（HWReborn, hello.67）· 合计持仓 `$285` · 均价 `31.2¢`
@@ -69,26 +69,26 @@
 
 ### [WeatherClown](https://polymarket.com/profile/0xf393323ccc3136b4d385eb5e2d80db2aea890459) — 🌤️ 气象模型纯血派
 - **Highest temperature in Shanghai on December 20?** ($699)：`Yes` 8°C(27.4→100.0¢) · `No` 6°C(84.3→100.0¢) · `No` 7°C(47.9→100.0¢)
-- **Highest temperature in Wellington on December 21?** ($573)：`No` 23°C(85.0→95.5¢) · `No` 20°C(87.6→75.0¢) · `No` 19°C(92.5→94.2¢)
+- **Highest temperature in Wellington on December 21?** ($570)：`No` 23°C(85.0→94.5¢) · `No` 20°C(87.6→75.0¢) · `No` 19°C(92.5→94.2¢)
 
 ### [cigarettes](https://polymarket.com/profile/0xd218e474776403a330142299f7796e8ba32eb5c9) — 🧭 综合方向巨鲸
-- **Oscars 2027: Best Actor Nominations** ($25,045)：`No` nominated for Best Actor at the 99th Academy Awards(91.8→97.5¢) · `No` nominated for Best Actor at the 99th Academy Awards(79.8→90.0¢) · `No` nominated for Best Actor at the 99th Academy Awards(88.8→97.3¢) · `No` nominated for Best Actor at the 99th Academy Awards(95.1→96.7¢)
+- **Oscars 2027: Best Actor Nominations** ($25,028)：`No` nominated for Best Actor at the 99th Academy Awards(91.8→97.5¢) · `No` nominated for Best Actor at the 99th Academy Awards(79.8→89.5¢) · `No` nominated for Best Actor at the 99th Academy Awards(88.8→97.4¢) · `No` nominated for Best Actor at the 99th Academy Awards(95.1→96.7¢)
 - **Next Prime Minister of Spain?** ($20,132)：`Yes` the next Prime Minister of Spain(96.8→97.2¢)
 
 ### [UltimaWe4pon](https://polymarket.com/profile/0x604640601895b678fe76d0e2a06d5cd1985f3f9d) — 🌤️ 气象模型纯血派
-- **Highest temperature in Taipei on December 21?** ($733)：`Yes` 16°C(32.6→34.0¢) · `No` 17°C(58.1→55.5¢) · `No` 18°C(86.0→85.5¢)
-- **Highest temperature in Warsaw on December 21?** ($725)：`No` 11°C(51.9→58.0¢) · `Yes` 10°C(33.0→43.5¢)
+- **Highest temperature in Warsaw on December 21?** ($768)：`No` 11°C(51.9→62.5¢) · `Yes` 10°C(33.0→43.5¢)
+- **Highest temperature in Taipei on December 21?** ($726)：`Yes` 16°C(32.6→34.0¢) · `No` 17°C(58.1→54.0¢) · `No` 18°C(86.0→85.5¢)
 
 ### [tuopushi](https://polymarket.com/profile/0x6dfbcad2e9b057a0188a6ffac5465c72ee8e8186) — 🌤️ 气象模型纯血派
 - **Highest temperature in Hong Kong on December 19?** ($8,692)：`Yes` 21°C(99.8→99.9¢) · `No` 20°C(99.9→100.0¢) · `No` 22°C(99.8→100.0¢)
-- **Highest temperature in Hong Kong on December 18?** ($1,864)：`No` 23°C(99.5→100.0¢) · `Yes` 22°C(99.3→100.0¢) · `No` 20°C(99.9→100.0¢) · `No` 21°C(75.9→100.0¢)
+- **Highest temperature in Guangzhou on December 20?** ($2,442)：`No` 12°C(99.8→99.9¢) · `Yes` 10°C(99.6→99.7¢) · `No` 9°C(97.7→100.0¢) · `No` 11°C(98.9→99.8¢)
 
 ### [BryceAlmighty](https://polymarket.com/profile/0x1c5ffac27dcb6bf6ad8e60a23fa9daf2c3cffca2) — 🛡️ 纯血高胜率NO狙击
 - **Highest temperature in Singapore on December 20?** ($612)：`No` 30°C(77.1→99.7¢) · `No` 31°C(78.8→99.9¢) · `No` 29°C(70.6→99.8¢)
 - **Highest temperature in Busan on December 20?** ($527)：`No` 8°C(91.0→99.6¢) · `No` 4°C(80.5→100.0¢) · `No` 5°C(73.8→100.0¢)
 
 ### [HWReborn](https://polymarket.com/profile/0xecfffc9a5561ca7588740d47d7da43ea473b5645) — 🌤️ 气象模型纯血派
-- **Highest temperature in Hong Kong on December 20?** ($555)：`No` 17°C(93.8→100.0¢) · `No` 16°C(79.8→100.0¢) · `No` 15°C(60.9→98.6¢)
+- **Highest temperature in Hong Kong on December 20?** ($556)：`No` 17°C(93.8→100.0¢) · `No` 16°C(79.8→100.0¢) · `No` 15°C(60.9→99.8¢)
 - **Highest temperature in Chicago on December 21?** ($181)：`Yes` between 44°F and 45°F(25.7→51.0¢) · `Yes` between 46°F and 47°F(47.4→36.0¢)
 
 ### [bigfunky](https://polymarket.com/profile/0x1d5e0de9cef9c2df5b24ae3ca7828a749cbe64dd) — 🌤️ 气象模型纯血派
@@ -97,7 +97,7 @@
 
 ### [METARNostradamus](https://polymarket.com/profile/0x6cd2a3a01603eb9b0b18d2d17a330f7521508eaa) — 🌙 最低温蓝海专精
 - **Lowest temperature in Ankara on December 20?** ($64)：`No` -2°C(76.0→100.0¢) · `No` -1°C(90.0→100.0¢)
-- **Lowest temperature in Seoul (Incheon) on December 20?** ($62)：`No` -6°C(71.0→98.0¢) · `No` -4°C(69.5→100.0¢)
+- **Lowest temperature in Seoul (Incheon) on December 20?** ($61)：`No` -6°C(71.0→97.9¢) · `No` -4°C(69.5→100.0¢)
 
 ### [hello.67](https://polymarket.com/profile/0x2e3ecedec4b004c61670f0dcda382ec0da1f0f92) — 🌤️ 气象模型纯血派
 - **Highest temperature in Taipei on December 20?** ($758)：`No` 18°C(75.3→100.0¢)
@@ -108,24 +108,24 @@
 - **Highest temperature in Seoul (Incheon) on December 20?** ($1,570)：`Yes` 1°C(19.2→99.8¢)
 
 ### [0xeb1b3ef2729ab7be83e1337ec81f24467c7f87c0](https://polymarket.com/profile/0xeb1b3ef2729ab7be83e1337ec81f24467c7f87c0) — 🌤️ 气象模型纯血派
-- **Highest temperature in NYC on December 20?** ($925)：`No` between 42°F and 43°F(69.8→75.0¢) · `Yes` between 44°F and 45°F(58.8→66.0¢)
-- **Highest temperature in Seattle on December 20?** ($841)：`Yes` between 38°F and 39°F(51.7→66.0¢) · `No` between 40°F and 41°F(59.8→67.0¢)
+- **Highest temperature in NYC on December 20?** ($928)：`No` between 42°F and 43°F(69.8→75.5¢) · `Yes` between 44°F and 45°F(58.8→66.0¢)
+- **Highest temperature in Seattle on December 20?** ($842)：`Yes` between 38°F and 39°F(51.7→66.5¢) · `No` between 40°F and 41°F(59.8→66.5¢)
 
 ### [cornboy](https://polymarket.com/profile/0xa1637e689a20a163ff07daab425c610c5ea44dd3) — 📊 加密期权障碍定价派
-- **What price will Bitcoin hit in December?** ($198,671)：`No` n reach $57,500 in December?(86.6→91.5¢) · `No` n reach $55,000 in December?(80.9→84.5¢) · `Yes` n reach $47,500 in December?(83.0→84.0¢) · `No` n reach $52,500 in December?(79.8→72.5¢)
-- **What price will Bitcoin hit in 2026?** ($112,201)：`No` 55,000 by December 31, 2026?(84.1→85.0¢) · `No` 60,000 by December 31, 2026?(93.2→96.5¢) · `No` 20,000 by December 31, 2026?(98.4→99.8¢) · `No` 65,000 by December 31, 2026?(97.2→98.2¢)
+- **What price will Bitcoin hit in December?** ($198,761)：`No` n reach $57,500 in December?(86.6→91.5¢) · `No` n reach $55,000 in December?(80.9→84.5¢) · `Yes` n reach $47,500 in December?(83.0→84.2¢) · `No` n reach $52,500 in December?(79.8→72.5¢)
+- **What price will Bitcoin hit in 2026?** ($112,230)：`No` 55,000 by December 31, 2026?(84.1→85.0¢) · `No` 60,000 by December 31, 2026?(93.2→96.6¢) · `No` 20,000 by December 31, 2026?(98.4→99.8¢) · `No` 65,000 by December 31, 2026?(97.2→98.2¢)
 
 ### [LlamaLoco0000](https://polymarket.com/profile/0x93fb8127a1b21a112b11af936361225df0563e4a) — 🧭 综合方向巨鲸
 - **French Presidential Election Winner** ($770,500)：`No` rench presidential election?(59.1→53.8¢) · `No` rench presidential election?(89.8→68.5¢) · `Yes` rench presidential election?(11.6→9.5¢) · `Yes` rench presidential election?(3.8→0.4¢)
 - **Will the Iranian regime fall before 2028?** ($39,795)：`Yes` regime fall before 2028?(19.3→16.5¢)
 
 ### [Sharky6999](https://polymarket.com/profile/0x751a2b86cab503496efd325c8344e10159349ea1) — 🛡️ 加密错价NO收割
-- **What price will Bitcoin hit in 2026?** ($424,722)：`No` 90,000 by December 31, 2026?(95.4→99.8¢) · `No` 00,000 by December 31, 2026?(96.1→99.7¢) · `No` 95,000 by December 31, 2026?(96.7→99.9¢) · `No` 60,000 by December 31, 2026?(95.0→96.5¢)
-- **What price will Bitcoin hit in December?** ($194,229)：`No` n reach $60,000 in December?(94.7→96.5¢) · `No` n reach $57,500 in December?(90.1→91.5¢) · `No` n reach $65,000 in December?(97.4→98.0¢) · `No` n reach $62,500 in December?(96.7→97.4¢)
+- **What price will Bitcoin hit in 2026?** ($424,785)：`No` 90,000 by December 31, 2026?(95.4→99.8¢) · `No` 00,000 by December 31, 2026?(96.1→99.7¢) · `No` 95,000 by December 31, 2026?(96.7→99.9¢) · `No` 60,000 by December 31, 2026?(95.0→96.6¢)
+- **What price will Bitcoin hit in December?** ($194,152)：`No` n reach $60,000 in December?(94.7→96.4¢) · `No` n reach $57,500 in December?(90.1→91.5¢) · `No` n reach $65,000 in December?(97.4→98.0¢) · `No` n reach $62,500 in December?(96.7→97.4¢)
 
 ### [soft4never](https://polymarket.com/profile/0xd1049158a102840ce595efc6ab683a0cb6fbacef) — 🧭 综合方向巨鲸
-- **What price will Bitcoin hit in 2026?** ($311,133)：`No` 90,000 by December 31, 2026?(96.4→99.8¢) · `No` 30,000 by December 31, 2026?(94.3→97.6¢) · `No` 25,000 by December 31, 2026?(96.2→99.4¢) · `No` 60,000 by December 31, 2026?(94.3→96.5¢)
-- **What price will Bitcoin hit in December?** ($231,702)：`No` n reach $67,500 in December?(89.0→98.6¢) · `No` n reach $65,000 in December?(83.0→98.0¢) · `No` n reach $70,000 in December?(92.4→99.0¢) · `No` n reach $62,500 in December?(85.7→97.4¢)
+- **What price will Bitcoin hit in 2026?** ($311,160)：`No` 90,000 by December 31, 2026?(96.4→99.8¢) · `No` 30,000 by December 31, 2026?(94.3→97.6¢) · `No` 25,000 by December 31, 2026?(96.2→99.4¢) · `No` 60,000 by December 31, 2026?(94.3→96.6¢)
+- **What price will Bitcoin hit in December?** ($231,671)：`No` n reach $67,500 in December?(89.0→98.6¢) · `No` n reach $65,000 in December?(83.0→98.0¢) · `No` n reach $70,000 in December?(92.4→99.0¢) · `No` n reach $62,500 in December?(85.7→97.4¢)
 
 ### [TheWindKnowsmyName](https://polymarket.com/profile/0x17b8dd10eb8657c495fe04a469c956fcc301d5d1) — 🧭 综合方向巨鲸
 - **Strait of Hormuz traffic returns to normal by December 31?** ($24,300)：`No` o normal by December 31?(88.7→99.8¢)
@@ -136,8 +136,8 @@
 - **How many Millennium solutions will AI labs announce in 2026?** ($30,748)：`Yes` illennium solutions in 2026?(16.2→81.8¢) · `Yes` illennium solutions in 2026?(1.2→6.5¢) · `Yes` illennium solutions in 2026?(8.3→13.8¢)
 
 ### [0xEaab5847277E54bAC3b3c63d4306F08208Fdb786-1795660926723](https://polymarket.com/profile/0xeaab5847277e54bac3b3c63d4306f08208fdb786) — 🎯 早期低价潜伏巨鲸
-- **Next Muse Spark Model (1.4+) released on...?** ($119)：`Yes` released(3.1→24.5¢) · `Yes` released(3.1→27.7¢) · `Yes` released(3.1→21.6¢) · `Yes` released(3.1→12.6¢)
-- **Who will sing the national anthem at the 2027 Big Game?** ($118)：`Yes` anthem at the 2027 Big Game?(0.9→23.4¢) · `Yes` anthem at the 2027 Big Game?(0.9→22.6¢) · `Yes` anthem at the 2027 Big Game?(0.9→30.2¢) · `Yes` anthem at the 2027 Big Game?(0.9→14.5¢)
+- **Next Muse Spark Model (1.4+) released on...?** ($119)：`Yes` released(3.1→24.4¢) · `Yes` released(3.1→27.8¢) · `Yes` released(3.1→21.6¢) · `Yes` released(3.1→12.6¢)
+- **Who will sing the national anthem at the 2027 Big Game?** ($118)：`Yes` anthem at the 2027 Big Game?(0.9→23.4¢) · `Yes` anthem at the 2027 Big Game?(0.9→22.6¢) · `Yes` anthem at the 2027 Big Game?(0.9→30.3¢) · `Yes` anthem at the 2027 Big Game?(0.9→14.5¢)
 
 ### [Robloxlegend2008](https://polymarket.com/profile/0x6ac5bb06a9eb05641fd5e82640268b92f3ab4b6e) — ⚠️ 机构50/50做市对冲·勿盲跟
 - **Republican Presidential Nominee 2028** ($4,229,717)：`No` can presidential nomination?(50.0→67.5¢) · `Yes` can presidential nomination?(50.0→32.5¢)
