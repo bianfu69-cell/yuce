@@ -2,32 +2,32 @@
   "lmarena": {
     "fingerprint": "Mistral 5 Flash|Mistral 5 Nano|Muse Video 2|DeepSeek-V4.1-Flash-20261214|Gemini Helium",
     "summary": "最新上线榜单模型: Mistral 5 Flash, Mistral 5 Nano, Muse Video 2, DeepSeek-V4.1-Flash-20261214, Gemini Helium",
-    "updated_at": "2026-12-21T13:32:07.314117+00:00"
+    "updated_at": "2026-12-21T14:40:57.624341+00:00"
   },
   "ornn_b300": {
     "fingerprint": "10.36|Dec 20, 2026",
     "summary": "B300 指数: $10.36/hr (数据日期 Dec 20, 2026)",
-    "updated_at": "2026-12-21T13:32:07.314117+00:00"
+    "updated_at": "2026-12-21T14:40:57.624341+00:00"
   },
   "ornn_h100": {
     "fingerprint": "2.63|Dec 20, 2026",
     "summary": "H100 指数: $2.63/hr (数据日期 Dec 20, 2026)",
-    "updated_at": "2026-12-21T13:32:07.314117+00:00"
+    "updated_at": "2026-12-21T14:40:57.624341+00:00"
   },
   "companies_market_cap": {
-    "fingerprint": "AAPL|GOOG|43.3",
-    "summary": "#1 Apple ($4.908 T) 领先 #2 Alphabet (Google) ($3.425 T) +43.30%",
-    "updated_at": "2026-12-21T13:32:07.314117+00:00"
+    "fingerprint": "AAPL|GOOG|38.7",
+    "summary": "#1 Apple ($4.948 T) 领先 #2 Alphabet (Google) ($3.568 T) +38.69%",
+    "updated_at": "2026-12-21T14:40:57.624341+00:00"
   },
   "nvidia_newsroom": {
     "fingerprint": "What Should Companies Invest in When AI Models Keep Getting Better?",
     "summary": "最新公告: What Should Companies Invest in When AI Models Keep Getting Better?",
-    "updated_at": "2026-12-21T13:32:07.314117+00:00"
+    "updated_at": "2026-12-21T14:40:57.624341+00:00"
   },
   "openai_news": {
-    "fingerprint": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
-    "summary": "最新公告: Staying in the loop: Measuring human oversight of agent-mediated AI research",
-    "updated_at": "2026-12-21T13:32:07.314117+00:00"
+    "fingerprint": "Introducing OpenAI Voyager",
+    "summary": "最新公告: Introducing OpenAI Voyager",
+    "updated_at": "2026-12-21T14:40:57.624341+00:00"
   },
   "move1h_7362308_2026121702": true,
   "move1h_7523811_2026121707": true,
@@ -182,5 +182,6 @@
   "move1h_7681492_2026122111": true,
   "move1h_7706418_2026122111": true,
   "move1h_7681487_2026122113": true,
-  "move1h_7681492_2026122113": true
+  "move1h_7681492_2026122113": true,
+  "move1h_7278007_2026122114": true
 }
