@@ -162,7 +162,7 @@
     ],
     "archetype": "DIRECTIONAL_WHALE",
     "cluster_id": null,
-    "execution_mode": "HYBRID"
+    "execution_mode": "MAKER_PASSIVE"
   },
   "0x99518fa0d201e7542ea2b852809da5a5c8d811bd": {
     "user_name": "imnice",
@@ -516,7 +516,7 @@
     ],
     "archetype": "WEATHER_MODEL_PRO",
     "cluster_id": "cluster_1",
-    "execution_mode": "MAKER_PASSIVE"
+    "execution_mode": "HYBRID"
   },
   "0x6ac5bb06a9eb05641fd5e82640268b92f3ab4b6e": {
     "user_name": "Robloxlegend2008",
@@ -1128,7 +1128,7 @@
         "rank": 4
       }
     ],
-    "archetype": "DIRECTIONAL_WHALE",
+    "archetype": "SPORTS_CROSS_HEDGE",
     "execution_mode": "MAKER_PASSIVE",
     "cluster_id": null
   },
