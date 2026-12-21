@@ -1,7 +1,7 @@
 {
-  "updated_at_cn": "2026-12-22 06:01:33 (UTC+8)",
+  "updated_at_cn": "2026-12-22 07:00:29 (UTC+8)",
   "summary": {
-    "updated_at_cn": "2026-12-22 06:01:33 (UTC+8)",
+    "updated_at_cn": "2026-12-22 07:00:29 (UTC+8)",
     "initial_bankroll_usd": 100.0,
     "total_equity_usd": 95.52,
     "total_pnl_usd": -4.48,
@@ -77,7 +77,7 @@
       "end_equity": 95.52,
       "high_equity": 96.23,
       "low_equity": 95.04,
-      "runs": 7,
+      "runs": 8,
       "trades_opened": 1,
       "trades_won": 0,
       "trades_lost": 0,
