@@ -1,21 +1,21 @@
 ﻿开仓时间(UTC+8),结算时间(UTC+8),策略,市场标的,方向,买入价,最新价/结算价,仓位($),股数,状态,退出方式,盈亏($)
-2026-12-22 00:34,-,B1_WEATHER_V4,Highest temperature in Tel Aviv on December 22? [23°C],NO,0.5025,0.495,5.0,9.9502,OPEN,,-0.07
-2026-12-21 23:36,-,B1_WEATHER_V4,Highest temperature in Lucknow on December 22? [22°C],NO,0.6822,0.655,4.64,6.8015,OPEN,,-0.19
-2026-12-21 19:13,-,B1_WEATHER_V4,Highest temperature in Wellington on December 22? [17°C],NO,0.5026,0.605,4.28,8.5157,OPEN,,0.87
-2026-12-21 19:13,-,B1_WEATHER_V4,Highest temperature in Amsterdam on December 22? [9°C],NO,0.5528,0.655,5.0,9.0449,OPEN,,0.92
-2026-12-21 17:27,-,B1_WEATHER_V4,Highest temperature in Helsinki on December 22? [6°C],NO,0.5325,0.55,5.0,9.3897,OPEN,,0.16
-2026-12-21 17:27,-,B1_WEATHER_V4,Highest temperature in Austin on December 21? [68°F to 69°F],NO,0.6822,0.75,7.87,11.5362,OPEN,,0.78
+2026-12-22 00:34,-,B1_WEATHER_V4,Highest temperature in Tel Aviv on December 22? [23°C],NO,0.5025,0.48,5.0,9.9502,OPEN,,-0.22
+2026-12-21 23:36,-,B1_WEATHER_V4,Highest temperature in Lucknow on December 22? [22°C],NO,0.6822,0.675,4.64,6.8015,OPEN,,-0.05
+2026-12-21 19:13,-,B1_WEATHER_V4,Highest temperature in Wellington on December 22? [17°C],NO,0.5026,0.63,4.28,8.5157,OPEN,,1.08
+2026-12-21 19:13,-,B1_WEATHER_V4,Highest temperature in Amsterdam on December 22? [9°C],NO,0.5528,0.635,5.0,9.0449,OPEN,,0.74
+2026-12-21 17:27,-,B1_WEATHER_V4,Highest temperature in Helsinki on December 22? [6°C],NO,0.5325,0.57,5.0,9.3897,OPEN,,0.35
+2026-12-21 17:27,-,B1_WEATHER_V4,Highest temperature in Austin on December 21? [68°F to 69°F],NO,0.6822,0.7,7.87,11.5362,OPEN,,0.21
 2026-12-21 10:44,-,B3_ORNN_V4,B300 average rental price in December 2028? [Above $13.00],NO,0.61,0.6,5.0,8.1967,OPEN,,-0.08
 2026-12-21 09:53,2026-12-21 12:48,B1_WEATHER_V4,Highest temperature in Guangzhou on December 21? [15°C],NO,0.6621,0.987,5.0,7.5517,WON,TAKE_PROFIT_98C,2.45
 2026-12-21 07:28,-,B1_WEATHER_V4,Highest temperature in Hong Kong on December 21? [15°C],NO,0.4925,0.0005,3.77,7.6548,OPEN,,-3.77
-2026-12-21 06:31,-,B1_WEATHER_V4,Highest temperature in Madrid on December 21? [9°C],NO,0.4825,0.0075,5.0,10.3627,OPEN,,-4.92
-2026-12-21 05:33,-,B1_WEATHER_V4,Highest temperature in London on December 21? [9°C],NO,0.4825,0.44,4.88,10.114,OPEN,,-0.43
+2026-12-21 06:31,-,B1_WEATHER_V4,Highest temperature in Madrid on December 21? [9°C],NO,0.4825,0.0045,5.0,10.3627,OPEN,,-4.95
+2026-12-21 05:33,-,B1_WEATHER_V4,Highest temperature in London on December 21? [9°C],NO,0.4825,0.56,4.88,10.114,OPEN,,0.78
 2026-12-21 04:31,2026-12-21 17:27,B1_WEATHER_V4,Highest temperature in Tokyo on December 21? [5°C],NO,0.6323,0.99,5.0,7.9076,WON,TAKE_PROFIT_99C,2.83
-2026-12-21 01:41,-,B1_WEATHER_V4,Highest temperature in Helsinki on December 21? [6°C],NO,0.3824,0.635,5.0,13.0753,OPEN,,3.3
+2026-12-21 01:41,-,B1_WEATHER_V4,Highest temperature in Helsinki on December 21? [6°C],NO,0.3824,0.48,5.0,13.0753,OPEN,,1.28
 2026-12-21 01:41,2026-12-21 16:15,B1_WEATHER_V4,Highest temperature in Austin on December 20? [64°F to 65°F],NO,0.6624,0.0,6.87,10.3714,LOST,OFFICIAL_RESOLUTION,-6.87
 2026-12-21 00:47,2026-12-21 13:49,B1_WEATHER_V4,Highest temperature in Warsaw on December 21? [10°C],NO,0.4825,0.99,5.0,10.3627,WON,TAKE_PROFIT_99C,5.26
-2026-12-20 23:59,-,B1_WEATHER_V4,Highest temperature in NYC on December 21? [52°F to 53°F],NO,0.3924,0.155,10.0,25.4842,OPEN,,-6.05
-2026-12-20 20:25,-,B1_WEATHER_V4,Highest temperature in Munich on December 21? [6°C],NO,0.6224,0.0045,5.0,8.0334,OPEN,,-4.96
+2026-12-20 23:59,-,B1_WEATHER_V4,Highest temperature in NYC on December 21? [52°F to 53°F],NO,0.3924,0.08,10.0,25.4842,OPEN,,-7.96
+2026-12-20 20:25,-,B1_WEATHER_V4,Highest temperature in Munich on December 21? [6°C],NO,0.6224,0.0035,5.0,8.0334,OPEN,,-4.97
 2026-12-20 19:54,-,B1_WEATHER_V4,Highest temperature in Lucknow on December 21? [22°C],NO,0.6523,0.0005,4.14,6.3468,OPEN,,-4.14
 2026-12-20 18:26,2026-12-21 22:40,B1_WEATHER_V4,Highest temperature in Paris on December 21? [10°C],NO,0.4224,0.979,5.0,11.8371,WON,TAKE_PROFIT_97C,6.59
 2026-12-20 17:24,2026-12-20 21:19,B1_WEATHER_V4,Highest temperature in Amsterdam on December 20? [9°C],NO,0.272,0.99,5.0,18.3824,WON,TAKE_PROFIT_99C,13.2

@@ -1,16 +1,16 @@
 {
-  "updated_at_cn": "2026-12-22 01:29:16 (UTC+8)",
+  "updated_at_cn": "2026-12-22 02:06:30 (UTC+8)",
   "summary": {
-    "updated_at_cn": "2026-12-22 01:29:16 (UTC+8)",
+    "updated_at_cn": "2026-12-22 02:06:30 (UTC+8)",
     "initial_bankroll_usd": 100.0,
-    "total_equity_usd": 111.71,
-    "total_pnl_usd": 11.71,
-    "total_return_pct": 11.71,
+    "total_equity_usd": 106.28,
+    "total_pnl_usd": 6.28,
+    "total_return_pct": 6.28,
     "realized_pnl_usd": 15.76,
-    "unrealized_pnl_usd": -4.05,
+    "unrealized_pnl_usd": -9.48,
     "peak_equity_usd": 145.83,
-    "max_drawdown_usd": 34.12,
-    "max_drawdown_pct": 23.4,
+    "max_drawdown_usd": 39.55,
+    "max_drawdown_pct": 27.12,
     "total_trades": 27,
     "open_trades": 8,
     "won_trades": 10,
@@ -42,13 +42,13 @@
         "won": 8,
         "lost": 9,
         "win_rate_pct": 47.1,
-        "pnl_usd": 16.82
+        "pnl_usd": 16.76
       },
       "side_no": {
         "won": 10,
         "lost": 9,
         "win_rate_pct": 52.6,
-        "pnl_usd": 26.49
+        "pnl_usd": 26.43
       },
       "side_yes": {
         "won": 1,
@@ -65,8 +65,8 @@
         "lost": 9,
         "win_rate_pct": 52.6,
         "realized_pnl": 21.5,
-        "unrealized_pnl": -4.11,
-        "total_pnl": 17.39
+        "unrealized_pnl": -9.54,
+        "total_pnl": 11.96
       },
       {
         "strategy": "B3_ORNN_QUANT",
@@ -94,20 +94,20 @@
     {
       "date": "2026-12-22",
       "start_equity": 112.52,
-      "end_equity": 111.71,
+      "end_equity": 106.28,
       "high_equity": 112.52,
-      "low_equity": 111.71,
-      "runs": 2,
+      "low_equity": 106.28,
+      "runs": 3,
       "trades_opened": 0,
       "trades_won": 0,
       "trades_lost": 0,
-      "b1_pnl": 17.39,
+      "b1_pnl": 11.96,
       "b3_pnl": 0.06,
       "a4_pnl": -5.74,
       "open_equity": 115.04,
-      "close_equity": 111.71,
-      "day_pnl_usd": -3.33,
-      "day_return_pct": -2.89
+      "close_equity": 106.28,
+      "day_pnl_usd": -8.76,
+      "day_return_pct": -7.61
     },
     {
       "date": "2026-12-21",
