@@ -26,16 +26,16 @@
       "unrealized_pnl": 0.0,
       "live_status": "SAFE_MM"
     },
-    "7917330": {
-      "opened_at": "2026-12-20T23:28:13.859746+00:00",
-      "updated_at": "2026-12-20T23:28:13.859746+00:00",
-      "market_id": "7917330",
-      "question": "Will the highest temperature in Lucknow be 23°C on December 21?",
+    "7523812": {
+      "opened_at": "2026-12-21T00:05:26.876178+00:00",
+      "updated_at": "2026-12-21T00:05:26.876178+00:00",
+      "market_id": "7523812",
+      "question": "Will Nscale default before 2028?",
       "inv_shares": 0.0,
       "avg_cost": 0.0,
-      "my_bid": 0.13,
-      "my_ask": 0.17,
-      "live_mid": 0.15,
+      "my_bid": 0.26,
+      "my_ask": 0.28,
+      "live_mid": 0.27,
       "unrealized_pnl": 0.0,
       "live_status": "SAFE_MM"
     }
@@ -44,22 +44,8 @@
   "unrealized_pnl_usd": 0.0,
   "est_rewards_usd": 0.42,
   "total_fills": 19,
-  "kill_saves": 12,
+  "kill_saves": 13,
   "events": [
-    {
-      "t": "2026-12-17T22:57:13.915278+00:00",
-      "type": "MM_START",
-      "question": "Will the highest temperature in Shanghai be 9",
-      "detail": "启动双边挂单 0.430/0.510 (点差 10.0¢)",
-      "pnl": 0.0
-    },
-    {
-      "t": "2026-12-18T02:33:24.004928+00:00",
-      "type": "KILL_FLATTEN",
-      "question": "Will the highest temperature in Shanghai be 9",
-      "detail": "触发熔断强平 0 股 @ 0.580",
-      "pnl": 0.0
-    },
     {
       "t": "2026-12-18T02:33:24.004928+00:00",
       "type": "MM_START",
@@ -324,6 +310,20 @@
       "type": "MM_START",
       "question": "Will the highest temperature in Lucknow be 23",
       "detail": "启动双边挂单 0.130/0.170 (点差 6.0¢)",
+      "pnl": 0.0
+    },
+    {
+      "t": "2026-12-21T00:05:26.876178+00:00",
+      "type": "KILL_FLATTEN",
+      "question": "Will the highest temperature in Lucknow be 23",
+      "detail": "触发熔断强平 0 股 @ 0.110",
+      "pnl": 0.0
+    },
+    {
+      "t": "2026-12-21T00:05:26.876178+00:00",
+      "type": "MM_START",
+      "question": "Will Nscale default before 2028?",
+      "detail": "启动双边挂单 0.260/0.280 (点差 4.0¢)",
       "pnl": 0.0
     }
   ]

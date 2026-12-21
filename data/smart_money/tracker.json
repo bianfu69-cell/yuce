@@ -246,7 +246,7 @@
       }
     ],
     "archetype": "WEATHER_MODEL_PRO",
-    "cluster_id": null,
+    "cluster_id": "cluster_1",
     "execution_mode": "TAKER_SWEEPER"
   },
   "0x6dfbcad2e9b057a0188a6ffac5465c72ee8e8186": {
@@ -459,9 +459,9 @@
   "_meta_last_clusters": [
     {
       "date": "2026-12-21",
-      "label": "hello.67 + 241532532432 + cigarettes 等12号",
+      "label": "hello.67 + 241532532432 + WeatherClown 等12号",
       "type": "多钱包并发矩阵",
-      "combined_pnl": 162692.0
+      "combined_pnl": 160762.0
     }
   ],
   "0xa1637e689a20a163ff07daab425c610c5ea44dd3": {
