@@ -1,19 +1,20 @@
 ﻿开仓时间(UTC+8),结算时间(UTC+8),策略,市场标的,方向,买入价,最新价/结算价,仓位($),股数,状态,退出方式,盈亏($)
-2026-12-21 19:13,-,B1_WEATHER_V4,Highest temperature in Wellington on December 22? [17°C],NO,0.5026,0.56,4.28,8.5157,OPEN,,0.49
-2026-12-21 19:13,-,B1_WEATHER_V4,Highest temperature in Amsterdam on December 22? [9°C],NO,0.5528,0.635,5.0,9.0449,OPEN,,0.74
-2026-12-21 17:27,-,B1_WEATHER_V4,Highest temperature in Helsinki on December 22? [6°C],NO,0.5325,0.6,5.0,9.3897,OPEN,,0.63
-2026-12-21 17:27,-,B1_WEATHER_V4,Highest temperature in Austin on December 21? [68°F to 69°F],NO,0.6822,0.685,7.87,11.5362,OPEN,,0.03
-2026-12-21 10:44,-,B3_ORNN_V4,B300 average rental price in December 2028? [Above $13.00],NO,0.61,0.615,5.0,8.1967,OPEN,,0.04
+2026-12-21 23:36,-,B1_WEATHER_V4,Highest temperature in Lucknow on December 22? [22°C],NO,0.6822,0.665,4.64,6.8015,OPEN,,-0.12
+2026-12-21 19:13,-,B1_WEATHER_V4,Highest temperature in Wellington on December 22? [17°C],NO,0.5026,0.6,4.28,8.5157,OPEN,,0.83
+2026-12-21 19:13,-,B1_WEATHER_V4,Highest temperature in Amsterdam on December 22? [9°C],NO,0.5528,0.62,5.0,9.0449,OPEN,,0.61
+2026-12-21 17:27,-,B1_WEATHER_V4,Highest temperature in Helsinki on December 22? [6°C],NO,0.5325,0.61,5.0,9.3897,OPEN,,0.73
+2026-12-21 17:27,-,B1_WEATHER_V4,Highest temperature in Austin on December 21? [68°F to 69°F],NO,0.6822,0.675,7.87,11.5362,OPEN,,-0.08
+2026-12-21 10:44,-,B3_ORNN_V4,B300 average rental price in December 2028? [Above $13.00],NO,0.61,0.61,5.0,8.1967,OPEN,,-0.0
 2026-12-21 09:53,2026-12-21 12:48,B1_WEATHER_V4,Highest temperature in Guangzhou on December 21? [15°C],NO,0.6621,0.987,5.0,7.5517,WON,TAKE_PROFIT_98C,2.45
-2026-12-21 07:28,-,B1_WEATHER_V4,Highest temperature in Hong Kong on December 21? [15°C],NO,0.4925,0.0135,3.77,7.6548,OPEN,,-3.67
-2026-12-21 06:31,-,B1_WEATHER_V4,Highest temperature in Madrid on December 21? [9°C],NO,0.4825,0.085,5.0,10.3627,OPEN,,-4.12
-2026-12-21 05:33,-,B1_WEATHER_V4,Highest temperature in London on December 21? [9°C],NO,0.4825,0.36,4.88,10.114,OPEN,,-1.24
+2026-12-21 07:28,-,B1_WEATHER_V4,Highest temperature in Hong Kong on December 21? [15°C],NO,0.4925,0.0025,3.77,7.6548,OPEN,,-3.75
+2026-12-21 06:31,-,B1_WEATHER_V4,Highest temperature in Madrid on December 21? [9°C],NO,0.4825,0.1265,5.0,10.3627,OPEN,,-3.69
+2026-12-21 05:33,-,B1_WEATHER_V4,Highest temperature in London on December 21? [9°C],NO,0.4825,0.275,4.88,10.114,OPEN,,-2.1
 2026-12-21 04:31,2026-12-21 17:27,B1_WEATHER_V4,Highest temperature in Tokyo on December 21? [5°C],NO,0.6323,0.99,5.0,7.9076,WON,TAKE_PROFIT_99C,2.83
-2026-12-21 01:41,-,B1_WEATHER_V4,Highest temperature in Helsinki on December 21? [6°C],NO,0.3824,0.6,5.0,13.0753,OPEN,,2.85
+2026-12-21 01:41,-,B1_WEATHER_V4,Highest temperature in Helsinki on December 21? [6°C],NO,0.3824,0.62,5.0,13.0753,OPEN,,3.11
 2026-12-21 01:41,2026-12-21 16:15,B1_WEATHER_V4,Highest temperature in Austin on December 20? [64°F to 65°F],NO,0.6624,0.0,6.87,10.3714,LOST,OFFICIAL_RESOLUTION,-6.87
 2026-12-21 00:47,2026-12-21 13:49,B1_WEATHER_V4,Highest temperature in Warsaw on December 21? [10°C],NO,0.4825,0.99,5.0,10.3627,WON,TAKE_PROFIT_99C,5.26
-2026-12-20 23:59,-,B1_WEATHER_V4,Highest temperature in NYC on December 21? [52°F to 53°F],NO,0.3924,0.205,10.0,25.4842,OPEN,,-4.78
-2026-12-20 20:25,-,B1_WEATHER_V4,Highest temperature in Munich on December 21? [6°C],NO,0.6224,0.0325,5.0,8.0334,OPEN,,-4.74
+2026-12-20 23:59,-,B1_WEATHER_V4,Highest temperature in NYC on December 21? [52°F to 53°F],NO,0.3924,0.23,10.0,25.4842,OPEN,,-4.14
+2026-12-20 20:25,-,B1_WEATHER_V4,Highest temperature in Munich on December 21? [6°C],NO,0.6224,0.0055,5.0,8.0334,OPEN,,-4.96
 2026-12-20 19:54,-,B1_WEATHER_V4,Highest temperature in Lucknow on December 21? [22°C],NO,0.6523,0.0005,4.14,6.3468,OPEN,,-4.14
 2026-12-20 18:26,2026-12-21 22:40,B1_WEATHER_V4,Highest temperature in Paris on December 21? [10°C],NO,0.4224,0.979,5.0,11.8371,WON,TAKE_PROFIT_97C,6.59
 2026-12-20 17:24,2026-12-20 21:19,B1_WEATHER_V4,Highest temperature in Amsterdam on December 20? [9°C],NO,0.272,0.99,5.0,18.3824,WON,TAKE_PROFIT_99C,13.2
