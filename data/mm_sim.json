@@ -13,19 +13,6 @@
       "unrealized_pnl": 0.0,
       "live_status": "SAFE_MM"
     },
-    "7578193": {
-      "opened_at": "2026-12-19T10:24:35.533282+00:00",
-      "updated_at": "2026-12-20T03:27:38.694331+00:00",
-      "market_id": "7578193",
-      "question": "Next Claude Opus (5.6+) released by January 8, 2027?",
-      "inv_shares": 0.0,
-      "avg_cost": 0.0,
-      "my_bid": 0.78,
-      "my_ask": 0.83,
-      "live_mid": 0.805,
-      "unrealized_pnl": 0.0,
-      "live_status": "SAFE_MM"
-    },
     "7523812": {
       "opened_at": "2026-12-21T00:05:26.876178+00:00",
       "updated_at": "2026-12-21T10:22:50.066877+00:00",
@@ -38,6 +25,19 @@
       "live_mid": 0.32,
       "unrealized_pnl": 0.0,
       "live_status": "SAFE_MM"
+    },
+    "7276619": {
+      "opened_at": "2026-12-21T22:01:02.097223+00:00",
+      "updated_at": "2026-12-21T22:01:02.097223+00:00",
+      "market_id": "7276619",
+      "question": "Will the average Ornn H100 rental price in December 2026 be above $2.80?",
+      "inv_shares": 0.0,
+      "avg_cost": 0.0,
+      "my_bid": 0.35,
+      "my_ask": 0.39,
+      "live_mid": 0.37,
+      "unrealized_pnl": 0.0,
+      "live_status": "SAFE_MM"
     }
   },
   "realized_pnl_usd": -5.74,
@@ -46,13 +46,6 @@
   "total_fills": 19,
   "kill_saves": 13,
   "events": [
-    {
-      "t": "2026-12-18T02:33:24.004928+00:00",
-      "type": "MM_START",
-      "question": "Will the Fear & Greed Index be between 56 and",
-      "detail": "启动双边挂单 0.097/0.144 (点差 4.9¢)",
-      "pnl": 0.0
-    },
     {
       "t": "2026-12-18T04:34:30.242235+00:00",
       "type": "KILL_FLATTEN",
@@ -324,6 +317,13 @@
       "type": "MM_START",
       "question": "Will Nscale default before 2028?",
       "detail": "启动双边挂单 0.260/0.280 (点差 4.0¢)",
+      "pnl": 0.0
+    },
+    {
+      "t": "2026-12-21T22:01:02.097223+00:00",
+      "type": "MM_START",
+      "question": "Will the average Ornn H100 rental price in De",
+      "detail": "启动双边挂单 0.350/0.390 (点差 6.0¢)",
       "pnl": 0.0
     }
   ]
