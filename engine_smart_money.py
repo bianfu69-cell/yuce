@@ -1183,8 +1183,27 @@ def _build_city_xray(pos_rows: list[dict[str, Any]], max_events: int = 5) -> lis
     return xray[:max_events]
 
 
+def _are_dna_compatible(pa: dict[str, Any], pb: dict[str, Any]) -> bool:
+    """Reject chaining heterogeneous bots caught in the same 06Z NWP rush hour."""
+    da, db = pa.get("dna") or {}, pb.get("dna") or {}
+    wa = float(da.get("weather_ratio_pct") or 0.0)
+    wb = float(db.get("weather_ratio_pct") or 0.0)
+    if min(wa, wb) < 70.0:
+        return False
+    ea, eb = da.get("avg_entry_cents"), db.get("avg_entry_cents")
+    if ea is not None and eb is not None and abs(float(ea) - float(eb)) > 25.0:
+        return False
+    sa, ba = int(da.get("sell_count") or 0), int(da.get("buy_count") or 0)
+    sb, bb = int(db.get("sell_count") or 0), int(db.get("buy_count") or 0)
+    sra = sa / max(1, ba + sa)
+    srb = sb / max(1, bb + sb)
+    if (sra >= 0.30 and srb <= 0.05) or (srb >= 0.30 and sra <= 0.05):
+        return False
+    return True
+
+
 def _detect_sybil_clusters(profiles: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], dict[str, Any]]:
-    """Detect real multi-wallet Sybil clusters while isolating >=95c METAR broadcast races & REDEEM-only farms."""
+    """Detect tight multi-wallet Sybil clusters while blocking 06Z rush-hour hairballs & >=95c METAR races."""
     active_profiles = [p for p in profiles if not p["dna"].get("is_redeem_only")]
     by_addr = {p["user_id"]: p for p in active_profiles}
     mid_events: dict[tuple[str, str, str], list[tuple[int, str, float, float, str, str]]] = defaultdict(list)
@@ -1209,13 +1228,14 @@ def _detect_sybil_clusters(profiles: list[dict[str, Any]]) -> tuple[list[dict[st
             elif price >= 0.95:
                 high_events[(cid, out, side)].append((ts, addr, price, usd, ttl[:56]))
 
+    # Tightened mid-price co-timing window: <= 3s (blocks 06Z NWP rush-hour coincidences!)
     mid_hits: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
     for (cid, out, side), evs in mid_events.items():
         evs.sort(key=lambda x: x[0])
         for i in range(len(evs)):
             for j in range(i + 1, len(evs)):
                 dt_s = evs[j][0] - evs[i][0]
-                if dt_s > 30:
+                if dt_s > 3:
                     break
                 a, b = evs[i][1], evs[j][1]
                 if a == b:
@@ -1258,21 +1278,38 @@ def _detect_sybil_clusters(profiles: list[dict[str, Any]]) -> tuple[list[dict[st
         "members": sorted([by_addr[a]["user_name"] for a in metar_race_addrs if a in by_addr]),
         "hit_market_pairs": metar_race_hits,
         "explanation_cn": (
-            "已自动隔离 ≥95¢ 档位 30 秒内同抢群体：此类同步源于全球独立 METAR 机器人"
-            "同时收到 NOAA 机场实测报文后的条件反射竞速，并非同一伙人的老鼠仓。"
+            "已自动隔离 ≥95¢ 档位 30 秒内同抢群体与 06Z NWP 发报早高峰异构碰撞："
+            "仅保留同构策略在 ≤3s 内跨多城高频同步的真集群。"
         ),
     }
 
     edges: dict[tuple[str, str], set[str]] = defaultdict(set)
+    edge_weights: dict[tuple[str, str], int] = {}
+    pair_cid_sets: dict[tuple[str, str], set[str]] = {}
+    pair_uniq_cids: dict[tuple[str, str], int] = {}
+    pair_med_dt: dict[tuple[str, str], int] = {}
     pair_cotrades: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
     pair_all_dts: dict[tuple[str, str], list[int]] = defaultdict(list)
 
     for pair, hits in mid_hits.items():
+        a, b = pair
+        if a not in by_addr or b not in by_addr:
+            continue
+        if not _are_dna_compatible(by_addr[a], by_addr[b]):
+            continue
         uniq_cids = {h["cid"] for h in hits}
         uniq_cities = {h["city"] for h in hits}
-        if len(uniq_cids) >= 2 or len(uniq_cities) >= 2:
+        dts = sorted(h["dt_s"] for h in hits)
+        med_dt = dts[len(dts) // 2] if dts else 99
+        strong_broad = len(uniq_cids) >= 4 and len(uniq_cities) >= 3 and len(hits) >= 6
+        tight_sync = len(uniq_cids) >= 3 and len(uniq_cities) >= 2 and med_dt <= 1 and len(hits) >= 5
+        if strong_broad or tight_sync:
             edges[pair].add("mid_cotime")
-            pair_all_dts[pair] = [h["dt_s"] for h in hits]
+            edge_weights[pair] = len(uniq_cids) * 10 + len(hits)
+            pair_cid_sets[pair] = uniq_cids
+            pair_uniq_cids[pair] = len(uniq_cids)
+            pair_med_dt[pair] = med_dt
+            pair_all_dts[pair] = dts
             pair_cotrades[pair] = sorted(hits, key=lambda x: x["dt_s"])[:4]
 
     for i in range(len(active_profiles)):
@@ -1285,60 +1322,124 @@ def _detect_sybil_clusters(profiles: list[dict[str, Any]]) -> tuple[list[dict[st
             nb = _root_prefix(pb["user_name"])
             if len(na) >= 6 and na == nb and na not in GENERIC_PREFIXES:
                 edges[pair].add("name_farm")
+                edge_weights[pair] = edge_weights.get(pair, 0) + 100
 
             da, db = pa["dna"], pb["dna"]
             ea, eb = da.get("avg_entry_cents"), db.get("avg_entry_cents")
             ma, mb = da.get("median_trade_usd") or 0.0, db.get("median_trade_usd") or 0.0
+            same_mode_or_merge = (
+                (da.get("execution_mode") and da.get("execution_mode") == db.get("execution_mode"))
+                or (int(da.get("merge_count") or 0) >= 5 and int(db.get("merge_count") or 0) >= 5)
+            )
             if (
-                da.get("weather_ratio_pct", 0) >= 85.0
+                _are_dna_compatible(pa, pb)
+                and da.get("weather_ratio_pct", 0) >= 85.0
                 and db.get("weather_ratio_pct", 0) >= 85.0
                 and ea is not None
                 and eb is not None
                 and ea < 92.0
                 and eb < 92.0
-                and ma >= 20.0
-                and mb >= 20.0
+                and ma >= 10.0
+                and mb >= 10.0
                 and abs(ea - eb) <= 3.0
-                and 0.85 <= (ma / mb) <= 1.18
-                and abs(pa["roi_pct"] - pb["roi_pct"]) <= 3.0
+                and 0.70 <= (ma / mb) <= 1.43
+                and abs(pa["roi_pct"] - pb["roi_pct"]) <= 4.0
+                and same_mode_or_merge
             ):
                 edges[pair].add("twin_dna")
+                edge_weights[pair] = edge_weights.get(pair, 0) + 25
 
-    adj: dict[str, set[str]] = defaultdict(set)
-    for (a, b) in edges:
-        adj[a].add(b)
-        adj[b].add(a)
+    # Partition into (a) exact connected components for named sibling farms, and
+    # (b) greedy dense-clique clusters for behavioral edges (breaks transitive hairballs!)
+    raw_comps: list[set[str]] = []
+    assigned: set[str] = set()
 
-    visited: set[str] = set()
-    clusters: list[dict[str, Any]] = []
-    for node in adj:
-        if node in visited:
+    # Phase 1: named sibling farms (always grouped cleanly)
+    name_adj: dict[str, set[str]] = defaultdict(set)
+    for (a, b), rs in edges.items():
+        if "name_farm" in rs:
+            name_adj[a].add(b)
+            name_adj[b].add(a)
+    for node in name_adj:
+        if node in assigned:
             continue
-        comp: list[str] = []
+        comp: set[str] = set()
         stack = [node]
-        visited.add(node)
+        comp.add(node)
         while stack:
             cur = stack.pop()
-            comp.append(cur)
-            for nxt in adj[cur]:
-                if nxt not in visited:
-                    visited.add(nxt)
+            for nxt in name_adj[cur]:
+                if nxt not in comp and nxt not in assigned:
+                    comp.add(nxt)
                     stack.append(nxt)
-        if len(comp) < 2:
-            continue
+        if len(comp) >= 2:
+            raw_comps.append(comp)
+            assigned |= comp
 
-        comp_set = set(comp)
+    # Phase 2: greedy dense clusters for mid_cotime / twin_dna
+    behav_edges = [
+        (edge_weights.get(p, 0), p)
+        for p, rs in edges.items()
+        if "name_farm" not in rs and p[0] not in assigned and p[1] not in assigned
+    ]
+    behav_edges.sort(key=lambda x: -x[0])
+
+    adj_behav: dict[str, set[str]] = defaultdict(set)
+    for _, (a, b) in behav_edges:
+        adj_behav[a].add(b)
+        adj_behav[b].add(a)
+
+    for _, (u, v) in behav_edges:
+        if u in assigned or v in assigned:
+            continue
+        comp = {u, v}
+        while True:
+            cands: set[str] = set()
+            for m in comp:
+                for nxt in adj_behav.get(m, ()):
+                    if nxt not in comp and nxt not in assigned:
+                        cands.add(nxt)
+            best_w = None
+            best_score = -1
+            for w in cands:
+                # Must be DNA-compatible with ALL current members of comp
+                if not all(_are_dna_compatible(by_addr[w], by_addr[m]) for m in comp if w in by_addr and m in by_addr):
+                    continue
+                direct_links = [tuple(sorted([w, m])) for m in comp if tuple(sorted([w, m])) in edges]
+                req_links = max(2, math.ceil(0.5 * len(comp)))
+                has_dense = len(direct_links) >= req_links
+                has_super_triangle_edge = (
+                    len(comp) == 2
+                    and any(pair_uniq_cids.get(lk, 0) >= 6 and pair_med_dt.get(lk, 99) <= 1 for lk in direct_links)
+                )
+                if has_dense or has_super_triangle_edge:
+                    sc = sum(edge_weights.get(lk, 0) for lk in direct_links)
+                    if sc > best_score:
+                        best_score = sc
+                        best_w = w
+            if best_w is None:
+                break
+            comp.add(best_w)
+        if len(comp) >= 2:
+            raw_comps.append(comp)
+            assigned |= comp
+
+    clusters: list[dict[str, Any]] = []
+    for comp_set in raw_comps:
         comp_reasons: set[str] = set()
         samples: list[dict[str, Any]] = []
         all_dts: list[int] = []
+        uniq_m_set: set[str] = set()
         for (a, b), rs in edges.items():
             if a in comp_set and b in comp_set:
                 comp_reasons |= rs
-                samples.extend(pair_cotrades.get((a, b), []))
+                cts = pair_cotrades.get((a, b), [])
+                samples.extend(cts)
+                uniq_m_set.update(pair_cid_sets.get((a, b), set()))
                 all_dts.extend(pair_all_dts.get((a, b), []))
         samples.sort(key=lambda x: x["dt_s"])
 
-        members = [by_addr[a] for a in comp if a in by_addr]
+        members = [by_addr[a] for a in comp_set if a in by_addr]
         members.sort(key=lambda m: -m["pnl_30d"])
         combined_pnl = round(sum(m["pnl_30d"] for m in members), 0)
         combined_vol = round(sum(m["volume_30d"] for m in members), 0)
@@ -1354,8 +1455,8 @@ def _detect_sybil_clusters(profiles: list[dict[str, Any]]) -> tuple[list[dict[st
         if "mid_cotime" in comp_reasons:
             dts = sorted(all_dts) if all_dts else sorted(s["dt_s"] for s in samples)
             med_dt = dts[len(dts) // 2] if dts else 0
-            uniq_m = len({s["cid"] for s in samples})
-            reason_parts.append(f"中价(5¢–92¢)跨城<=30s同步命中（中位时差 {med_dt}s，共{len(dts)}次/{uniq_m}+盘口）")
+            uniq_m = len(uniq_m_set)
+            reason_parts.append(f"中价(5¢–92¢)跨城<=3s同构高频同步（中位时差 {med_dt}s，共{len(dts)}次/{uniq_m}盘口）")
         if "name_farm" in comp_reasons:
             reason_parts.append("昵称去除末尾数字前缀完全一致（分号轮换农场）")
         if "twin_dna" in comp_reasons:
