@@ -2,32 +2,32 @@
   "lmarena": {
     "fingerprint": "Kimi K3.2 Flash|Mistral 5 Flash|Mistral 5 Nano|Muse Video 2|DeepSeek-V4.1-Flash-20261214",
     "summary": "最新上线榜单模型: Kimi K3.2 Flash, Mistral 5 Flash, Mistral 5 Nano, Muse Video 2, DeepSeek-V4.1-Flash-20261214",
-    "updated_at": "2026-12-22T16:15:38.502864+00:00"
+    "updated_at": "2026-12-22T17:14:28.089207+00:00"
   },
   "ornn_b300": {
     "fingerprint": "10.09|Dec 21, 2026",
     "summary": "B300 指数: $10.09/hr (数据日期 Dec 21, 2026)",
-    "updated_at": "2026-12-22T16:15:38.502864+00:00"
+    "updated_at": "2026-12-22T17:14:28.089207+00:00"
   },
   "ornn_h100": {
     "fingerprint": "2.82|Dec 21, 2026",
     "summary": "H100 指数: $2.82/hr (数据日期 Dec 21, 2026)",
-    "updated_at": "2026-12-22T16:15:38.502864+00:00"
+    "updated_at": "2026-12-22T17:14:28.089207+00:00"
   },
   "companies_market_cap": {
-    "fingerprint": "AAPL|GOOG|41.9",
-    "summary": "#1 Apple ($4.963 T) 领先 #2 Alphabet (Google) ($3.497 T) +41.91%",
-    "updated_at": "2026-12-22T16:15:38.502864+00:00"
+    "fingerprint": "AAPL|GOOG|42.6",
+    "summary": "#1 Apple ($4.964 T) 领先 #2 Alphabet (Google) ($3.482 T) +42.57%",
+    "updated_at": "2026-12-22T17:14:28.089207+00:00"
   },
   "nvidia_newsroom": {
     "fingerprint": "What Should Companies Invest in When AI Models Keep Getting Better?",
     "summary": "最新公告: What Should Companies Invest in When AI Models Keep Getting Better?",
-    "updated_at": "2026-12-22T16:15:38.502864+00:00"
+    "updated_at": "2026-12-22T17:14:28.089207+00:00"
   },
   "openai_news": {
     "fingerprint": "Opening an OpenAI Office in Canada",
     "summary": "最新公告: Opening an OpenAI Office in Canada",
-    "updated_at": "2026-12-22T16:15:38.502864+00:00"
+    "updated_at": "2026-12-22T17:14:28.089207+00:00"
   },
   "move1h_7362308_2026121702": true,
   "move1h_7523811_2026121707": true,

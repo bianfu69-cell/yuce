@@ -28,21 +28,21 @@
     },
     "7957834": {
       "opened_at": "2026-12-22T12:10:49.356359+00:00",
-      "updated_at": "2026-12-22T16:15:41.412313+00:00",
+      "updated_at": "2026-12-22T17:14:30.311546+00:00",
       "market_id": "7957834",
       "question": "Will the highest temperature in Wellington be 21°C on December 23?",
       "inv_shares": 10.0,
       "avg_cost": 0.44,
-      "my_bid": 0.4133,
-      "my_ask": 0.4433,
-      "live_mid": 0.435,
-      "unrealized_pnl": -0.05,
-      "live_status": "CAUTION"
+      "my_bid": 0.3833,
+      "my_ask": 0.4133,
+      "live_mid": 0.405,
+      "unrealized_pnl": -0.35,
+      "live_status": "SAFE_MM"
     }
   },
   "realized_pnl_usd": -5.74,
-  "unrealized_pnl_usd": -0.05,
-  "est_rewards_usd": 0.43,
+  "unrealized_pnl_usd": -0.35,
+  "est_rewards_usd": 0.44,
   "total_fills": 20,
   "kill_saves": 14,
   "events": [
