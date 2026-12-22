@@ -1,5 +1,5 @@
 ﻿开仓时间(UTC+8),结算时间(UTC+8),策略,市场标的,方向,买入价,最新价/结算价,仓位($),股数,状态,退出方式,盈亏($)
-2026-12-22 17:38,-,V5_NOSTRADAMUS_TMIN,Lowest temperature in Tokyo on December 23? [6°C],NO,0.78,0.86,4.0,5.1169,OPEN,,0.4
+2026-12-22 17:38,-,V5_NOSTRADAMUS_TMIN,Lowest temperature in Tokyo on December 23? [6°C],NO,0.78,0.83,4.0,5.1169,OPEN,,0.25
 2026-12-22 09:52,2026-12-22 17:38,V5_ULTIMA_CENTER_YES,Highest temperature in London on December 22? [8°C],YES,0.36,0.46,4.5,12.418,WON,SYNTHETIC_LOCK_90c,1.18
 2026-12-22 00:34,2026-12-22 11:38,V5_NOSTRADAMUS_TMIN,Lowest temperature in Beijing on December 22? [-12°C],NO,0.79,0.91,4.0,5.0527,WON,SYNTHETIC_LOCK_88c,0.59
 2026-12-21 13:49,2026-12-21 20:06,V5_NOSTRADAMUS_TMIN,Lowest temperature in Tokyo on December 22? [1°C],NO,0.79,0.87,4.0,5.0527,WON,SYNTHETIC_LOCK_92c,0.39

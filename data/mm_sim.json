@@ -28,31 +28,24 @@
     },
     "7957834": {
       "opened_at": "2026-12-22T12:10:49.356359+00:00",
-      "updated_at": "2026-12-22T14:22:43.535236+00:00",
+      "updated_at": "2026-12-22T16:15:41.412313+00:00",
       "market_id": "7957834",
       "question": "Will the highest temperature in Wellington be 21°C on December 23?",
-      "inv_shares": 0.0,
-      "avg_cost": 0.0,
-      "my_bid": 0.44,
-      "my_ask": 0.48,
-      "live_mid": 0.46,
-      "unrealized_pnl": 0.0,
+      "inv_shares": 10.0,
+      "avg_cost": 0.44,
+      "my_bid": 0.4133,
+      "my_ask": 0.4433,
+      "live_mid": 0.435,
+      "unrealized_pnl": -0.05,
       "live_status": "CAUTION"
     }
   },
   "realized_pnl_usd": -5.74,
-  "unrealized_pnl_usd": 0.0,
+  "unrealized_pnl_usd": -0.05,
   "est_rewards_usd": 0.43,
-  "total_fills": 19,
+  "total_fills": 20,
   "kill_saves": 14,
   "events": [
-    {
-      "t": "2026-12-18T11:26:17.769984+00:00",
-      "type": "MAKER_BUY",
-      "question": "Next Claude Opus (5.6+) released by December ",
-      "detail": "买单成交 10 股 @ 0.410",
-      "pnl": 0.0
-    },
     {
       "t": "2026-12-18T12:02:30.044955+00:00",
       "type": "MAKER_BUY",
@@ -324,6 +317,13 @@
       "type": "MM_START",
       "question": "Will the highest temperature in Wellington be",
       "detail": "启动双边挂单 0.410/0.440 (点差 5.0¢)",
+      "pnl": 0.0
+    },
+    {
+      "t": "2026-12-22T16:15:41.412313+00:00",
+      "type": "MAKER_BUY",
+      "question": "Will the highest temperature in Wellington be",
+      "detail": "买单成交 10 股 @ 0.440",
       "pnl": 0.0
     }
   ]
