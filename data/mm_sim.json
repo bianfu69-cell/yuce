@@ -28,14 +28,14 @@
     },
     "7276619": {
       "opened_at": "2026-12-21T22:01:02.097223+00:00",
-      "updated_at": "2026-12-22T00:00:32.336367+00:00",
+      "updated_at": "2026-12-22T00:48:33.534660+00:00",
       "market_id": "7276619",
       "question": "Will the average Ornn H100 rental price in December 2026 be above $2.80?",
       "inv_shares": 0.0,
       "avg_cost": 0.0,
-      "my_bid": 0.35,
-      "my_ask": 0.39,
-      "live_mid": 0.37,
+      "my_bid": 0.4,
+      "my_ask": 0.42,
+      "live_mid": 0.41,
       "unrealized_pnl": 0.0,
       "live_status": "CAUTION"
     }
