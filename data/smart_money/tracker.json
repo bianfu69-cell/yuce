@@ -71,7 +71,7 @@
     ],
     "archetype": "DIRECTIONAL_WHALE",
     "cluster_id": null,
-    "execution_mode": "HYBRID"
+    "execution_mode": "MAKER_PASSIVE"
   },
   "0xd218e474776403a330142299f7796e8ba32eb5c9": {
     "user_name": "cigarettes",
@@ -745,7 +745,7 @@
     ],
     "archetype": "CRYPTO_BARRIER_PRO",
     "cluster_id": null,
-    "execution_mode": "MAKER_PASSIVE"
+    "execution_mode": "TAKER_SWEEPER"
   },
   "0x93fb8127a1b21a112b11af936361225df0563e4a": {
     "user_name": "LlamaLoco0000",
@@ -812,7 +812,7 @@
     ],
     "archetype": "MM_HEDGE",
     "cluster_id": null,
-    "execution_mode": "MAKER_PASSIVE"
+    "execution_mode": "HYBRID"
   },
   "0xd1049158a102840ce595efc6ab683a0cb6fbacef": {
     "user_name": "soft4never",
@@ -1588,7 +1588,7 @@
         "rank": 3
       }
     ],
-    "archetype": "CRYPTO_BARRIER_PRO",
+    "archetype": "CRYPTO_PURE_NO",
     "execution_mode": "MAKER_PASSIVE",
     "cluster_id": null
   },
