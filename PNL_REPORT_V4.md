@@ -1,6 +1,6 @@
 # Polymarket 挑战者版 (v4) · 独立模拟盘收益总账
 
-> **最后更新时间**：2026-12-22 16:43:06 (UTC+8)  
+> **最后更新时间**：2026-12-22 17:38:41 (UTC+8)  
 > **启动时间**：2026-12-19 21:41 (UTC+8) | **v3 锚定净值**：`$127.25`  
 > **返回冠军版总账**：[PNL_REPORT.md](./PNL_REPORT.md) | **在线 PK 看板**：https://bianfu69-cell.github.io/yuce/ | **CSV 流水**：`docs/data/trades_v4.csv`
 
@@ -11,12 +11,12 @@
 | 指标 | 数值 |
 | :--- | :--- |
 | 初始独立本金 | **$100.00** |
-| v4 当前净值 / 累计收益率 | **$114.20**（**+$14.20 / +14.20%**） |
-| v3 同期收益率（同起跑线） | **-13.19%**（`$127.25` → `$110.47`） |
-| 超额收益 Alpha（v4 − v3） | **+27.39%** |
-| 已实现盈亏 / 浮动盈亏 | **+$20.35** / **-$6.15** |
+| v4 当前净值 / 累计收益率 | **$114.59**（**+$14.59 / +14.59%**） |
+| v3 同期收益率（同起跑线） | **-11.74%**（`$127.25` → `$112.31`） |
+| 超额收益 Alpha（v4 − v3） | **+26.33%** |
+| 已实现盈亏 / 浮动盈亏 | **+$20.35** / **-$5.76** |
 | 历史最高净值 / 最大回撤 | **$117.51** / **-18.63%（-$21.89）** |
-| 已结算胜率 / 准结算胜率 | **59.3%** / **57.1%（含 0 笔锁胜 / 1 笔锁负）** |
+| 已结算胜率 / 准结算胜率 | **59.3%** / **55.2%（含 0 笔锁胜 / 2 笔锁负）** |
 | 自动止盈笔数 (≥95¢) | **16 笔** |
 | 盈亏比（Profit Factor） | **1.34** |
 
@@ -24,23 +24,23 @@
 
 | 策略 | 持仓 | 胜 / 负 | 胜率 | 已实现 | 浮动 | 合计 |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| `B1_WEATHER_V4` | 11 | 16 / 11 | 59.3% | +$20.35 | -$4.93 | **+$15.42** |
-| `B3_ORNN_V4` | 3 | 0 / 0 | - | $0.00 | -$1.22 | **-$1.22** |
+| `B1_WEATHER_V4` | 11 | 16 / 11 | 59.3% | +$20.35 | -$4.37 | **+$15.98** |
+| `B3_ORNN_V4` | 3 | 0 / 0 | - | $0.00 | -$1.39 | **-$1.39** |
 
 ### B1 归因拆解（不含早期最低温误单）
 
 | 维度 | 准结算胜负 | 胜率 | 盈亏 |
 | :--- | :---: | :---: | :---: |
 | `A+`（双源共振 / 实测锁定） | 2 胜 / 3 负 | 40.0% | **-$12.68** |
-| `A`（单源预测） | 14 胜 / 9 负 | 60.9% | **+$28.60** |
-| 方向 `NO` | 16 胜 / 12 负 | 57.1% | **+$15.92** |
+| `A`（单源预测） | 14 胜 / 10 负 | 58.3% | **+$23.69** |
+| 方向 `NO` | 16 胜 / 13 负 | 55.2% | **+$11.01** |
 | 方向 `YES` | 0 胜 / 0 负 | - | **$0.00** |
 
 ## 三、v4 每日收益台账（北京时间 UTC+8）
 
 | 日期 | 日初净值 | 日终/最新净值 | 当日盈亏 | 当日收益率 | 盘中最高 / 最低 | 巡检轮数 | 开仓 / 胜 / 负 |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| 2026-12-22 | $108.68 | **$114.20** | **+$5.52** | +5.08% | $116.24 / $95.62 | 19 | 10 / 5 / 6 |
+| 2026-12-22 | $108.68 | **$114.59** | **+$5.91** | +5.44% | $116.24 / $95.62 | 20 | 10 / 5 / 6 |
 | 2026-12-21 | $116.84 | **$108.68** | **-$8.16** | -6.98% | $116.86 / $105.22 | 23 | 14 / 5 / 4 |
 | 2026-12-20 | $96.26 | **$116.84** | **+$20.58** | +21.38% | $117.51 / $93.24 | 40 | 11 / 6 / 1 |
 | 2026-12-19 | $100.00 | **$96.26** | **-$3.74** | -3.74% | $99.79 / $95.43 | 6 | 6 / 0 / 0 |
@@ -49,19 +49,19 @@
 
 | 开仓时间 (UTC+8) | 策略 | 市场标的 | 方向 | 买入价 | 现价/退出 | 仓位 | 盈亏 | 状态 |
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| 2026-12-22 15:55 | `B1_WEATHER_V4` | Highest temperature in Shanghai on December 23? [12°C] | **NO** | 49.2¢ | 48.5¢ | $5.00 | **-$0.08** | 持仓中 |
-| 2026-12-22 12:39 | `B1_WEATHER_V4` | Highest temperature in Seoul (Incheon) on December 23? [9°C] | **NO** | 60.2¢ | 56.0¢ | $5.00 | **-$0.35** | 持仓中 |
-| 2026-12-22 10:40 | `B1_WEATHER_V4` | Highest temperature in Hong Kong on December 22? [19°C] | **NO** | 50.2¢ | 0.4¢ | $4.46 | **-$4.43** | 锁负待结算 |
+| 2026-12-22 15:55 | `B1_WEATHER_V4` | Highest temperature in Shanghai on December 23? [12°C] | **NO** | 49.2¢ | 49.0¢ | $5.00 | **-$0.03** | 持仓中 |
+| 2026-12-22 12:39 | `B1_WEATHER_V4` | Highest temperature in Seoul (Incheon) on December 23? [9°C] | **NO** | 60.2¢ | 55.0¢ | $5.00 | **-$0.43** | 持仓中 |
+| 2026-12-22 10:40 | `B1_WEATHER_V4` | Highest temperature in Hong Kong on December 22? [19°C] | **NO** | 50.2¢ | 0.1¢ | $4.46 | **-$4.45** | 锁负待结算 |
 | 2026-12-22 09:52 | `B1_WEATHER_V4` | Highest temperature in Beijing on December 22? [4°C] | **NO** | 45.2¢ | 98.5¢ | $5.00 | **+$5.88** | 自动止盈(98C) |
-| 2026-12-22 08:48 | `B1_WEATHER_V4` | Highest temperature in Warsaw on December 22? [6°C] | **NO** | 49.2¢ | 60.0¢ | $3.93 | **+$0.86** | 持仓中 |
-| 2026-12-22 08:48 | `B1_WEATHER_V4` | Highest temperature in Los Angeles on December 22? [58°F to 59°F] | **NO** | 42.2¢ | 52.5¢ | $10.00 | **+$2.43** | 持仓中 |
-| 2026-12-22 07:29 | `B1_WEATHER_V4` | Highest temperature in Tokyo on December 22? [10°C] | **NO** | 53.2¢ | 4.1¢ | $4.99 | **-$4.61** | 持仓中 |
-| 2026-12-22 07:29 | `B1_WEATHER_V4` | Highest temperature in London on December 22? [9°C] | **NO** | 38.2¢ | 41.0¢ | $5.00 | **+$0.36** | 持仓中 |
-| 2026-12-22 07:00 | `B1_WEATHER_V4` | Highest temperature in Wellington on December 23? [21°C] | **NO** | 59.2¢ | 58.5¢ | $5.00 | **-$0.06** | 持仓中 |
-| 2026-12-22 00:34 | `B1_WEATHER_V4` | Highest temperature in Tel Aviv on December 22? [23°C] | **NO** | 50.2¢ | 42.0¢ | $5.00 | **-$0.82** | 持仓中 |
-| 2026-12-21 23:36 | `B1_WEATHER_V4` | Highest temperature in Lucknow on December 22? [22°C] | **NO** | 68.2¢ | 45.5¢ | $4.64 | **-$1.55** | 持仓中 |
+| 2026-12-22 08:48 | `B1_WEATHER_V4` | Highest temperature in Warsaw on December 22? [6°C] | **NO** | 49.2¢ | 64.5¢ | $3.93 | **+$1.22** | 持仓中 |
+| 2026-12-22 08:48 | `B1_WEATHER_V4` | Highest temperature in Los Angeles on December 22? [58°F to 59°F] | **NO** | 42.2¢ | 56.5¢ | $10.00 | **+$3.38** | 持仓中 |
+| 2026-12-22 07:29 | `B1_WEATHER_V4` | Highest temperature in Tokyo on December 22? [10°C] | **NO** | 53.2¢ | 1.1¢ | $4.99 | **-$4.89** | 锁负待结算 |
+| 2026-12-22 07:29 | `B1_WEATHER_V4` | Highest temperature in London on December 22? [9°C] | **NO** | 38.2¢ | 49.5¢ | $5.00 | **+$1.47** | 持仓中 |
+| 2026-12-22 07:00 | `B1_WEATHER_V4` | Highest temperature in Wellington on December 23? [21°C] | **NO** | 59.2¢ | 57.5¢ | $5.00 | **-$0.15** | 持仓中 |
+| 2026-12-22 00:34 | `B1_WEATHER_V4` | Highest temperature in Tel Aviv on December 22? [23°C] | **NO** | 50.2¢ | 47.5¢ | $5.00 | **-$0.27** | 持仓中 |
+| 2026-12-21 23:36 | `B1_WEATHER_V4` | Highest temperature in Lucknow on December 22? [22°C] | **NO** | 68.2¢ | 15.5¢ | $4.64 | **-$3.59** | 持仓中 |
 | 2026-12-21 19:13 | `B1_WEATHER_V4` | Highest temperature in Wellington on December 22? [17°C] | **NO** | 50.3¢ | 99.0¢ | $4.28 | **+$4.15** | 自动止盈(99C) |
-| 2026-12-21 19:13 | `B1_WEATHER_V4` | Highest temperature in Amsterdam on December 22? [9°C] | **NO** | 55.3¢ | 92.0¢ | $5.00 | **+$3.32** | 持仓中 |
+| 2026-12-21 19:13 | `B1_WEATHER_V4` | Highest temperature in Amsterdam on December 22? [9°C] | **NO** | 55.3¢ | 92.5¢ | $5.00 | **+$3.37** | 持仓中 |
 | 2026-12-21 17:27 | `B1_WEATHER_V4` | Highest temperature in Helsinki on December 22? [6°C] | **NO** | 53.2¢ | 96.6¢ | $5.00 | **+$4.07** | 自动止盈(96C) |
 | 2026-12-21 17:27 | `B1_WEATHER_V4` | Highest temperature in Austin on December 21? [68°F to 69°F] | **NO** | 68.2¢ | 99.0¢ | $7.87 | **+$3.55** | 自动止盈(99C) |
 | 2026-12-21 10:44 | `B3_ORNN_V4` | B300 average rental price in December 2028? [Above $13.00] | **NO** | 61.0¢ | 60.5¢ | $5.00 | **-$0.04** | 持仓中 |
@@ -88,11 +88,11 @@
 | 2026-12-19 23:56 | `B1_WEATHER_V4` | Highest temperature in Lucknow on December 20? [21°C] | **NO** | 56.0¢ | 98.0¢ | $5.00 | **+$3.75** | 自动止盈(98C) |
 | 2026-12-19 22:56 | `B1_WEATHER_V4` | Highest temperature in Wellington on December 20? [19°C] | **NO** | 60.0¢ | 99.0¢ | $3.95 | **+$2.57** | 自动止盈(99C) |
 | 2026-12-19 22:24 | `B1_WEATHER_V4` | Highest temperature in NYC on December 19? [40°F to 41°F] | **NO** | 43.0¢ | 0.0¢ | $5.99 | **-$5.99** | 已结算·负 |
-| 2026-12-19 21:42 | `B3_ORNN_V4` | H100 average rental price in January 2027? [Above $2.70] | **NO** | 58.0¢ | 48.5¢ | $5.00 | **-$0.82** | 持仓中 |
+| 2026-12-19 21:42 | `B3_ORNN_V4` | H100 average rental price in January 2027? [Above $2.70] | **NO** | 58.0¢ | 46.5¢ | $5.00 | **-$0.99** | 持仓中 |
 | 2026-12-19 21:42 | `B1_WEATHER_V4` | Highest temperature in Hong Kong on December 20? [15°C] | **NO** | 60.0¢ | 97.2¢ | $5.00 | **+$3.10** | 自动止盈(97C) |
 
 ## 五、本轮 v4 风控拦截记录
 
 - 🚫 `NO @37.0¢` Highest temperature in Amsterdam on December 23? [11°C] — **入场过早(>28h)**
-- 🚫 `NO @35.0¢` Highest temperature in Paris on December 23? [10°C] — **入场过早(>28h)**
-- 🚫 `NO @37.0¢` Highest temperature in Los Angeles on December 23? [62°F to 63°F] — **美站NWS官方预报反向否决**
+- 🚫 `NO @48.0¢` Highest temperature in Munich on December 23? [5°C] — **入场过早(>28h)**
+- 🚫 `NO @69.0¢` Highest temperature in Munich on December 22? [4°C] — **含费贝叶斯融合后优势仅7.1% (<8%)**
