@@ -122,7 +122,7 @@
       }
     ],
     "archetype": "WEATHER_MODEL_PRO",
-    "cluster_id": "cluster_2",
+    "cluster_id": "cluster_1",
     "execution_mode": "HYBRID"
   },
   "0x6a8d1709bfb718d8555d315a983c4816278350f9": {
@@ -597,8 +597,8 @@
       }
     ],
     "archetype": "WEATHER_MODEL_PRO",
-    "cluster_id": "cluster_2",
-    "execution_mode": "HYBRID"
+    "cluster_id": "cluster_1",
+    "execution_mode": "MAKER_PASSIVE"
   },
   "0xeb1b3ef2729ab7be83e1337ec81f24467c7f87c0": {
     "user_name": "0xeb1b3ef2729ab7be83e1337ec81f24467c7f87c0",
@@ -634,7 +634,7 @@
       }
     ],
     "archetype": "WEATHER_MODEL_PRO",
-    "cluster_id": "cluster_2",
+    "cluster_id": "cluster_1",
     "execution_mode": "HYBRID"
   },
   "0x6ac5bb06a9eb05641fd5e82640268b92f3ab4b6e": {
@@ -693,15 +693,15 @@
   "_meta_last_clusters": [
     {
       "date": "2026-12-23",
-      "label": "Poligarch + 241532532432 + Temp-Ting",
+      "label": "hello.67 + 0x65f7226a82e093e5115e + 0xeb1b3ef2729ab7be83e1 等5号",
       "type": "多钱包并发矩阵",
-      "combined_pnl": 69220.0
+      "combined_pnl": 68721.0
     },
     {
       "date": "2026-12-23",
-      "label": "hello.67 + 0x65f7226a82e093e5115e + 0xeb1b3ef2729ab7be83e1 等4号",
+      "label": "Poligarch + 241532532432",
       "type": "多钱包并发矩阵",
-      "combined_pnl": 62846.0
+      "combined_pnl": 63346.0
     },
     {
       "date": "2026-12-23",
@@ -1068,7 +1068,7 @@
     ],
     "archetype": "WEATHER_MODEL_PRO",
     "execution_mode": "MAKER_PASSIVE",
-    "cluster_id": "cluster_1"
+    "cluster_id": "cluster_2"
   },
   "0x6011655c4afb76f36dd1b08a137a1ba73466b31e": {
     "user_name": "HighTempTation",
@@ -1514,7 +1514,7 @@
     ],
     "archetype": "WEATHER_MODEL_PRO",
     "execution_mode": "MAKER_PASSIVE",
-    "cluster_id": "cluster_1"
+    "cluster_id": "cluster_2"
   },
   "0x9c237ad435792d8d435bb7df9105330640597c89": {
     "user_name": "Temp-Ting",
