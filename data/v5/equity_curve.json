@@ -603,5 +603,16 @@
     "lost": 1,
     "lock_total": 2,
     "tp_total": 0
+  },
+  {
+    "t": "2026-12-22T05:37:57.264854+00:00",
+    "total_equity": 96.02,
+    "realized_pnl": -3.02,
+    "unrealized_pnl": -0.96,
+    "open_trades": 1,
+    "won": 2,
+    "lost": 1,
+    "lock_total": 2,
+    "tp_total": 0
   }
 ]
