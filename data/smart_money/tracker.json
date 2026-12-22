@@ -57,7 +57,7 @@
     ],
     "archetype": "DIRECTIONAL_WHALE",
     "cluster_id": null,
-    "execution_mode": "HYBRID"
+    "execution_mode": "MAKER_PASSIVE"
   },
   "0xd218e474776403a330142299f7796e8ba32eb5c9": {
     "user_name": "cigarettes",
@@ -258,7 +258,7 @@
         "rank": 5
       }
     ],
-    "archetype": "DIRECTIONAL_WHALE",
+    "archetype": "SPORTS_CROSS_HEDGE",
     "execution_mode": "HYBRID",
     "cluster_id": null
   },
