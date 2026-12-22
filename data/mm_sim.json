@@ -26,40 +26,26 @@
       "unrealized_pnl": 0.0,
       "live_status": "SAFE_MM"
     },
-    "7957834": {
-      "opened_at": "2026-12-22T12:10:49.356359+00:00",
-      "updated_at": "2026-12-22T17:14:30.311546+00:00",
-      "market_id": "7957834",
-      "question": "Will the highest temperature in Wellington be 21°C on December 23?",
-      "inv_shares": 10.0,
-      "avg_cost": 0.44,
-      "my_bid": 0.3833,
-      "my_ask": 0.4133,
-      "live_mid": 0.405,
-      "unrealized_pnl": -0.35,
+    "7402686": {
+      "opened_at": "2026-12-22T22:02:21.151395+00:00",
+      "updated_at": "2026-12-22T22:02:21.151395+00:00",
+      "market_id": "7402686",
+      "question": "Will the next Claude Opus model (5.6+) debut at a score of at least 1500 by June 30, 2027?",
+      "inv_shares": 0.0,
+      "avg_cost": 0.0,
+      "my_bid": 0.854,
+      "my_ask": 0.895,
+      "live_mid": 0.8745,
+      "unrealized_pnl": 0.0,
       "live_status": "SAFE_MM"
     }
   },
-  "realized_pnl_usd": -5.74,
-  "unrealized_pnl_usd": -0.35,
+  "realized_pnl_usd": -4.74,
+  "unrealized_pnl_usd": 0.0,
   "est_rewards_usd": 0.44,
   "total_fills": 20,
-  "kill_saves": 14,
+  "kill_saves": 15,
   "events": [
-    {
-      "t": "2026-12-18T12:02:30.044955+00:00",
-      "type": "MAKER_BUY",
-      "question": "Next Claude Opus (5.6+) released by December ",
-      "detail": "买单成交 10 股 @ 0.403",
-      "pnl": 0.0
-    },
-    {
-      "t": "2026-12-18T15:05:47.834880+00:00",
-      "type": "MAKER_SELL",
-      "question": "Next Claude Opus (5.6+) released by December ",
-      "detail": "卖单成交 10 股 @ 0.422",
-      "pnl": 0.15
-    },
     {
       "t": "2026-12-18T15:58:55.846367+00:00",
       "type": "MAKER_BUY",
@@ -324,6 +310,20 @@
       "type": "MAKER_BUY",
       "question": "Will the highest temperature in Wellington be",
       "detail": "买单成交 10 股 @ 0.440",
+      "pnl": 0.0
+    },
+    {
+      "t": "2026-12-22T22:02:21.151395+00:00",
+      "type": "KILL_FLATTEN",
+      "question": "Will the highest temperature in Wellington be",
+      "detail": "触发熔断强平 10 股 @ 0.540",
+      "pnl": 1.0
+    },
+    {
+      "t": "2026-12-22T22:02:21.151395+00:00",
+      "type": "MM_START",
+      "question": "Will the next Claude Opus model (5.6+) debut ",
+      "detail": "启动双边挂单 0.854/0.895 (点差 4.3¢)",
       "pnl": 0.0
     }
   ]
