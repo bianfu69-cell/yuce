@@ -28,16 +28,16 @@
     },
     "7957834": {
       "opened_at": "2026-12-22T12:10:49.356359+00:00",
-      "updated_at": "2026-12-22T12:10:49.356359+00:00",
+      "updated_at": "2026-12-22T14:22:43.535236+00:00",
       "market_id": "7957834",
       "question": "Will the highest temperature in Wellington be 21°C on December 23?",
       "inv_shares": 0.0,
       "avg_cost": 0.0,
-      "my_bid": 0.41,
-      "my_ask": 0.44,
-      "live_mid": 0.425,
+      "my_bid": 0.44,
+      "my_ask": 0.48,
+      "live_mid": 0.46,
       "unrealized_pnl": 0.0,
-      "live_status": "SAFE_MM"
+      "live_status": "CAUTION"
     }
   },
   "realized_pnl_usd": -5.74,

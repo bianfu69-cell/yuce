@@ -1,9 +1,9 @@
 ﻿开仓时间(UTC+8),结算时间(UTC+8),策略,市场标的,方向,买入价,最新价/结算价,仓位($),股数,状态,退出方式,盈亏($)
-2026-12-22 15:55,-,B1_WEATHER_V3,Highest temperature in Amsterdam on December 23? [11°C],NO,0.41,0.4,8.0,19.3977,OPEN,,-0.24
-2026-12-22 08:48,-,B1_WEATHER_V3,Highest temperature in Miami on December 22? [78°F to 79°F],NO,0.4,0.53,8.0,19.8807,OPEN,,2.54
-2026-12-22 08:48,-,B1_WEATHER_V3,Highest temperature in Los Angeles on December 22? [58°F to 59°F],NO,0.42,0.6,8.0,18.9378,OPEN,,3.36
+2026-12-22 15:55,-,B1_WEATHER_V3,Highest temperature in Amsterdam on December 23? [11°C],NO,0.41,0.345,8.0,19.3977,OPEN,,-1.31
+2026-12-22 08:48,-,B1_WEATHER_V3,Highest temperature in Miami on December 22? [78°F to 79°F],NO,0.4,0.55,8.0,19.8807,OPEN,,2.93
+2026-12-22 08:48,-,B1_WEATHER_V3,Highest temperature in Los Angeles on December 22? [58°F to 59°F],NO,0.42,0.7,8.0,18.9378,OPEN,,5.26
 2026-12-22 08:00,-,B1_WEATHER_V3,Highest temperature in Tokyo on December 22? [10°C],NO,0.52,0.0005,8.0,15.3111,OPEN,,-7.99
-2026-12-22 07:29,-,B1_WEATHER_V3,Highest temperature in London on December 22? [9°C],NO,0.38,0.0245,8.0,20.9229,OPEN,,-7.49
+2026-12-22 07:29,-,B1_WEATHER_V3,Highest temperature in London on December 22? [9°C],NO,0.38,0.141,8.0,20.9229,OPEN,,-5.05
 2026-12-21 12:49,2026-12-22 08:00,B1_WEATHER_V3,Highest temperature in Munich on December 21? [6°C],NO,0.61,0.0,8.0,13.0664,LOST,,-8.0
 2026-12-21 12:49,2026-12-22 07:29,B1_WEATHER_V3,Highest temperature in Madrid on December 21? [9°C],NO,0.44,0.0,8.0,18.0806,LOST,,-8.0
 2026-12-21 05:33,2026-12-21 17:27,B1_WEATHER_V3,Highest temperature in Los Angeles on December 20? [70°F to 71°F],NO,0.14,0.0,3.95,27.9737,LOST,,-3.95
@@ -23,7 +23,7 @@
 2026-12-18 05:02,2026-12-18 23:58,B1_WEATHER_V3,Lowest temperature in Tokyo on December 18? [6°C],NO,0.76,0.0,8.0,10.5263,LOST,,-8.0
 2026-12-18 04:24,2026-12-19 14:33,B1_WEATHER_V3,Highest temperature in Atlanta on December 18? [54-55°F],NO,0.46,0.0,8.0,17.3913,LOST,,-8.0
 2026-12-17 22:17,2026-12-18 23:58,B1_WEATHER_V3,Highest temperature in Seoul (Incheon) on December 18? [6°C],NO,0.21,1.0,8.0,38.0952,WON,,30.1
-2026-12-17 15:30,-,B3_ORNN_QUANT,H100 average rental price in January 2027? [Above $2.70],NO,0.47,0.435,4.53,9.6383,OPEN,,-0.34
+2026-12-17 15:30,-,B3_ORNN_QUANT,H100 average rental price in January 2027? [Above $2.70],NO,0.47,0.455,4.53,9.6383,OPEN,,-0.14
 2026-12-17 15:30,2026-12-19 03:17,B1_WEATHER_V3,Highest temperature in Lucknow on December 18? [21°C],NO,0.6,0.0,8.0,13.3333,LOST,,-8.0
 2026-12-17 15:30,2026-12-18 00:00,B1_WEATHER_V3,Highest temperature in Tokyo on December 17? [9°C],YES,0.7,1.0,8.0,11.4286,WON,,3.43
 2026-12-17 14:04,-,B3_ORNN_QUANT,H100 average rental price in June 2027? [Above $2.80],NO,0.51,0.545,5.1,10.0,OPEN,,0.35
