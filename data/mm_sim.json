@@ -26,40 +26,26 @@
       "unrealized_pnl": 0.0,
       "live_status": "SAFE_MM"
     },
-    "7276619": {
-      "opened_at": "2026-12-21T22:01:02.097223+00:00",
-      "updated_at": "2026-12-22T00:48:33.534660+00:00",
-      "market_id": "7276619",
-      "question": "Will the average Ornn H100 rental price in December 2026 be above $2.80?",
+    "7957834": {
+      "opened_at": "2026-12-22T12:10:49.356359+00:00",
+      "updated_at": "2026-12-22T12:10:49.356359+00:00",
+      "market_id": "7957834",
+      "question": "Will the highest temperature in Wellington be 21°C on December 23?",
       "inv_shares": 0.0,
       "avg_cost": 0.0,
-      "my_bid": 0.4,
-      "my_ask": 0.42,
-      "live_mid": 0.41,
+      "my_bid": 0.41,
+      "my_ask": 0.44,
+      "live_mid": 0.425,
       "unrealized_pnl": 0.0,
-      "live_status": "CAUTION"
+      "live_status": "SAFE_MM"
     }
   },
   "realized_pnl_usd": -5.74,
   "unrealized_pnl_usd": 0.0,
   "est_rewards_usd": 0.43,
   "total_fills": 19,
-  "kill_saves": 13,
+  "kill_saves": 14,
   "events": [
-    {
-      "t": "2026-12-18T04:34:30.242235+00:00",
-      "type": "KILL_FLATTEN",
-      "question": "Next Claude Opus (5.6+) released by December ",
-      "detail": "触发熔断强平 0 股 @ 0.147",
-      "pnl": 0.0
-    },
-    {
-      "t": "2026-12-18T04:34:30.242235+00:00",
-      "type": "MM_START",
-      "question": "Next Claude Opus (5.6+) released by December ",
-      "detail": "启动双边挂单 0.360/0.440 (点差 10.0¢)",
-      "pnl": 0.0
-    },
     {
       "t": "2026-12-18T11:26:17.769984+00:00",
       "type": "MAKER_BUY",
@@ -324,6 +310,20 @@
       "type": "MM_START",
       "question": "Will the average Ornn H100 rental price in De",
       "detail": "启动双边挂单 0.350/0.390 (点差 6.0¢)",
+      "pnl": 0.0
+    },
+    {
+      "t": "2026-12-22T12:10:49.356359+00:00",
+      "type": "KILL_FLATTEN",
+      "question": "Will the average Ornn H100 rental price in De",
+      "detail": "触发熔断强平 0 股 @ 0.460",
+      "pnl": 0.0
+    },
+    {
+      "t": "2026-12-22T12:10:49.356359+00:00",
+      "type": "MM_START",
+      "question": "Will the highest temperature in Wellington be",
+      "detail": "启动双边挂单 0.410/0.440 (点差 5.0¢)",
       "pnl": 0.0
     }
   ]

@@ -2,32 +2,32 @@
   "lmarena": {
     "fingerprint": "Kimi K3.2 Flash|Mistral 5 Flash|Mistral 5 Nano|Muse Video 2|DeepSeek-V4.1-Flash-20261214",
     "summary": "最新上线榜单模型: Kimi K3.2 Flash, Mistral 5 Flash, Mistral 5 Nano, Muse Video 2, DeepSeek-V4.1-Flash-20261214",
-    "updated_at": "2026-12-22T11:29:49.817283+00:00"
+    "updated_at": "2026-12-22T12:10:47.635865+00:00"
   },
   "ornn_b300": {
     "fingerprint": "10.09|Dec 21, 2026",
     "summary": "B300 指数: $10.09/hr (数据日期 Dec 21, 2026)",
-    "updated_at": "2026-12-22T11:29:49.817283+00:00"
+    "updated_at": "2026-12-22T12:10:47.635865+00:00"
   },
   "ornn_h100": {
     "fingerprint": "2.82|Dec 21, 2026",
     "summary": "H100 指数: $2.82/hr (数据日期 Dec 21, 2026)",
-    "updated_at": "2026-12-22T11:29:49.817283+00:00"
+    "updated_at": "2026-12-22T12:10:47.635865+00:00"
   },
   "companies_market_cap": {
     "fingerprint": "AAPL|GOOG|41.4",
     "summary": "#1 Apple ($4.970 T) 领先 #2 Alphabet (Google) ($3.514 T) +41.42%",
-    "updated_at": "2026-12-22T11:29:49.817283+00:00"
+    "updated_at": "2026-12-22T12:10:47.635865+00:00"
   },
   "nvidia_newsroom": {
     "fingerprint": "What Should Companies Invest in When AI Models Keep Getting Better?",
     "summary": "最新公告: What Should Companies Invest in When AI Models Keep Getting Better?",
-    "updated_at": "2026-12-22T11:29:49.817283+00:00"
+    "updated_at": "2026-12-22T12:10:47.635865+00:00"
   },
   "openai_news": {
     "fingerprint": "Introducing OpenAI Voyager",
     "summary": "最新公告: Introducing OpenAI Voyager",
-    "updated_at": "2026-12-22T11:29:49.817283+00:00"
+    "updated_at": "2026-12-22T12:10:47.635865+00:00"
   },
   "move1h_7362308_2026121702": true,
   "move1h_7523811_2026121707": true,
@@ -238,5 +238,7 @@
   "move1h_7276619_2026122207": true,
   "move1h_7523817_2026122208": true,
   "move1h_7277467_2026122209": true,
-  "move1h_7277666_2026122209": true
+  "move1h_7277666_2026122209": true,
+  "move1h_7277467_2026122212": true,
+  "move1h_7276619_2026122212": true
 }
