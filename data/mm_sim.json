@@ -26,16 +26,16 @@
       "unrealized_pnl": 0.0,
       "live_status": "SAFE_MM"
     },
-    "7978642": {
-      "opened_at": "2026-12-23T18:04:52.299260+00:00",
-      "updated_at": "2026-12-23T18:04:52.299260+00:00",
-      "market_id": "7978642",
-      "question": "Will the highest temperature in Wellington be 21°C on December 24?",
+    "1345233": {
+      "opened_at": "2026-12-23T21:05:12.465705+00:00",
+      "updated_at": "2026-12-23T21:05:12.465705+00:00",
+      "market_id": "1345233",
+      "question": "Will OpenAI’s market cap be between $1.25T and $1.5T at market close on IPO day by December 31, 2027?",
       "inv_shares": 0.0,
       "avg_cost": 0.0,
-      "my_bid": 0.34,
-      "my_ask": 0.39,
-      "live_mid": 0.365,
+      "my_bid": 0.23,
+      "my_ask": 0.27,
+      "live_mid": 0.25,
       "unrealized_pnl": 0.0,
       "live_status": "SAFE_MM"
     }
@@ -44,22 +44,8 @@
   "unrealized_pnl_usd": 0.0,
   "est_rewards_usd": 0.48,
   "total_fills": 22,
-  "kill_saves": 16,
+  "kill_saves": 17,
   "events": [
-    {
-      "t": "2026-12-19T00:27:56.039044+00:00",
-      "type": "KILL_FLATTEN",
-      "question": "Will the highest temperature in Wellington be",
-      "detail": "触发熔断强平 0 股 @ 0.230",
-      "pnl": 0.0
-    },
-    {
-      "t": "2026-12-19T00:27:56.039044+00:00",
-      "type": "MM_START",
-      "question": "Will there be at least 11000 measles cases in",
-      "detail": "启动双边挂单 0.270/0.330 (点差 8.0¢)",
-      "pnl": 0.0
-    },
     {
       "t": "2026-12-19T07:38:15.040733+00:00",
       "type": "KILL_FLATTEN",
@@ -324,6 +310,20 @@
       "type": "MM_START",
       "question": "Will the highest temperature in Wellington be",
       "detail": "启动双边挂单 0.340/0.390 (点差 7.0¢)",
+      "pnl": 0.0
+    },
+    {
+      "t": "2026-12-23T21:05:12.465705+00:00",
+      "type": "KILL_FLATTEN",
+      "question": "Will the highest temperature in Wellington be",
+      "detail": "触发熔断强平 0 股 @ 0.260",
+      "pnl": 0.0
+    },
+    {
+      "t": "2026-12-23T21:05:12.465705+00:00",
+      "type": "MM_START",
+      "question": "Will OpenAI’s market cap be between $1.25T an",
+      "detail": "启动双边挂单 0.230/0.270 (点差 6.0¢)",
       "pnl": 0.0
     }
   ]
