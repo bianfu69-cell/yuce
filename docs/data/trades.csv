@@ -1,8 +1,8 @@
 ﻿开仓时间(UTC+8),结算时间(UTC+8),策略,市场标的,方向,买入价,最新价/结算价,仓位($),股数,状态,退出方式,盈亏($)
-2026-12-23 10:39,-,B1_WEATHER_V3,Highest temperature in Houston on December 23? [70°F to 71°F],NO,0.5,0.475,8.0,15.9204,OPEN,,-0.44
+2026-12-23 10:39,-,B1_WEATHER_V3,Highest temperature in Houston on December 23? [70°F to 71°F],NO,0.5,0.46,8.0,15.9204,OPEN,,-0.68
 2026-12-23 05:08,-,B3_ORNN_QUANT,B300 average rental price in January 2027? [Above $10.50],NO,0.54,0.515,4.56,8.4444,OPEN,,-0.21
-2026-12-23 01:14,-,B1_WEATHER_V3,Highest temperature in Los Angeles on December 23? [62°F to 63°F],NO,0.31,0.185,8.0,25.6296,OPEN,,-3.26
-2026-12-22 15:55,-,B1_WEATHER_V3,Highest temperature in Amsterdam on December 23? [11°C],NO,0.41,0.4,8.0,19.3977,OPEN,,-0.24
+2026-12-23 01:14,-,B1_WEATHER_V3,Highest temperature in Los Angeles on December 23? [62°F to 63°F],NO,0.31,0.195,8.0,25.6296,OPEN,,-3.0
+2026-12-22 15:55,-,B1_WEATHER_V3,Highest temperature in Amsterdam on December 23? [11°C],NO,0.41,0.385,8.0,19.3977,OPEN,,-0.53
 2026-12-22 08:48,-,B1_WEATHER_V3,Highest temperature in Miami on December 22? [78°F to 79°F],NO,0.4,0.0005,8.0,19.8807,OPEN,,-7.99
 2026-12-22 08:48,-,B1_WEATHER_V3,Highest temperature in Los Angeles on December 22? [58°F to 59°F],NO,0.42,0.9995,8.0,18.9378,OPEN,,10.93
 2026-12-22 08:00,2026-12-23 00:16,B1_WEATHER_V3,Highest temperature in Tokyo on December 22? [10°C],NO,0.52,0.0,8.0,15.3111,LOST,,-8.0
