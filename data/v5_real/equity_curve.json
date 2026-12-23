@@ -726,5 +726,13 @@
     "maker_real_eq": 101.99,
     "taker_fill_rate": 100.0,
     "avg_slip_c": 0.07
+  },
+  {
+    "t": "2026-12-23T19:22:47.322861+00:00",
+    "v5_ideal_eq": 99.42,
+    "taker_real_eq": 98.75,
+    "maker_real_eq": 102.1,
+    "taker_fill_rate": 100.0,
+    "avg_slip_c": 0.07
   }
 ]
