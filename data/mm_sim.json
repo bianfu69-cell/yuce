@@ -28,31 +28,24 @@
     },
     "7402686": {
       "opened_at": "2026-12-22T22:02:21.151395+00:00",
-      "updated_at": "2026-12-23T01:51:32.028912+00:00",
+      "updated_at": "2026-12-23T05:38:34.128896+00:00",
       "market_id": "7402686",
       "question": "Will the next Claude Opus model (5.6+) debut at a score of at least 1500 by June 30, 2027?",
-      "inv_shares": 10.0,
-      "avg_cost": 0.868,
-      "my_bid": 0.8033,
-      "my_ask": 0.8233,
-      "live_mid": 0.82,
-      "unrealized_pnl": -0.48,
+      "inv_shares": 0.0,
+      "avg_cost": 0.0,
+      "my_bid": 0.781,
+      "my_ask": 0.811,
+      "live_mid": 0.796,
+      "unrealized_pnl": 0.0,
       "live_status": "CAUTION"
     }
   },
-  "realized_pnl_usd": -4.74,
-  "unrealized_pnl_usd": -0.48,
+  "realized_pnl_usd": -5.19,
+  "unrealized_pnl_usd": 0.0,
   "est_rewards_usd": 0.45,
-  "total_fills": 21,
+  "total_fills": 22,
   "kill_saves": 15,
   "events": [
-    {
-      "t": "2026-12-18T15:58:55.846367+00:00",
-      "type": "MAKER_SELL",
-      "question": "Next Claude Opus (5.6+) released by December ",
-      "detail": "卖单成交 10 股 @ 0.443",
-      "pnl": 0.37
-    },
     {
       "t": "2026-12-18T23:20:48.711139+00:00",
       "type": "KILL_FLATTEN",
@@ -325,6 +318,13 @@
       "question": "Will the next Claude Opus model (5.6+) debut ",
       "detail": "买单成交 10 股 @ 0.868",
       "pnl": 0.0
+    },
+    {
+      "t": "2026-12-23T05:38:34.128896+00:00",
+      "type": "MAKER_SELL",
+      "question": "Will the next Claude Opus model (5.6+) debut ",
+      "detail": "卖单成交 10 股 @ 0.823",
+      "pnl": -0.45
     }
   ]
 }
