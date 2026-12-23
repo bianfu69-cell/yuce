@@ -26,9 +26,9 @@
       },
       {
         "date": "2026-12-23",
-        "pnl": 68799.0,
+        "pnl": 67598.0,
         "volume": 239653.0,
-        "roi_pct": 28.71,
+        "roi_pct": 28.21,
         "rank": 1
       }
     ],
@@ -63,9 +63,9 @@
       },
       {
         "date": "2026-12-23",
-        "pnl": 90181.0,
-        "volume": 329919.0,
-        "roi_pct": 27.33,
+        "pnl": 89337.0,
+        "volume": 330324.0,
+        "roi_pct": 27.05,
         "rank": 2
       }
     ],
@@ -115,9 +115,9 @@
       },
       {
         "date": "2026-12-23",
-        "pnl": 32625.0,
+        "pnl": 34079.0,
         "volume": 98500.0,
-        "roi_pct": 33.12,
+        "roi_pct": 34.6,
         "rank": 3
       }
     ],
@@ -152,10 +152,10 @@
       },
       {
         "date": "2026-12-23",
-        "pnl": 9885.0,
+        "pnl": 9631.0,
         "volume": 138402.0,
-        "roi_pct": 7.14,
-        "rank": 12
+        "roi_pct": 6.96,
+        "rank": 15
       }
     ],
     "archetype": "WEATHER_MODEL_PRO",
@@ -189,9 +189,9 @@
       },
       {
         "date": "2026-12-23",
-        "pnl": 91709.0,
-        "volume": 790897.0,
-        "roi_pct": 11.6,
+        "pnl": 91874.0,
+        "volume": 790997.0,
+        "roi_pct": 11.62,
         "rank": 1
       }
     ],
@@ -241,9 +241,9 @@
       },
       {
         "date": "2026-12-23",
-        "pnl": 3162313.0,
+        "pnl": 3162301.0,
         "volume": 21900.0,
-        "roi_pct": 14439.78,
+        "roi_pct": 14439.73,
         "rank": 2
       }
     ],
@@ -278,9 +278,9 @@
       },
       {
         "date": "2026-12-23",
-        "pnl": 1935399.0,
+        "pnl": 1935544.0,
         "volume": 500510.0,
-        "roi_pct": 386.69,
+        "roi_pct": 386.71,
         "rank": 5
       }
     ],
@@ -352,9 +352,9 @@
       },
       {
         "date": "2026-12-23",
-        "pnl": 17365.0,
+        "pnl": 17537.0,
         "volume": 37324.0,
-        "roi_pct": 46.53,
+        "roi_pct": 46.99,
         "rank": 7
       }
     ],
@@ -449,10 +449,10 @@
       },
       {
         "date": "2026-12-23",
-        "pnl": 9673.0,
+        "pnl": 9754.0,
         "volume": 12904.0,
-        "roi_pct": 74.96,
-        "rank": 13
+        "roi_pct": 75.59,
+        "rank": 14
       }
     ],
     "archetype": "WEATHER_PURE_NO",
@@ -486,9 +486,9 @@
       },
       {
         "date": "2026-12-23",
-        "pnl": 7917.0,
+        "pnl": 7888.0,
         "volume": 26058.0,
-        "roi_pct": 30.38,
+        "roi_pct": 30.27,
         "rank": 19
       }
     ],
@@ -560,10 +560,10 @@
       },
       {
         "date": "2026-12-23",
-        "pnl": 4255.0,
+        "pnl": 4326.0,
         "volume": 11825.0,
-        "roi_pct": 35.98,
-        "rank": 45
+        "roi_pct": 36.58,
+        "rank": 48
       }
     ],
     "archetype": "WEATHER_TMIN_PRO",
@@ -597,9 +597,9 @@
       },
       {
         "date": "2026-12-23",
-        "pnl": 18471.0,
+        "pnl": 18634.0,
         "volume": 205636.0,
-        "roi_pct": 8.98,
+        "roi_pct": 9.06,
         "rank": 6
       }
     ],
@@ -634,15 +634,15 @@
       },
       {
         "date": "2026-12-23",
-        "pnl": 9669.0,
+        "pnl": 11249.0,
         "volume": 245673.0,
-        "roi_pct": 3.94,
-        "rank": 14
+        "roi_pct": 4.58,
+        "rank": 11
       }
     ],
     "archetype": "WEATHER_MODEL_PRO",
     "cluster_id": "cluster_2",
-    "execution_mode": "HYBRID"
+    "execution_mode": "MAKER_PASSIVE"
   },
   "0x6ac5bb06a9eb05641fd5e82640268b92f3ab4b6e": {
     "user_name": "Robloxlegend2008",
@@ -671,7 +671,7 @@
       },
       {
         "date": "2026-12-23",
-        "pnl": 2036473.0,
+        "pnl": 2036445.0,
         "volume": 66668026.0,
         "roi_pct": 3.05,
         "rank": 3
@@ -709,25 +709,25 @@
       "date": "2026-12-23",
       "label": "Poligarch + 241532532432",
       "type": "多钱包并发矩阵",
-      "combined_pnl": 62524.0
+      "combined_pnl": 65370.0
     },
     {
       "date": "2026-12-23",
       "label": "hello.67 + 0x65f7226a82e093e5115e + 0xeb1b3ef2729ab7be83e1",
       "type": "多钱包并发矩阵",
-      "combined_pnl": 60766.0
+      "combined_pnl": 63962.0
     },
     {
       "date": "2026-12-23",
       "label": "OnlyLuckNoBrain + OnlyLuckNoBrain5",
       "type": "明牌编号分号农场",
-      "combined_pnl": 16986.0
+      "combined_pnl": 16733.0
     },
     {
       "date": "2026-12-23",
       "label": "mashuuuu + Temp-Ting",
       "type": "多钱包并发矩阵",
-      "combined_pnl": 11572.0
+      "combined_pnl": 11980.0
     }
   ],
   "0xa1637e689a20a163ff07daab425c610c5ea44dd3": {
@@ -757,9 +757,9 @@
       },
       {
         "date": "2026-12-23",
-        "pnl": 863305.0,
-        "volume": 1274762.0,
-        "roi_pct": 67.72,
+        "pnl": 865982.0,
+        "volume": 1302362.0,
+        "roi_pct": 66.49,
         "rank": 1
       }
     ],
@@ -824,9 +824,9 @@
       },
       {
         "date": "2026-12-23",
-        "pnl": 413427.0,
-        "volume": 1145397.0,
-        "roi_pct": 36.09,
+        "pnl": 414004.0,
+        "volume": 1148475.0,
+        "roi_pct": 36.05,
         "rank": 4
       }
     ],
@@ -1080,9 +1080,9 @@
       },
       {
         "date": "2026-12-23",
-        "pnl": 30846.0,
+        "pnl": 31826.0,
         "volume": 587803.0,
-        "roi_pct": 5.25,
+        "roi_pct": 5.41,
         "rank": 5
       }
     ],
@@ -1154,9 +1154,9 @@
       },
       {
         "date": "2026-12-23",
-        "pnl": 4521.0,
+        "pnl": 4533.0,
         "volume": 62523.0,
-        "roi_pct": 7.23,
+        "roi_pct": 7.25,
         "rank": 12
       }
     ],
@@ -1194,7 +1194,7 @@
         "pnl": 2748.0,
         "volume": 7561.0,
         "roi_pct": 36.34,
-        "rank": 71
+        "rank": 73
       }
     ],
     "archetype": "WEATHER_MODEL_PRO",
@@ -1254,7 +1254,7 @@
         "pnl": 3942.0,
         "volume": 6516.0,
         "roi_pct": 60.49,
-        "rank": 55
+        "rank": 56
       }
     ],
     "archetype": "WEATHER_TMIN_PRO",
@@ -1266,7 +1266,7 @@
       "date": "2026-12-23",
       "family_name": "OnlyLuckNoBrain",
       "members": 4,
-      "combined_pnl_all": 181119.0
+      "combined_pnl_all": 181247.0
     },
     {
       "date": "2026-12-23",
@@ -1533,9 +1533,9 @@
       },
       {
         "date": "2026-12-23",
-        "pnl": 31678.0,
+        "pnl": 33544.0,
         "volume": 55393.0,
-        "roi_pct": 57.19,
+        "roi_pct": 60.56,
         "rank": 4
       }
     ],
@@ -1616,9 +1616,9 @@
       },
       {
         "date": "2026-12-23",
-        "pnl": 400961.0,
-        "volume": 2545203.0,
-        "roi_pct": 15.75,
+        "pnl": 402077.0,
+        "volume": 2561686.0,
+        "roi_pct": 15.7,
         "rank": 5
       }
     ],
@@ -1717,10 +1717,10 @@
       },
       {
         "date": "2026-12-23",
-        "pnl": 4627.0,
+        "pnl": 5127.0,
         "volume": 13984.0,
-        "roi_pct": 33.09,
-        "rank": 37
+        "roi_pct": 36.66,
+        "rank": 35
       }
     ],
     "archetype": "WEATHER_MODEL_PRO",
@@ -1740,10 +1740,10 @@
       },
       {
         "date": "2026-12-23",
-        "pnl": 5019.0,
+        "pnl": 5128.0,
         "volume": 6690.0,
-        "roi_pct": 75.01,
-        "rank": 33
+        "roi_pct": 76.64,
+        "rank": 34
       }
     ],
     "archetype": "METAR_SWEEPER",
@@ -1772,13 +1772,29 @@
     "history": [
       {
         "date": "2026-12-23",
-        "pnl": 501208.0,
-        "volume": 1000255.0,
-        "roi_pct": 50.11,
+        "pnl": 501220.0,
+        "volume": 1025394.0,
+        "roi_pct": 48.88,
         "rank": 3
       }
     ],
     "archetype": "DIRECTIONAL_WHALE",
+    "execution_mode": "HYBRID",
+    "cluster_id": null
+  },
+  "0xb12c46cff64e257a07928c1ff974a8a248e10e9f": {
+    "user_name": "pcocoa",
+    "category": "WEATHER",
+    "history": [
+      {
+        "date": "2026-12-23",
+        "pnl": 2341.0,
+        "volume": 7124.0,
+        "roi_pct": 32.86,
+        "rank": 83
+      }
+    ],
+    "archetype": "WEATHER_MODEL_PRO",
     "execution_mode": "HYBRID",
     "cluster_id": null
   }
