@@ -1,21 +1,22 @@
 ﻿开仓时间(UTC+8),结算时间(UTC+8),策略,市场标的,方向,买入价,最新价/结算价,仓位($),股数,状态,退出方式,盈亏($)
-2026-12-23 23:16,-,B1_WEATHER_V4,Highest temperature in Tokyo on December 24? [16°C],NO,0.6124,0.58,4.03,6.5807,OPEN,,-0.21
-2026-12-23 19:30,-,B1_WEATHER_V4,Highest temperature in Seoul (Incheon) on December 24? [6°C],NO,0.5925,0.785,5.0,8.4388,OPEN,,1.62
+2026-12-24 01:15,-,B1_WEATHER_V4,Highest temperature in Chicago on December 23? [56°F to 57°F],NO,0.5024,0.465,7.48,14.8885,OPEN,,-0.56
+2026-12-23 23:16,-,B1_WEATHER_V4,Highest temperature in Tokyo on December 24? [16°C],NO,0.6124,0.605,4.03,6.5807,OPEN,,-0.05
+2026-12-23 19:30,-,B1_WEATHER_V4,Highest temperature in Seoul (Incheon) on December 24? [6°C],NO,0.5925,0.82,5.0,8.4388,OPEN,,1.92
 2026-12-23 17:39,2026-12-24 00:13,B1_WEATHER_V4,Highest temperature in Madrid on December 23? [13°C],NO,0.5125,0.99,5.0,9.7561,WON,TAKE_PROFIT_99C,4.66
-2026-12-23 16:43,-,B1_WEATHER_V4,Highest temperature in Toronto on December 23? [13°C],NO,0.6622,0.68,5.0,7.5506,OPEN,,0.13
+2026-12-23 16:43,-,B1_WEATHER_V4,Highest temperature in Toronto on December 23? [13°C],NO,0.6622,0.715,5.0,7.5506,OPEN,,0.4
 2026-12-23 12:40,2026-12-23 15:53,B1_WEATHER_V4,Highest temperature in Austin on December 23? [60°F to 61°F],NO,0.682,0.99,10.0,14.6628,WON,TAKE_PROFIT_99C,4.52
 2026-12-23 09:51,2026-12-23 16:42,B1_WEATHER_V4,Highest temperature in Hong Kong on December 23? [23°C],NO,0.4225,0.99,5.0,11.8343,WON,TAKE_PROFIT_99C,6.72
-2026-12-23 08:42,-,B1_WEATHER_V4,Highest temperature in Wellington on December 24? [20°C],NO,0.5125,0.47,5.0,9.7561,OPEN,,-0.41
-2026-12-23 07:58,-,B1_WEATHER_V4,Highest temperature in Helsinki on December 23? [3°C],NO,0.272,0.0125,5.0,18.3824,OPEN,,-4.77
-2026-12-23 07:58,-,B1_WEATHER_V4,Highest temperature in Houston on December 23? [72°F to 73°F],NO,0.5925,0.005,10.0,16.8776,OPEN,,-9.92
+2026-12-23 08:42,-,B1_WEATHER_V4,Highest temperature in Wellington on December 24? [20°C],NO,0.5125,0.51,5.0,9.7561,OPEN,,-0.02
+2026-12-23 07:58,-,B1_WEATHER_V4,Highest temperature in Helsinki on December 23? [3°C],NO,0.272,0.013,5.0,18.3824,OPEN,,-4.76
+2026-12-23 07:58,-,B1_WEATHER_V4,Highest temperature in Houston on December 23? [72°F to 73°F],NO,0.5925,0.004,10.0,16.8776,OPEN,,-9.93
 2026-12-23 05:08,-,B3_ORNN_V4,B300 average rental price in January 2027? [Above $10.50],NO,0.54,0.565,4.56,8.4444,OPEN,,0.21
-2026-12-23 05:08,-,B1_WEATHER_V4,Highest temperature in Wuhan on December 23? [8°C],NO,0.6921,0.0005,5.0,7.2244,OPEN,,-5.0
+2026-12-23 05:08,2026-12-24 01:14,B1_WEATHER_V4,Highest temperature in Wuhan on December 23? [8°C],NO,0.6921,0.0,5.0,7.2244,LOST,OFFICIAL_RESOLUTION,-5.0
 2026-12-23 04:12,2026-12-23 06:02,B1_WEATHER_V4,Highest temperature in Dallas on December 22? [70°F to 71°F],NO,0.6022,0.99,10.0,16.6058,WON,TAKE_PROFIT_99C,6.44
-2026-12-23 01:14,-,B1_WEATHER_V4,Highest temperature in Paris on December 23? [10°C],NO,0.3222,0.0375,5.0,15.5183,OPEN,,-4.42
+2026-12-23 01:14,-,B1_WEATHER_V4,Highest temperature in Paris on December 23? [10°C],NO,0.3222,0.019,5.0,15.5183,OPEN,,-4.71
 2026-12-23 00:16,2026-12-23 14:40,B1_WEATHER_V4,Highest temperature in Beijing on December 23? [6°C],NO,0.5525,0.99,5.0,9.0498,WON,TAKE_PROFIT_99C,3.96
-2026-12-22 19:30,-,B1_WEATHER_V4,Highest temperature in Amsterdam on December 23? [11°C],NO,0.3723,0.465,5.0,13.43,OPEN,,1.24
+2026-12-22 19:30,-,B1_WEATHER_V4,Highest temperature in Amsterdam on December 23? [11°C],NO,0.3723,0.52,5.0,13.43,OPEN,,1.98
 2026-12-22 18:36,2026-12-23 20:09,B1_WEATHER_V4,Highest temperature in Munich on December 23? [5°C],NO,0.4725,0.99,5.0,10.582,WON,TAKE_PROFIT_99C,5.48
-2026-12-22 15:55,-,B1_WEATHER_V4,Highest temperature in Shanghai on December 23? [12°C],NO,0.4925,0.0005,5.0,10.1523,OPEN,,-4.99
+2026-12-22 15:55,2026-12-24 01:14,B1_WEATHER_V4,Highest temperature in Shanghai on December 23? [12°C],NO,0.4925,0.0,5.0,10.1523,LOST,OFFICIAL_RESOLUTION,-5.0
 2026-12-22 12:39,2026-12-24 00:13,B1_WEATHER_V4,Highest temperature in Seoul (Incheon) on December 23? [9°C],NO,0.6024,0.0,5.0,8.3001,LOST,OFFICIAL_RESOLUTION,-5.0
 2026-12-22 10:40,2026-12-23 11:37,B1_WEATHER_V4,Highest temperature in Hong Kong on December 22? [19°C],NO,0.5025,0.0,4.46,8.8756,LOST,OFFICIAL_RESOLUTION,-4.46
 2026-12-22 09:52,2026-12-22 15:54,B1_WEATHER_V4,Highest temperature in Beijing on December 22? [4°C],NO,0.4525,0.985,5.0,11.0497,WON,TAKE_PROFIT_98C,5.88
