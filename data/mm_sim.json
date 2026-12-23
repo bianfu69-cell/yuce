@@ -28,21 +28,21 @@
     },
     "7402686": {
       "opened_at": "2026-12-22T22:02:21.151395+00:00",
-      "updated_at": "2026-12-23T14:24:02.826722+00:00",
+      "updated_at": "2026-12-23T15:15:44.432538+00:00",
       "market_id": "7402686",
       "question": "Will the next Claude Opus model (5.6+) debut at a score of at least 1500 by June 30, 2027?",
       "inv_shares": 0.0,
       "avg_cost": 0.0,
-      "my_bid": 0.792,
-      "my_ask": 0.812,
-      "live_mid": 0.802,
+      "my_bid": 0.8,
+      "my_ask": 0.825,
+      "live_mid": 0.8125,
       "unrealized_pnl": 0.0,
       "live_status": "SAFE_MM"
     }
   },
   "realized_pnl_usd": -5.19,
   "unrealized_pnl_usd": 0.0,
-  "est_rewards_usd": 0.46,
+  "est_rewards_usd": 0.47,
   "total_fills": 22,
   "kill_saves": 15,
   "events": [

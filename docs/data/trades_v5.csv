@@ -1,4 +1,5 @@
 ﻿开仓时间(UTC+8),结算时间(UTC+8),策略,市场标的,方向,买入价,最新价/结算价,仓位($),股数,状态,退出方式,盈亏($)
+2026-12-23 23:16,-,V5_NOSTRADAMUS_TMIN,Lowest temperature in Miami on December 24? [70°F to 71°F],NO,0.81,0.785,4.0,4.9289,OPEN,,-0.13
 2026-12-22 17:38,2026-12-23 02:04,V5_NOSTRADAMUS_TMIN,Lowest temperature in Tokyo on December 23? [6°C],NO,0.78,0.999,4.0,5.1169,WON,TAKE_PROFIT_95c,1.1
 2026-12-22 09:52,2026-12-22 17:38,V5_ULTIMA_CENTER_YES,Highest temperature in London on December 22? [8°C],YES,0.36,0.46,4.5,12.418,WON,SYNTHETIC_LOCK_90c,1.18
 2026-12-22 00:34,2026-12-22 11:38,V5_NOSTRADAMUS_TMIN,Lowest temperature in Beijing on December 22? [-12°C],NO,0.79,0.91,4.0,5.0527,WON,SYNTHETIC_LOCK_88c,0.59
