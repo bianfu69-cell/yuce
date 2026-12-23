@@ -28,7 +28,7 @@
     },
     "1345233": {
       "opened_at": "2026-12-23T21:05:12.465705+00:00",
-      "updated_at": "2026-12-23T22:02:03.993741+00:00",
+      "updated_at": "2026-12-23T23:57:23.024042+00:00",
       "market_id": "1345233",
       "question": "Will OpenAI’s market cap be between $1.25T and $1.5T at market close on IPO day by December 31, 2027?",
       "inv_shares": 10.0,
@@ -42,7 +42,7 @@
   },
   "realized_pnl_usd": -5.19,
   "unrealized_pnl_usd": 0.2,
-  "est_rewards_usd": 0.49,
+  "est_rewards_usd": 0.5,
   "total_fills": 23,
   "kill_saves": 17,
   "events": [
