@@ -1,7 +1,7 @@
 {
-  "updated_at_cn": "2026-12-23 23:16:24 (UTC+8)",
+  "updated_at_cn": "2026-12-24 00:15:08 (UTC+8)",
   "summary": {
-    "updated_at_cn": "2026-12-23 23:16:24 (UTC+8)",
+    "updated_at_cn": "2026-12-24 00:15:08 (UTC+8)",
     "initial_bankroll_usd": 100.0,
     "total_equity_usd": 99.13,
     "total_pnl_usd": -0.87,
@@ -81,6 +81,24 @@
     ]
   },
   "daily_pnl": [
+    {
+      "date": "2026-12-24",
+      "start_equity": 99.13,
+      "end_equity": 99.13,
+      "high_equity": 99.13,
+      "low_equity": 99.13,
+      "runs": 1,
+      "trades_opened": 0,
+      "trades_won": 0,
+      "trades_lost": 0,
+      "b1_pnl": 0.0,
+      "b3_pnl": 0.0,
+      "a4_pnl": 0.0,
+      "open_equity": 99.13,
+      "close_equity": 99.13,
+      "day_pnl_usd": 0.0,
+      "day_return_pct": 0.0
+    },
     {
       "date": "2026-12-23",
       "start_equity": 98.41,
