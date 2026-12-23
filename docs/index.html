@@ -22,6 +22,7 @@
       <button class="tab" data-tab="b3">B3 官方源 &amp; 量化 <span class="tab-badge" id="badgeB3">0</span></button>
       <button class="tab" data-tab="a4">A4 自动做市 <span class="tab-badge" id="badgeA4">0</span></button>
       <button class="tab" data-tab="smart">聪明钱追踪 <span class="tab-badge" id="badgeSmart">0</span></button>
+      <button class="tab" data-tab="arena">⚔️ 十大阵法竞技场 <span class="tab-badge" id="badgeArena">10</span></button>
     </nav>
 
     <div class="actions">
@@ -337,6 +338,116 @@
       </div>
       <div class="mm-grid" id="smartMoneyCards">
         <div class="card muted">正在等待云端首次拉取聪明钱数据...</div>
+      </div>
+    </section>
+
+    <!-- TAB 6: 10-STRATEGY MULTI-LEG ARENA (v6_arena) -->
+    <section class="panel" id="tab-arena">
+      <div class="info-banner">
+        <strong>⚔️ 十大跨板块多腿阵法竞技场（<code>v6_arena</code>）：</strong>独立于 v3 / v4 / v5，每套策略初始 <strong>$1,000</strong>（合计 <strong>$10,000</strong>），严格按 Polymarket <code>2026-11-20</code> 新费率扣费（体育/选举 <code>0.05×p(1-p)</code>，天气/加密/宏观/科技 <code>0.01×p(1-p)</code>，被动 Maker 0 费用），每 30 分钟在云端自动建多腿仓位、实时估值、<code>MERGE</code> 合体锁差价并结算。
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">竞技场总净值（初始 $10,000）</div>
+          <div class="kpi-value" id="arenaTotalEq">$10,000.00</div>
+          <div class="kpi-meta" id="arenaTotalMeta">总盈亏 $0.00 · 累计手续费 $0.00</div>
+        </div>
+        <div class="kpi-card accent-cyan">
+          <div class="kpi-label">当前在持多腿数 / 轮次</div>
+          <div class="kpi-value" id="arenaOpenLegs">0</div>
+          <div class="kpi-meta" id="arenaCycleMeta">已运行 0 轮</div>
+        </div>
+        <div class="kpi-card accent-green">
+          <div class="kpi-label">当前领跑策略 #1</div>
+          <div class="kpi-value" id="arenaLeaderName" style="font-size:18px;">—</div>
+          <div class="kpi-meta" id="arenaLeaderMeta">净值 —</div>
+        </div>
+        <div class="kpi-card accent-violet">
+          <div class="kpi-label">累计结算 / 合体 / 止盈</div>
+          <div class="kpi-value" id="arenaSettleStat">0 / 0 / 0</div>
+          <div class="kpi-meta">胜负结算 / 双边 MERGE / 波段止盈</div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <div>
+          <h2>十大策略实时收益率曲线 (%)</h2>
+          <p class="muted">每 30 分钟记录一次各阵法净值变化，直观对比哪套多腿结构真正赚钱</p>
+        </div>
+      </div>
+      <div class="card chart-card">
+        <div id="arenaChartLegend" class="chart-legend"></div>
+        <div id="arenaChartWrap"><div class="muted" style="padding:20px;">等待更多云端轮次生成多点曲线...</div></div>
+      </div>
+
+      <div class="section-header" style="margin-top:22px;">
+        <div>
+          <h2>实时排行榜 &amp; 四大核心阵法对比</h2>
+          <p class="muted">按当前总净值降序排列，所有金额均已扣除 2026-11-20 新规手续费</p>
+        </div>
+        <div class="filter-group" id="arenaFormFilters">
+          <button class="chip active" data-form="all">全部阵法</button>
+          <button class="chip" data-form="阶梯渔网阵">阶梯渔网阵</button>
+          <button class="chip" data-form="上下夹心走廊阵">上下夹心走廊阵</button>
+          <button class="chip" data-form="跨盘口联动阵">跨盘口联动阵</button>
+          <button class="chip" data-form="多结果拆合阵">多结果拆合阵</button>
+        </div>
+      </div>
+      <div class="card" style="overflow-x:auto;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>排名</th>
+              <th>策略 &amp; 原型</th>
+              <th>阵法</th>
+              <th>板块</th>
+              <th>当前净值</th>
+              <th>总盈亏 (收益率)</th>
+              <th>已实现 / 浮盈</th>
+              <th>手续费</th>
+              <th>胜/负/合/盈</th>
+              <th>在持腿</th>
+              <th>底层多腿逻辑</th>
+            </tr>
+          </thead>
+          <tbody id="arenaRankingBody"></tbody>
+        </table>
+      </div>
+
+      <div class="section-header" style="margin-top:22px;">
+        <div>
+          <h2>多腿成交 &amp; 在持明细账本</h2>
+          <p class="muted">可按单个策略或状态筛选，核查每一条腿的买价、现价、手续费与进场理由</p>
+        </div>
+        <div class="row-actions">
+          <select id="arenaStratSelect" class="chip" style="padding:6px 10px;border-radius:8px;background:var(--bg-card);color:var(--text);border:1px solid var(--border);">
+            <option value="all">全部 10 策略</option>
+          </select>
+          <div class="filter-group" id="arenaStatusFilters">
+            <button class="chip active" data-st="all">全部</button>
+            <button class="chip" data-st="OPEN">仅在持</button>
+            <button class="chip" data-st="CLOSED">仅已结/合体</button>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="overflow-x:auto;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>时间 (UTC+8)</th>
+              <th>策略</th>
+              <th>事件 &amp; 档位</th>
+              <th>方向</th>
+              <th>进场价 → 现价</th>
+              <th>金额(费)</th>
+              <th>盈亏</th>
+              <th>状态</th>
+              <th>逻辑备注</th>
+            </tr>
+          </thead>
+          <tbody id="arenaPositionsBody"></tbody>
+        </table>
       </div>
     </section>
   </main>

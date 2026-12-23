@@ -5,6 +5,9 @@ let a4Filter = "all";
 let chartMode = "compare";
 let ledgerVer = "v3";
 let smartFilter = "all";
+let arenaFormFilter = "all";
+let arenaStratFilter = "all";
+let arenaStatusFilter = "all";
 
 const $ = (id) => document.getElementById(id);
 
@@ -1338,6 +1341,146 @@ function renderSmartMoney() {
     : '<div class="card muted">当前筛选条件下暂无聪明钱记录</div>';
 }
 
+const ARENA_COLORS = {
+  S01: "#38bdf8", S02: "#0ea5e9", S03: "#10b981", S04: "#34d399", S05: "#60a5fa",
+  S06: "#a78bfa", S07: "#c084fc", S08: "#f59e0b", S09: "#22d3ee", S10: "#fb7185",
+};
+
+function arenaFormBadge(f) {
+  const cls = f === "阶梯渔网阵" ? "form-ladder" : (f === "上下夹心走廊阵" ? "form-corridor" : (f === "跨盘口联动阵" ? "form-link" : "form-arb"));
+  return `<span class="form-badge ${cls}">${esc(f)}</span>`;
+}
+
+function renderArenaChart(curve, rankings) {
+  const wrap = $("arenaChartWrap");
+  const leg = $("arenaChartLegend");
+  if (!wrap || !leg) return;
+  const ids = (rankings || []).map((r) => r.id);
+  leg.innerHTML = (rankings || []).map((r) =>
+    `<span style="display:inline-flex;align-items:center;gap:5px;margin-right:10px;font-size:11.5px;">` +
+    `<i style="display:inline-block;width:10px;height:3px;border-radius:2px;background:${ARENA_COLORS[r.id] || "#94a3b8"}"></i>` +
+    `${esc(r.id)} (${r.ret_pct >= 0 ? "+" : ""}${Number(r.ret_pct || 0).toFixed(2)}%)</span>`
+  ).join("");
+  if (!curve || curve.length < 2) {
+    wrap.innerHTML = `<div class="muted" style="padding:18px;font-size:13px;">已采集 ${curve ? curve.length : 0} 个点位；云端每 30 分钟自动更新，满 2 个点位后自动绘出 10 条收益率曲线。</div>`;
+    return;
+  }
+  const W = 960, H = 260, padL = 48, padR = 20, padT = 16, padB = 28;
+  const vals = [0];
+  curve.forEach((pt) => ids.forEach((id) => {
+    const v = pt.by_strategy && pt.by_strategy[id] ? Number(pt.by_strategy[id].ret || 0) : 0;
+    vals.push(v);
+  }));
+  let minV = Math.min(...vals), maxV = Math.max(...vals);
+  if (Math.abs(maxV - minV) < 0.5) { minV -= 0.5; maxV += 0.5; }
+  const xOf = (i) => padL + (i / Math.max(1, curve.length - 1)) * (W - padL - padR);
+  const yOf = (v) => padT + ((maxV - v) / (maxV - minV)) * (H - padT - padB);
+  const zeroY = yOf(0);
+  const paths = ids.map((id) => {
+    const d = curve.map((pt, i) => {
+      const v = pt.by_strategy && pt.by_strategy[id] ? Number(pt.by_strategy[id].ret || 0) : 0;
+      return `${i === 0 ? "M" : "L"}${xOf(i).toFixed(1)},${yOf(v).toFixed(1)}`;
+    }).join(" ");
+    return `<path d="${d}" fill="none" stroke="${ARENA_COLORS[id] || "#94a3b8"}" stroke-width="2" opacity="0.92" />`;
+  }).join("");
+  const grid = [minV, 0, maxV].map((gv) =>
+    `<line x1="${padL}" y1="${yOf(gv).toFixed(1)}" x2="${W - padR}" y2="${yOf(gv).toFixed(1)}" stroke="rgba(148,163,184,0.18)" stroke-dasharray="${gv === 0 ? "4 3" : "2 4"}" />` +
+    `<text x="${padL - 6}" y="${(yOf(gv) + 4).toFixed(1)}" text-anchor="end" fill="#94a3b8" font-size="11">${gv.toFixed(1)}%</text>`
+  ).join("");
+  wrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">${grid}<line x1="${padL}" y1="${zeroY.toFixed(1)}" x2="${W - padR}" y2="${zeroY.toFixed(1)}" stroke="rgba(226,232,240,0.3)" />${paths}<text x="${padL}" y="${H - 8}" fill="#94a3b8" font-size="11">${esc(fmtTimeLocal(curve[0].t))}</text><text x="${W - padR}" y="${H - 8}" text-anchor="end" fill="#94a3b8" font-size="11">${esc(fmtTimeLocal(curve[curve.length - 1].t))}</text></svg>`;
+}
+
+function renderArena() {
+  const a = DATA && DATA.v6_arena;
+  if (!a || !Array.isArray(a.rankings)) return;
+  const badge = $("badgeArena");
+  if (badge) badge.textContent = String(a.rankings.length || 10);
+
+  const totEq = Number(a.total_equity_usd || 10000);
+  const totPnl = Number(a.total_pnl_usd || 0);
+  const totRet = Number(a.total_ret_pct || 0);
+  const eqEl = $("arenaTotalEq");
+  if (eqEl) eqEl.textContent = `$${fmtNum(totEq, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  const metaEl = $("arenaTotalMeta");
+  if (metaEl) metaEl.textContent = `总盈亏 ${fmtSignedUsd(totPnl)} (${totRet >= 0 ? "+" : ""}${totRet.toFixed(2)}%) · 累计手续费 $${Number(a.total_fees_usd || 0).toFixed(2)}`;
+  const openEl = $("arenaOpenLegs");
+  if (openEl) openEl.textContent = String(a.total_open_legs || 0);
+  const cycEl = $("arenaCycleMeta");
+  if (cycEl) cycEl.textContent = `已运行 ${a.cycle_count || 0} 轮 · 更新于 ${fmtTimeLocal(a.updated_at)}`;
+
+  const leader = a.leader || a.rankings[0];
+  if (leader && $("arenaLeaderName")) {
+    $("arenaLeaderName").textContent = `${leader.id} ${leader.name_cn}`;
+    $("arenaLeaderMeta").textContent = `净值 $${fmtNum(leader.equity_usd, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} (${leader.ret_pct >= 0 ? "+" : ""}${Number(leader.ret_pct).toFixed(2)}%)`;
+  }
+  const totW = a.rankings.reduce((s, r) => s + Number(r.won_count || 0) + Number(r.lost_count || 0), 0);
+  const totM = a.rankings.reduce((s, r) => s + Number(r.merged_count || 0), 0);
+  const totE = a.rankings.reduce((s, r) => s + Number(r.exited_count || 0), 0);
+  if ($("arenaSettleStat")) $("arenaSettleStat").textContent = `${totW} / ${totM} / ${totE}`;
+
+  renderArenaChart(a.equity_curve || [], a.rankings);
+
+  // Populate strategy dropdown once / keep selection
+  const sel = $("arenaStratSelect");
+  if (sel && sel.options.length <= 1) {
+    a.rankings.slice().sort((x, y) => x.id.localeCompare(y.id)).forEach((r) => {
+      const opt = document.createElement("option");
+      opt.value = r.id;
+      opt.textContent = `${r.id} ${r.name_cn}`;
+      sel.appendChild(opt);
+    });
+  }
+
+  // Ranking table
+  const rkBody = $("arenaRankingBody");
+  if (rkBody) {
+    const filteredR = a.rankings.filter((r) => arenaFormFilter === "all" || r.formation === arenaFormFilter);
+    rkBody.innerHTML = filteredR.map((r) => {
+      const rank = a.rankings.indexOf(r) + 1;
+      const pCls = r.total_pnl_usd > 0 ? "pnl-pos" : (r.total_pnl_usd < 0 ? "pnl-neg" : "");
+      return `<tr>
+        <td><b>#${rank}</b></td>
+        <td><b>${esc(r.id)} ${esc(r.name_cn)}</b><div class="muted" style="font-size:11px;">原型：${esc(r.prototype)}</div></td>
+        <td>${arenaFormBadge(r.formation)}</td>
+        <td style="white-space:nowrap;">${esc(r.sector)}</td>
+        <td><b>$${fmtNum(r.equity_usd, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</b></td>
+        <td class="${pCls}"><b>${fmtSignedUsd(r.total_pnl_usd)}</b> <span style="font-size:11px;">(${r.ret_pct >= 0 ? "+" : ""}${Number(r.ret_pct).toFixed(2)}%)</span></td>
+        <td style="white-space:nowrap;font-size:12px;">${fmtSignedUsd(r.realized_pnl_usd)} / ${fmtSignedUsd(r.unrealized_pnl_usd)}</td>
+        <td>$${Number(r.fees_paid_usd || 0).toFixed(2)}</td>
+        <td style="white-space:nowrap;">${r.won_count}/${r.lost_count}/${r.merged_count}/${r.exited_count}</td>
+        <td>${r.open_legs} <span class="muted" style="font-size:11px;">(${r.events_count}盘)</span></td>
+        <td style="min-width:220px;font-size:11.5px;" class="muted">${esc(r.logic_cn)}</td>
+      </tr>`;
+    }).join("");
+  }
+
+  // Positions blotter
+  const posBody = $("arenaPositionsBody");
+  if (posBody) {
+    const pos = (a.positions || []).filter((p) => {
+      if (arenaStratFilter !== "all" && p.strategy_id !== arenaStratFilter) return false;
+      if (arenaStatusFilter === "OPEN" && p.status !== "OPEN") return false;
+      if (arenaStatusFilter === "CLOSED" && p.status === "OPEN") return false;
+      return true;
+    });
+    posBody.innerHTML = pos.slice(0, 120).map((p) => {
+      const pCls = Number(p.pnl_usd || 0) > 0 ? "pnl-pos" : (Number(p.pnl_usd || 0) < 0 ? "pnl-neg" : "");
+      const sideCls = p.side === "YES" ? "pill-a" : "pill-b";
+      return `<tr>
+        <td style="white-space:nowrap;font-size:11.5px;">${esc(fmtTimeLocal(p.opened_at))}</td>
+        <td style="white-space:nowrap;"><b>${esc(p.strategy_id)}</b><div class="muted" style="font-size:11px;">${esc(p.formation)}</div></td>
+        <td><div style="font-size:12px;">${esc(p.event_title)}</div><div class="muted" style="font-size:11px;">${esc(p.bucket_label)}</div></td>
+        <td><span class="pill ${sideCls}">${esc(p.side)}${p.is_maker ? "·M" : ""}</span></td>
+        <td style="white-space:nowrap;font-size:12px;">${(Number(p.entry_price || 0) * 100).toFixed(1)}¢ → ${(Number(p.current_price || 0) * 100).toFixed(1)}¢</td>
+        <td style="white-space:nowrap;font-size:12px;">$${Number(p.stake_usd || 0).toFixed(1)} <span class="muted">($${Number(p.fee_usd || 0).toFixed(2)})</span></td>
+        <td class="${pCls}" style="white-space:nowrap;">${fmtSignedUsd(p.pnl_usd)}</td>
+        <td><span class="pill">${esc(p.status)}</span></td>
+        <td style="min-width:200px;font-size:11.5px;" class="muted">${esc(p.reason_cn)}</td>
+      </tr>`;
+    }).join("") || '<tr><td colspan="9" class="muted" style="text-align:center;padding:18px;">暂无匹配的多腿仓位记录</td></tr>';
+  }
+}
+
 function renderAll() {
   if (!DATA) return;
   renderHeaderAndKpis();
@@ -1346,6 +1489,7 @@ function renderAll() {
   renderB3();
   renderA4();
   renderSmartMoney();
+  renderArena();
 }
 
 async function loadOverview() {
@@ -1409,6 +1553,31 @@ document.addEventListener("DOMContentLoaded", () => {
     $("ledgerVersionSwitch").querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c === chip));
     if (DATA) renderOverview();
   });
+
+  if ($("arenaFormFilters")) {
+    $("arenaFormFilters").addEventListener("click", (e) => {
+      const chip = e.target.closest(".chip");
+      if (!chip) return;
+      arenaFormFilter = chip.dataset.form;
+      $("arenaFormFilters").querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c === chip));
+      if (DATA) renderArena();
+    });
+  }
+  if ($("arenaStatusFilters")) {
+    $("arenaStatusFilters").addEventListener("click", (e) => {
+      const chip = e.target.closest(".chip");
+      if (!chip) return;
+      arenaStatusFilter = chip.dataset.st;
+      $("arenaStatusFilters").querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c === chip));
+      if (DATA) renderArena();
+    });
+  }
+  if ($("arenaStratSelect")) {
+    $("arenaStratSelect").addEventListener("change", (e) => {
+      arenaStratFilter = e.target.value;
+      if (DATA) renderArena();
+    });
+  }
 
   document.body.addEventListener("click", async (e) => {
     const tradeBtn = e.target.closest("[data-trade]");

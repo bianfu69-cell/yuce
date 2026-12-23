@@ -21,6 +21,7 @@ from engine_a4_mm import run_a4_mm_engine
 from engine_b1_weather import run_b1_lowest_temp_engine, run_b1_weather_engine
 from engine_b3_monitors import run_b3_monitor_engine
 from engine_smart_money import run_smart_money_engine
+from engine_v6_arena import run_v6_arena_cycle
 from execution_sim import run_execution_reality_cycle
 from paper_ledger import (
     INITIAL_BANKROLL_USD,
@@ -290,6 +291,18 @@ def run_autopilot_cycle(auto_trade: bool = True, export_docs: bool = True) -> di
         print(f"[ExecReality] Warning: {exc}", flush=True)
         v5_real = {"ideal_v5_equity": float(v5_res["summary"]["v5_equity_usd"]), "ideal_v5_ret_pct": float(v5_res["summary"]["v5_ret_pct"]), "taker": {}, "maker": {}, "capacity": {"tiers": {}, "median_max_ev_usd": 0.0, "signals": []}}
 
+    try:
+        v6_arena = run_v6_arena_cycle(
+            b1=b1,
+            b1_low=b1_low,
+            b3=b3,
+            now_utc=now_utc,
+            auto_trade=auto_trade,
+        )
+    except Exception as exc:
+        print(f"[Arena-v6] Warning: {exc}", flush=True)
+        v6_arena = {"updated_at": now_utc.isoformat(), "cycle_count": 0, "total_equity_usd": 10000.0, "total_pnl_usd": 0.0, "total_ret_pct": 0.0, "total_open_legs": 0, "total_fees_usd": 0.0, "rankings": [], "equity_curve": [], "positions": []}
+
     ic_review = compute_strategic_review_status(v4_res, v4_pnl_stats, v5_res, v5_pnl_stats, v5_real, now_utc)
 
     # Generate structured cloud PnL records: PNL_REPORT.md (3-way PK + v5_real + IC Review), data/daily_pnl.json, docs/data/trades*.csv
@@ -346,6 +359,7 @@ def run_autopilot_cycle(auto_trade: bool = True, export_docs: bool = True) -> di
             "channel_breakdown": v5_res["channel_breakdown"],
         },
         "v5_real": v5_real,
+        "v6_arena": v6_arena,
         "ic_review": ic_review,
         "autopilot": {
             "total_runs": len(runs),
