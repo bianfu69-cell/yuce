@@ -747,7 +747,7 @@
     ],
     "archetype": "WEATHER_MODEL_PRO",
     "cluster_id": "cluster_2",
-    "execution_mode": "HYBRID"
+    "execution_mode": "MAKER_PASSIVE"
   },
   "0x6ac5bb06a9eb05641fd5e82640268b92f3ab4b6e": {
     "user_name": "Robloxlegend2008",
@@ -834,12 +834,6 @@
       "label": "OnlyLuckNoBrain + OnlyLuckNoBrain5",
       "type": "明牌编号分号农场",
       "combined_pnl": 15675.0
-    },
-    {
-      "date": "2026-12-24",
-      "label": "mashuuuu + Temp-Ting",
-      "type": "多钱包并发矩阵",
-      "combined_pnl": 11840.0
     }
   ],
   "0xa1637e689a20a163ff07daab425c610c5ea44dd3": {
