@@ -2,32 +2,32 @@
   "lmarena": {
     "fingerprint": "Dreamina Seedance 2.6|Kimi K3.2 Flash|Mistral 5 Flash|Mistral 5 Nano|Muse Video 2",
     "summary": "最新上线榜单模型: Dreamina Seedance 2.6, Kimi K3.2 Flash, Mistral 5 Flash, Mistral 5 Nano, Muse Video 2",
-    "updated_at": "2026-12-23T05:38:32.447857+00:00"
+    "updated_at": "2026-12-23T06:41:01.577766+00:00"
   },
   "ornn_b300": {
     "fingerprint": "10.57|Dec 22, 2026",
     "summary": "B300 指数: $10.57/hr (数据日期 Dec 22, 2026)",
-    "updated_at": "2026-12-23T05:38:32.447857+00:00"
+    "updated_at": "2026-12-23T06:41:01.577766+00:00"
   },
   "ornn_h100": {
     "fingerprint": "2.79|Dec 22, 2026",
     "summary": "H100 指数: $2.79/hr (数据日期 Dec 22, 2026)",
-    "updated_at": "2026-12-23T05:38:32.447857+00:00"
+    "updated_at": "2026-12-23T06:41:01.577766+00:00"
   },
   "companies_market_cap": {
     "fingerprint": "AAPL|GOOG|41.2",
     "summary": "#1 Apple ($4.963 T) 领先 #2 Alphabet (Google) ($3.516 T) +41.15%",
-    "updated_at": "2026-12-23T05:38:32.447857+00:00"
+    "updated_at": "2026-12-23T06:41:01.577766+00:00"
   },
   "nvidia_newsroom": {
     "fingerprint": "What Should Companies Invest in When AI Models Keep Getting Better?",
     "summary": "最新公告: What Should Companies Invest in When AI Models Keep Getting Better?",
-    "updated_at": "2026-12-23T05:38:32.447857+00:00"
+    "updated_at": "2026-12-23T06:41:01.577766+00:00"
   },
   "openai_news": {
     "fingerprint": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
     "summary": "最新公告: The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
-    "updated_at": "2026-12-23T05:38:32.447857+00:00"
+    "updated_at": "2026-12-23T06:41:01.577766+00:00"
   },
   "move1h_7362308_2026121702": true,
   "move1h_7523811_2026121707": true,
@@ -250,5 +250,9 @@
   "move1h_7560590_2026122223": true,
   "move1h_7276619_2026122300": true,
   "move1h_7276619_2026122302": true,
-  "move1h_7276619_2026122303": true
+  "move1h_7276619_2026122303": true,
+  "move1h_7737437_2026122306": true,
+  "move1h_7278008_2026122306": true,
+  "move1h_7276619_2026122306": true,
+  "move1h_6999516_2026122306": true
 }
