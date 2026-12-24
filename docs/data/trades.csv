@@ -1,6 +1,6 @@
 ﻿开仓时间(UTC+8),结算时间(UTC+8),策略,市场标的,方向,买入价,最新价/结算价,仓位($),股数,状态,退出方式,盈亏($)
-2026-12-24 08:37,-,B1_WEATHER_V3,Highest temperature in Austin on December 24? [54°F to 55°F],NO,0.44,0.41,8.0,18.0806,OPEN,,-0.59
-2026-12-24 08:37,-,B1_WEATHER_V3,Highest temperature in Miami on December 24? [84°F to 85°F],NO,0.28,0.255,8.0,28.3672,OPEN,,-0.77
+2026-12-24 08:37,-,B1_WEATHER_V3,Highest temperature in Austin on December 24? [54°F to 55°F],NO,0.44,0.39,8.0,18.0806,OPEN,,-0.95
+2026-12-24 08:37,-,B1_WEATHER_V3,Highest temperature in Miami on December 24? [84°F to 85°F],NO,0.28,0.275,8.0,28.3672,OPEN,,-0.2
 2026-12-23 18:38,2026-12-24 07:57,B1_WEATHER_V3,Highest temperature in Madrid on December 23? [13°C],NO,0.52,1.0,8.0,15.3111,WON,,7.31
 2026-12-23 15:54,-,B1_WEATHER_V3,Highest temperature in Wellington on December 24? [20°C],NO,0.5,0.0045,8.0,15.9204,OPEN,,-7.93
 2026-12-23 10:39,-,B1_WEATHER_V3,Highest temperature in Houston on December 23? [70°F to 71°F],NO,0.5,0.9995,8.0,15.9204,OPEN,,7.91

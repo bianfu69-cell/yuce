@@ -1,13 +1,13 @@
 ﻿开仓时间(UTC+8),结算时间(UTC+8),策略,市场标的,方向,买入价,最新价/结算价,仓位($),股数,状态,退出方式,盈亏($)
-2026-12-24 12:41,-,B1_WEATHER_V4,Highest temperature in Chongqing on December 25? [10°C],NO,0.6024,0.585,4.59,7.6195,OPEN,,-0.13
+2026-12-24 12:41,-,B1_WEATHER_V4,Highest temperature in Chongqing on December 25? [10°C],NO,0.6024,0.595,4.59,7.6195,OPEN,,-0.06
 2026-12-24 08:37,-,B1_WEATHER_V4,Highest temperature in Wellington on December 25? [22°C],NO,0.5025,0.465,5.0,9.9502,OPEN,,-0.37
-2026-12-24 08:37,-,B1_WEATHER_V4,Highest temperature in Houston on December 24? [52°F to 53°F],NO,0.5425,0.5,9.33,17.1982,OPEN,,-0.73
-2026-12-24 06:02,-,B1_WEATHER_V4,Highest temperature in Miami on December 24? [84°F to 85°F],NO,0.282,0.255,10.0,35.461,OPEN,,-0.96
-2026-12-24 04:05,-,B1_WEATHER_V4,Highest temperature in Helsinki on December 24? [3°C],NO,0.4725,0.505,5.0,10.582,OPEN,,0.34
-2026-12-24 02:05,-,B1_WEATHER_V4,Highest temperature in Austin on December 24? [54°F to 55°F],NO,0.4325,0.41,10.0,23.1214,OPEN,,-0.52
+2026-12-24 08:37,-,B1_WEATHER_V4,Highest temperature in Houston on December 24? [52°F to 53°F],NO,0.5425,0.52,9.33,17.1982,OPEN,,-0.39
+2026-12-24 06:02,-,B1_WEATHER_V4,Highest temperature in Miami on December 24? [84°F to 85°F],NO,0.282,0.275,10.0,35.461,OPEN,,-0.25
+2026-12-24 04:05,-,B1_WEATHER_V4,Highest temperature in Helsinki on December 24? [3°C],NO,0.4725,0.51,5.0,10.582,OPEN,,0.4
+2026-12-24 02:05,-,B1_WEATHER_V4,Highest temperature in Austin on December 24? [54°F to 55°F],NO,0.4325,0.39,10.0,23.1214,OPEN,,-0.98
 2026-12-24 01:15,2026-12-24 05:04,B1_WEATHER_V4,Highest temperature in Chicago on December 23? [56°F to 57°F],NO,0.5024,0.99,7.48,14.8885,WON,TAKE_PROFIT_99C,7.26
-2026-12-23 23:16,-,B1_WEATHER_V4,Highest temperature in Tokyo on December 24? [16°C],NO,0.6124,0.575,4.03,6.5807,OPEN,,-0.25
-2026-12-23 19:30,-,B1_WEATHER_V4,Highest temperature in Seoul (Incheon) on December 24? [6°C],NO,0.5925,0.27,5.0,8.4388,OPEN,,-2.72
+2026-12-23 23:16,-,B1_WEATHER_V4,Highest temperature in Tokyo on December 24? [16°C],NO,0.6124,0.725,4.03,6.5807,OPEN,,0.74
+2026-12-23 19:30,-,B1_WEATHER_V4,Highest temperature in Seoul (Incheon) on December 24? [6°C],NO,0.5925,0.0355,5.0,8.4388,OPEN,,-4.7
 2026-12-23 17:39,2026-12-24 00:13,B1_WEATHER_V4,Highest temperature in Madrid on December 23? [13°C],NO,0.5125,0.99,5.0,9.7561,WON,TAKE_PROFIT_99C,4.66
 2026-12-23 16:43,2026-12-24 11:38,B1_WEATHER_V4,Highest temperature in Toronto on December 23? [13°C],NO,0.6622,0.972,5.0,7.5506,WON,TAKE_PROFIT_97C,2.34
 2026-12-23 12:40,2026-12-23 15:53,B1_WEATHER_V4,Highest temperature in Austin on December 23? [60°F to 61°F],NO,0.682,0.99,10.0,14.6628,WON,TAKE_PROFIT_99C,4.52
@@ -57,7 +57,7 @@
 2026-12-20 09:59,2026-12-21 20:06,B1_WEATHER_V4,Highest temperature in Wellington on December 21? [21°C],NO,0.65,0.0,4.39,6.7538,LOST,OFFICIAL_RESOLUTION,-4.39
 2026-12-20 07:15,2026-12-20 20:25,B1_WEATHER_V4,Highest temperature in Munich on December 20? [6°C],NO,0.72,0.968,5.0,6.9444,WON,TAKE_PROFIT_96C,1.72
 2026-12-20 03:53,2026-12-21 00:47,B1_WEATHER_V4,Highest temperature in Beijing on December 20? [2°C],NO,0.44,0.0,5.0,11.3636,LOST,OFFICIAL_RESOLUTION,-5.0
-2026-12-19 23:56,-,B3_ORNN_V4,H100 average rental price in March 2027? [Above $2.60],NO,0.47,0.435,4.86,10.3404,OPEN,,-0.36
+2026-12-19 23:56,-,B3_ORNN_V4,H100 average rental price in March 2027? [Above $2.60],NO,0.47,0.465,4.86,10.3404,OPEN,,-0.05
 2026-12-19 23:56,2026-12-20 16:26,B1_WEATHER_V4,Highest temperature in Lucknow on December 20? [21°C],NO,0.56,0.98,5.0,8.9286,WON,TAKE_PROFIT_98C,3.75
 2026-12-19 22:56,2026-12-20 15:40,B1_WEATHER_V4,Highest temperature in Wellington on December 20? [19°C],NO,0.6,0.99,3.95,6.5833,WON,TAKE_PROFIT_99C,2.57
 2026-12-19 22:24,2026-12-20 14:33,B1_WEATHER_V4,Highest temperature in NYC on December 19? [40°F to 41°F],NO,0.43,0.0,5.99,13.9302,LOST,OFFICIAL_RESOLUTION,-5.99
