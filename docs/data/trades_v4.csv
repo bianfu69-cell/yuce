@@ -1,13 +1,13 @@
 ﻿开仓时间(UTC+8),结算时间(UTC+8),策略,市场标的,方向,买入价,最新价/结算价,仓位($),股数,状态,退出方式,盈亏($)
-2026-12-24 21:48,-,B1_WEATHER_V4,Highest temperature in Karachi on December 24? [25°C],NO,0.7507,0.8495,10.0,13.3209,OPEN,,1.32
-2026-12-24 19:34,-,B1_WEATHER_V4,Highest temperature in Tokyo on December 25? [10°C],NO,0.5323,0.53,5.0,9.3932,OPEN,,-0.02
-2026-12-24 18:42,-,B1_WEATHER_V4,Highest temperature in Hong Kong on December 25? [20°C],NO,0.4824,0.92,5.0,10.3648,OPEN,,4.54
-2026-12-24 12:41,-,B1_WEATHER_V4,Highest temperature in Chongqing on December 25? [10°C],NO,0.6024,0.58,4.59,7.6195,OPEN,,-0.17
-2026-12-24 08:37,-,B1_WEATHER_V4,Highest temperature in Wellington on December 25? [22°C],NO,0.5025,0.52,5.0,9.9502,OPEN,,0.17
-2026-12-24 08:37,-,B1_WEATHER_V4,Highest temperature in Houston on December 24? [52°F to 53°F],NO,0.5425,0.75,9.33,17.1982,OPEN,,3.57
-2026-12-24 06:02,-,B1_WEATHER_V4,Highest temperature in Miami on December 24? [84°F to 85°F],NO,0.282,0.385,10.0,35.461,OPEN,,3.65
+2026-12-24 21:48,-,B1_WEATHER_V4,Highest temperature in Karachi on December 24? [25°C],NO,0.7507,0.682,10.0,13.3209,OPEN,,-0.92
+2026-12-24 19:34,-,B1_WEATHER_V4,Highest temperature in Tokyo on December 25? [10°C],NO,0.5323,0.8,5.0,9.3932,OPEN,,2.51
+2026-12-24 18:42,2026-12-24 22:37,B1_WEATHER_V4,Highest temperature in Hong Kong on December 25? [20°C],NO,0.4824,0.95,5.0,10.3648,WON,TAKE_PROFIT_95C,4.85
+2026-12-24 12:41,-,B1_WEATHER_V4,Highest temperature in Chongqing on December 25? [10°C],NO,0.6024,0.605,4.59,7.6195,OPEN,,0.02
+2026-12-24 08:37,-,B1_WEATHER_V4,Highest temperature in Wellington on December 25? [22°C],NO,0.5025,0.53,5.0,9.9502,OPEN,,0.27
+2026-12-24 08:37,-,B1_WEATHER_V4,Highest temperature in Houston on December 24? [52°F to 53°F],NO,0.5425,0.805,9.33,17.1982,OPEN,,4.51
+2026-12-24 06:02,-,B1_WEATHER_V4,Highest temperature in Miami on December 24? [84°F to 85°F],NO,0.282,0.455,10.0,35.461,OPEN,,6.13
 2026-12-24 04:05,2026-12-24 19:33,B1_WEATHER_V4,Highest temperature in Helsinki on December 24? [3°C],NO,0.4725,0.99,5.0,10.582,WON,TAKE_PROFIT_99C,5.48
-2026-12-24 02:05,-,B1_WEATHER_V4,Highest temperature in Austin on December 24? [54°F to 55°F],NO,0.4325,0.39,10.0,23.1214,OPEN,,-0.98
+2026-12-24 02:05,-,B1_WEATHER_V4,Highest temperature in Austin on December 24? [54°F to 55°F],NO,0.4325,0.38,10.0,23.1214,OPEN,,-1.21
 2026-12-24 01:15,2026-12-24 05:04,B1_WEATHER_V4,Highest temperature in Chicago on December 23? [56°F to 57°F],NO,0.5024,0.99,7.48,14.8885,WON,TAKE_PROFIT_99C,7.26
 2026-12-23 23:16,-,B1_WEATHER_V4,Highest temperature in Tokyo on December 24? [16°C],NO,0.6124,0.0005,4.03,6.5807,OPEN,,-4.03
 2026-12-23 19:30,-,B1_WEATHER_V4,Highest temperature in Seoul (Incheon) on December 24? [6°C],NO,0.5925,0.0005,5.0,8.4388,OPEN,,-5.0
