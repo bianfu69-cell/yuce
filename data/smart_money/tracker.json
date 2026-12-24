@@ -52,7 +52,7 @@
   },
   "0xad5353afe30c2da57709e2704ef3ccdcf67eef24": {
     "user_name": "xtxpleasecallme",
-    "category": "TECH",
+    "category": "WEATHER",
     "history": [
       {
         "date": "2026-12-20",
@@ -91,10 +91,10 @@
       },
       {
         "date": "2026-12-25",
-        "pnl": 69244.0,
-        "volume": 319374.0,
-        "roi_pct": 21.68,
-        "rank": 2
+        "pnl": 43691.0,
+        "volume": 122973.0,
+        "roi_pct": 35.53,
+        "rank": 4
       }
     ],
     "archetype": "DIRECTIONAL_WHALE",
@@ -285,6 +285,13 @@
         "pnl": 55992.0,
         "volume": 183588.0,
         "roi_pct": 30.5,
+        "rank": 3
+      },
+      {
+        "date": "2026-12-25",
+        "pnl": 57439.0,
+        "volume": 159949.0,
+        "roi_pct": 35.91,
         "rank": 3
       }
     ],
@@ -1355,7 +1362,7 @@
       }
     ],
     "archetype": "WEATHER_MODEL_PRO",
-    "execution_mode": "MAKER_PASSIVE",
+    "execution_mode": "HYBRID",
     "cluster_id": "cluster_1"
   },
   "0x6011655c4afb76f36dd1b08a137a1ba73466b31e": {

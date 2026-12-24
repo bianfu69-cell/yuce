@@ -1,14 +1,14 @@
 ﻿开仓时间(UTC+8),结算时间(UTC+8),策略,市场标的,方向,买入价,最新价/结算价,仓位($),股数,状态,退出方式,盈亏($)
-2026-12-25 06:00,-,B1_WEATHER_V4,Highest temperature in Miami on December 25? [66°F to 67°F],NO,0.7718,0.745,10.0,12.9567,OPEN,,-0.35
-2026-12-25 03:16,-,B1_WEATHER_V4,Highest temperature in Chicago on December 25? [36°F to 37°F],NO,0.4525,0.435,10.0,22.0994,OPEN,,-0.39
-2026-12-25 00:35,-,B1_WEATHER_V4,Highest temperature in Beijing on December 25? [-1°C],NO,0.5223,0.031,5.0,9.573,OPEN,,-4.7
-2026-12-25 00:35,-,B1_WEATHER_V4,Highest temperature in NYC on December 25? [54°F to 55°F],NO,0.722,0.71,10.0,13.8504,OPEN,,-0.17
-2026-12-24 23:36,-,B1_WEATHER_V4,Highest temperature in Sao Paulo on December 25? [36°C],NO,0.6024,0.54,5.0,8.3001,OPEN,,-0.52
-2026-12-24 21:48,-,B1_WEATHER_V4,Highest temperature in Karachi on December 24? [25°C],NO,0.7507,0.046,10.0,13.3209,OPEN,,-9.39
+2026-12-25 06:00,-,B1_WEATHER_V4,Highest temperature in Miami on December 25? [66°F to 67°F],NO,0.7718,0.75,10.0,12.9567,OPEN,,-0.28
+2026-12-25 03:16,-,B1_WEATHER_V4,Highest temperature in Chicago on December 25? [36°F to 37°F],NO,0.4525,0.425,10.0,22.0994,OPEN,,-0.61
+2026-12-25 00:35,-,B1_WEATHER_V4,Highest temperature in Beijing on December 25? [-1°C],NO,0.5223,0.033,5.0,9.573,OPEN,,-4.68
+2026-12-25 00:35,-,B1_WEATHER_V4,Highest temperature in NYC on December 25? [54°F to 55°F],NO,0.722,0.72,10.0,13.8504,OPEN,,-0.03
+2026-12-24 23:36,-,B1_WEATHER_V4,Highest temperature in Sao Paulo on December 25? [36°C],NO,0.6024,0.555,5.0,8.3001,OPEN,,-0.39
+2026-12-24 21:48,-,B1_WEATHER_V4,Highest temperature in Karachi on December 24? [25°C],NO,0.7507,0.0465,10.0,13.3209,OPEN,,-9.38
 2026-12-24 19:34,2026-12-24 23:35,B1_WEATHER_V4,Highest temperature in Tokyo on December 25? [10°C],NO,0.5323,0.99,5.0,9.3932,WON,TAKE_PROFIT_99C,4.3
 2026-12-24 18:42,2026-12-24 22:37,B1_WEATHER_V4,Highest temperature in Hong Kong on December 25? [20°C],NO,0.4824,0.95,5.0,10.3648,WON,TAKE_PROFIT_95C,4.85
-2026-12-24 12:41,-,B1_WEATHER_V4,Highest temperature in Chongqing on December 25? [10°C],NO,0.6024,0.61,4.59,7.6195,OPEN,,0.06
-2026-12-24 08:37,-,B1_WEATHER_V4,Highest temperature in Wellington on December 25? [22°C],NO,0.5025,0.19,5.0,9.9502,OPEN,,-3.11
+2026-12-24 12:41,-,B1_WEATHER_V4,Highest temperature in Chongqing on December 25? [10°C],NO,0.6024,0.62,4.59,7.6195,OPEN,,0.13
+2026-12-24 08:37,-,B1_WEATHER_V4,Highest temperature in Wellington on December 25? [22°C],NO,0.5025,0.175,5.0,9.9502,OPEN,,-3.26
 2026-12-24 08:37,2026-12-25 05:03,B1_WEATHER_V4,Highest temperature in Houston on December 24? [52°F to 53°F],NO,0.5425,0.963,9.33,17.1982,WON,TAKE_PROFIT_96C,7.23
 2026-12-24 06:02,2026-12-25 02:06,B1_WEATHER_V4,Highest temperature in Miami on December 24? [84°F to 85°F],NO,0.282,0.99,10.0,35.461,WON,TAKE_PROFIT_99C,25.11
 2026-12-24 04:05,2026-12-24 19:33,B1_WEATHER_V4,Highest temperature in Helsinki on December 24? [3°C],NO,0.4725,0.99,5.0,10.582,WON,TAKE_PROFIT_99C,5.48
