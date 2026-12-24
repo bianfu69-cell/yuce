@@ -1197,5 +1197,16 @@
     "v5_ret_pct": -4.94,
     "alpha_v5_vs_v3_pct": -27.17,
     "alpha_v5_vs_v4_pct": -14.78
+  },
+  {
+    "t": "2026-12-24T08:44:45.528035+00:00",
+    "v3_equity": 121.99,
+    "v4_equity": 109.0,
+    "v5_equity": 95.04,
+    "v3_ret_pct": 21.99,
+    "v4_ret_pct": 9.0,
+    "v5_ret_pct": -4.96,
+    "alpha_v5_vs_v3_pct": -26.95,
+    "alpha_v5_vs_v4_pct": -13.96
   }
 ]
