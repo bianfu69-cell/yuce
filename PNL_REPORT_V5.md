@@ -1,6 +1,6 @@
 # Polymarket 学霸融合版 v5 · 独立影子盘账本（自动更新）
 
-> **最后更新时间**：2026-12-25 05:04:06 (UTC+8)  
+> **最后更新时间**：2026-12-25 06:00:23 (UTC+8)  
 > **启动时间**：2026-12-20 15:38 (UTC+8)  
 > **核心配方**：`BRYCE_SAFE_NO` (74–93¢纯NO) + `ULTIMA_CENTER_YES` (15–58¢低价YES) + `NOSTRADAMUS_TMIN` (最低温蓝海) + `HWReborn` 微仓分散 + `hello.67` 跨时反向锁利 (`≤93¢`)  
 > **返回总账**：[PNL_REPORT.md](./PNL_REPORT.md) | **CSV 下载**：`docs/data/trades_v5.csv`
@@ -9,9 +9,9 @@
 
 | 指标 | 数值 |
 | :--- | :--- |
-| 独立本金 / 当前净值 | **$100.00** / **$90.77** (**-9.23%**) |
-| Alpha vs v3 / vs v4 | **-53.33%** / **-52.82%** |
-| 已实现 / 浮动盈亏 | **-$4.87** / **-$4.36** |
+| 独立本金 / 当前净值 | **$100.00** / **$90.75** (**-9.25%**) |
+| Alpha vs v3 / vs v4 | **-61.06%** / **-61.78%** |
+| 已实现 / 浮动盈亏 | **-$4.87** / **-$4.38** |
 | 最大回撤 | **-10.65%** |
 | 跨时锁利 / 自动止盈 | **4 笔** / **1 笔** |
 | Brier 校准度 (BSS vs 盘口) | **-39.3%** (n=2, 模型=0.572, 盘口=0.4106) |
@@ -20,18 +20,18 @@
 
 | 渠道 | 总单数 | 持仓 | 胜 / 负 | 合计盈亏 |
 | :--- | :---: | :---: | :---: | :---: |
-| `BRYCE_SAFE_NO` | 2 | 1 | 0 / 1 | **-$4.66** |
+| `BRYCE_SAFE_NO` | 2 | 1 | 0 / 1 | **-$4.76** |
 | `METAR_DET` | 1 | 1 | 0 / 0 | **-$4.22** |
-| `NOSTRADAMUS_TMIN` | 6 | 1 | 4 / 1 | **-$1.53** |
+| `NOSTRADAMUS_TMIN` | 6 | 1 | 4 / 1 | **-$1.45** |
 | `ULTIMA_CENTER_YES` | 1 | 0 | 1 / 0 | **+$1.18** |
 
 ## 三、v5 完整模拟交易流水
 
 | 开仓时间 (UTC+8) | 渠道 | 市场标的 | 方向 | 买入价 | 现价/退出 | 仓位 | 盈亏 | 状态 |
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| 2026-12-24 22:38 | `V5_BRYCE_SAFE_NO` | Highest temperature in Cape Town on December 25? [33°C] | **NO** | 88.0¢ | 85.0¢ | $4.50 | **-$0.16** | 持仓中 |
-| 2026-12-24 21:48 | `V5_METAR_DET` | Highest temperature in Karachi on December 24? [25°C] | **NO** | 75.0¢ | 4.6¢ | $4.50 | **-$4.22** | 持仓中 |
-| 2026-12-24 09:51 | `V5_NOSTRADAMUS_TMIN` | Lowest temperature in Seoul (Incheon) on December 25? [-7°C] | **NO** | 74.0¢ | 74.5¢ | $4.00 | **+$0.02** | 持仓中 |
+| 2026-12-24 22:38 | `V5_BRYCE_SAFE_NO` | Highest temperature in Cape Town on December 25? [33°C] | **NO** | 88.0¢ | 83.0¢ | $4.50 | **-$0.26** | 持仓中 |
+| 2026-12-24 21:48 | `V5_METAR_DET` | Highest temperature in Karachi on December 24? [25°C] | **NO** | 75.0¢ | 4.7¢ | $4.50 | **-$4.22** | 持仓中 |
+| 2026-12-24 09:51 | `V5_NOSTRADAMUS_TMIN` | Lowest temperature in Seoul (Incheon) on December 25? [-7°C] | **NO** | 74.0¢ | 76.0¢ | $4.00 | **+$0.10** | 持仓中 |
 | 2026-12-24 01:15 | `V5_BRYCE_SAFE_NO` | Highest temperature in Seoul (Incheon) on December 24? [6°C] | **NO** | 84.0¢ | 0.0¢ | $4.50 | **-$4.50** | 已结算·负 |
 | 2026-12-23 23:16 | `V5_NOSTRADAMUS_TMIN` | Lowest temperature in Miami on December 24? [70°F to 71°F] | **NO** | 81.0¢ | 88.8¢ | $4.00 | **+$0.37** | 🔒 跨时锁利(92c) |
 | 2026-12-22 17:38 | `V5_NOSTRADAMUS_TMIN` | Lowest temperature in Tokyo on December 23? [6°C] | **NO** | 78.0¢ | 99.9¢ | $4.00 | **+$1.10** | 自动止盈(95c) |
