@@ -1,6 +1,6 @@
 # Polymarket 学霸融合版 v5 · 独立影子盘账本（自动更新）
 
-> **最后更新时间**：2026-12-24 08:37:30 (UTC+8)  
+> **最后更新时间**：2026-12-24 09:51:28 (UTC+8)  
 > **启动时间**：2026-12-20 15:38 (UTC+8)  
 > **核心配方**：`BRYCE_SAFE_NO` (74–93¢纯NO) + `ULTIMA_CENTER_YES` (15–58¢低价YES) + `NOSTRADAMUS_TMIN` (最低温蓝海) + `HWReborn` 微仓分散 + `hello.67` 跨时反向锁利 (`≤93¢`)  
 > **返回总账**：[PNL_REPORT.md](./PNL_REPORT.md) | **CSV 下载**：`docs/data/trades_v5.csv`
@@ -9,9 +9,9 @@
 
 | 指标 | 数值 |
 | :--- | :--- |
-| 独立本金 / 当前净值 | **$100.00** / **$99.37** (**-0.63%**) |
-| Alpha vs v3 / vs v4 | **-24.74%** / **-16.29%** |
-| 已实现 / 浮动盈亏 | **-$0.74** / **+$0.11** |
+| 独立本金 / 当前净值 | **$100.00** / **$97.76** (**-2.24%**) |
+| Alpha vs v3 / vs v4 | **-23.74%** / **-12.40%** |
+| 已实现 / 浮动盈亏 | **-$0.74** / **-$1.50** |
 | 最大回撤 | **-4.96%** |
 | 跨时锁利 / 自动止盈 | **3 笔** / **1 笔** |
 | Brier 校准度 (BSS vs 盘口) | **-117.1%** (n=1, 模型=0.251, 盘口=0.1156) |
@@ -20,16 +20,17 @@
 
 | 渠道 | 总单数 | 持仓 | 胜 / 负 | 合计盈亏 |
 | :--- | :---: | :---: | :---: | :---: |
-| `BRYCE_SAFE_NO` | 1 | 1 | 0 / 0 | **-$0.35** |
-| `NOSTRADAMUS_TMIN` | 5 | 1 | 3 / 1 | **-$1.46** |
+| `BRYCE_SAFE_NO` | 1 | 1 | 0 / 0 | **-$1.64** |
+| `NOSTRADAMUS_TMIN` | 6 | 2 | 3 / 1 | **-$1.78** |
 | `ULTIMA_CENTER_YES` | 1 | 0 | 1 / 0 | **+$1.18** |
 
 ## 三、v5 完整模拟交易流水
 
 | 开仓时间 (UTC+8) | 渠道 | 市场标的 | 方向 | 买入价 | 现价/退出 | 仓位 | 盈亏 | 状态 |
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| 2026-12-24 01:15 | `V5_BRYCE_SAFE_NO` | Highest temperature in Seoul (Incheon) on December 24? [6°C] | **NO** | 84.0¢ | 77.5¢ | $4.50 | **-$0.35** | 持仓中 |
-| 2026-12-23 23:16 | `V5_NOSTRADAMUS_TMIN` | Lowest temperature in Miami on December 24? [70°F to 71°F] | **NO** | 81.0¢ | 90.5¢ | $4.00 | **+$0.46** | 持仓中 |
+| 2026-12-24 09:51 | `V5_NOSTRADAMUS_TMIN` | Lowest temperature in Seoul (Incheon) on December 25? [-7°C] | **NO** | 74.0¢ | 72.0¢ | $4.00 | **-$0.12** | 持仓中 |
+| 2026-12-24 01:15 | `V5_BRYCE_SAFE_NO` | Highest temperature in Seoul (Incheon) on December 24? [6°C] | **NO** | 84.0¢ | 53.5¢ | $4.50 | **-$1.64** | 持仓中 |
+| 2026-12-23 23:16 | `V5_NOSTRADAMUS_TMIN` | Lowest temperature in Miami on December 24? [70°F to 71°F] | **NO** | 81.0¢ | 86.5¢ | $4.00 | **+$0.26** | 持仓中 |
 | 2026-12-22 17:38 | `V5_NOSTRADAMUS_TMIN` | Lowest temperature in Tokyo on December 23? [6°C] | **NO** | 78.0¢ | 99.9¢ | $4.00 | **+$1.10** | 自动止盈(95c) |
 | 2026-12-22 09:52 | `V5_ULTIMA_CENTER_YES` | Highest temperature in London on December 22? [8°C] | **YES** | 36.0¢ | 46.0¢ | $4.50 | **+$1.18** | 🔒 跨时锁利(90c) |
 | 2026-12-22 00:34 | `V5_NOSTRADAMUS_TMIN` | Lowest temperature in Beijing on December 22? [-12°C] | **NO** | 79.0¢ | 91.0¢ | $4.00 | **+$0.59** | 🔒 跨时锁利(88c) |
