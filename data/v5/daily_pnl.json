@@ -1,7 +1,7 @@
 {
-  "updated_at_cn": "2026-12-25 06:00:23 (UTC+8)",
+  "updated_at_cn": "2026-12-25 06:34:05 (UTC+8)",
   "summary": {
-    "updated_at_cn": "2026-12-25 06:00:23 (UTC+8)",
+    "updated_at_cn": "2026-12-25 06:34:05 (UTC+8)",
     "initial_bankroll_usd": 100.0,
     "total_equity_usd": 90.75,
     "total_pnl_usd": -9.25,
@@ -65,8 +65,8 @@
         "lost": 1,
         "win_rate_pct": 0.0,
         "realized_pnl": -4.5,
-        "unrealized_pnl": -0.26,
-        "total_pnl": -4.76
+        "unrealized_pnl": -0.21,
+        "total_pnl": -4.71
       },
       {
         "strategy": "V5_METAR_DET",
@@ -75,8 +75,8 @@
         "lost": 0,
         "win_rate_pct": null,
         "realized_pnl": 0.0,
-        "unrealized_pnl": -4.22,
-        "total_pnl": -4.22
+        "unrealized_pnl": -4.19,
+        "total_pnl": -4.19
       },
       {
         "strategy": "V5_NOSTRADAMUS_TMIN",
@@ -85,8 +85,8 @@
         "lost": 1,
         "win_rate_pct": 80.0,
         "realized_pnl": -1.55,
-        "unrealized_pnl": 0.1,
-        "total_pnl": -1.45
+        "unrealized_pnl": 0.02,
+        "total_pnl": -1.53
       },
       {
         "strategy": "V5_ULTIMA_CENTER_YES",
@@ -107,7 +107,7 @@
       "end_equity": 90.75,
       "high_equity": 90.77,
       "low_equity": 89.35,
-      "runs": 7,
+      "runs": 8,
       "trades_opened": 0,
       "trades_won": 0,
       "trades_lost": 0,
