@@ -1,13 +1,13 @@
 {
-  "updated_at_cn": "2026-12-24 09:51:28 (UTC+8)",
+  "updated_at_cn": "2026-12-24 10:39:45 (UTC+8)",
   "summary": {
-    "updated_at_cn": "2026-12-24 09:51:28 (UTC+8)",
+    "updated_at_cn": "2026-12-24 10:39:45 (UTC+8)",
     "initial_bankroll_usd": 100.0,
-    "total_equity_usd": 97.76,
-    "total_pnl_usd": -2.24,
-    "total_return_pct": -2.24,
+    "total_equity_usd": 97.88,
+    "total_pnl_usd": -2.12,
+    "total_return_pct": -2.12,
     "realized_pnl_usd": -0.74,
-    "unrealized_pnl_usd": -1.5,
+    "unrealized_pnl_usd": -1.38,
     "peak_equity_usd": 100.0,
     "max_drawdown_usd": 4.96,
     "max_drawdown_pct": 4.96,
@@ -65,8 +65,8 @@
         "lost": 0,
         "win_rate_pct": null,
         "realized_pnl": 0.0,
-        "unrealized_pnl": -1.64,
-        "total_pnl": -1.64
+        "unrealized_pnl": -1.53,
+        "total_pnl": -1.53
       },
       {
         "strategy": "V5_NOSTRADAMUS_TMIN",
@@ -75,8 +75,8 @@
         "lost": 1,
         "win_rate_pct": 75.0,
         "realized_pnl": -1.92,
-        "unrealized_pnl": 0.14,
-        "total_pnl": -1.78
+        "unrealized_pnl": 0.15,
+        "total_pnl": -1.77
       },
       {
         "strategy": "V5_ULTIMA_CENTER_YES",
@@ -94,10 +94,10 @@
     {
       "date": "2026-12-24",
       "start_equity": 99.13,
-      "end_equity": 97.76,
+      "end_equity": 97.88,
       "high_equity": 99.85,
       "low_equity": 97.76,
-      "runs": 11,
+      "runs": 12,
       "trades_opened": 2,
       "trades_won": 0,
       "trades_lost": 0,
@@ -105,9 +105,9 @@
       "b3_pnl": 0.0,
       "a4_pnl": 0.0,
       "open_equity": 99.13,
-      "close_equity": 97.76,
-      "day_pnl_usd": -1.37,
-      "day_return_pct": -1.38
+      "close_equity": 97.88,
+      "day_pnl_usd": -1.25,
+      "day_return_pct": -1.26
     },
     {
       "date": "2026-12-23",
