@@ -1,5 +1,6 @@
 ﻿开仓时间(UTC+8),结算时间(UTC+8),策略,市场标的,方向,买入价,最新价/结算价,仓位($),股数,状态,退出方式,盈亏($)
-2026-12-24 22:38,-,V5_BRYCE_SAFE_NO,Highest temperature in Cape Town on December 25? [33°C],NO,0.88,0.84,4.5,5.1075,OPEN,,-0.21
+2026-12-25 12:42,-,V5_NOSTRADAMUS_TMIN,Lowest temperature in Miami on December 24? [66°F to 67°F],NO,0.838,0.602,4.0,4.768,OPEN,,-1.13
+2026-12-24 22:38,-,V5_BRYCE_SAFE_NO,Highest temperature in Cape Town on December 25? [33°C],NO,0.88,0.825,4.5,5.1075,OPEN,,-0.29
 2026-12-24 21:48,-,V5_METAR_DET,Highest temperature in Karachi on December 24? [25°C],NO,0.75,0.0325,4.5,5.994,OPEN,,-4.31
 2026-12-24 09:51,2026-12-25 08:45,V5_NOSTRADAMUS_TMIN,Lowest temperature in Seoul (Incheon) on December 25? [-7°C],NO,0.74,0.82,4.0,5.3914,WON,SYNTHETIC_LOCK_92c,0.41
 2026-12-24 01:15,2026-12-24 23:35,V5_BRYCE_SAFE_NO,Highest temperature in Seoul (Incheon) on December 24? [6°C],NO,0.84,0.0,4.5,5.3486,LOST,OFFICIAL_SETTLEMENT,-4.5

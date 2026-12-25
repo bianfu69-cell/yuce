@@ -1,18 +1,18 @@
 {
-  "updated_at_cn": "2026-12-25 11:39:00 (UTC+8)",
+  "updated_at_cn": "2026-12-25 12:42:55 (UTC+8)",
   "summary": {
-    "updated_at_cn": "2026-12-25 11:39:00 (UTC+8)",
+    "updated_at_cn": "2026-12-25 12:42:55 (UTC+8)",
     "initial_bankroll_usd": 100.0,
-    "total_equity_usd": 91.02,
-    "total_pnl_usd": -8.98,
-    "total_return_pct": -8.98,
+    "total_equity_usd": 89.81,
+    "total_pnl_usd": -10.19,
+    "total_return_pct": -10.19,
     "realized_pnl_usd": -4.46,
-    "unrealized_pnl_usd": -4.52,
+    "unrealized_pnl_usd": -5.73,
     "peak_equity_usd": 100.0,
     "max_drawdown_usd": 10.65,
     "max_drawdown_pct": 10.65,
-    "total_trades": 10,
-    "open_trades": 2,
+    "total_trades": 11,
+    "open_trades": 3,
     "won_trades": 6,
     "lost_trades": 2,
     "near_settled_won": 0,
@@ -65,8 +65,8 @@
         "lost": 1,
         "win_rate_pct": 0.0,
         "realized_pnl": -4.5,
-        "unrealized_pnl": -0.21,
-        "total_pnl": -4.71
+        "unrealized_pnl": -0.29,
+        "total_pnl": -4.79
       },
       {
         "strategy": "V5_METAR_DET",
@@ -80,13 +80,13 @@
       },
       {
         "strategy": "V5_NOSTRADAMUS_TMIN",
-        "open": 0,
+        "open": 1,
         "won": 5,
         "lost": 1,
         "win_rate_pct": 83.3,
         "realized_pnl": -1.14,
-        "unrealized_pnl": 0.0,
-        "total_pnl": -1.14
+        "unrealized_pnl": -1.13,
+        "total_pnl": -2.27
       },
       {
         "strategy": "V5_ULTIMA_CENTER_YES",
@@ -104,20 +104,20 @@
     {
       "date": "2026-12-25",
       "start_equity": 89.48,
-      "end_equity": 91.02,
+      "end_equity": 89.81,
       "high_equity": 91.31,
       "low_equity": 89.35,
-      "runs": 14,
-      "trades_opened": 0,
+      "runs": 15,
+      "trades_opened": 1,
       "trades_won": 1,
       "trades_lost": 0,
       "b1_pnl": 0.0,
       "b3_pnl": 0.0,
       "a4_pnl": 0.0,
       "open_equity": 93.58,
-      "close_equity": 91.02,
-      "day_pnl_usd": -2.56,
-      "day_return_pct": -2.74
+      "close_equity": 89.81,
+      "day_pnl_usd": -3.77,
+      "day_return_pct": -4.03
     },
     {
       "date": "2026-12-24",
