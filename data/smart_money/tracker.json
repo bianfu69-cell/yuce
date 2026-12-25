@@ -802,7 +802,7 @@
     ],
     "archetype": "WEATHER_MODEL_PRO",
     "cluster_id": "cluster_1",
-    "execution_mode": "MAKER_PASSIVE"
+    "execution_mode": "HYBRID"
   },
   "0xeb1b3ef2729ab7be83e1337ec81f24467c7f87c0": {
     "user_name": "0xeb1b3ef2729ab7be83e1337ec81f24467c7f87c0",
