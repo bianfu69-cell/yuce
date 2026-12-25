@@ -1,5 +1,5 @@
 {
-  "updated_at_cn": "2026-12-25 08:45:51 (UTC+8)",
+  "updated_at_cn": "2026-12-25 09:51:01 (UTC+8)",
   "meta": {
     "version": "v4.0-challenger",
     "started_at": "2026-12-19T13:41:49.094180+00:00",
@@ -7,18 +7,18 @@
     "v3_anchor_equity_usd": 127.25
   },
   "summary": {
-    "updated_at_cn": "2026-12-25 08:45:51 (UTC+8)",
+    "updated_at_cn": "2026-12-25 09:51:01 (UTC+8)",
     "initial_bankroll_usd": 100.0,
-    "total_equity_usd": 151.2,
-    "total_pnl_usd": 51.2,
-    "total_return_pct": 51.2,
+    "total_equity_usd": 148.67,
+    "total_pnl_usd": 48.67,
+    "total_return_pct": 48.67,
     "realized_pnl_usd": 67.81,
-    "unrealized_pnl_usd": -16.61,
+    "unrealized_pnl_usd": -19.14,
     "peak_equity_usd": 152.53,
     "max_drawdown_usd": 21.89,
     "max_drawdown_pct": 18.63,
-    "total_trades": 72,
-    "open_trades": 12,
+    "total_trades": 73,
+    "open_trades": 13,
     "won_trades": 34,
     "lost_trades": 26,
     "near_settled_won": 0,
@@ -66,13 +66,13 @@
     "strategy_rows": [
       {
         "strategy": "B1_WEATHER_V4",
-        "open": 8,
+        "open": 9,
         "won": 34,
         "lost": 26,
         "win_rate_pct": 56.7,
         "realized_pnl": 67.81,
-        "unrealized_pnl": -17.67,
-        "total_pnl": 50.14
+        "unrealized_pnl": -20.2,
+        "total_pnl": 47.61
       },
       {
         "strategy": "B3_ORNN_V4",
@@ -90,20 +90,20 @@
     {
       "date": "2026-12-25",
       "start_equity": 134.74,
-      "end_equity": 151.2,
+      "end_equity": 148.67,
       "high_equity": 152.53,
       "low_equity": 125.78,
-      "runs": 11,
-      "trades_opened": 4,
+      "runs": 12,
+      "trades_opened": 5,
       "trades_won": 3,
       "trades_lost": 0,
-      "b1_pnl": 50.14,
+      "b1_pnl": 47.61,
       "b3_pnl": 1.06,
       "a4_pnl": 0.0,
       "open_equity": 135.76,
-      "close_equity": 151.2,
-      "day_pnl_usd": 15.44,
-      "day_return_pct": 11.37
+      "close_equity": 148.67,
+      "day_pnl_usd": 12.91,
+      "day_return_pct": 9.51
     },
     {
       "date": "2026-12-24",
