@@ -49,6 +49,142 @@ MAX_DEPLOYED_PER_STRATEGY = 650.0
 MAX_EVENT_CAP = 135.0
 MAX_CURVE_POINTS = 500
 MAX_POSITIONS_PER_STRATEGY = 80
+MAX_ACTION_LOG = 1200
+
+
+def _log_action(
+    state: dict[str, Any],
+    *,
+    ts: str,
+    sid: str,
+    action: str,
+    event_title: str,
+    bucket_label: str,
+    side: str,
+    shares: float,
+    price: float,
+    amount_usd: float,
+    fee_usd: float,
+    pnl_usd: float | None,
+    cash_after: float | None,
+    detail_cn: str,
+) -> None:
+    log = state.setdefault("action_log", [])
+    log.append({
+        "ts": ts,
+        "sid": sid,
+        "action": action,
+        "event_title": str(event_title or "")[:90],
+        "bucket_label": str(bucket_label or "")[:56],
+        "side": str(side or ""),
+        "shares": round(float(shares or 0.0), 2),
+        "price": round(float(price or 0.0), 4),
+        "amount_usd": round(float(amount_usd or 0.0), 2),
+        "fee_usd": round(float(fee_usd or 0.0), 2),
+        "pnl_usd": round(float(pnl_usd), 2) if pnl_usd is not None else None,
+        "cash_after": round(float(cash_after), 2) if cash_after is not None else None,
+        "detail_cn": str(detail_cn or "")[:160],
+    })
+    if len(log) > MAX_ACTION_LOG:
+        del log[:-MAX_ACTION_LOG]
+
+
+def _ensure_action_log_backfilled(state: dict[str, Any]) -> int:
+    """Reconstruct chronological broker-style action_log from existing 57-cycle positions once."""
+    if state.get("action_log"):
+        return 0
+    events: list[dict[str, Any]] = []
+    merge_groups: dict[tuple[str, str, str], list[dict[str, Any]]] = {}
+    for sid, s in state.get("strategies", {}).items():
+        for p in s.get("positions", []):
+            is_mk = bool(p.get("is_maker"))
+            events.append({
+                "ts": p.get("opened_at") or state.get("started_at") or "",
+                "sid": sid,
+                "action": "BUY_MAKER" if is_mk else "BUY_TAKER",
+                "event_title": str(p.get("event_title") or "")[:90],
+                "bucket_label": str(p.get("bucket_label") or "")[:56],
+                "side": str(p.get("side") or ""),
+                "shares": round(float(p.get("shares") or 0.0), 2),
+                "price": round(float(p.get("entry_price") or 0.0), 4),
+                "amount_usd": round(-float(p.get("cost_usd") or 0.0), 2),
+                "fee_usd": round(float(p.get("fee_usd") or 0.0), 2),
+                "pnl_usd": None,
+                "cash_after": None,
+                "detail_cn": f"[历史补录] {p.get('reason_cn') or ''}"[:160],
+            })
+            stt = p.get("status")
+            closed_ts = p.get("closed_at") or ""
+            if stt == "MERGED" and closed_ts:
+                merge_groups.setdefault((sid, p.get("condition_id") or "", closed_ts), []).append(p)
+            elif stt in ("WON", "LOST") and closed_ts:
+                events.append({
+                    "ts": closed_ts,
+                    "sid": sid,
+                    "action": "SETTLE_WON" if stt == "WON" else "SETTLE_LOST",
+                    "event_title": str(p.get("event_title") or "")[:90],
+                    "bucket_label": str(p.get("bucket_label") or "")[:56],
+                    "side": str(p.get("side") or ""),
+                    "shares": round(float(p.get("shares") or 0.0), 2),
+                    "price": 1.0 if stt == "WON" else 0.0,
+                    "amount_usd": round(float(p.get("payout_usd") or 0.0), 2),
+                    "fee_usd": 0.0,
+                    "pnl_usd": round(float(p.get("pnl_usd") or 0.0), 2),
+                    "cash_after": None,
+                    "detail_cn": f"[历史补录] 到期结算 {'赢牌兑付 $1.00/份' if stt == 'WON' else '归零 $0.00/份'}",
+                })
+            elif stt == "EXITED_TP" and closed_ts:
+                sh = float(p.get("shares") or 1.0)
+                ex_px = float(p.get("payout_usd") or 0.0) / max(sh, 1e-6)
+                events.append({
+                    "ts": closed_ts,
+                    "sid": sid,
+                    "action": "SELL_TP",
+                    "event_title": str(p.get("event_title") or "")[:90],
+                    "bucket_label": str(p.get("bucket_label") or "")[:56],
+                    "side": str(p.get("side") or ""),
+                    "shares": round(sh, 2),
+                    "price": round(ex_px, 4),
+                    "amount_usd": round(float(p.get("payout_usd") or 0.0), 2),
+                    "fee_usd": 0.0,
+                    "pnl_usd": round(float(p.get("pnl_usd") or 0.0), 2),
+                    "cash_after": None,
+                    "detail_cn": "[历史补录] 触发波段止盈卖出平仓",
+                })
+
+    for (sid, _cid, closed_ts), pair in merge_groups.items():
+        p0 = pair[0]
+        if len(pair) == 2:
+            sh_m = min(float(pair[0].get("shares") or 0), float(pair[1].get("shares") or 0))
+            tot_pay = round(sum(float(x.get("payout_usd") or 0) for x in pair), 2)
+            tot_pnl = round(sum(float(x.get("pnl_usd") or 0) for x in pair), 2)
+            py = next((x for x in pair if x.get("side") == "YES"), pair[0])
+            pn = next((x for x in pair if x.get("side") == "NO"), pair[1])
+            det = f"[历史补录] 配对合并 YES({py['entry_price']*100:.1f}¢)+NO({pn['entry_price']*100:.1f}¢)={(py['entry_price']+pn['entry_price'])*100:.1f}¢"
+        else:
+            sh_m = float(p0.get("shares") or 0)
+            tot_pay = round(float(p0.get("payout_usd") or 0), 2)
+            tot_pnl = round(float(p0.get("pnl_usd") or 0), 2)
+            det = "[历史补录] MERGE 合约合并"
+        events.append({
+            "ts": closed_ts,
+            "sid": sid,
+            "action": "MERGE",
+            "event_title": str(p0.get("event_title") or "")[:90],
+            "bucket_label": str(p0.get("bucket_label") or "")[:56],
+            "side": "YES+NO",
+            "shares": round(sh_m, 2),
+            "price": 1.0,
+            "amount_usd": tot_pay,
+            "fee_usd": 0.0,
+            "pnl_usd": tot_pnl,
+            "cash_after": None,
+            "detail_cn": det[:160],
+        })
+
+    events.sort(key=lambda e: e["ts"])
+    state["action_log"] = events[-MAX_ACTION_LOG:]
+    return len(events)
 
 STRATEGY_SPECS: list[dict[str, str]] = [
     {
@@ -334,7 +470,7 @@ def _extract_market_label(ev_title: str, m: dict[str, Any]) -> str:
 
 
 def _can_open_leg(strat: dict[str, Any], cid: str, side: str, event_key: str, cost_usd: float) -> bool:
-    if cost_usd < 10.0:
+    if cost_usd < 5.0:
         return False
     if strat["cash_usd"] < cost_usd + 10.0:
         return False
@@ -371,6 +507,7 @@ def _open_leg(
     is_maker: bool,
     reason_cn: str,
     end_date: str = "",
+    state_ref: dict[str, Any] | None = None,
 ) -> bool:
     if not cid or entry_price <= 0.005 or entry_price >= 0.995:
         return False
@@ -410,6 +547,14 @@ def _open_leg(
         "reason_cn": reason_cn,
     }
     strat["positions"].append(leg)
+    if state_ref is not None:
+        _log_action(
+            state_ref, ts=now_iso, sid=strat["id"],
+            action="BUY_MAKER" if is_maker else "BUY_TAKER",
+            event_title=event_title, bucket_label=bucket_label, side=side.upper(),
+            shares=shares, price=entry_price, amount_usd=-total_cost, fee_usd=fee_est,
+            pnl_usd=None, cash_after=strat["cash_usd"], detail_cn=reason_cn,
+        )
     return True
 
 
@@ -477,32 +622,75 @@ def _settle_and_mark_positions(state: dict[str, Any], now_iso: str) -> dict[str,
         for cid, pair in by_cid.items():
             if "YES" in pair and "NO" in pair:
                 py, pn = pair["YES"], pair["NO"]
+                sh_y = float(py.get("shares") or 0.0)
+                sh_n = float(pn.get("shares") or 0.0)
+                if sh_y <= 0.0 or sh_n <= 0.0:
+                    continue
                 if py["entry_price"] + pn["entry_price"] < 0.999:
-                    sh_m = min(py["shares"], pn["shares"])
-                    total_cost_pair = (py["cost_usd"] * (sh_m / py["shares"])) + (pn["cost_usd"] * (sh_m / pn["shares"]))
+                    sh_m = round(min(sh_y, sh_n), 4)
+                    if sh_m < 0.5:
+                        continue
+                    y_uc = float(py["cost_usd"]) / sh_y
+                    n_uc = float(pn["cost_usd"]) / sh_n
+                    sum_uc = max(y_uc + n_uc, 1e-6)
+                    cost_y_m = round(y_uc * sh_m, 4)
+                    cost_n_m = round(n_uc * sh_m, 4)
+                    cost_burned = round(cost_y_m + cost_n_m, 4)
                     payout = round(sh_m * 1.0, 4)
-                    # Only merge full matched pair if sizes close, else record proportional profit cleanly
-                    if abs(py["shares"] - pn["shares"]) / max(py["shares"], pn["shares"], 1e-6) <= 0.35:
-                        full_pnl = round(payout - (py["cost_usd"] + pn["cost_usd"]) + (
-                            max(0.0, py["shares"] - sh_m) * py["current_price"]
-                            + max(0.0, pn["shares"] - sh_m) * pn["current_price"]
-                        ), 4)
-                        cash_back = round(payout + (
-                            max(0.0, py["shares"] - sh_m) * py["current_price"]
-                            + max(0.0, pn["shares"] - sh_m) * pn["current_price"]
-                        ), 4)
-                        s["cash_usd"] = round(s["cash_usd"] + cash_back, 4)
-                        s["realized_pnl_usd"] = round(s["realized_pnl_usd"] + full_pnl, 4)
-                        s["merged_count"] += 1
-                        py["status"] = "MERGED"
-                        pn["status"] = "MERGED"
-                        py["closed_at"] = now_iso
-                        pn["closed_at"] = now_iso
-                        py["payout_usd"] = round(cash_back * 0.5, 4)
-                        pn["payout_usd"] = round(cash_back * 0.5, 4)
-                        py["pnl_usd"] = round(full_pnl * 0.5, 4)
-                        pn["pnl_usd"] = round(full_pnl * 0.5, 4)
-                        merged += 1
+                    merge_pnl = round(payout - cost_burned, 4)
+                    pay_y = round(payout * (y_uc / sum_uc), 4)
+                    pay_n = round(payout - pay_y, 4)
+                    pnl_half = round(merge_pnl * 0.5, 4)
+
+                    s["cash_usd"] = round(s["cash_usd"] + payout, 4)
+                    s["realized_pnl_usd"] = round(s["realized_pnl_usd"] + merge_pnl, 4)
+                    s["merged_count"] += 1
+
+                    leftover_note = ""
+                    new_merged_records = []
+                    for leg, uc, cost_m, pay_part, orig_sh in (
+                        (py, y_uc, cost_y_m, pay_y, sh_y),
+                        (pn, n_uc, cost_n_m, pay_n, sh_n),
+                    ):
+                        rem_sh = round(orig_sh - sh_m, 4)
+                        if rem_sh <= 0.05:
+                            leg["status"] = "MERGED"
+                            leg["closed_at"] = now_iso
+                            leg["payout_usd"] = pay_part
+                            leg["pnl_usd"] = pnl_half
+                        else:
+                            # Partial MERGE: record exact merged slice and retain leftover open shares cleanly!
+                            merged_slice = dict(leg)
+                            merged_slice["leg_id"] = f"{leg['leg_id']}_M{int(time.time())%100000}"
+                            merged_slice["status"] = "MERGED"
+                            merged_slice["closed_at"] = now_iso
+                            merged_slice["shares"] = sh_m
+                            merged_slice["stake_usd"] = round(float(leg["stake_usd"]) * (sh_m / orig_sh), 2)
+                            merged_slice["cost_usd"] = cost_m
+                            merged_slice["fee_usd"] = round(float(leg.get("fee_usd") or 0.0) * (sh_m / orig_sh), 4)
+                            merged_slice["payout_usd"] = pay_part
+                            merged_slice["pnl_usd"] = pnl_half
+                            merged_slice["reason_cn"] = f"部分MERGE已合体 {sh_m:.2f} 份（配对成本 {sum_uc*100:.1f}¢）"
+                            new_merged_records.append(merged_slice)
+
+                            leg["shares"] = rem_sh
+                            leg["stake_usd"] = round(float(leg["stake_usd"]) * (rem_sh / orig_sh), 2)
+                            leg["cost_usd"] = round(max(0.0, float(leg["cost_usd"]) - cost_m), 4)
+                            leg["fee_usd"] = round(float(leg.get("fee_usd") or 0.0) * (rem_sh / orig_sh), 4)
+                            leg["reason_cn"] = f"已部分MERGE掉 {sh_m:.2f} 份，剩余 {rem_sh:.2f} 份({leg['side']})继续持有"
+                            leftover_note = f"；剩余 {rem_sh:.2f} 份 {leg['side']} 单腿续持"
+                    if new_merged_records:
+                        s["positions"].extend(new_merged_records)
+                    _log_action(
+                        state, ts=now_iso, sid=sid, action="MERGE",
+                        event_title=py.get("event_title") or "",
+                        bucket_label=py.get("bucket_label") or "",
+                        side="YES+NO", shares=sh_m, price=1.0,
+                        amount_usd=payout, fee_usd=0.0, pnl_usd=merge_pnl,
+                        cash_after=s["cash_usd"],
+                        detail_cn=f"合体 {sh_m:.2f} 对：YES({py['entry_price']*100:.1f}¢)+NO({pn['entry_price']*100:.1f}¢)={sum_uc*100:.1f}¢ → 兑回 ${payout:.2f}，锁利 {merge_pnl:+.2f}{leftover_note}",
+                    )
+                    merged += 1
 
         # Step B: Settlement & Live Mark-to-Market
         unreal = 0.0
@@ -541,6 +729,15 @@ def _settle_and_mark_positions(state: dict[str, Any], now_iso: str) -> dict[str,
                             s["won_count"] += 1
                         else:
                             s["lost_count"] += 1
+                        _log_action(
+                            state, ts=now_iso, sid=sid,
+                            action="SETTLE_WON" if won else "SETTLE_LOST",
+                            event_title=p.get("event_title") or "",
+                            bucket_label=p.get("bucket_label") or "",
+                            side=p["side"], shares=p["shares"], price=1.0 if won else 0.0,
+                            amount_usd=payout, fee_usd=0.0, pnl_usd=pnl, cash_after=s["cash_usd"],
+                            detail_cn=f"官方结算 {'赢牌兑付 $1.00/份' if won else '输牌归零 $0.00/份'}（原买价 {p['entry_price']*100:.1f}¢）",
+                        )
                         settled += 1
                         continue
 
@@ -561,6 +758,14 @@ def _settle_and_mark_positions(state: dict[str, Any], now_iso: str) -> dict[str,
                 s["cash_usd"] = round(s["cash_usd"] + payout, 4)
                 s["realized_pnl_usd"] = round(s["realized_pnl_usd"] + pnl, 4)
                 s["exited_count"] += 1
+                _log_action(
+                    state, ts=now_iso, sid=sid, action="SELL_TP",
+                    event_title=p.get("event_title") or "",
+                    bucket_label=p.get("bucket_label") or "",
+                    side=p["side"], shares=p["shares"], price=exit_px,
+                    amount_usd=payout, fee_usd=exit_fee, pnl_usd=pnl, cash_after=s["cash_usd"],
+                    detail_cn=f"波段止盈卖出：{p['entry_price']*100:.1f}¢ → {exit_px*100:.1f}¢（扣退出费 ${exit_fee:.2f}）",
+                )
                 exited += 1
                 continue
 
@@ -720,8 +925,12 @@ def _enter_s02_high_temp_shift(strat: dict, b1: dict, weather_evs: list, now_iso
 def _enter_s03_weather_merge_mm(strat: dict, weather_evs: list, now_iso: str) -> int:
     cands = []
     toks = []
-    for e in weather_evs[:16]:
+    for e in weather_evs[:40]:
         ev_t = str(e.get("title") or "")
+        ev_tl = ev_t.lower()
+        # Strict weather-only filter (blocks non-weather tagged events like Measles cases in U.S.)
+        if not any(k in ev_tl for k in ("temperature", "snow", "rain", "weather", "hurricane", "precipitation", "sea ice")):
+            continue
         ev_k = str(e.get("slug") or ev_t).lower()
         for m in (e.get("markets") or []):
             if not (m.get("active") and not m.get("closed")):
@@ -756,22 +965,22 @@ def _enter_s03_weather_merge_mm(strat: dict, weather_evs: list, now_iso: str) ->
         lbl = _extract_market_label(ev_t, m)
         ed = str(m.get("endDate") or "")
         spread_c = (1.0 - pair_sum) * 100.0
-        # Open matched share count so MERGE locks cleanly
-        sh_pair = round(25.0 / max(y_q, n_q, 0.5), 4)
-        y_usd = round(max(15.0, sh_pair * y_q), 2)
-        n_usd = round(max(15.0, sh_pair * n_q), 2)
+        # Exact equal-share pairing ($40 total pair budget) so YES & NO merge 1:1 with zero residual risk!
+        sh_pair = round(40.0 / pair_sum, 2)
+        y_usd = round(sh_pair * y_q, 2)
+        n_usd = round(sh_pair * n_q, 2)
         ok_y = _open_leg(
             strat, now_iso=now_iso, cid=cid, token_id=yt, event_key=ev_k,
             event_title=ev_t, bucket_label=lbl, side="YES", entry_price=y_q,
             target_usd=y_usd, depth_usd=None, is_maker=True,
-            reason_cn=f"双边MERGE做市(YES腿)：配对成本 {(pair_sum*100):.1f}¢，锁定 +{spread_c:.1f}¢ 差价",
+            reason_cn=f"等份MERGE做市(YES {sh_pair:.1f}份)：配对 {(pair_sum*100):.1f}¢，锁 +{spread_c:.1f}¢ 差价",
             end_date=ed,
         )
         ok_n = _open_leg(
             strat, now_iso=now_iso, cid=cid, token_id=nt, event_key=ev_k,
             event_title=ev_t, bucket_label=lbl, side="NO", entry_price=n_q,
             target_usd=n_usd, depth_usd=None, is_maker=True,
-            reason_cn=f"双边MERGE做市(NO腿)：配对成本 {(pair_sum*100):.1f}¢，锁定 +{spread_c:.1f}¢ 差价",
+            reason_cn=f"等份MERGE做市(NO {sh_pair:.1f}份)：配对 {(pair_sum*100):.1f}¢，锁 +{spread_c:.1f}¢ 差价",
             end_date=ed,
         )
         opened += int(ok_y) + int(ok_n)
@@ -1270,6 +1479,25 @@ def _write_markdown_report(state: dict[str, Any], rankings: list[dict[str, Any]]
     ])
     for r in rankings:
         lines.append(f"- **`{r['id']} {r['name_cn']}`**（{r['formation']} · {r['prototype']}）：{r['logic_cn']}")
+
+    recent_logs = list(reversed(state.get("action_log") or []))[:25]
+    lines.extend([
+        "",
+        "---",
+        "",
+        "## 三、最近 25 笔逐笔实操审计流水（买 / MERGE 合体 / 卖 / 结算）",
+        "",
+        "| 时间 (UTC) | 策略 | 动作 | 事件 & 档位 | 方向 | 份额 | 成交价 | 现金流 ($) | 手续费 | 盈亏 ($) | 说明 |",
+        "| :--- | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |",
+    ])
+    for ev in recent_logs:
+        pnl_s = f"{ev['pnl_usd']:+.2f}" if ev.get("pnl_usd") is not None else "—"
+        lines.append(
+            f"| `{str(ev.get('ts',''))[:16]}` | `{ev.get('sid')}` | `{ev.get('action')}` | "
+            f"{str(ev.get('event_title',''))[:30]} [{str(ev.get('bucket_label',''))[:16]}] | `{ev.get('side')}` | "
+            f"`{ev.get('shares',0):.2f}` | `{ev.get('price',0)*100:.1f}¢` | `{ev.get('amount_usd',0):+.2f}` | "
+            f"`${ev.get('fee_usd',0):.2f}` | `{pnl_s}` | {ev.get('detail_cn','')} |"
+        )
     REPORT_PATH.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
@@ -1288,6 +1516,9 @@ def run_v6_arena_cycle(
     b3 = b3 or {}
 
     state = _load_state(now_iso)
+    _ensure_action_log_backfilled(state)
+    # Track newly opened legs across all S01-S10 so every single buy gets an exact action_log row
+    pre_leg_ids = {p["leg_id"] for s in state["strategies"].values() for p in s["positions"] if p.get("leg_id")}
     settle_stats = _settle_and_mark_positions(state, now_iso)
 
     opened_counts: dict[str, int] = {}
@@ -1325,6 +1556,25 @@ def run_v6_arena_cycle(
         opened_counts["S08"] = _enter_s08_confirmed_linked_sweep(st["S08"], all_evs, now_iso)
         opened_counts["S09"] = _enter_s09_negrisk_dust_short(st["S09"], all_evs, now_iso)
         opened_counts["S10"] = _enter_s10_niche_cross_month(st["S10"], b3, niche_evs, now_iso)
+
+        # Emit broker-style BUY audit log entries for all newly opened legs this cycle
+        for sid, s in st.items():
+            for p in s["positions"]:
+                if p.get("leg_id") not in pre_leg_ids and p.get("opened_at") == now_iso:
+                    _log_action(
+                        state, ts=now_iso, sid=sid,
+                        action="BUY_MAKER" if p.get("is_maker") else "BUY_TAKER",
+                        event_title=p.get("event_title") or "",
+                        bucket_label=p.get("bucket_label") or "",
+                        side=p.get("side") or "",
+                        shares=float(p.get("shares") or 0.0),
+                        price=float(p.get("entry_price") or 0.0),
+                        amount_usd=-float(p.get("cost_usd") or 0.0),
+                        fee_usd=float(p.get("fee_usd") or 0.0),
+                        pnl_usd=None,
+                        cash_after=None,
+                        detail_cn=p.get("reason_cn") or "",
+                    )
 
     state["updated_at"] = now_iso
     state["cycle_count"] = int(state.get("cycle_count", 0)) + 1
@@ -1393,6 +1643,7 @@ def run_v6_arena_cycle(
         "rankings": rankings,
         "equity_curve": curve,
         "positions": display_positions,
+        "action_log": list(reversed(state.get("action_log") or []))[:300],
     }
 
 

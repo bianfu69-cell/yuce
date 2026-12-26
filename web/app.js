@@ -8,6 +8,8 @@ let smartFilter = "all";
 let arenaFormFilter = "all";
 let arenaStratFilter = "all";
 let arenaStatusFilter = "all";
+let arenaLogStrat = "all";
+let arenaLogType = "all";
 
 const $ = (id) => document.getElementById(id);
 
@@ -1390,6 +1392,53 @@ function renderArenaChart(curve, rankings) {
   wrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">${grid}<line x1="${padL}" y1="${zeroY.toFixed(1)}" x2="${W - padR}" y2="${zeroY.toFixed(1)}" stroke="rgba(226,232,240,0.3)" />${paths}<text x="${padL}" y="${H - 8}" fill="#94a3b8" font-size="11">${esc(fmtTimeLocal(curve[0].t))}</text><text x="${W - padR}" y="${H - 8}" text-anchor="end" fill="#94a3b8" font-size="11">${esc(fmtTimeLocal(curve[curve.length - 1].t))}</text></svg>`;
 }
 
+function renderArenaActionLog(a) {
+  const sel = $("arenaLogStrat");
+  if (sel && sel.options.length <= 1 && Array.isArray(a.rankings)) {
+    a.rankings.slice().sort((x, y) => x.id.localeCompare(y.id)).forEach((r) => {
+      const opt = document.createElement("option");
+      opt.value = r.id;
+      opt.textContent = `${r.id} ${r.name_cn}`;
+      sel.appendChild(opt);
+    });
+  }
+  const body = $("arenaActionLogBody");
+  if (!body) return;
+  const actMap = {
+    BUY_MAKER: ["挂买·M", "pill-a"],
+    BUY_TAKER: ["吃单买", "pill-b"],
+    MERGE: ["MERGE合体", "pill-aplus"],
+    SELL_TP: ["止盈卖", "pill-grade-s"],
+    SETTLE_WON: ["结算赢", "pill-a"],
+    SETTLE_LOST: ["结算亏", "pill-red"],
+  };
+  const rows = (a.action_log || []).filter((e) => {
+    if (arenaLogStrat !== "all" && e.sid !== arenaLogStrat) return false;
+    if (arenaLogType !== "all" && !String(e.action || "").startsWith(arenaLogType)) return false;
+    return true;
+  });
+  body.innerHTML = rows.slice(0, 150).map((e) => {
+    const [lbl, cls] = actMap[e.action] || [e.action || "-", ""];
+    const amt = Number(e.amount_usd || 0);
+    const aCls = amt > 0 ? "pnl-pos" : (amt < 0 ? "pnl-neg" : "");
+    const pVal = e.pnl_usd;
+    const pHtml = (pVal === null || pVal === undefined) ? '<span class="muted">—</span>' : `<span class="${pVal > 0 ? "pnl-pos" : (pVal < 0 ? "pnl-neg" : "")}">${fmtSignedUsd(pVal)}</span>`;
+    return `<tr>
+      <td style="white-space:nowrap;font-size:11.5px;">${esc(fmtTimeLocal(e.ts))}</td>
+      <td style="white-space:nowrap;"><b>${esc(e.sid)}</b></td>
+      <td><span class="pill ${cls}">${esc(lbl)}</span></td>
+      <td><div style="font-size:12px;">${esc(e.event_title)}</div><div class="muted" style="font-size:11px;">${esc(e.bucket_label)}</div></td>
+      <td style="white-space:nowrap;font-size:11.5px;">${esc(e.side)}</td>
+      <td style="white-space:nowrap;font-size:12px;">${Number(e.shares || 0).toFixed(2)}</td>
+      <td style="white-space:nowrap;font-size:12px;">${(Number(e.price || 0) * 100).toFixed(1)}¢</td>
+      <td class="${aCls}" style="white-space:nowrap;font-size:12px;">${fmtSignedUsd(amt)}</td>
+      <td style="white-space:nowrap;font-size:12px;">$${Number(e.fee_usd || 0).toFixed(2)}</td>
+      <td style="white-space:nowrap;font-size:12px;">${pHtml}</td>
+      <td style="min-width:200px;font-size:11.5px;" class="muted">${esc(e.detail_cn)}</td>
+    </tr>`;
+  }).join("") || '<tr><td colspan="11" class="muted" style="text-align:center;padding:18px;">暂无匹配的操作流水记录</td></tr>';
+}
+
 function renderArena() {
   const a = DATA && DATA.v6_arena;
   if (!a || !Array.isArray(a.rankings)) return;
@@ -1419,6 +1468,7 @@ function renderArena() {
   if ($("arenaSettleStat")) $("arenaSettleStat").textContent = `${totW} / ${totM} / ${totE}`;
 
   renderArenaChart(a.equity_curve || [], a.rankings);
+  renderArenaActionLog(a);
 
   // Populate strategy dropdown once / keep selection
   const sel = $("arenaStratSelect");
@@ -1463,21 +1513,24 @@ function renderArena() {
       if (arenaStatusFilter === "CLOSED" && p.status === "OPEN") return false;
       return true;
     });
-    posBody.innerHTML = pos.slice(0, 120).map((p) => {
+    posBody.innerHTML = pos.slice(0, 140).map((p) => {
       const pCls = Number(p.pnl_usd || 0) > 0 ? "pnl-pos" : (Number(p.pnl_usd || 0) < 0 ? "pnl-neg" : "");
       const sideCls = p.side === "YES" ? "pill-a" : "pill-b";
+      const tSpan = p.closed_at ? `${fmtTimeLocal(p.opened_at)}<div class="muted" style="font-size:10.5px;">→ ${fmtTimeLocal(p.closed_at)}</div>` : `${fmtTimeLocal(p.opened_at)}<div class="muted" style="font-size:10.5px;">→ 持仓中</div>`;
+      const payStr = p.status === "OPEN" ? "未结算" : `$${Number(p.payout_usd || 0).toFixed(2)}`;
       return `<tr>
-        <td style="white-space:nowrap;font-size:11.5px;">${esc(fmtTimeLocal(p.opened_at))}</td>
+        <td style="white-space:nowrap;font-size:11.5px;">${tSpan}</td>
         <td style="white-space:nowrap;"><b>${esc(p.strategy_id)}</b><div class="muted" style="font-size:11px;">${esc(p.formation)}</div></td>
         <td><div style="font-size:12px;">${esc(p.event_title)}</div><div class="muted" style="font-size:11px;">${esc(p.bucket_label)}</div></td>
         <td><span class="pill ${sideCls}">${esc(p.side)}${p.is_maker ? "·M" : ""}</span></td>
+        <td style="white-space:nowrap;font-size:12px;"><b>${Number(p.shares || 0).toFixed(2)}</b></td>
         <td style="white-space:nowrap;font-size:12px;">${(Number(p.entry_price || 0) * 100).toFixed(1)}¢ → ${(Number(p.current_price || 0) * 100).toFixed(1)}¢</td>
-        <td style="white-space:nowrap;font-size:12px;">$${Number(p.stake_usd || 0).toFixed(1)} <span class="muted">($${Number(p.fee_usd || 0).toFixed(2)})</span></td>
+        <td style="white-space:nowrap;font-size:12px;">$${Number(p.cost_usd || 0).toFixed(2)} → ${payStr} <div class="muted" style="font-size:10.5px;">费 $${Number(p.fee_usd || 0).toFixed(2)}</div></td>
         <td class="${pCls}" style="white-space:nowrap;">${fmtSignedUsd(p.pnl_usd)}</td>
         <td><span class="pill">${esc(p.status)}</span></td>
-        <td style="min-width:200px;font-size:11.5px;" class="muted">${esc(p.reason_cn)}</td>
+        <td style="min-width:190px;font-size:11.5px;" class="muted">${esc(p.reason_cn)}</td>
       </tr>`;
-    }).join("") || '<tr><td colspan="9" class="muted" style="text-align:center;padding:18px;">暂无匹配的多腿仓位记录</td></tr>';
+    }).join("") || '<tr><td colspan="10" class="muted" style="text-align:center;padding:18px;">暂无匹配的多腿仓位记录</td></tr>';
   }
 }
 
@@ -1575,6 +1628,21 @@ document.addEventListener("DOMContentLoaded", () => {
   if ($("arenaStratSelect")) {
     $("arenaStratSelect").addEventListener("change", (e) => {
       arenaStratFilter = e.target.value;
+      if (DATA) renderArena();
+    });
+  }
+  if ($("arenaLogType")) {
+    $("arenaLogType").addEventListener("click", (e) => {
+      const chip = e.target.closest(".chip");
+      if (!chip) return;
+      arenaLogType = chip.dataset.act;
+      $("arenaLogType").querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c === chip));
+      if (DATA) renderArena();
+    });
+  }
+  if ($("arenaLogStrat")) {
+    $("arenaLogStrat").addEventListener("change", (e) => {
+      arenaLogStrat = e.target.value;
       if (DATA) renderArena();
     });
   }
