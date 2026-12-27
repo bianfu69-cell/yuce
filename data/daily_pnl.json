@@ -1,13 +1,13 @@
 {
-  "updated_at_cn": "2026-12-27 06:34:46 (UTC+8)",
+  "updated_at_cn": "2026-12-27 10:09:25 (UTC+8)",
   "summary": {
-    "updated_at_cn": "2026-12-27 06:34:46 (UTC+8)",
+    "updated_at_cn": "2026-12-27 10:09:25 (UTC+8)",
     "initial_bankroll_usd": 100.0,
-    "total_equity_usd": 157.51,
-    "total_pnl_usd": 57.51,
-    "total_return_pct": 57.51,
+    "total_equity_usd": 156.88,
+    "total_pnl_usd": 56.88,
+    "total_return_pct": 56.88,
     "realized_pnl_usd": 48.1,
-    "unrealized_pnl_usd": 9.41,
+    "unrealized_pnl_usd": 8.78,
     "peak_equity_usd": 157.51,
     "max_drawdown_usd": 47.3,
     "max_drawdown_pct": 32.44,
@@ -36,7 +36,7 @@
         "won": 11,
         "lost": 4,
         "win_rate_pct": 73.3,
-        "pnl_usd": 53.81
+        "pnl_usd": 53.57
       },
       "grade_a": {
         "won": 11,
@@ -48,7 +48,7 @@
         "won": 21,
         "lost": 17,
         "win_rate_pct": 55.3,
-        "pnl_usd": 74.37
+        "pnl_usd": 74.13
       },
       "side_yes": {
         "won": 1,
@@ -65,8 +65,8 @@
         "lost": 18,
         "win_rate_pct": 52.6,
         "realized_pnl": 53.29,
-        "unrealized_pnl": 7.15,
-        "total_pnl": 60.44
+        "unrealized_pnl": 6.34,
+        "total_pnl": 59.63
       },
       {
         "strategy": "B3_ORNN_QUANT",
@@ -75,8 +75,8 @@
         "lost": 0,
         "win_rate_pct": null,
         "realized_pnl": 0.0,
-        "unrealized_pnl": 2.06,
-        "total_pnl": 2.06
+        "unrealized_pnl": 2.24,
+        "total_pnl": 2.24
       },
       {
         "strategy": "A4_MM_SIM",
@@ -94,20 +94,20 @@
     {
       "date": "2026-12-27",
       "start_equity": 148.96,
-      "end_equity": 157.51,
+      "end_equity": 156.88,
       "high_equity": 157.51,
       "low_equity": 148.96,
-      "runs": 2,
+      "runs": 3,
       "trades_opened": 1,
       "trades_won": 0,
       "trades_lost": 0,
-      "b1_pnl": 60.44,
-      "b3_pnl": 2.06,
+      "b1_pnl": 59.63,
+      "b3_pnl": 2.24,
       "a4_pnl": -4.99,
       "open_equity": 153.98,
-      "close_equity": 157.51,
-      "day_pnl_usd": 3.53,
-      "day_return_pct": 2.29
+      "close_equity": 156.88,
+      "day_pnl_usd": 2.9,
+      "day_return_pct": 1.88
     },
     {
       "date": "2026-12-26",
