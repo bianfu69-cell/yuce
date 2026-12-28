@@ -1,18 +1,5 @@
 {
   "active_slots": {
-    "7330443": {
-      "opened_at": "2026-12-18T02:33:24.004928+00:00",
-      "updated_at": "2026-12-18T02:33:24.004928+00:00",
-      "market_id": "7330443",
-      "question": "Will the Fear & Greed Index be between 56 and 65 on December 24?",
-      "inv_shares": 0.0,
-      "avg_cost": 0.0,
-      "my_bid": 0.097,
-      "my_ask": 0.144,
-      "live_mid": 0.1205,
-      "unrealized_pnl": 0.0,
-      "live_status": "SAFE_MM"
-    },
     "7523812": {
       "opened_at": "2026-12-21T00:05:26.876178+00:00",
       "updated_at": "2026-12-21T10:22:50.066877+00:00",
@@ -38,6 +25,19 @@
       "live_mid": 0.25,
       "unrealized_pnl": 0.2,
       "live_status": "SAFE_MM"
+    },
+    "8085555": {
+      "opened_at": "2026-12-28T18:00:21.247518+00:00",
+      "updated_at": "2026-12-28T18:00:21.247518+00:00",
+      "market_id": "8085555",
+      "question": "Will the highest temperature in Tokyo be 11°C on December 30?",
+      "inv_shares": 0.0,
+      "avg_cost": 0.0,
+      "my_bid": 0.25,
+      "my_ask": 0.28,
+      "live_mid": 0.265,
+      "unrealized_pnl": 0.0,
+      "live_status": "SAFE_MM"
     }
   },
   "realized_pnl_usd": -5.19,
@@ -46,13 +46,6 @@
   "total_fills": 23,
   "kill_saves": 17,
   "events": [
-    {
-      "t": "2026-12-19T07:38:15.040733+00:00",
-      "type": "MM_START",
-      "question": "Will the average Ornn H200 rental price in De",
-      "detail": "启动双边挂单 0.576/0.648 (点差 7.4¢)",
-      "pnl": 0.0
-    },
     {
       "t": "2026-12-19T08:27:49.347658+00:00",
       "type": "MAKER_BUY",
@@ -324,6 +317,13 @@
       "type": "MAKER_BUY",
       "question": "Will OpenAI’s market cap be between $1.25T an",
       "detail": "买单成交 10 股 @ 0.230",
+      "pnl": 0.0
+    },
+    {
+      "t": "2026-12-28T18:00:21.247518+00:00",
+      "type": "MM_START",
+      "question": "Will the highest temperature in Tokyo be 11°C",
+      "detail": "启动双边挂单 0.250/0.280 (点差 5.0¢)",
       "pnl": 0.0
     }
   ]
