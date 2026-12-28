@@ -2,32 +2,32 @@
   "lmarena": {
     "fingerprint": "Claude Sonnet 5.6|Claude Opus 5.6|Dreamina Seedance 2.6|Hy4.1 Flash|Kimi K3.2 Flash",
     "summary": "最新上线榜单模型: Claude Sonnet 5.6, Claude Opus 5.6, Dreamina Seedance 2.6, Hy4.1 Flash, Kimi K3.2 Flash",
-    "updated_at": "2026-12-27T20:51:23.576632+00:00"
+    "updated_at": "2026-12-28T00:26:57.375038+00:00"
   },
   "ornn_b300": {
     "fingerprint": "9.76|Dec 26, 2026",
     "summary": "B300 指数: $9.76/hr (数据日期 Dec 26, 2026)",
-    "updated_at": "2026-12-27T20:51:23.576632+00:00"
+    "updated_at": "2026-12-28T00:26:57.375038+00:00"
   },
   "ornn_h100": {
     "fingerprint": "2.66|Dec 26, 2026",
     "summary": "H100 指数: $2.66/hr (数据日期 Dec 26, 2026)",
-    "updated_at": "2026-12-27T20:51:23.576632+00:00"
+    "updated_at": "2026-12-28T00:26:57.375038+00:00"
   },
   "companies_market_cap": {
     "fingerprint": "AAPL|GOOG|41.3",
     "summary": "#1 Apple ($5.023 T) 领先 #2 Alphabet (Google) ($3.555 T) +41.29%",
-    "updated_at": "2026-12-27T20:51:23.576632+00:00"
+    "updated_at": "2026-12-28T00:26:57.375038+00:00"
   },
   "nvidia_newsroom": {
     "fingerprint": "What Should Companies Invest in When AI Models Keep Getting Better?",
     "summary": "最新公告: What Should Companies Invest in When AI Models Keep Getting Better?",
-    "updated_at": "2026-12-27T20:51:23.576632+00:00"
+    "updated_at": "2026-12-28T00:26:57.375038+00:00"
   },
   "openai_news": {
     "fingerprint": "Animating worlds",
     "summary": "最新公告: Animating worlds",
-    "updated_at": "2026-12-27T20:51:23.576632+00:00"
+    "updated_at": "2026-12-28T00:26:57.375038+00:00"
   },
   "move1h_7362308_2026121702": true,
   "move1h_7523811_2026121707": true,
@@ -296,5 +296,6 @@
   "move1h_7277921_2026122515": true,
   "move1h_7706416_2026122618": true,
   "move1h_7277656_2026122618": true,
-  "move1h_7523812_2026122622": true
+  "move1h_7523812_2026122622": true,
+  "move1h_6999516_2026122800": true
 }

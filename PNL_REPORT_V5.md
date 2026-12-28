@@ -1,6 +1,6 @@
 # Polymarket 学霸融合版 v5 · 独立影子盘账本（自动更新）
 
-> **最后更新时间**：2026-12-28 04:51:53 (UTC+8)  
+> **最后更新时间**：2026-12-28 08:27:29 (UTC+8)  
 > **启动时间**：2026-12-20 15:38 (UTC+8)  
 > **核心配方**：`BRYCE_SAFE_NO` (74–93¢纯NO) + `ULTIMA_CENTER_YES` (15–58¢低价YES) + `NOSTRADAMUS_TMIN` (最低温蓝海) + `HWReborn` 微仓分散 + `hello.67` 跨时反向锁利 (`≤93¢`)  
 > **返回总账**：[PNL_REPORT.md](./PNL_REPORT.md) | **CSV 下载**：`docs/data/trades_v5.csv`
@@ -9,10 +9,10 @@
 
 | 指标 | 数值 |
 | :--- | :--- |
-| 独立本金 / 当前净值 | **$100.00** / **$90.27** (**-9.73%**) |
-| Alpha vs v3 / vs v4 | **-68.33%** / **-71.41%** |
-| 已实现 / 浮动盈亏 | **-$5.63** / **-$4.10** |
-| 最大回撤 | **-11.31%** |
+| 独立本金 / 当前净值 | **$100.00** / **$88.45** (**-11.55%**) |
+| Alpha vs v3 / vs v4 | **-59.58%** / **-48.67%** |
+| 已实现 / 浮动盈亏 | **-$5.63** / **-$5.92** |
+| 最大回撤 | **-11.55%** |
 | 跨时锁利 / 自动止盈 | **6 笔** / **2 笔** |
 | Brier 校准度 (BSS vs 盘口) | **-33.8%** (n=5, 模型=0.3769, 盘口=0.2816) |
 
@@ -22,15 +22,15 @@
 | :--- | :---: | :---: | :---: | :---: |
 | `BRYCE_SAFE_NO` | 2 | 0 | 1 / 1 | **-$3.89** |
 | `METAR_DET` | 1 | 1 | 0 / 0 | **-$4.31** |
-| `NOSTRADAMUS_TMIN` | 12 | 2 | 8 / 2 | **-$2.71** |
+| `NOSTRADAMUS_TMIN` | 12 | 2 | 8 / 2 | **-$4.53** |
 | `ULTIMA_CENTER_YES` | 1 | 0 | 1 / 0 | **+$1.18** |
 
 ## 三、v5 完整模拟交易流水
 
 | 开仓时间 (UTC+8) | 渠道 | 市场标的 | 方向 | 买入价 | 现价/退出 | 仓位 | 盈亏 | 状态 |
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| 2026-12-28 00:26 | `V5_NOSTRADAMUS_TMIN` | Lowest temperature in Paris on December 28? [10°C] | **NO** | 80.0¢ | 75.5¢ | $4.00 | **-$0.23** | 持仓中 |
-| 2026-12-28 00:26 | `V5_NOSTRADAMUS_TMIN` | Lowest temperature in Karachi on December 28? [5°C] | **NO** | 86.0¢ | 95.5¢ | $4.00 | **+$0.44** | 持仓中 |
+| 2026-12-28 00:26 | `V5_NOSTRADAMUS_TMIN` | Lowest temperature in Paris on December 28? [10°C] | **NO** | 80.0¢ | 64.0¢ | $4.00 | **-$0.81** | 持仓中 |
+| 2026-12-28 00:26 | `V5_NOSTRADAMUS_TMIN` | Lowest temperature in Karachi on December 28? [5°C] | **NO** | 86.0¢ | 69.0¢ | $4.00 | **-$0.80** | 持仓中 |
 | 2026-12-26 21:55 | `V5_NOSTRADAMUS_TMIN` | Lowest temperature in Chengdu on December 27? [0°C] | **NO** | 79.0¢ | 99.9¢ | $4.00 | **+$1.04** | 自动止盈(95c) |
 | 2026-12-26 21:55 | `V5_NOSTRADAMUS_TMIN` | Lowest temperature in Beijing on December 27? [-12°C] | **NO** | 75.0¢ | 0.0¢ | $4.00 | **-$4.00** | 已结算·负 |
 | 2026-12-26 14:54 | `V5_NOSTRADAMUS_TMIN` | Lowest temperature in Karachi on December 26? [9°C] | **NO** | 90.0¢ | 100.0¢ | $4.00 | **+$0.44** | 已结算·胜 |
