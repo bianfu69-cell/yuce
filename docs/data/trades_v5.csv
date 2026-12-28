@@ -1,6 +1,6 @@
 ﻿开仓时间(UTC+8),结算时间(UTC+8),策略,市场标的,方向,买入价,最新价/结算价,仓位($),股数,状态,退出方式,盈亏($)
-2026-12-28 00:26,-,V5_NOSTRADAMUS_TMIN,Lowest temperature in Paris on December 28? [10°C],NO,0.8,0.64,4.0,4.99,OPEN,,-0.81
-2026-12-28 00:26,-,V5_NOSTRADAMUS_TMIN,Lowest temperature in Karachi on December 28? [5°C],NO,0.86,0.69,4.0,4.6447,OPEN,,-0.8
+2026-12-28 00:26,-,V5_NOSTRADAMUS_TMIN,Lowest temperature in Paris on December 28? [10°C],NO,0.8,0.675,4.0,4.99,OPEN,,-0.63
+2026-12-28 00:26,-,V5_NOSTRADAMUS_TMIN,Lowest temperature in Karachi on December 28? [5°C],NO,0.86,0.985,4.0,4.6447,OPEN,,0.58
 2026-12-26 21:55,2026-12-28 00:25,V5_NOSTRADAMUS_TMIN,Lowest temperature in Chengdu on December 27? [0°C],NO,0.79,0.999,4.0,5.0537,WON,TAKE_PROFIT_95c,1.04
 2026-12-26 21:55,2026-12-28 04:51,V5_NOSTRADAMUS_TMIN,Lowest temperature in Beijing on December 27? [-12°C],NO,0.75,0.0,4.0,5.32,LOST,OFFICIAL_SETTLEMENT,-4.0
 2026-12-26 14:54,2026-12-27 06:33,V5_NOSTRADAMUS_TMIN,Lowest temperature in Karachi on December 26? [9°C],NO,0.9,1.0,4.0,4.44,WON,OFFICIAL_SETTLEMENT,0.44
