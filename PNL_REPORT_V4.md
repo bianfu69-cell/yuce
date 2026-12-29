@@ -1,6 +1,6 @@
 # Polymarket 挑战者版 (v4) · 独立模拟盘收益总账
 
-> **最后更新时间**：2026-12-29 16:58:29 (UTC+8)  
+> **最后更新时间**：2026-12-30 00:57:39 (UTC+8)  
 > **启动时间**：2026-12-19 21:41 (UTC+8) | **v3 锚定净值**：`$127.25`  
 > **返回冠军版总账**：[PNL_REPORT.md](./PNL_REPORT.md) | **在线 PK 看板**：https://bianfu69-cell.github.io/yuce/ | **CSV 流水**：`docs/data/trades_v4.csv`
 
@@ -11,10 +11,10 @@
 | 指标 | 数值 |
 | :--- | :--- |
 | 初始独立本金 | **$100.00** |
-| v4 当前净值 / 累计收益率 | **$133.90**（**+$33.90 / +33.90%**） |
-| v3 同期收益率（同起跑线） | **+7.50%**（`$127.25` → `$136.80`） |
-| 超额收益 Alpha（v4 − v3） | **+26.40%** |
-| 已实现盈亏 / 浮动盈亏 | **+$39.47** / **-$5.57** |
+| v4 当前净值 / 累计收益率 | **$138.52**（**+$38.52 / +38.52%**） |
+| v3 同期收益率（同起跑线） | **+10.37%**（`$127.25` → `$140.45`） |
+| 超额收益 Alpha（v4 − v3） | **+28.15%** |
+| 已实现盈亏 / 浮动盈亏 | **+$39.47** / **-$0.95** |
 | 历史最高净值 / 最大回撤 | **$168.17** / **-23.02%（-$38.72）** |
 | 已结算胜率 / 准结算胜率 | **54.1%** / **54.1%（含 0 笔锁胜 / 0 笔锁负）** |
 | 自动止盈笔数 (≥95¢) | **44 笔** |
@@ -24,8 +24,8 @@
 
 | 策略 | 持仓 | 胜 / 负 | 胜率 | 已实现 | 浮动 | 合计 |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| `B1_WEATHER_V4` | 6 | 46 / 39 | 54.1% | +$39.47 | -$8.38 | **+$31.09** |
-| `B3_ORNN_V4` | 4 | 0 / 0 | - | $0.00 | +$2.81 | **+$2.81** |
+| `B1_WEATHER_V4` | 8 | 46 / 39 | 54.1% | +$39.47 | -$3.44 | **+$36.03** |
+| `B3_ORNN_V4` | 4 | 0 / 0 | - | $0.00 | +$2.49 | **+$2.49** |
 
 ### B1 归因拆解（不含早期最低温误单）
 
@@ -40,6 +40,7 @@
 
 | 日期 | 日初净值 | 日终/最新净值 | 当日盈亏 | 当日收益率 | 盘中最高 / 最低 | 巡检轮数 | 开仓 / 胜 / 负 |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 2026-12-30 | $133.90 | **$138.52** | **+$4.62** | +3.45% | $138.52 / $138.52 | 1 | 2 / 0 / 0 |
 | 2026-12-29 | $133.31 | **$133.90** | **+$0.59** | +0.44% | $133.90 / $129.45 | 3 | 6 / 1 / 5 |
 | 2026-12-28 | $160.82 | **$133.31** | **-$27.51** | -17.11% | $168.17 / $133.31 | 4 | 4 / 3 / 2 |
 | 2026-12-27 | $148.64 | **$160.82** | **+$12.18** | +8.19% | $160.82 / $155.21 | 4 | 5 / 3 / 1 |
@@ -56,12 +57,14 @@
 
 | 开仓时间 (UTC+8) | 策略 | 市场标的 | 方向 | 买入价 | 现价/退出 | 仓位 | 盈亏 | 状态 |
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| 2026-12-29 16:58 | `B1_WEATHER_V4` | Highest temperature in Tokyo on December 30? [10°C] | **NO** | 42.2¢ | 39.5¢ | $5.00 | **-$0.32** | 持仓中 |
-| 2026-12-29 16:58 | `B1_WEATHER_V4` | Highest temperature in Dallas on December 29? [58°F to 59°F] | **NO** | 51.2¢ | 48.5¢ | $7.95 | **-$0.43** | 持仓中 |
+| 2026-12-30 00:57 | `B1_WEATHER_V4` | Highest temperature in Hong Kong on December 30? [21°C] | **NO** | 42.2¢ | 40.5¢ | $5.00 | **-$0.21** | 持仓中 |
+| 2026-12-30 00:57 | `B1_WEATHER_V4` | Highest temperature in NYC on December 30? [44°F to 45°F] | **NO** | 38.2¢ | 36.0¢ | $10.00 | **-$0.59** | 持仓中 |
+| 2026-12-29 16:58 | `B1_WEATHER_V4` | Highest temperature in Tokyo on December 30? [10°C] | **NO** | 42.2¢ | 50.5¢ | $5.00 | **+$0.98** | 持仓中 |
+| 2026-12-29 16:58 | `B1_WEATHER_V4` | Highest temperature in Dallas on December 29? [58°F to 59°F] | **NO** | 51.2¢ | 40.0¢ | $7.95 | **-$1.75** | 持仓中 |
 | 2026-12-29 09:37 | `B1_WEATHER_V4` | Highest temperature in Houston on December 29? [62°F to 63°F] | **NO** | 72.2¢ | 75.5¢ | $8.72 | **+$0.40** | 持仓中 |
-| 2026-12-29 09:37 | `B1_WEATHER_V4` | Highest temperature in NYC on December 29? [46°F to 47°F] | **NO** | 39.2¢ | 38.5¢ | $10.00 | **-$0.19** | 持仓中 |
+| 2026-12-29 09:37 | `B1_WEATHER_V4` | Highest temperature in NYC on December 29? [46°F to 47°F] | **NO** | 39.2¢ | 63.5¢ | $10.00 | **+$6.18** | 持仓中 |
 | 2026-12-29 02:00 | `B1_WEATHER_V4` | Highest temperature in Beijing on December 29? [5°C] | **NO** | 48.3¢ | 99.0¢ | $5.00 | **+$5.26** | 自动止盈(99C) |
-| 2026-12-29 02:00 | `B1_WEATHER_V4` | Highest temperature in Atlanta on December 29? [48°F to 49°F] | **NO** | 49.2¢ | 57.5¢ | $10.00 | **+$1.68** | 持仓中 |
+| 2026-12-29 02:00 | `B1_WEATHER_V4` | Highest temperature in Atlanta on December 29? [48°F to 49°F] | **NO** | 49.2¢ | 54.5¢ | $10.00 | **+$1.07** | 持仓中 |
 | 2026-12-28 08:27 | `B1_WEATHER_V4` | Highest temperature in Helsinki on December 28? [4°C] | **NO** | 32.2¢ | 0.0¢ | $5.00 | **-$5.00** | 已结算·负 |
 | 2026-12-28 04:51 | `B1_WEATHER_V4` | Highest temperature in Mexico City on December 28? [22°C] | **NO** | 32.2¢ | 0.0¢ | $5.00 | **-$5.00** | 已结算·负 |
 | 2026-12-28 00:26 | `B1_WEATHER_V4` | Highest temperature in Guangzhou on December 28? [19°C] | **NO** | 73.2¢ | 0.0¢ | $5.00 | **-$5.00** | 已结算·负 |
@@ -145,7 +148,7 @@
 | 2026-12-20 09:59 | `B1_WEATHER_V4` | Highest temperature in Wellington on December 21? [21°C] | **NO** | 65.0¢ | 0.0¢ | $4.39 | **-$4.39** | 已结算·负 |
 | 2026-12-20 07:15 | `B1_WEATHER_V4` | Highest temperature in Munich on December 20? [6°C] | **NO** | 72.0¢ | 96.8¢ | $5.00 | **+$1.72** | 自动止盈(96C) |
 | 2026-12-20 03:53 | `B1_WEATHER_V4` | Highest temperature in Beijing on December 20? [2°C] | **NO** | 44.0¢ | 0.0¢ | $5.00 | **-$5.00** | 已结算·负 |
-| 2026-12-19 23:56 | `B3_ORNN_V4` | H100 average rental price in March 2027? [Above $2.60] | **NO** | 47.0¢ | 48.5¢ | $4.86 | **+$0.16** | 持仓中 |
+| 2026-12-19 23:56 | `B3_ORNN_V4` | H100 average rental price in March 2027? [Above $2.60] | **NO** | 47.0¢ | 45.5¢ | $4.86 | **-$0.16** | 持仓中 |
 | 2026-12-19 23:56 | `B1_WEATHER_V4` | Highest temperature in Lucknow on December 20? [21°C] | **NO** | 56.0¢ | 98.0¢ | $5.00 | **+$3.75** | 自动止盈(98C) |
 | 2026-12-19 22:56 | `B1_WEATHER_V4` | Highest temperature in Wellington on December 20? [19°C] | **NO** | 60.0¢ | 99.0¢ | $3.95 | **+$2.57** | 自动止盈(99C) |
 | 2026-12-19 22:24 | `B1_WEATHER_V4` | Highest temperature in NYC on December 19? [40°F to 41°F] | **NO** | 43.0¢ | 0.0¢ | $5.99 | **-$5.99** | 已结算·负 |
@@ -154,7 +157,7 @@
 
 ## 五、本轮 v4 风控拦截记录
 
-- 🚫 `NO @35.0¢` Highest temperature in Mexico City on December 30? [22°C] — **入场过早(>28h)**
-- 🚫 `NO @40.0¢` Highest temperature in Houston on December 30? [64°F to 65°F] — **美站NWS官方预报反向否决**
-- 🚫 `YES @26.0¢` Highest temperature in Buenos Aires on December 30? [28°C or higher] — **入场过早(>28h)**
-- 🚫 `NO @78.0¢` Highest temperature in Milan on December 29? [9°C] — **含费贝叶斯融合后优势仅6.9% (<8%)**
+- 🚫 `NO @45.0¢` Highest temperature in Dallas on December 30? [62°F to 63°F] — **入场过早(>28h)**
+- 🚫 `NO @45.0¢` Highest temperature in Munich on December 30? [9°C] — **盘口深度不足($17)**
+- 🚫 `NO @59.0¢` Highest temperature in Milan on December 30? [5°C] — **盘口深度不足($17)**
+- 🚫 `NO @79.0¢` Highest temperature in Miami on December 30? [64°F to 65°F] — **含费贝叶斯融合后优势仅7.9% (<8%)**
