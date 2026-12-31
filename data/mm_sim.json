@@ -28,21 +28,21 @@
     },
     "8031341": {
       "opened_at": "2026-12-31T06:59:14.242417+00:00",
-      "updated_at": "2026-12-31T15:06:43.564216+00:00",
+      "updated_at": "2026-12-31T21:28:06.593204+00:00",
       "market_id": "8031341",
       "question": "Will WTI Crude Oil (WTI) hit (HIGH) $100 in January?",
       "inv_shares": 0.0,
       "avg_cost": 0.0,
-      "my_bid": 0.165,
-      "my_ask": 0.219,
-      "live_mid": 0.192,
+      "my_bid": 0.169,
+      "my_ask": 0.23,
+      "live_mid": 0.1995,
       "unrealized_pnl": 0.0,
-      "live_status": "CAUTION"
+      "live_status": "SAFE_MM"
     }
   },
   "realized_pnl_usd": -5.19,
   "unrealized_pnl_usd": 0.2,
-  "est_rewards_usd": 0.5,
+  "est_rewards_usd": 0.51,
   "total_fills": 23,
   "kill_saves": 18,
   "events": [
