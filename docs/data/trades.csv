@@ -1,9 +1,9 @@
 ﻿开仓时间(UTC+8),结算时间(UTC+8),策略,市场标的,方向,买入价,最新价/结算价,仓位($),股数,状态,退出方式,盈亏($)
-2026-12-31 08:15,-,B1_WEATHER_V3,Highest temperature in San Francisco on December 31? [58°F to 59°F],NO,0.57,0.54,8.0,13.975,OPEN,,-0.45
-2026-12-31 02:38,-,B1_WEATHER_V3,Highest temperature in Miami on December 31? [72°F to 73°F],NO,0.56,0.54,8.0,14.2217,OPEN,,-0.32
-2026-12-31 02:38,-,B1_WEATHER_V3,Highest temperature in Atlanta on December 31? [52°F to 53°F],NO,0.39,0.405,8.0,20.3885,OPEN,,0.26
-2026-12-30 00:57,-,B1_WEATHER_V3,Highest temperature in Dallas on December 30? [62°F to 63°F],NO,0.45,0.0055,8.0,17.6788,OPEN,,-7.9
-2026-12-30 00:57,-,B1_WEATHER_V3,Highest temperature in NYC on December 30? [44°F to 45°F],NO,0.38,0.0005,8.0,20.9229,OPEN,,-7.99
+2026-12-31 08:15,-,B1_WEATHER_V3,Highest temperature in San Francisco on December 31? [58°F to 59°F],NO,0.57,0.445,8.0,13.975,OPEN,,-1.78
+2026-12-31 02:38,-,B1_WEATHER_V3,Highest temperature in Miami on December 31? [72°F to 73°F],NO,0.56,0.51,8.0,14.2217,OPEN,,-0.75
+2026-12-31 02:38,-,B1_WEATHER_V3,Highest temperature in Atlanta on December 31? [52°F to 53°F],NO,0.39,0.445,8.0,20.3885,OPEN,,1.07
+2026-12-30 00:57,-,B1_WEATHER_V3,Highest temperature in Dallas on December 30? [62°F to 63°F],NO,0.45,0.0005,8.0,17.6788,OPEN,,-7.99
+2026-12-30 00:57,2026-12-31 14:59,B1_WEATHER_V3,Highest temperature in NYC on December 30? [44°F to 45°F],NO,0.38,0.0,8.0,20.9229,LOST,,-8.0
 2026-12-29 09:37,2026-12-30 19:01,B1_WEATHER_V3,Highest temperature in Houston on December 29? [62°F to 63°F],NO,0.72,1.0,8.0,11.079,WON,,3.08
 2026-12-29 09:37,2026-12-30 19:01,B1_WEATHER_V3,Highest temperature in NYC on December 29? [46°F to 47°F],NO,0.39,0.0,8.0,20.3885,LOST,,-8.0
 2026-12-29 02:00,2026-12-30 19:01,B1_WEATHER_V3,Highest temperature in Atlanta on December 29? [48°F to 49°F],NO,0.49,0.0,8.0,16.2437,LOST,,-8.0
@@ -40,7 +40,7 @@
 2026-12-20 01:23,2026-12-21 03:31,B1_WEATHER_V3,Highest temperature in Lucknow on December 20? [21°C],NO,0.55,1.0,8.0,14.5455,WON,,6.55
 2026-12-19 21:14,2026-12-21 11:43,B1_WEATHER_V3,Highest temperature in Hong Kong on December 20? [15°C],NO,0.6,1.0,8.0,13.3333,WON,,5.33
 2026-12-19 17:02,2026-12-20 14:33,B1_WEATHER_V3,Highest temperature in NYC on December 19? [40°F to 41°F],NO,0.31,0.0,7.99,25.7742,LOST,,-7.99
-2026-12-19 15:38,-,B3_ORNN_QUANT,H100 average rental price in March 2027? [Above $2.80],NO,0.6,0.565,5.17,8.6167,OPEN,,-0.3
+2026-12-19 15:38,-,B3_ORNN_QUANT,H100 average rental price in March 2027? [Above $2.80],NO,0.6,0.555,5.17,8.6167,OPEN,,-0.39
 2026-12-19 06:00,2026-12-19 19:54,B1_WEATHER_V3,Highest temperature in Wellington on December 19? [21°C],YES,0.51,0.0,6.99,13.7059,LOST,,-6.99
 2026-12-19 03:17,2026-12-20 04:17,B1_WEATHER_V3,Highest temperature in Lucknow on December 19? [20°C],NO,0.61,1.0,8.0,13.1148,WON,,5.11
 2026-12-19 00:30,2026-12-19 15:38,B1_WEATHER_V3,Highest temperature in Houston on December 18? [64-65°F],NO,0.7,1.0,8.0,11.4286,WON,,3.43
