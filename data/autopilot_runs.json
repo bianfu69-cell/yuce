@@ -1,15 +1,5 @@
 [
   {
-    "t": "2026-12-22T19:23:14.610200+00:00",
-    "b1_signals": 5,
-    "b1_traps": 17,
-    "b3_quant": 1,
-    "a4_safe": 10,
-    "placed_now": 0,
-    "settled_now": 0,
-    "total_equity": 99.58
-  },
-  {
     "t": "2026-12-22T20:10:59.713639+00:00",
     "b1_signals": 11,
     "b1_traps": 35,
@@ -998,5 +988,15 @@
     "placed_now": 0,
     "settled_now": 3,
     "total_equity": 112.13
+  },
+  {
+    "t": "2027-01-01T17:38:34.779842+00:00",
+    "b1_signals": 11,
+    "b1_traps": 34,
+    "b3_quant": 0,
+    "a4_safe": 8,
+    "placed_now": 2,
+    "settled_now": 0,
+    "total_equity": 107.69
   }
 ]
