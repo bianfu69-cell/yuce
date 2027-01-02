@@ -2,32 +2,32 @@
   "lmarena": {
     "fingerprint": "Qwen-Image-3.5|Claude Sonnet 5.6|Claude Opus 5.6|Muse Glimmer 1.5|Dreamina Seedance 2.6",
     "summary": "最新上线榜单模型: Qwen-Image-3.5, Claude Sonnet 5.6, Claude Opus 5.6, Muse Glimmer 1.5, Dreamina Seedance 2.6",
-    "updated_at": "2027-01-02T03:34:24.480899+00:00"
+    "updated_at": "2027-01-02T10:59:15.214539+00:00"
   },
   "ornn_b300": {
-    "fingerprint": "9.34|Dec 31, 2026",
-    "summary": "B300 指数: $9.34/hr (数据日期 Dec 31, 2026)",
-    "updated_at": "2027-01-02T03:34:24.480899+00:00"
+    "fingerprint": "9.56|Jan 1, 2027",
+    "summary": "B300 指数: $9.56/hr (数据日期 Jan 1, 2027)",
+    "updated_at": "2027-01-02T10:59:15.214539+00:00"
   },
   "ornn_h100": {
-    "fingerprint": "2.59|Dec 31, 2026",
-    "summary": "H100 指数: $2.59/hr (数据日期 Dec 31, 2026)",
-    "updated_at": "2027-01-02T03:34:24.480899+00:00"
+    "fingerprint": "2.64|Jan 1, 2027",
+    "summary": "H100 指数: $2.64/hr (数据日期 Jan 1, 2027)",
+    "updated_at": "2027-01-02T10:59:15.214539+00:00"
   },
   "companies_market_cap": {
     "fingerprint": "AAPL|GOOG|43.6",
     "summary": "#1 Apple ($4.902 T) 领先 #2 Alphabet (Google) ($3.414 T) +43.60%",
-    "updated_at": "2027-01-02T03:34:24.480899+00:00"
+    "updated_at": "2027-01-02T10:59:15.214539+00:00"
   },
   "nvidia_newsroom": {
     "fingerprint": "What Should Companies Invest in When AI Models Keep Getting Better?",
     "summary": "最新公告: What Should Companies Invest in When AI Models Keep Getting Better?",
-    "updated_at": "2027-01-02T03:34:24.480899+00:00"
+    "updated_at": "2027-01-02T10:59:15.214539+00:00"
   },
   "openai_news": {
     "fingerprint": "Animating worlds",
     "summary": "最新公告: Animating worlds",
-    "updated_at": "2027-01-02T03:34:24.480899+00:00"
+    "updated_at": "2027-01-02T10:59:15.214539+00:00"
   },
   "move1h_7362308_2026121702": true,
   "move1h_7523811_2026121707": true,

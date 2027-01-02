@@ -1,6 +1,6 @@
 # Polymarket 学霸融合版 v5 · 独立影子盘账本（自动更新）
 
-> **最后更新时间**：2027-01-02 11:34:39 (UTC+8)  
+> **最后更新时间**：2027-01-02 18:59:35 (UTC+8)  
 > **启动时间**：2026-12-20 15:38 (UTC+8)  
 > **核心配方**：`BRYCE_SAFE_NO` (74–93¢纯NO) + `ULTIMA_CENTER_YES` (15–58¢低价YES) + `NOSTRADAMUS_TMIN` (最低温蓝海) + `HWReborn` 微仓分散 + `hello.67` 跨时反向锁利 (`≤93¢`)  
 > **返回总账**：[PNL_REPORT.md](./PNL_REPORT.md) | **CSV 下载**：`docs/data/trades_v5.csv`
@@ -9,9 +9,9 @@
 
 | 指标 | 数值 |
 | :--- | :--- |
-| 独立本金 / 当前净值 | **$100.00** / **$89.05** (**-10.95%**) |
-| Alpha vs v3 / vs v4 | **-9.22%** / **-19.89%** |
-| 已实现 / 浮动盈亏 | **-$10.83** / **-$0.12** |
+| 独立本金 / 当前净值 | **$100.00** / **$88.56** (**-11.44%**) |
+| Alpha vs v3 / vs v4 | **-10.24%** / **-31.96%** |
+| 已实现 / 浮动盈亏 | **-$10.83** / **-$0.61** |
 | 最大回撤 | **-13.12%** |
 | 跨时锁利 / 自动止盈 | **6 笔** / **3 笔** |
 | Brier 校准度 (BSS vs 盘口) | **-39.7%** (n=9, 模型=0.4119, 盘口=0.2949) |
@@ -22,15 +22,15 @@
 | :--- | :---: | :---: | :---: | :---: |
 | `BRYCE_SAFE_NO` | 2 | 0 | 1 / 1 | **-$3.89** |
 | `METAR_DET` | 1 | 0 | 0 / 1 | **-$4.50** |
-| `NOSTRADAMUS_TMIN` | 16 | 2 | 11 / 3 | **-$3.74** |
+| `NOSTRADAMUS_TMIN` | 16 | 2 | 11 / 3 | **-$4.23** |
 | `ULTIMA_CENTER_YES` | 1 | 0 | 1 / 0 | **+$1.18** |
 
 ## 三、v5 完整模拟交易流水
 
 | 开仓时间 (UTC+8) | 渠道 | 市场标的 | 方向 | 买入价 | 现价/退出 | 仓位 | 盈亏 | 状态 |
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| 2027-01-02 11:34 | `V5_NOSTRADAMUS_TMIN` | Lowest temperature in Tokyo on January 3? [4°C] | **NO** | 77.0¢ | 75.5¢ | $4.00 | **-$0.09** | 持仓中 |
-| 2027-01-02 07:01 | `V5_NOSTRADAMUS_TMIN` | Lowest temperature in Seoul (Incheon) on January 3? [-10°C] | **NO** | 79.0¢ | 78.5¢ | $4.00 | **-$0.03** | 持仓中 |
+| 2027-01-02 11:34 | `V5_NOSTRADAMUS_TMIN` | Lowest temperature in Tokyo on January 3? [4°C] | **NO** | 77.0¢ | 71.0¢ | $4.00 | **-$0.32** | 持仓中 |
+| 2027-01-02 07:01 | `V5_NOSTRADAMUS_TMIN` | Lowest temperature in Seoul (Incheon) on January 3? [-10°C] | **NO** | 79.0¢ | 73.5¢ | $4.00 | **-$0.29** | 持仓中 |
 | 2026-12-30 19:01 | `V5_NOSTRADAMUS_TMIN` | Lowest temperature in Seoul (Incheon) on December 31? [-6°C] | **NO** | 70.0¢ | 99.9¢ | $4.00 | **+$1.67** | 自动止盈(95c) |
 | 2026-12-29 02:00 | `V5_NOSTRADAMUS_TMIN` | Lowest temperature in Milan on December 29? [-3°C] | **NO** | 79.0¢ | 0.0¢ | $4.00 | **-$4.00** | 已结算·负 |
 | 2026-12-28 00:26 | `V5_NOSTRADAMUS_TMIN` | Lowest temperature in Paris on December 28? [10°C] | **NO** | 80.0¢ | 100.0¢ | $4.00 | **+$0.99** | 已结算·胜 |

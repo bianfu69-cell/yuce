@@ -1,23 +1,23 @@
 {
-  "updated_at": "2027-01-02T03:34:27.205191+00:00",
-  "updated_at_cn": "2027-01-02 11:34:27 (UTC+8)",
-  "tracked_count": 15,
+  "updated_at": "2027-01-02T10:59:20.030388+00:00",
+  "updated_at_cn": "2027-01-02 18:59:20 (UTC+8)",
+  "tracked_count": 16,
   "stale_fallback": false,
   "dna_insights": {
-    "weather_count": 5,
+    "weather_count": 6,
     "crypto_count": 4,
     "tech_count": 2,
     "overall_count": 4,
     "stealth_count": 0,
     "deep_roi_count": 2,
-    "maker_count": 5,
+    "maker_count": 8,
     "tmin_count": 0,
-    "hedge_warn_count": 3,
+    "hedge_warn_count": 2,
     "family_count": 2,
     "cluster_count": 2,
-    "consensus_count": 1,
-    "avg_roi_pct": 22.88,
-    "avg_no_ratio_pct": 34.8,
+    "consensus_count": 2,
+    "avg_roi_pct": 24.96,
+    "avg_no_ratio_pct": 36.6,
     "dominant_style": "中段赔率价值派"
   },
   "family_dossiers": [
@@ -173,7 +173,7 @@
       "member_count": 3,
       "active_count": 1,
       "combined_pnl_all_time": 59648.0,
-      "combined_pnl_30d": 286.0,
+      "combined_pnl_30d": 287.0,
       "combined_vol_all_time": 2985132.0,
       "combined_roi_all_pct": 2.0,
       "combined_reward_usd": 12.72,
@@ -255,8 +255,8 @@
           "pnl_all": 28583.0,
           "vol_all": 1934728.0,
           "roi_all_pct": 1.48,
-          "pnl_30d": 286.0,
-          "roi_30d_pct": 35.97,
+          "pnl_30d": 287.0,
+          "roi_30d_pct": 36.1,
           "execution_mode": "HYBRID",
           "execution_label": "🔀 混合执行",
           "exact_1c_pct": 40.9,
@@ -289,76 +289,76 @@
       "reasons": [
         "mid_cotime"
       ],
-      "combined_pnl_30d": 33420.0,
+      "combined_pnl_30d": 26241.0,
       "combined_vol_30d": 4043.0,
-      "evidence_cn": "中价(5¢–92¢)跨城<=3s同构高频同步（中位时差 1s，共58次/17盘口）",
+      "evidence_cn": "中价(5¢–92¢)跨城<=3s同构高频同步（中位时差 0s，共7次/6盘口）",
       "members": [
         {
           "user_id": "0xbc0242268cc02d536b897deb2fa84dd8f739b311",
           "user_name": "moodydeer4272",
-          "rank": 3,
-          "pnl_30d": 24873.0,
+          "rank": 4,
+          "pnl_30d": 20528.0,
           "roi_pct": 0.0,
-          "median_trade_usd": 5.9,
-          "avg_entry_cents": 44.4
+          "median_trade_usd": 6.8,
+          "avg_entry_cents": 45.5
         },
         {
           "user_id": "0x65f7226a82e093e5115e47ec2f4f7e733cd28b98",
           "user_name": "0x65f7226a82e093e5115e47ec2f4f7e733cd28b98",
-          "rank": 14,
-          "pnl_30d": 8547.0,
-          "roi_pct": 211.4,
-          "median_trade_usd": 21.2,
-          "avg_entry_cents": 57.3
+          "rank": 20,
+          "pnl_30d": 5713.0,
+          "roi_pct": 141.3,
+          "median_trade_usd": 5.2,
+          "avg_entry_cents": 46.8
         }
       ],
       "sample_cotrades": [
         {
           "dt_s": 0,
-          "cid": "0x020770b2d4a57591ca64891f419b94f35c000b00000000000000000000000700",
-          "city": "london",
+          "cid": "0x027ac2d89d242cf2d829eddbebe4109545000b00000000000000000000000800",
+          "city": "wellington",
           "outcome": "Yes",
           "side": "BUY",
-          "title": "Will the highest temperature in London be 6°C on January",
-          "p_a": 42.0,
-          "p_b": 41.0,
-          "usd_a": 2.0,
-          "usd_b": 1.0
-        },
-        {
-          "dt_s": 0,
-          "cid": "0x020770b2d4a57591ca64891f419b94f35c000b00000000000000000000000700",
-          "city": "london",
-          "outcome": "Yes",
-          "side": "BUY",
-          "title": "Will the highest temperature in London be 6°C on January",
-          "p_a": 43.0,
-          "p_b": 42.0,
-          "usd_a": 24.0,
+          "title": "Will the highest temperature in Wellington be 24°C on Ja",
+          "p_a": 29.0,
+          "p_b": 28.0,
+          "usd_a": 6.0,
           "usd_b": 4.0
         },
         {
           "dt_s": 0,
-          "cid": "0x028050ced635d2c1814c58e2d469dde0c9000b00000000000000000000000700",
-          "city": "tokyo",
+          "cid": "0x027ac2d89d242cf2d829eddbebe4109545000b00000000000000000000000800",
+          "city": "wellington",
           "outcome": "Yes",
           "side": "BUY",
-          "title": "Will the highest temperature in Tokyo be 10°C on January",
-          "p_a": 19.0,
-          "p_b": 18.4,
-          "usd_a": 9.0,
-          "usd_b": 26.0
+          "title": "Will the highest temperature in Wellington be 24°C on Ja",
+          "p_a": 29.0,
+          "p_b": 28.0,
+          "usd_a": 6.0,
+          "usd_b": 4.0
         },
         {
           "dt_s": 0,
-          "cid": "0x028050ced635d2c1814c58e2d469dde0c9000b00000000000000000000000600",
-          "city": "tokyo",
+          "cid": "0x02afa26356bb86198b00d942f5715d82cd000b00000000000000000000000700",
+          "city": "munich",
           "outcome": "No",
           "side": "BUY",
-          "title": "Will the highest temperature in Tokyo be 9°C on January ",
-          "p_a": 37.0,
-          "p_b": 36.0,
-          "usd_a": 7.0,
+          "title": "Will the highest temperature in Munich be 1°C on January",
+          "p_a": 39.0,
+          "p_b": 38.5,
+          "usd_a": 31.0,
+          "usd_b": 51.0
+        },
+        {
+          "dt_s": 0,
+          "cid": "0x0249ca465b20375ae3bef0be80da538c21000b00000000000000000000000700",
+          "city": "wellington",
+          "outcome": "No",
+          "side": "BUY",
+          "title": "Will the highest temperature in Wellington be 22°C on Ja",
+          "p_a": 81.0,
+          "p_b": 80.0,
+          "usd_a": 32.0,
           "usd_b": 21.0
         }
       ]
@@ -370,77 +370,77 @@
       "reasons": [
         "mid_cotime"
       ],
-      "combined_pnl_30d": 13073.0,
+      "combined_pnl_30d": 13013.0,
       "combined_vol_30d": 0.0,
-      "evidence_cn": "中价(5¢–92¢)跨城<=3s同构高频同步（中位时差 0s，共9次/5盘口）",
+      "evidence_cn": "中价(5¢–92¢)跨城<=3s同构高频同步（中位时差 0s，共6次/3盘口）",
       "members": [
         {
           "user_id": "0xce0b1054a2adb61a3efe8bcd42acc8d40154b974",
           "user_name": "241532532432",
           "rank": 13,
-          "pnl_30d": 8846.0,
+          "pnl_30d": 8804.0,
           "roi_pct": 0.0,
-          "median_trade_usd": 5.9,
-          "avg_entry_cents": 54.3
+          "median_trade_usd": 4.5,
+          "avg_entry_cents": 51.8
         },
         {
           "user_id": "0x77caa053b2b6516f07ba535308815153fe6fe273",
           "user_name": "wristwarning",
           "rank": 27,
-          "pnl_30d": 4228.0,
+          "pnl_30d": 4208.0,
           "roi_pct": 0.0,
-          "median_trade_usd": 7.6,
-          "avg_entry_cents": 53.4
+          "median_trade_usd": 6.2,
+          "avg_entry_cents": 56.4
         }
       ],
       "sample_cotrades": [
         {
           "dt_s": 0,
-          "cid": "0x02855295fd4fcc405e8575845a15d99a8b000b00000000000000000000000600",
-          "city": "atlanta",
+          "cid": "0x02bd0bb61ec129a71913eb8f4f59f9ab98000b00000000000000000000000300",
+          "city": "dallas",
           "outcome": "No",
           "side": "BUY",
-          "title": "Will the highest temperature in Atlanta be between 62°F ",
-          "p_a": 68.0,
-          "p_b": 66.0,
-          "usd_a": 34.0,
-          "usd_b": 13.0
+          "title": "Will the highest temperature in Dallas be between 68°F a",
+          "p_a": 77.0,
+          "p_b": 78.0,
+          "usd_a": 38.0,
+          "usd_b": 16.0
         },
         {
           "dt_s": 0,
-          "cid": "0x02855295fd4fcc405e8575845a15d99a8b000b00000000000000000000000600",
-          "city": "atlanta",
+          "cid": "0x025efd57a934af28666d5f041543cca781000b00000000000000000000000400",
+          "city": "seoul (incheon)",
           "outcome": "No",
           "side": "BUY",
-          "title": "Will the highest temperature in Atlanta be between 62°F ",
-          "p_a": 63.0,
-          "p_b": 65.0,
-          "usd_a": 32.0,
-          "usd_b": 13.0
+          "title": "Will the highest temperature in Seoul (Incheon) be 0°C o",
+          "p_a": 71.0,
+          "p_b": 71.0,
+          "usd_a": 36.0,
+          "usd_b": 14.0
         },
         {
           "dt_s": 0,
-          "cid": "0x020d4b86246f8fef36e952e5d1c2e2b369000b00000000000000000000000600",
-          "city": "guangzhou",
+          "cid": "0x020c4821cffeb0f7cc8c61dcfdc4ae55f3000b00000000000000000000000800",
+          "city": "london",
           "outcome": "Yes",
           "side": "BUY",
-          "title": "Will the highest temperature in Guangzhou be 14°C on Jan",
-          "p_a": 36.3,
-          "p_b": 36.7,
-          "usd_a": 18.0,
-          "usd_b": 7.0
+          "title": "Will the highest temperature in London be 6°C on January",
+          "p_a": 28.0,
+          "p_b": 31.0,
+          "usd_a": 14.0,
+          "usd_b": 6.0
         },
         {
           "dt_s": 0,
-          "cid": "0x020d4b86246f8fef36e952e5d1c2e2b369000b00000000000000000000000600",
-          "city": "guangzhou",
+          "cid": "0x020c4821cffeb0f7cc8c61dcfdc4ae55f3000b00000000000000000000000800",
+          "city": "london",
           "outcome": "Yes",
           "side": "BUY",
-          "title": "Will the highest temperature in Guangzhou be 14°C on Jan",
-          "p_a": 37.7,
-          "p_b": 37.9,
-          "usd_a": 7.0,
-          "usd_b": 8.0
+          "title": "Will the highest temperature in London be 6°C on January",
+          "p_a": 27.0,
+          "p_b": 31.0,
+          "usd_a": 9.0,
+          "usd_b": 6.0
         }
       ]
     }
@@ -448,28 +448,38 @@
   "metar_race_group": {
     "members": [
       "0x3970ce",
-      "1DVSBSTD",
-      "BeginnersLuck2",
       "HellYeahTrader",
-      "Mich43l",
-      "isotherm",
-      "laoli668"
+      "Sylar012",
+      "ereborminer",
+      "isotherm"
     ],
-    "hit_market_pairs": 18,
+    "hit_market_pairs": 14,
     "explanation_cn": "已自动隔离 ≥95¢ 档位 30 秒内同抢群体与 06Z NWP 发报早高峰异构碰撞：仅保留同构策略在 ≤3s 内跨多城高频同步的真集群。"
   },
   "weather_consensus": [
     {
-      "event_title": "Highest temperature in Mexico City on January 1?",
-      "bucket": "24°C",
-      "outcome": "YES",
+      "event_title": "Highest temperature in Lucknow on January 2?",
+      "bucket": "20°C",
+      "outcome": "NO",
       "independent_votes": 2,
       "wallets": [
         "moodydeer4272",
         "241532532432"
       ],
-      "total_usd": 755.0,
-      "avg_entry_cents": 56.4
+      "total_usd": 619.0,
+      "avg_entry_cents": 83.9
+    },
+    {
+      "event_title": "Highest temperature in Hong Kong on December 31?",
+      "bucket": "22°C",
+      "outcome": "YES",
+      "independent_votes": 2,
+      "wallets": [
+        "0xSPBB",
+        "241532532432"
+      ],
+      "total_usd": 457.0,
+      "avg_entry_cents": 67.3
     }
   ],
   "wallets": [
@@ -481,10 +491,10 @@
       "cluster_id": null,
       "rank": 4,
       "verified": false,
-      "pnl_30d": -8299.0,
+      "pnl_30d": -8181.0,
       "volume_30d": 1927.0,
-      "pnl_all_time": 244576.0,
-      "roi_pct": -430.74,
+      "pnl_all_time": 246460.0,
+      "roi_pct": -424.61,
       "profile_url": "https://polymarket.com/profile/0xeb1b3ef2729ab7be83e1337ec81f24467c7f87c0",
       "dna": {
         "style_tag": "中段赔率价值派",
@@ -495,164 +505,56 @@
         "is_dormant": false,
         "last_trade_date": "2027-01-02",
         "days_since_last_trade": 0,
-        "execution_mode": "HYBRID",
-        "execution_label": "🔀 混合执行",
-        "exact_1c_pct": 71.9,
-        "resting_limit_ratio": 0.52,
+        "execution_mode": "MAKER_PASSIVE",
+        "execution_label": "🧱 被动Maker限价",
+        "exact_1c_pct": 81.3,
+        "resting_limit_ratio": 0.679,
         "reward_usd": 1015.73,
         "maker_rebate_usd": 0,
-        "median_lead_hours": 22.1,
+        "median_lead_hours": 24.7,
         "lead_window_tag": "T-1 提前铺网",
         "portfolio_structure": "MERGE_ARB",
         "portfolio_structure_label": "♻️ 链上Merge套利",
         "dist_shift_events": 15,
-        "merge_count": 36,
+        "merge_count": 16,
         "settled_cities": 0,
         "city_win_rate_pct": null,
         "sample_realized_roi_pct": null,
         "value_score": {
-          "grade": "B",
-          "capacity_tier": "浅($10–$50)",
+          "grade": "A",
+          "capacity_tier": "中($100+)",
           "tail_risk": "中",
-          "summary_cn": "常规盈利样本，需继续累积30天稳定性"
+          "summary_cn": "具备可学习结构优势，适合观察复刻DNA"
         },
-        "no_ratio_pct": 53.2,
-        "yes_ratio_pct": 46.8,
-        "avg_entry_cents": 55.8,
-        "p25_price_cents": 37.0,
-        "p50_price_cents": 58.0,
-        "p75_price_cents": 74.5,
-        "avg_trade_usd": 35.1,
-        "median_trade_usd": 20.4,
-        "p25_trade_usd": 5.1,
-        "p90_trade_usd": 96.6,
-        "legs_per_city": 2.17,
+        "no_ratio_pct": 41.6,
+        "yes_ratio_pct": 58.4,
+        "avg_entry_cents": 49.4,
+        "p25_price_cents": 29.0,
+        "p50_price_cents": 45.9,
+        "p75_price_cents": 67.0,
+        "avg_trade_usd": 20.6,
+        "median_trade_usd": 10.6,
+        "p25_trade_usd": 2.5,
+        "p90_trade_usd": 48.6,
+        "legs_per_city": 2.13,
         "weather_ratio_pct": 100.0,
-        "highest_temp_count": 171,
+        "highest_temp_count": 214,
         "lowest_temp_count": 0,
         "top_utc_hours": [
-          "19Z",
-          "01Z",
-          "23Z",
-          "00Z"
+          "07Z",
+          "08Z",
+          "06Z",
+          "10Z"
         ],
-        "nwp_aligned_pct": 59.1,
-        "buy_count": 171,
+        "nwp_aligned_pct": 64.0,
+        "buy_count": 214,
         "sell_count": 0
       },
       "city_xray": [
         {
-          "event_title": "Highest temperature in Austin on January 1?",
-          "leg_count": 2,
-          "total_value": 1378.0,
-          "is_multi_bucket_spread": true,
-          "has_synthetic_lock": false,
-          "lock_cost_cents": null,
-          "locked_roi_pct": null,
-          "legs": [
-            {
-              "outcome": "Yes",
-              "bucket": "between 78°F and 79°F",
-              "avg_price": 17.5,
-              "current_price": 100.0,
-              "current_value": 743.0,
-              "percent_pnl": 471.5
-            },
-            {
-              "outcome": "No",
-              "bucket": "between 76°F and 77°F",
-              "avg_price": 70.2,
-              "current_price": 100.0,
-              "current_value": 635.0,
-              "percent_pnl": 42.4
-            }
-          ]
-        },
-        {
-          "event_title": "Highest temperature in Busan on January 3?",
-          "leg_count": 2,
-          "total_value": 860.0,
-          "is_multi_bucket_spread": true,
-          "has_synthetic_lock": false,
-          "lock_cost_cents": null,
-          "locked_roi_pct": null,
-          "legs": [
-            {
-              "outcome": "No",
-              "bucket": "4°C",
-              "avg_price": 59.3,
-              "current_price": 67.5,
-              "current_value": 490.0,
-              "percent_pnl": 13.8
-            },
-            {
-              "outcome": "Yes",
-              "bucket": "3°C",
-              "avg_price": 44.0,
-              "current_price": 55.0,
-              "current_value": 370.0,
-              "percent_pnl": 24.9
-            }
-          ]
-        },
-        {
-          "event_title": "Highest temperature in Miami on January 2?",
-          "leg_count": 2,
-          "total_value": 848.0,
-          "is_multi_bucket_spread": true,
-          "has_synthetic_lock": false,
-          "lock_cost_cents": null,
-          "locked_roi_pct": null,
-          "legs": [
-            {
-              "outcome": "Yes",
-              "bucket": "between 74°F and 75°F",
-              "avg_price": 40.3,
-              "current_price": 75.0,
-              "current_value": 607.0,
-              "percent_pnl": 86.2
-            },
-            {
-              "outcome": "No",
-              "bucket": "between 72°F and 73°F",
-              "avg_price": 79.5,
-              "current_price": 79.0,
-              "current_value": 241.0,
-              "percent_pnl": -0.6
-            }
-          ]
-        },
-        {
-          "event_title": "Highest temperature in Miami on January 3?",
-          "leg_count": 2,
-          "total_value": 624.0,
-          "is_multi_bucket_spread": true,
-          "has_synthetic_lock": false,
-          "lock_cost_cents": null,
-          "locked_roi_pct": null,
-          "legs": [
-            {
-              "outcome": "Yes",
-              "bucket": "between 74°F and 75°F",
-              "avg_price": 67.2,
-              "current_price": 62.5,
-              "current_value": 344.0,
-              "percent_pnl": -7.0
-            },
-            {
-              "outcome": "No",
-              "bucket": "between 76°F and 77°F",
-              "avg_price": 72.4,
-              "current_price": 65.5,
-              "current_value": 280.0,
-              "percent_pnl": -9.5
-            }
-          ]
-        },
-        {
           "event_title": "Highest temperature in Chongqing on January 2?",
           "leg_count": 2,
-          "total_value": 543.0,
+          "total_value": 962.0,
           "is_multi_bucket_spread": true,
           "has_synthetic_lock": false,
           "lock_cost_cents": null,
@@ -662,107 +564,215 @@
               "outcome": "No",
               "bucket": "7°C",
               "avg_price": 60.8,
-              "current_price": 59.5,
-              "current_value": 373.0,
-              "percent_pnl": -2.1
+              "current_price": 100.0,
+              "current_value": 626.0,
+              "percent_pnl": 64.5
             },
             {
               "outcome": "Yes",
               "bucket": "8°C",
               "avg_price": 38.2,
-              "current_price": 50.5,
-              "current_value": 170.0,
-              "percent_pnl": 32.1
+              "current_price": 99.8,
+              "current_value": 336.0,
+              "percent_pnl": 160.9
+            }
+          ]
+        },
+        {
+          "event_title": "Highest temperature in Busan on January 3?",
+          "leg_count": 2,
+          "total_value": 841.0,
+          "is_multi_bucket_spread": true,
+          "has_synthetic_lock": false,
+          "lock_cost_cents": null,
+          "locked_roi_pct": null,
+          "legs": [
+            {
+              "outcome": "No",
+              "bucket": "4°C",
+              "avg_price": 59.3,
+              "current_price": 63.0,
+              "current_value": 458.0,
+              "percent_pnl": 6.2
+            },
+            {
+              "outcome": "Yes",
+              "bucket": "3°C",
+              "avg_price": 44.8,
+              "current_price": 53.0,
+              "current_value": 383.0,
+              "percent_pnl": 18.3
+            }
+          ]
+        },
+        {
+          "event_title": "Highest temperature in Miami on January 2?",
+          "leg_count": 2,
+          "total_value": 827.0,
+          "is_multi_bucket_spread": true,
+          "has_synthetic_lock": false,
+          "lock_cost_cents": null,
+          "locked_roi_pct": null,
+          "legs": [
+            {
+              "outcome": "Yes",
+              "bucket": "between 74°F and 75°F",
+              "avg_price": 40.3,
+              "current_price": 72.0,
+              "current_value": 583.0,
+              "percent_pnl": 78.7
+            },
+            {
+              "outcome": "No",
+              "bucket": "between 72°F and 73°F",
+              "avg_price": 79.5,
+              "current_price": 80.0,
+              "current_value": 244.0,
+              "percent_pnl": 0.6
+            }
+          ]
+        },
+        {
+          "event_title": "Highest temperature in Seoul (Incheon) on January 2?",
+          "leg_count": 2,
+          "total_value": 582.0,
+          "is_multi_bucket_spread": true,
+          "has_synthetic_lock": false,
+          "lock_cost_cents": null,
+          "locked_roi_pct": null,
+          "legs": [
+            {
+              "outcome": "No",
+              "bucket": "-4°C",
+              "avg_price": 78.6,
+              "current_price": 100.0,
+              "current_value": 354.0,
+              "percent_pnl": 27.2
+            },
+            {
+              "outcome": "Yes",
+              "bucket": "-3°C",
+              "avg_price": 50.1,
+              "current_price": 100.0,
+              "current_value": 228.0,
+              "percent_pnl": 99.6
+            }
+          ]
+        },
+        {
+          "event_title": "Highest temperature in Los Angeles on January 3?",
+          "leg_count": 2,
+          "total_value": 519.0,
+          "is_multi_bucket_spread": true,
+          "has_synthetic_lock": false,
+          "lock_cost_cents": null,
+          "locked_roi_pct": null,
+          "legs": [
+            {
+              "outcome": "Yes",
+              "bucket": "between 58°F and 59°F",
+              "avg_price": 29.0,
+              "current_price": 45.0,
+              "current_value": 301.0,
+              "percent_pnl": 54.9
+            },
+            {
+              "outcome": "No",
+              "bucket": "between 60°F and 61°F",
+              "avg_price": 55.4,
+              "current_price": 58.5,
+              "current_value": 218.0,
+              "percent_pnl": 5.6
             }
           ]
         }
       ],
       "active_positions": [
         {
-          "title": "Will the highest temperature in Austin be between 78°F and 79°F on Janua",
-          "outcome": "Yes",
-          "avg_price": 17.5,
-          "current_price": 100.0,
-          "current_value": 743.0,
-          "percent_pnl": 471.5
-        },
-        {
-          "title": "Will the highest temperature in Austin be between 76°F and 77°F on Janua",
+          "title": "Will the highest temperature in Chongqing be 7°C on January 2?",
           "outcome": "No",
-          "avg_price": 70.2,
+          "avg_price": 60.8,
           "current_price": 100.0,
-          "current_value": 635.0,
-          "percent_pnl": 42.4
+          "current_value": 626.0,
+          "percent_pnl": 64.5
         },
         {
           "title": "Will the highest temperature in Miami be between 74°F and 75°F on Januar",
           "outcome": "Yes",
           "avg_price": 40.3,
-          "current_price": 75.0,
-          "current_value": 607.0,
-          "percent_pnl": 86.2
+          "current_price": 72.0,
+          "current_value": 583.0,
+          "percent_pnl": 78.7
         },
         {
           "title": "Will the highest temperature in Busan be 4°C on January 3?",
           "outcome": "No",
           "avg_price": 59.3,
-          "current_price": 67.5,
-          "current_value": 490.0,
-          "percent_pnl": 13.8
+          "current_price": 63.0,
+          "current_value": 458.0,
+          "percent_pnl": 6.2
         },
         {
-          "title": "Will the highest temperature in San Francisco be between 54°F and 55°F o",
+          "title": "Will the highest temperature in New York City be between 40°F and 41°F o",
+          "outcome": "No",
+          "avg_price": 63.9,
+          "current_price": 56.0,
+          "current_value": 396.0,
+          "percent_pnl": -12.4
+        },
+        {
+          "title": "Will the highest temperature in Busan be 3°C on January 3?",
           "outcome": "Yes",
-          "avg_price": 22.1,
-          "current_price": 99.9,
-          "current_value": 432.0,
-          "percent_pnl": 351.6
+          "avg_price": 44.8,
+          "current_price": 53.0,
+          "current_value": 383.0,
+          "percent_pnl": 18.3
         }
       ],
       "recent_trades": [
         {
-          "time_cn": "01-02 11:11",
+          "time_cn": "01-02 18:43",
+          "side": "BUY",
+          "outcome": "No",
+          "price_cents": 74.0,
+          "usd": 233.0,
+          "title": "Will the highest temperature in Helsinki be 3°C on January 4?"
+        },
+        {
+          "time_cn": "01-02 18:42",
           "side": "BUY",
           "outcome": "Yes",
-          "price_cents": 37.0,
+          "price_cents": 45.9,
+          "usd": 41.0,
+          "title": "Will the highest temperature in Miami be between 76°F and 77°F o"
+        },
+        {
+          "time_cn": "01-02 18:40",
+          "side": "BUY",
+          "outcome": "Yes",
+          "price_cents": 40.0,
+          "usd": 9.0,
+          "title": "Will the highest temperature in Dallas be between 70°F and 71°F "
+        },
+        {
+          "time_cn": "01-02 18:37",
+          "side": "BUY",
+          "outcome": "Yes",
+          "price_cents": 46.0,
+          "usd": 23.0,
+          "title": "Will the highest temperature in Miami be between 76°F and 77°F o"
+        },
+        {
+          "time_cn": "01-02 18:32",
+          "side": "BUY",
+          "outcome": "No",
+          "price_cents": 60.0,
           "usd": 50.0,
-          "title": "Will the highest temperature in Milan be 10°C on January 3?"
-        },
-        {
-          "time_cn": "01-02 11:06",
-          "side": "BUY",
-          "outcome": "Yes",
-          "price_cents": 34.0,
-          "usd": 2.0,
-          "title": "Will the highest temperature in Milan be 10°C on January 3?"
-        },
-        {
-          "time_cn": "01-02 11:05",
-          "side": "BUY",
-          "outcome": "Yes",
-          "price_cents": 34.0,
-          "usd": 2.0,
-          "title": "Will the highest temperature in Milan be 10°C on January 3?"
-        },
-        {
-          "time_cn": "01-02 11:05",
-          "side": "BUY",
-          "outcome": "Yes",
-          "price_cents": 36.0,
-          "usd": 46.0,
-          "title": "Will the highest temperature in Milan be 10°C on January 3?"
-        },
-        {
-          "time_cn": "01-02 11:04",
-          "side": "BUY",
-          "outcome": "Yes",
-          "price_cents": 37.0,
-          "usd": 5.0,
-          "title": "Will the highest temperature in Milan be 10°C on January 3?"
+          "title": "Will the highest temperature in Mexico City be 22°C on January 4"
         }
       ],
       "days_tracked": 14,
-      "pnl_change_since_tracked": -22195.0,
+      "pnl_change_since_tracked": -22077.0,
       "history_7d": [
         {
           "date": "2026-12-27",
@@ -808,9 +818,9 @@
         },
         {
           "date": "2027-01-02",
-          "pnl": -8299.0,
+          "pnl": -8181.0,
           "volume": 1927.0,
-          "roi_pct": -430.74,
+          "roi_pct": -424.61,
           "rank": 4
         }
       ]
@@ -981,14 +991,327 @@
       ]
     },
     {
+      "user_id": "0x29a5082998f18e7f90dd1a7fe6ad4dd9a665a3c4",
+      "user_name": "0xSPBB",
+      "category": "WEATHER",
+      "tier": "WEATHER_TMIN_PRO",
+      "cluster_id": null,
+      "rank": 42,
+      "verified": false,
+      "pnl_30d": 3279.0,
+      "volume_30d": 5402.0,
+      "pnl_all_time": null,
+      "roi_pct": 60.7,
+      "profile_url": "https://polymarket.com/profile/0x29a5082998f18e7f90dd1a7fe6ad4dd9a665a3c4",
+      "dna": {
+        "style_tag": "低价高赔率狙击手",
+        "archetype": "WEATHER_MODEL_PRO",
+        "archetype_label": "🌤️ 气象模型纯血派",
+        "is_warning_hedge": false,
+        "is_redeem_only": false,
+        "is_dormant": false,
+        "last_trade_date": "2027-01-02",
+        "days_since_last_trade": 0,
+        "execution_mode": "HYBRID",
+        "execution_label": "🔀 混合执行",
+        "exact_1c_pct": 54.6,
+        "resting_limit_ratio": 0.312,
+        "reward_usd": 585.23,
+        "maker_rebate_usd": 65.26,
+        "median_lead_hours": -10.9,
+        "lead_window_tag": "T-0 当日盘中",
+        "portfolio_structure": "MERGE_ARB",
+        "portfolio_structure_label": "♻️ 链上Merge套利",
+        "dist_shift_events": 21,
+        "merge_count": 20,
+        "settled_cities": 0,
+        "city_win_rate_pct": null,
+        "sample_realized_roi_pct": null,
+        "value_score": {
+          "grade": "A",
+          "capacity_tier": "浅($10–$50)",
+          "tail_risk": "中",
+          "summary_cn": "具备可学习结构优势，适合观察复刻DNA"
+        },
+        "no_ratio_pct": 36.5,
+        "yes_ratio_pct": 63.5,
+        "avg_entry_cents": 22.2,
+        "p25_price_cents": 3.0,
+        "p50_price_cents": 7.0,
+        "p75_price_cents": 26.1,
+        "avg_trade_usd": 7.5,
+        "median_trade_usd": 1.9,
+        "p25_trade_usd": 0.8,
+        "p90_trade_usd": 21.9,
+        "legs_per_city": 2.05,
+        "weather_ratio_pct": 98.4,
+        "highest_temp_count": 172,
+        "lowest_temp_count": 17,
+        "top_utc_hours": [
+          "07Z",
+          "06Z",
+          "05Z",
+          "04Z"
+        ],
+        "nwp_aligned_pct": 49.5,
+        "buy_count": 192,
+        "sell_count": 24
+      },
+      "city_xray": [
+        {
+          "event_title": "Highest temperature in Hong Kong on January 1?",
+          "leg_count": 4,
+          "total_value": 1031.0,
+          "is_multi_bucket_spread": true,
+          "has_synthetic_lock": false,
+          "lock_cost_cents": null,
+          "locked_roi_pct": null,
+          "legs": [
+            {
+              "outcome": "No",
+              "bucket": "18°C",
+              "avg_price": 87.0,
+              "current_price": 99.9,
+              "current_value": 594.0,
+              "percent_pnl": 14.8
+            },
+            {
+              "outcome": "No",
+              "bucket": "21°C",
+              "avg_price": 71.8,
+              "current_price": 99.9,
+              "current_value": 196.0,
+              "percent_pnl": 39.1
+            },
+            {
+              "outcome": "No",
+              "bucket": "19°C",
+              "avg_price": 96.5,
+              "current_price": 99.8,
+              "current_value": 127.0,
+              "percent_pnl": 3.4
+            },
+            {
+              "outcome": "Yes",
+              "bucket": "20°C",
+              "avg_price": 96.1,
+              "current_price": 99.9,
+              "current_value": 114.0,
+              "percent_pnl": 3.9
+            }
+          ]
+        },
+        {
+          "event_title": "Highest temperature in Busan on January 2?",
+          "leg_count": 1,
+          "total_value": 101.0,
+          "is_multi_bucket_spread": false,
+          "has_synthetic_lock": false,
+          "lock_cost_cents": null,
+          "locked_roi_pct": null,
+          "legs": [
+            {
+              "outcome": "No",
+              "bucket": "2°C",
+              "avg_price": 98.7,
+              "current_price": 100.0,
+              "current_value": 101.0,
+              "percent_pnl": 1.2
+            }
+          ]
+        },
+        {
+          "event_title": "Highest temperature in Hong Kong on December 31?",
+          "leg_count": 2,
+          "total_value": 82.0,
+          "is_multi_bucket_spread": true,
+          "has_synthetic_lock": false,
+          "lock_cost_cents": null,
+          "locked_roi_pct": null,
+          "legs": [
+            {
+              "outcome": "Yes",
+              "bucket": "22°C",
+              "avg_price": 94.5,
+              "current_price": 99.9,
+              "current_value": 61.0,
+              "percent_pnl": 5.7
+            },
+            {
+              "outcome": "No",
+              "bucket": "24°C",
+              "avg_price": 99.5,
+              "current_price": 100.0,
+              "current_value": 21.0,
+              "percent_pnl": 0.5
+            }
+          ]
+        },
+        {
+          "event_title": "Precipitation in London in December?",
+          "leg_count": 1,
+          "total_value": 62.0,
+          "is_multi_bucket_spread": false,
+          "has_synthetic_lock": false,
+          "lock_cost_cents": null,
+          "locked_roi_pct": null,
+          "legs": [
+            {
+              "outcome": "No",
+              "bucket": "f precipitation in December?",
+              "avg_price": 19.0,
+              "current_price": 97.5,
+              "current_value": 62.0,
+              "percent_pnl": 413.2
+            }
+          ]
+        },
+        {
+          "event_title": "Highest temperature in Chengdu on January 3?",
+          "leg_count": 1,
+          "total_value": 61.0,
+          "is_multi_bucket_spread": false,
+          "has_synthetic_lock": false,
+          "lock_cost_cents": null,
+          "locked_roi_pct": null,
+          "legs": [
+            {
+              "outcome": "No",
+              "bucket": "14°C",
+              "avg_price": 98.6,
+              "current_price": 99.1,
+              "current_value": 61.0,
+              "percent_pnl": 0.5
+            }
+          ]
+        }
+      ],
+      "active_positions": [
+        {
+          "title": "Will the highest temperature in Hong Kong be 18°C on January 1?",
+          "outcome": "No",
+          "avg_price": 87.0,
+          "current_price": 99.9,
+          "current_value": 594.0,
+          "percent_pnl": 14.8
+        },
+        {
+          "title": "Will the highest temperature in Hong Kong be 21°C on January 1?",
+          "outcome": "No",
+          "avg_price": 71.8,
+          "current_price": 99.9,
+          "current_value": 196.0,
+          "percent_pnl": 39.1
+        },
+        {
+          "title": "Will the highest temperature in Hong Kong be 19°C on January 1?",
+          "outcome": "No",
+          "avg_price": 96.5,
+          "current_price": 99.8,
+          "current_value": 127.0,
+          "percent_pnl": 3.4
+        },
+        {
+          "title": "Will the highest temperature in Hong Kong be 20°C on January 1?",
+          "outcome": "Yes",
+          "avg_price": 96.1,
+          "current_price": 99.9,
+          "current_value": 114.0,
+          "percent_pnl": 3.9
+        },
+        {
+          "title": "Will the highest temperature in Busan be 2°C on January 2?",
+          "outcome": "No",
+          "avg_price": 98.7,
+          "current_price": 100.0,
+          "current_value": 101.0,
+          "percent_pnl": 1.2
+        }
+      ],
+      "recent_trades": [
+        {
+          "time_cn": "01-02 18:55",
+          "side": "BUY",
+          "outcome": "No",
+          "price_cents": 5.0,
+          "usd": 1.0,
+          "title": "Will the lowest temperature in Hong Kong be 15°C on January 2?"
+        },
+        {
+          "time_cn": "01-02 18:54",
+          "side": "BUY",
+          "outcome": "No",
+          "price_cents": 2.0,
+          "usd": 1.0,
+          "title": "Will the highest temperature in Tel Aviv be 21°C on January 2?"
+        },
+        {
+          "time_cn": "01-02 18:31",
+          "side": "BUY",
+          "outcome": "Yes",
+          "price_cents": 2.0,
+          "usd": 2.0,
+          "title": "Will the highest temperature in Warsaw be 6°C on January 2?"
+        },
+        {
+          "time_cn": "01-02 18:31",
+          "side": "SELL",
+          "outcome": "No",
+          "price_cents": 98.0,
+          "usd": 40.0,
+          "title": "Will the highest temperature in Warsaw be 6°C on January 2?"
+        },
+        {
+          "time_cn": "01-02 18:28",
+          "side": "BUY",
+          "outcome": "Yes",
+          "price_cents": 20.0,
+          "usd": 7.0,
+          "title": "Will the highest temperature in Ankara be 9°C on January 2?"
+        }
+      ],
+      "days_tracked": 4,
+      "pnl_change_since_tracked": -1479.0,
+      "history_7d": [
+        {
+          "date": "2026-12-28",
+          "pnl": 4758.0,
+          "volume": 68501.0,
+          "roi_pct": 6.95,
+          "rank": 29
+        },
+        {
+          "date": "2026-12-29",
+          "pnl": 4018.0,
+          "volume": 45289.0,
+          "roi_pct": 8.87,
+          "rank": 29
+        },
+        {
+          "date": "2027-01-01",
+          "pnl": 2602.0,
+          "volume": 5454.0,
+          "roi_pct": 47.71,
+          "rank": 58
+        },
+        {
+          "date": "2027-01-02",
+          "pnl": 3279.0,
+          "volume": 5402.0,
+          "roi_pct": 60.7,
+          "rank": 42
+        }
+      ]
+    },
+    {
       "user_id": "0xbc0242268cc02d536b897deb2fa84dd8f739b311",
       "user_name": "moodydeer4272",
       "category": "WEATHER",
       "tier": "WEATHER_CLUSTER",
       "cluster_id": "cluster_1",
-      "rank": 3,
+      "rank": 4,
       "verified": false,
-      "pnl_30d": 24873.0,
+      "pnl_30d": 20528.0,
       "volume_30d": 0.0,
       "pnl_all_time": null,
       "roi_pct": 0.0,
@@ -1004,16 +1327,16 @@
         "days_since_last_trade": 0,
         "execution_mode": "HYBRID",
         "execution_label": "🔀 混合执行",
-        "exact_1c_pct": 65.7,
-        "resting_limit_ratio": 0.231,
+        "exact_1c_pct": 71.5,
+        "resting_limit_ratio": 0.333,
         "reward_usd": 0,
         "maker_rebate_usd": 0,
-        "median_lead_hours": 15.6,
+        "median_lead_hours": 16.7,
         "lead_window_tag": "T-1 提前铺网",
         "portfolio_structure": "MERGE_ARB",
         "portfolio_structure_label": "♻️ 链上Merge套利",
-        "dist_shift_events": 18,
-        "merge_count": 24,
+        "dist_shift_events": 23,
+        "merge_count": 34,
         "settled_cities": 0,
         "city_win_rate_pct": null,
         "sample_realized_roi_pct": null,
@@ -1023,135 +1346,35 @@
           "tail_risk": "中",
           "summary_cn": "具备可学习结构优势，适合观察复刻DNA"
         },
-        "no_ratio_pct": 44.2,
-        "yes_ratio_pct": 55.8,
-        "avg_entry_cents": 44.4,
-        "p25_price_cents": 14.0,
+        "no_ratio_pct": 43.0,
+        "yes_ratio_pct": 57.0,
+        "avg_entry_cents": 45.5,
+        "p25_price_cents": 21.0,
         "p50_price_cents": 40.0,
-        "p75_price_cents": 76.0,
-        "avg_trade_usd": 21.2,
-        "median_trade_usd": 5.9,
-        "p25_trade_usd": 1.0,
-        "p90_trade_usd": 40.3,
-        "legs_per_city": 1.73,
+        "p75_price_cents": 74.8,
+        "avg_trade_usd": 21.0,
+        "median_trade_usd": 6.8,
+        "p25_trade_usd": 1.5,
+        "p90_trade_usd": 44.4,
+        "legs_per_city": 2.04,
         "weather_ratio_pct": 100.0,
-        "highest_temp_count": 165,
-        "lowest_temp_count": 7,
+        "highest_temp_count": 175,
+        "lowest_temp_count": 11,
         "top_utc_hours": [
-          "15Z",
+          "07Z",
+          "06Z",
           "01Z",
-          "23Z",
-          "02Z"
+          "05Z"
         ],
-        "nwp_aligned_pct": 44.8,
-        "buy_count": 172,
+        "nwp_aligned_pct": 69.9,
+        "buy_count": 186,
         "sell_count": 0
       },
       "city_xray": [
         {
-          "event_title": "Highest temperature in Mexico City on January 1?",
-          "leg_count": 2,
-          "total_value": 1066.0,
-          "is_multi_bucket_spread": true,
-          "has_synthetic_lock": false,
-          "lock_cost_cents": null,
-          "locked_roi_pct": null,
-          "legs": [
-            {
-              "outcome": "No",
-              "bucket": "23°C",
-              "avg_price": 81.0,
-              "current_price": 100.0,
-              "current_value": 547.0,
-              "percent_pnl": 23.3
-            },
-            {
-              "outcome": "Yes",
-              "bucket": "24°C",
-              "avg_price": 57.2,
-              "current_price": 99.9,
-              "current_value": 519.0,
-              "percent_pnl": 74.7
-            }
-          ]
-        },
-        {
-          "event_title": "Highest temperature in Amsterdam on January 2?",
-          "leg_count": 2,
-          "total_value": 1053.0,
-          "is_multi_bucket_spread": true,
-          "has_synthetic_lock": false,
-          "lock_cost_cents": null,
-          "locked_roi_pct": null,
-          "legs": [
-            {
-              "outcome": "No",
-              "bucket": "5°C",
-              "avg_price": 74.6,
-              "current_price": 84.0,
-              "current_value": 783.0,
-              "percent_pnl": 12.6
-            },
-            {
-              "outcome": "Yes",
-              "bucket": "6°C",
-              "avg_price": 63.0,
-              "current_price": 64.5,
-              "current_value": 270.0,
-              "percent_pnl": 2.4
-            }
-          ]
-        },
-        {
-          "event_title": "Highest temperature in Paris on January 2?",
-          "leg_count": 1,
-          "total_value": 1032.0,
-          "is_multi_bucket_spread": false,
-          "has_synthetic_lock": false,
-          "lock_cost_cents": null,
-          "locked_roi_pct": null,
-          "legs": [
-            {
-              "outcome": "No",
-              "bucket": "6°C",
-              "avg_price": 72.4,
-              "current_price": 84.0,
-              "current_value": 1032.0,
-              "percent_pnl": 16.0
-            }
-          ]
-        },
-        {
-          "event_title": "Highest temperature in Dallas on January 2?",
-          "leg_count": 2,
-          "total_value": 1023.0,
-          "is_multi_bucket_spread": true,
-          "has_synthetic_lock": false,
-          "lock_cost_cents": null,
-          "locked_roi_pct": null,
-          "legs": [
-            {
-              "outcome": "No",
-              "bucket": "between 72°F and 73°F",
-              "avg_price": 82.0,
-              "current_price": 74.5,
-              "current_value": 644.0,
-              "percent_pnl": -9.2
-            },
-            {
-              "outcome": "No",
-              "bucket": "between 74°F and 75°F",
-              "avg_price": 55.2,
-              "current_price": 52.0,
-              "current_value": 379.0,
-              "percent_pnl": -5.9
-            }
-          ]
-        },
-        {
           "event_title": "Highest temperature in Lucknow on January 2?",
           "leg_count": 2,
-          "total_value": 884.0,
+          "total_value": 1162.0,
           "is_multi_bucket_spread": true,
           "has_synthetic_lock": false,
           "lock_cost_cents": null,
@@ -1161,107 +1384,199 @@
               "outcome": "No",
               "bucket": "22°C",
               "avg_price": 86.6,
-              "current_price": 68.5,
-              "current_value": 469.0,
-              "percent_pnl": -20.9
+              "current_price": 100.0,
+              "current_value": 685.0,
+              "percent_pnl": 15.4
             },
             {
               "outcome": "No",
               "bucket": "20°C",
               "avg_price": 76.3,
-              "current_price": 87.0,
-              "current_value": 415.0,
-              "percent_pnl": 14.0
+              "current_price": 100.0,
+              "current_value": 477.0,
+              "percent_pnl": 31.0
+            }
+          ]
+        },
+        {
+          "event_title": "Highest temperature in Jeddah on January 2?",
+          "leg_count": 1,
+          "total_value": 1105.0,
+          "is_multi_bucket_spread": false,
+          "has_synthetic_lock": false,
+          "lock_cost_cents": null,
+          "locked_roi_pct": null,
+          "legs": [
+            {
+              "outcome": "No",
+              "bucket": "31°C",
+              "avg_price": 76.6,
+              "current_price": 100.0,
+              "current_value": 1105.0,
+              "percent_pnl": 30.4
+            }
+          ]
+        },
+        {
+          "event_title": "Highest temperature in Dallas on January 2?",
+          "leg_count": 2,
+          "total_value": 1096.0,
+          "is_multi_bucket_spread": true,
+          "has_synthetic_lock": false,
+          "lock_cost_cents": null,
+          "locked_roi_pct": null,
+          "legs": [
+            {
+              "outcome": "No",
+              "bucket": "between 72°F and 73°F",
+              "avg_price": 82.0,
+              "current_price": 82.0,
+              "current_value": 709.0,
+              "percent_pnl": -0.0
+            },
+            {
+              "outcome": "No",
+              "bucket": "between 74°F and 75°F",
+              "avg_price": 55.2,
+              "current_price": 53.0,
+              "current_value": 387.0,
+              "percent_pnl": -4.1
+            }
+          ]
+        },
+        {
+          "event_title": "Highest temperature in Paris on January 2?",
+          "leg_count": 1,
+          "total_value": 1076.0,
+          "is_multi_bucket_spread": false,
+          "has_synthetic_lock": false,
+          "lock_cost_cents": null,
+          "locked_roi_pct": null,
+          "legs": [
+            {
+              "outcome": "No",
+              "bucket": "6°C",
+              "avg_price": 72.4,
+              "current_price": 87.5,
+              "current_value": 1076.0,
+              "percent_pnl": 20.9
+            }
+          ]
+        },
+        {
+          "event_title": "Highest temperature in Amsterdam on January 2?",
+          "leg_count": 2,
+          "total_value": 1069.0,
+          "is_multi_bucket_spread": true,
+          "has_synthetic_lock": false,
+          "lock_cost_cents": null,
+          "locked_roi_pct": null,
+          "legs": [
+            {
+              "outcome": "No",
+              "bucket": "5°C",
+              "avg_price": 74.6,
+              "current_price": 85.9,
+              "current_value": 801.0,
+              "percent_pnl": 15.2
+            },
+            {
+              "outcome": "Yes",
+              "bucket": "6°C",
+              "avg_price": 63.0,
+              "current_price": 64.0,
+              "current_value": 268.0,
+              "percent_pnl": 1.6
             }
           ]
         }
       ],
       "active_positions": [
         {
+          "title": "Will the highest temperature in Jeddah be 31°C on January 2?",
+          "outcome": "No",
+          "avg_price": 76.6,
+          "current_price": 100.0,
+          "current_value": 1105.0,
+          "percent_pnl": 30.4
+        },
+        {
           "title": "Will the highest temperature in Paris be 6°C on January 2?",
           "outcome": "No",
           "avg_price": 72.4,
-          "current_price": 84.0,
-          "current_value": 1032.0,
-          "percent_pnl": 16.0
-        },
-        {
-          "title": "Will the highest temperature in Houston be between 78°F and 79°F on Janu",
-          "outcome": "Yes",
-          "avg_price": 39.3,
-          "current_price": 100.0,
-          "current_value": 859.0,
-          "percent_pnl": 154.3
-        },
-        {
-          "title": "Will the highest temperature in Tel Aviv be 23°C on January 3?",
-          "outcome": "No",
-          "avg_price": 76.0,
-          "current_price": 74.0,
-          "current_value": 856.0,
-          "percent_pnl": -2.6
+          "current_price": 87.5,
+          "current_value": 1076.0,
+          "percent_pnl": 20.9
         },
         {
           "title": "Will the highest temperature in Amsterdam be 5°C on January 2?",
           "outcome": "No",
           "avg_price": 74.6,
-          "current_price": 84.0,
-          "current_value": 783.0,
-          "percent_pnl": 12.6
+          "current_price": 85.9,
+          "current_value": 801.0,
+          "percent_pnl": 15.2
         },
         {
-          "title": "Will the highest temperature in Jeddah be 31°C on January 2?",
+          "title": "Will the highest temperature in Chongqing be 7°C on January 2?",
           "outcome": "No",
-          "avg_price": 76.6,
-          "current_price": 66.5,
+          "avg_price": 61.2,
+          "current_price": 100.0,
+          "current_value": 793.0,
+          "percent_pnl": 63.2
+        },
+        {
+          "title": "Will the highest temperature in Tel Aviv be 23°C on January 3?",
+          "outcome": "No",
+          "avg_price": 76.0,
+          "current_price": 63.5,
           "current_value": 735.0,
-          "percent_pnl": -13.2
+          "percent_pnl": -16.5
         }
       ],
       "recent_trades": [
         {
-          "time_cn": "01-02 11:31",
+          "time_cn": "01-02 16:10",
           "side": "BUY",
           "outcome": "No",
-          "price_cents": 37.0,
-          "usd": 7.0,
-          "title": "Will the highest temperature in Tokyo be 9°C on January 3?"
+          "price_cents": 92.0,
+          "usd": 29.0,
+          "title": "Will the highest temperature in Lucknow be 19°C on January 3?"
         },
         {
-          "time_cn": "01-02 11:30",
+          "time_cn": "01-02 16:02",
           "side": "BUY",
           "outcome": "Yes",
-          "price_cents": 3.6,
+          "price_cents": 3.5,
           "usd": 1.0,
-          "title": "Will the highest temperature in Cape Town be 26°C on January 2?"
+          "title": "Will the highest temperature in Los Angeles be between 56°F and "
         },
         {
-          "time_cn": "01-02 11:19",
-          "side": "BUY",
-          "outcome": "Yes",
-          "price_cents": 3.0,
-          "usd": 0.0,
-          "title": "Will the highest temperature in Guangzhou be 17°C on January 2?"
-        },
-        {
-          "time_cn": "01-02 11:19",
+          "time_cn": "01-02 16:02",
           "side": "BUY",
           "outcome": "No",
-          "price_cents": 74.0,
-          "usd": 37.0,
-          "title": "Will the highest temperature in Dallas be between 72°F and 73°F "
+          "price_cents": 53.0,
+          "usd": 3.0,
+          "title": "Will the highest temperature in Tel Aviv be 20°C on January 4?"
         },
         {
-          "time_cn": "01-02 11:11",
+          "time_cn": "01-02 16:00",
           "side": "BUY",
           "outcome": "Yes",
-          "price_cents": 38.0,
-          "usd": 15.0,
-          "title": "Will the highest temperature in Milan be 10°C on January 3?"
+          "price_cents": 55.0,
+          "usd": 4.0,
+          "title": "Will the highest temperature in Busan be 3°C on January 3?"
+        },
+        {
+          "time_cn": "01-02 15:41",
+          "side": "BUY",
+          "outcome": "Yes",
+          "price_cents": 3.1,
+          "usd": 1.0,
+          "title": "Will the highest temperature in Los Angeles be between 56°F and "
         }
       ],
       "days_tracked": 5,
-      "pnl_change_since_tracked": -4911.0,
+      "pnl_change_since_tracked": -9256.0,
       "history_7d": [
         {
           "date": "2026-12-29",
@@ -1293,10 +1608,10 @@
         },
         {
           "date": "2027-01-02",
-          "pnl": 24873.0,
+          "pnl": 20528.0,
           "volume": 0.0,
           "roi_pct": 0.0,
-          "rank": 3
+          "rank": 4
         }
       ]
     },
@@ -1308,7 +1623,7 @@
       "cluster_id": "cluster_2",
       "rank": 13,
       "verified": false,
-      "pnl_30d": 8846.0,
+      "pnl_30d": 8804.0,
       "volume_30d": 0.0,
       "pnl_all_time": null,
       "roi_pct": 0.0,
@@ -1324,16 +1639,16 @@
         "days_since_last_trade": 0,
         "execution_mode": "MAKER_PASSIVE",
         "execution_label": "🧱 被动Maker限价",
-        "exact_1c_pct": 87.7,
-        "resting_limit_ratio": 0.161,
+        "exact_1c_pct": 88.1,
+        "resting_limit_ratio": 0.455,
         "reward_usd": 5841.86,
         "maker_rebate_usd": 118.46,
-        "median_lead_hours": -6.4,
-        "lead_window_tag": "T-0 当日盘中",
+        "median_lead_hours": 4.8,
+        "lead_window_tag": "临夜窗口",
         "portfolio_structure": "MERGE_ARB",
         "portfolio_structure_label": "♻️ 链上Merge套利",
-        "dist_shift_events": 17,
-        "merge_count": 40,
+        "dist_shift_events": 16,
+        "merge_count": 57,
         "settled_cities": 0,
         "city_win_rate_pct": null,
         "sample_realized_roi_pct": null,
@@ -1343,68 +1658,33 @@
           "tail_risk": "中",
           "summary_cn": "具备可学习结构优势，适合观察复刻DNA"
         },
-        "no_ratio_pct": 61.8,
-        "yes_ratio_pct": 38.2,
-        "avg_entry_cents": 54.3,
-        "p25_price_cents": 33.0,
-        "p50_price_cents": 58.0,
-        "p75_price_cents": 76.0,
-        "avg_trade_usd": 9.4,
-        "median_trade_usd": 5.9,
-        "p25_trade_usd": 3.0,
-        "p90_trade_usd": 22.6,
-        "legs_per_city": 2.23,
+        "no_ratio_pct": 58.5,
+        "yes_ratio_pct": 41.5,
+        "avg_entry_cents": 51.8,
+        "p25_price_cents": 29.0,
+        "p50_price_cents": 53.0,
+        "p75_price_cents": 79.0,
+        "avg_trade_usd": 9.3,
+        "median_trade_usd": 4.5,
+        "p25_trade_usd": 2.0,
+        "p90_trade_usd": 26.8,
+        "legs_per_city": 1.96,
         "weather_ratio_pct": 100.0,
-        "highest_temp_count": 204,
+        "highest_temp_count": 193,
         "lowest_temp_count": 0,
         "top_utc_hours": [
-          "03Z",
-          "02Z"
+          "10Z",
+          "09Z"
         ],
-        "nwp_aligned_pct": 46.6,
-        "buy_count": 204,
+        "nwp_aligned_pct": 0.0,
+        "buy_count": 193,
         "sell_count": 0
       },
       "city_xray": [
         {
-          "event_title": "Highest temperature in Dallas on January 1?",
-          "leg_count": 3,
-          "total_value": 751.0,
-          "is_multi_bucket_spread": true,
-          "has_synthetic_lock": false,
-          "lock_cost_cents": null,
-          "locked_roi_pct": null,
-          "legs": [
-            {
-              "outcome": "No",
-              "bucket": "between 74°F and 75°F",
-              "avg_price": 57.5,
-              "current_price": 100.0,
-              "current_value": 357.0,
-              "percent_pnl": 73.9
-            },
-            {
-              "outcome": "No",
-              "bucket": "between 78°F and 79°F",
-              "avg_price": 84.7,
-              "current_price": 100.0,
-              "current_value": 230.0,
-              "percent_pnl": 18.0
-            },
-            {
-              "outcome": "No",
-              "bucket": "between 72°F and 73°F",
-              "avg_price": 83.2,
-              "current_price": 100.0,
-              "current_value": 164.0,
-              "percent_pnl": 20.2
-            }
-          ]
-        },
-        {
           "event_title": "Highest temperature in Wellington on January 2?",
           "leg_count": 2,
-          "total_value": 573.0,
+          "total_value": 574.0,
           "is_multi_bucket_spread": true,
           "has_synthetic_lock": false,
           "lock_cost_cents": null,
@@ -1414,9 +1694,9 @@
               "outcome": "Yes",
               "bucket": "21°C",
               "avg_price": 82.9,
-              "current_price": 99.7,
-              "current_value": 341.0,
-              "percent_pnl": 20.2
+              "current_price": 100.0,
+              "current_value": 342.0,
+              "percent_pnl": 20.6
             },
             {
               "outcome": "No",
@@ -1431,7 +1711,7 @@
         {
           "event_title": "Highest temperature in Munich on January 2?",
           "leg_count": 1,
-          "total_value": 540.0,
+          "total_value": 546.0,
           "is_multi_bucket_spread": false,
           "has_synthetic_lock": false,
           "lock_cost_cents": null,
@@ -1441,16 +1721,43 @@
               "outcome": "No",
               "bucket": "8°C",
               "avg_price": 75.9,
-              "current_price": 98.4,
-              "current_value": 540.0,
-              "percent_pnl": 29.5
+              "current_price": 99.4,
+              "current_value": 546.0,
+              "percent_pnl": 30.9
             }
           ]
         },
         {
-          "event_title": "Highest temperature in Mexico City on January 1?",
+          "event_title": "Highest temperature in Chengdu on January 2?",
           "leg_count": 2,
-          "total_value": 464.0,
+          "total_value": 487.0,
+          "is_multi_bucket_spread": true,
+          "has_synthetic_lock": false,
+          "lock_cost_cents": null,
+          "locked_roi_pct": null,
+          "legs": [
+            {
+              "outcome": "No",
+              "bucket": "12°C",
+              "avg_price": 67.8,
+              "current_price": 100.0,
+              "current_value": 361.0,
+              "percent_pnl": 47.4
+            },
+            {
+              "outcome": "No",
+              "bucket": "11°C",
+              "avg_price": 78.9,
+              "current_price": 100.0,
+              "current_value": 126.0,
+              "percent_pnl": 26.6
+            }
+          ]
+        },
+        {
+          "event_title": "Highest temperature in Lucknow on January 2?",
+          "leg_count": 3,
+          "total_value": 477.0,
           "is_multi_bucket_spread": true,
           "has_synthetic_lock": false,
           "lock_cost_cents": null,
@@ -1458,54 +1765,46 @@
           "legs": [
             {
               "outcome": "Yes",
-              "bucket": "24°C",
-              "avg_price": 55.6,
-              "current_price": 99.9,
-              "current_value": 236.0,
-              "percent_pnl": 79.7
+              "bucket": "23°C",
+              "avg_price": 4.5,
+              "current_price": 99.6,
+              "current_value": 171.0,
+              "percent_pnl": 2101.0
             },
             {
               "outcome": "No",
-              "bucket": "25°C or higher",
-              "avg_price": 81.5,
-              "current_price": 99.9,
-              "current_value": 228.0,
-              "percent_pnl": 22.5
+              "bucket": "19°C",
+              "avg_price": 89.1,
+              "current_price": 100.0,
+              "current_value": 164.0,
+              "percent_pnl": 12.2
+            },
+            {
+              "outcome": "No",
+              "bucket": "20°C",
+              "avg_price": 91.6,
+              "current_price": 100.0,
+              "current_value": 142.0,
+              "percent_pnl": 9.1
             }
           ]
         },
         {
-          "event_title": "Highest temperature in Chengdu on January 2?",
-          "leg_count": 3,
-          "total_value": 456.0,
-          "is_multi_bucket_spread": true,
+          "event_title": "Highest temperature in Hong Kong on December 31?",
+          "leg_count": 1,
+          "total_value": 396.0,
+          "is_multi_bucket_spread": false,
           "has_synthetic_lock": false,
           "lock_cost_cents": null,
           "locked_roi_pct": null,
           "legs": [
             {
-              "outcome": "No",
-              "bucket": "13°C",
-              "avg_price": 75.2,
-              "current_price": 64.5,
-              "current_value": 197.0,
-              "percent_pnl": -14.2
-            },
-            {
-              "outcome": "No",
-              "bucket": "12°C",
-              "avg_price": 62.6,
-              "current_price": 55.0,
-              "current_value": 135.0,
-              "percent_pnl": -12.1
-            },
-            {
-              "outcome": "No",
-              "bucket": "14°C",
-              "avg_price": 82.5,
-              "current_price": 93.0,
-              "current_value": 124.0,
-              "percent_pnl": 12.8
+              "outcome": "Yes",
+              "bucket": "22°C",
+              "avg_price": 40.1,
+              "current_price": 99.9,
+              "current_value": 396.0,
+              "percent_pnl": 148.7
             }
           ]
         }
@@ -1515,87 +1814,87 @@
           "title": "Will the highest temperature in Munich be 8°C on January 2?",
           "outcome": "No",
           "avg_price": 75.9,
-          "current_price": 98.4,
-          "current_value": 540.0,
-          "percent_pnl": 29.5
-        },
-        {
-          "title": "Will the highest temperature in Helsinki be 4°C on January 2?",
-          "outcome": "No",
-          "avg_price": 78.5,
-          "current_price": 68.0,
-          "current_value": 399.0,
-          "percent_pnl": -13.3
+          "current_price": 99.4,
+          "current_value": 546.0,
+          "percent_pnl": 30.9
         },
         {
           "title": "Will the highest temperature in Hong Kong be 22°C on December 31?",
           "outcome": "Yes",
           "avg_price": 40.1,
-          "current_price": 98.7,
-          "current_value": 392.0,
-          "percent_pnl": 145.7
+          "current_price": 99.9,
+          "current_value": 396.0,
+          "percent_pnl": 148.7
         },
         {
-          "title": "Will the highest temperature in Toronto be 5°C on January 1?",
+          "title": "Will the highest temperature in Shenzhen be 18°C on January 2?",
           "outcome": "No",
-          "avg_price": 51.6,
+          "avg_price": 95.1,
           "current_price": 100.0,
-          "current_value": 367.0,
-          "percent_pnl": 93.6
+          "current_value": 378.0,
+          "percent_pnl": 5.1
         },
         {
-          "title": "Will the highest temperature in Dallas be between 74°F and 75°F on Janua",
+          "title": "Will the highest temperature in Chengdu be 12°C on January 2?",
           "outcome": "No",
-          "avg_price": 57.5,
+          "avg_price": 67.8,
           "current_price": 100.0,
-          "current_value": 357.0,
-          "percent_pnl": 73.9
+          "current_value": 361.0,
+          "percent_pnl": 47.4
+        },
+        {
+          "title": "Will the highest temperature in Hong Kong be 18°C on January 3?",
+          "outcome": "No",
+          "avg_price": 45.3,
+          "current_price": 47.0,
+          "current_value": 360.0,
+          "percent_pnl": 3.6
         }
       ],
       "recent_trades": [
         {
-          "time_cn": "01-02 11:34",
+          "time_cn": "01-02 18:59",
           "side": "BUY",
           "outcome": "No",
-          "price_cents": 31.0,
-          "usd": 16.0,
-          "title": "Will the highest temperature in Warsaw be 3°C on January 3?"
+          "price_cents": 64.0,
+          "usd": 7.0,
+          "title": "Will the highest temperature in Denver be between 60°F and 61°F "
         },
         {
-          "time_cn": "01-02 11:33",
+          "time_cn": "01-02 18:58",
           "side": "BUY",
           "outcome": "No",
-          "price_cents": 86.0,
+          "price_cents": 87.6,
+          "usd": 22.0,
+          "title": "Will the highest temperature in Amsterdam be 5°C on January 2?"
+        },
+        {
+          "time_cn": "01-02 18:58",
+          "side": "BUY",
+          "outcome": "No",
+          "price_cents": 86.8,
+          "usd": 17.0,
+          "title": "Will the highest temperature in Amsterdam be 5°C on January 2?"
+        },
+        {
+          "time_cn": "01-02 18:58",
+          "side": "BUY",
+          "outcome": "Yes",
+          "price_cents": 67.0,
           "usd": 5.0,
-          "title": "Will the highest temperature in Seoul (Incheon) be -4°C on Janua"
+          "title": "Will the highest temperature in Amsterdam be 6°C on January 2?"
         },
         {
-          "time_cn": "01-02 11:33",
+          "time_cn": "01-02 18:58",
           "side": "BUY",
-          "outcome": "No",
-          "price_cents": 85.0,
-          "usd": 6.0,
-          "title": "Will the highest temperature in Seoul (Incheon) be -4°C on Janua"
-        },
-        {
-          "time_cn": "01-02 11:33",
-          "side": "BUY",
-          "outcome": "No",
-          "price_cents": 84.0,
+          "outcome": "Yes",
+          "price_cents": 39.0,
           "usd": 4.0,
-          "title": "Will the highest temperature in Seoul (Incheon) be -4°C on Janua"
-        },
-        {
-          "time_cn": "01-02 11:33",
-          "side": "BUY",
-          "outcome": "No",
-          "price_cents": 73.0,
-          "usd": 15.0,
-          "title": "Will the highest temperature in Jeddah be 30°C on January 3?"
+          "title": "Will the highest temperature in London be 6°C on January 3?"
         }
       ],
       "days_tracked": 14,
-      "pnl_change_since_tracked": -11453.0,
+      "pnl_change_since_tracked": -11495.0,
       "history_7d": [
         {
           "date": "2026-12-27",
@@ -1641,7 +1940,7 @@
         },
         {
           "date": "2027-01-02",
-          "pnl": 8846.0,
+          "pnl": 8804.0,
           "volume": 0.0,
           "roi_pct": 0.0,
           "rank": 13
@@ -1654,12 +1953,12 @@
       "category": "WEATHER",
       "tier": "WEATHER_CLUSTER",
       "cluster_id": "cluster_1",
-      "rank": 14,
+      "rank": 20,
       "verified": false,
-      "pnl_30d": 8547.0,
+      "pnl_30d": 5713.0,
       "volume_30d": 4043.0,
       "pnl_all_time": null,
-      "roi_pct": 211.4,
+      "roi_pct": 141.3,
       "profile_url": "https://polymarket.com/profile/0x65f7226a82e093e5115e47ec2f4f7e733cd28b98",
       "dna": {
         "style_tag": "中段赔率价值派",
@@ -1670,56 +1969,56 @@
         "is_dormant": false,
         "last_trade_date": "2027-01-02",
         "days_since_last_trade": 0,
-        "execution_mode": "HYBRID",
-        "execution_label": "🔀 混合执行",
-        "exact_1c_pct": 72.8,
-        "resting_limit_ratio": 0.4,
+        "execution_mode": "MAKER_PASSIVE",
+        "execution_label": "🧱 被动Maker限价",
+        "exact_1c_pct": 84.5,
+        "resting_limit_ratio": 0.667,
         "reward_usd": 1113.9,
         "maker_rebate_usd": 0,
-        "median_lead_hours": 18.1,
+        "median_lead_hours": 22.9,
         "lead_window_tag": "T-1 提前铺网",
         "portfolio_structure": "MERGE_ARB",
         "portfolio_structure_label": "♻️ 链上Merge套利",
         "dist_shift_events": 15,
-        "merge_count": 35,
+        "merge_count": 31,
         "settled_cities": 0,
         "city_win_rate_pct": null,
         "sample_realized_roi_pct": null,
         "value_score": {
           "grade": "A",
-          "capacity_tier": "浅($10–$50)",
+          "capacity_tier": "中($100+)",
           "tail_risk": "中",
           "summary_cn": "具备可学习结构优势，适合观察复刻DNA"
         },
-        "no_ratio_pct": 63.0,
-        "yes_ratio_pct": 37.0,
-        "avg_entry_cents": 57.3,
-        "p25_price_cents": 39.3,
-        "p50_price_cents": 58.0,
-        "p75_price_cents": 73.9,
-        "avg_trade_usd": 29.4,
-        "median_trade_usd": 21.2,
-        "p25_trade_usd": 5.0,
-        "p90_trade_usd": 60.9,
-        "legs_per_city": 2.16,
+        "no_ratio_pct": 39.9,
+        "yes_ratio_pct": 60.1,
+        "avg_entry_cents": 46.8,
+        "p25_price_cents": 30.0,
+        "p50_price_cents": 36.0,
+        "p75_price_cents": 62.0,
+        "avg_trade_usd": 15.4,
+        "median_trade_usd": 5.2,
+        "p25_trade_usd": 2.2,
+        "p90_trade_usd": 37.1,
+        "legs_per_city": 1.88,
         "weather_ratio_pct": 100.0,
-        "highest_temp_count": 184,
+        "highest_temp_count": 193,
         "lowest_temp_count": 0,
         "top_utc_hours": [
-          "02Z",
-          "19Z",
-          "01Z",
-          "18Z"
+          "07Z",
+          "10Z",
+          "08Z",
+          "06Z"
         ],
-        "nwp_aligned_pct": 78.3,
-        "buy_count": 184,
+        "nwp_aligned_pct": 66.3,
+        "buy_count": 193,
         "sell_count": 0
       },
       "city_xray": [
         {
-          "event_title": "Highest temperature in Miami on January 1?",
+          "event_title": "Highest temperature in Tokyo on January 2?",
           "leg_count": 2,
-          "total_value": 964.0,
+          "total_value": 930.0,
           "is_multi_bucket_spread": true,
           "has_synthetic_lock": false,
           "lock_cost_cents": null,
@@ -1727,45 +2026,26 @@
           "legs": [
             {
               "outcome": "Yes",
-              "bucket": "between 74°F and 75°F",
-              "avg_price": 58.9,
+              "bucket": "10°C",
+              "avg_price": 26.2,
               "current_price": 100.0,
-              "current_value": 740.0,
-              "percent_pnl": 69.7
+              "current_value": 737.0,
+              "percent_pnl": 281.0
             },
             {
               "outcome": "No",
-              "bucket": "between 72°F and 73°F",
-              "avg_price": 72.5,
+              "bucket": "12°C",
+              "avg_price": 80.1,
               "current_price": 100.0,
-              "current_value": 224.0,
-              "percent_pnl": 37.9
-            }
-          ]
-        },
-        {
-          "event_title": "Highest temperature in Munich on January 2?",
-          "leg_count": 1,
-          "total_value": 870.0,
-          "is_multi_bucket_spread": false,
-          "has_synthetic_lock": false,
-          "lock_cost_cents": null,
-          "locked_roi_pct": null,
-          "legs": [
-            {
-              "outcome": "Yes",
-              "bucket": "7°C",
-              "avg_price": 25.7,
-              "current_price": 97.5,
-              "current_value": 870.0,
-              "percent_pnl": 280.0
+              "current_value": 193.0,
+              "percent_pnl": 24.7
             }
           ]
         },
         {
           "event_title": "Highest temperature in Austin on January 2?",
           "leg_count": 2,
-          "total_value": 845.0,
+          "total_value": 891.0,
           "is_multi_bucket_spread": true,
           "has_synthetic_lock": false,
           "lock_cost_cents": null,
@@ -1775,24 +2055,70 @@
               "outcome": "No",
               "bucket": "between 76°F and 77°F",
               "avg_price": 58.2,
-              "current_price": 63.0,
-              "current_value": 488.0,
-              "percent_pnl": 8.2
+              "current_price": 68.5,
+              "current_value": 530.0,
+              "percent_pnl": 17.7
             },
             {
               "outcome": "Yes",
               "bucket": "between 78°F and 79°F",
               "avg_price": 37.1,
-              "current_price": 56.5,
-              "current_value": 357.0,
-              "percent_pnl": 52.4
+              "current_price": 57.0,
+              "current_value": 361.0,
+              "percent_pnl": 53.7
+            }
+          ]
+        },
+        {
+          "event_title": "Highest temperature in Munich on January 2?",
+          "leg_count": 1,
+          "total_value": 887.0,
+          "is_multi_bucket_spread": false,
+          "has_synthetic_lock": false,
+          "lock_cost_cents": null,
+          "locked_roi_pct": null,
+          "legs": [
+            {
+              "outcome": "Yes",
+              "bucket": "7°C",
+              "avg_price": 25.7,
+              "current_price": 99.5,
+              "current_value": 887.0,
+              "percent_pnl": 287.4
+            }
+          ]
+        },
+        {
+          "event_title": "Highest temperature in Manila on January 2?",
+          "leg_count": 2,
+          "total_value": 845.0,
+          "is_multi_bucket_spread": true,
+          "has_synthetic_lock": false,
+          "lock_cost_cents": null,
+          "locked_roi_pct": null,
+          "legs": [
+            {
+              "outcome": "No",
+              "bucket": "31°C",
+              "avg_price": 70.2,
+              "current_price": 100.0,
+              "current_value": 621.0,
+              "percent_pnl": 42.3
+            },
+            {
+              "outcome": "Yes",
+              "bucket": "32°C",
+              "avg_price": 28.5,
+              "current_price": 100.0,
+              "current_value": 224.0,
+              "percent_pnl": 250.1
             }
           ]
         },
         {
           "event_title": "Highest temperature in Amsterdam on January 2?",
           "leg_count": 2,
-          "total_value": 823.0,
+          "total_value": 833.0,
           "is_multi_bucket_spread": true,
           "has_synthetic_lock": false,
           "lock_cost_cents": null,
@@ -1802,36 +2128,17 @@
               "outcome": "No",
               "bucket": "5°C",
               "avg_price": 77.8,
-              "current_price": 84.0,
-              "current_value": 502.0,
-              "percent_pnl": 7.9
+              "current_price": 85.9,
+              "current_value": 514.0,
+              "percent_pnl": 10.4
             },
             {
               "outcome": "Yes",
               "bucket": "6°C",
               "avg_price": 59.9,
-              "current_price": 64.5,
-              "current_value": 321.0,
-              "percent_pnl": 7.6
-            }
-          ]
-        },
-        {
-          "event_title": "Highest temperature in Houston on January 1?",
-          "leg_count": 1,
-          "total_value": 791.0,
-          "is_multi_bucket_spread": false,
-          "has_synthetic_lock": false,
-          "lock_cost_cents": null,
-          "locked_roi_pct": null,
-          "legs": [
-            {
-              "outcome": "Yes",
-              "bucket": "between 78°F and 79°F",
-              "avg_price": 28.1,
-              "current_price": 100.0,
-              "current_value": 791.0,
-              "percent_pnl": 255.2
+              "current_price": 64.0,
+              "current_value": 319.0,
+              "percent_pnl": 6.8
             }
           ]
         }
@@ -1841,87 +2148,87 @@
           "title": "Will the highest temperature in Munich be 7°C on January 2?",
           "outcome": "Yes",
           "avg_price": 25.7,
-          "current_price": 97.5,
-          "current_value": 870.0,
-          "percent_pnl": 280.0
+          "current_price": 99.5,
+          "current_value": 887.0,
+          "percent_pnl": 287.4
         },
         {
-          "title": "Will the highest temperature in Houston be between 78°F and 79°F on Janu",
+          "title": "Will the highest temperature in Tokyo be 10°C on January 2?",
           "outcome": "Yes",
-          "avg_price": 28.1,
+          "avg_price": 26.2,
           "current_price": 100.0,
-          "current_value": 791.0,
-          "percent_pnl": 255.2
-        },
-        {
-          "title": "Will the highest temperature in Miami be between 74°F and 75°F on Januar",
-          "outcome": "Yes",
-          "avg_price": 58.9,
-          "current_price": 100.0,
-          "current_value": 740.0,
-          "percent_pnl": 69.7
+          "current_value": 737.0,
+          "percent_pnl": 281.0
         },
         {
           "title": "Will the highest temperature in Manila be 31°C on January 2?",
           "outcome": "No",
           "avg_price": 70.2,
-          "current_price": 82.0,
-          "current_value": 576.0,
-          "percent_pnl": 16.7
+          "current_price": 100.0,
+          "current_value": 621.0,
+          "percent_pnl": 42.3
         },
         {
           "title": "Will the highest temperature in Houston be between 76°F and 77°F on Janu",
           "outcome": "Yes",
-          "avg_price": 53.5,
-          "current_price": 69.0,
-          "current_value": 561.0,
-          "percent_pnl": 29.0
+          "avg_price": 49.8,
+          "current_price": 67.5,
+          "current_value": 598.0,
+          "percent_pnl": 35.6
+        },
+        {
+          "title": "Will the highest temperature in Austin be between 76°F and 77°F on Janua",
+          "outcome": "No",
+          "avg_price": 58.2,
+          "current_price": 68.5,
+          "current_value": 530.0,
+          "percent_pnl": 17.7
         }
       ],
       "recent_trades": [
         {
-          "time_cn": "01-02 11:31",
-          "side": "BUY",
-          "outcome": "No",
-          "price_cents": 36.0,
-          "usd": 21.0,
-          "title": "Will the highest temperature in Tokyo be 9°C on January 3?"
-        },
-        {
-          "time_cn": "01-02 11:03",
+          "time_cn": "01-02 18:56",
           "side": "BUY",
           "outcome": "Yes",
-          "price_cents": 39.0,
+          "price_cents": 25.0,
+          "usd": 20.0,
+          "title": "Will the highest temperature in Lucknow be 21°C on January 3?"
+        },
+        {
+          "time_cn": "01-02 18:42",
+          "side": "BUY",
+          "outcome": "No",
+          "price_cents": 57.0,
+          "usd": 1.0,
+          "title": "Will the highest temperature in Kuala Lumpur be 34°C on January "
+        },
+        {
+          "time_cn": "01-02 18:42",
+          "side": "BUY",
+          "outcome": "No",
+          "price_cents": 57.0,
           "usd": 4.0,
-          "title": "Will the highest temperature in Wellington be 21°C on January 3?"
+          "title": "Will the highest temperature in Kuala Lumpur be 34°C on January "
         },
         {
-          "time_cn": "01-02 11:01",
+          "time_cn": "01-02 18:39",
           "side": "BUY",
           "outcome": "Yes",
-          "price_cents": 40.0,
+          "price_cents": 27.0,
+          "usd": 0.0,
+          "title": "Will the highest temperature in Toronto be 0°C on January 3?"
+        },
+        {
+          "time_cn": "01-02 18:39",
+          "side": "BUY",
+          "outcome": "Yes",
+          "price_cents": 27.0,
           "usd": 3.0,
-          "title": "Will the highest temperature in London be 5°C on January 3?"
-        },
-        {
-          "time_cn": "01-02 11:00",
-          "side": "BUY",
-          "outcome": "No",
-          "price_cents": 54.0,
-          "usd": 212.0,
-          "title": "Will the highest temperature in London be 6°C on January 3?"
-        },
-        {
-          "time_cn": "01-02 11:00",
-          "side": "BUY",
-          "outcome": "Yes",
-          "price_cents": 39.3,
-          "usd": 25.0,
-          "title": "Will the highest temperature in London be 5°C on January 3?"
+          "title": "Will the highest temperature in Toronto be 0°C on January 3?"
         }
       ],
       "days_tracked": 14,
-      "pnl_change_since_tracked": -8637.0,
+      "pnl_change_since_tracked": -11471.0,
       "history_7d": [
         {
           "date": "2026-12-27",
@@ -1967,353 +2274,10 @@
         },
         {
           "date": "2027-01-02",
-          "pnl": 8547.0,
+          "pnl": 5713.0,
           "volume": 4043.0,
-          "roi_pct": 211.4,
-          "rank": 14
-        }
-      ]
-    },
-    {
-      "user_id": "0x30c2770b1a43816fab5e757cca9fe423ce8306a5",
-      "user_name": "LlamaLoco0000",
-      "category": "CRYPTO",
-      "tier": "CRYPTO",
-      "cluster_id": null,
-      "rank": 1,
-      "verified": false,
-      "pnl_30d": 393062.0,
-      "volume_30d": 322910.0,
-      "pnl_all_time": null,
-      "roi_pct": 121.72,
-      "profile_url": "https://polymarket.com/profile/0x30c2770b1a43816fab5e757cca9fe423ce8306a5",
-      "dna": {
-        "style_tag": "低价高赔率狙击手",
-        "archetype": "DIRECTIONAL_WHALE",
-        "archetype_label": "🧭 综合方向巨鲸",
-        "is_warning_hedge": false,
-        "is_redeem_only": false,
-        "is_dormant": false,
-        "last_trade_date": "2027-01-02",
-        "days_since_last_trade": 0,
-        "execution_mode": "MAKER_PASSIVE",
-        "execution_label": "🧱 被动Maker限价",
-        "exact_1c_pct": 82.5,
-        "resting_limit_ratio": 0.857,
-        "reward_usd": 161.98,
-        "maker_rebate_usd": 0,
-        "median_lead_hours": null,
-        "lead_window_tag": "-",
-        "portfolio_structure": "PURE_YES",
-        "portfolio_structure_label": "🎯 纯YES狙击",
-        "dist_shift_events": 0,
-        "merge_count": 0,
-        "settled_cities": 0,
-        "city_win_rate_pct": null,
-        "sample_realized_roi_pct": null,
-        "value_score": {
-          "grade": "B",
-          "capacity_tier": "高($1k+)",
-          "tail_risk": "中",
-          "summary_cn": "常规盈利样本，需继续累积30天稳定性"
-        },
-        "no_ratio_pct": 6.0,
-        "yes_ratio_pct": 94.0,
-        "avg_entry_cents": 24.1,
-        "p25_price_cents": 18.0,
-        "p50_price_cents": 23.0,
-        "p75_price_cents": 32.0,
-        "avg_trade_usd": 978.6,
-        "median_trade_usd": 9.1,
-        "p25_trade_usd": 1.9,
-        "p90_trade_usd": 2000.0,
-        "legs_per_city": 1.4,
-        "weather_ratio_pct": 0.0,
-        "highest_temp_count": 0,
-        "lowest_temp_count": 0,
-        "top_utc_hours": [
-          "22Z",
-          "07Z",
-          "14Z",
-          "08Z"
-        ],
-        "nwp_aligned_pct": 47.4,
-        "buy_count": 116,
-        "sell_count": 27
-      },
-      "city_xray": [
-        {
-          "event_title": "French Presidential Election Winner",
-          "leg_count": 8,
-          "total_value": 846545.0,
-          "is_multi_bucket_spread": true,
-          "has_synthetic_lock": false,
-          "lock_cost_cents": null,
-          "locked_roi_pct": null,
-          "legs": [
-            {
-              "outcome": "No",
-              "bucket": "rench presidential election?",
-              "avg_price": 58.0,
-              "current_price": 51.8,
-              "current_value": 414908.0,
-              "percent_pnl": -10.5
-            },
-            {
-              "outcome": "No",
-              "bucket": "rench presidential election?",
-              "avg_price": 89.8,
-              "current_price": 71.8,
-              "current_value": 366635.0,
-              "percent_pnl": -20.1
-            },
-            {
-              "outcome": "Yes",
-              "bucket": "rench presidential election?",
-              "avg_price": 11.6,
-              "current_price": 8.5,
-              "current_value": 45168.0,
-              "percent_pnl": -26.7
-            },
-            {
-              "outcome": "Yes",
-              "bucket": "rench presidential election?",
-              "avg_price": 5.9,
-              "current_price": 6.1,
-              "current_value": 12864.0,
-              "percent_pnl": 3.7
-            },
-            {
-              "outcome": "Yes",
-              "bucket": "rench presidential election?",
-              "avg_price": 3.6,
-              "current_price": 0.4,
-              "current_value": 4506.0,
-              "percent_pnl": -87.5
-            },
-            {
-              "outcome": "Yes",
-              "bucket": "rench presidential election?",
-              "avg_price": 1.9,
-              "current_price": 1.4,
-              "current_value": 1815.0,
-              "percent_pnl": -28.3
-            }
-          ]
-        },
-        {
-          "event_title": "Iran leadership change by...?",
-          "leg_count": 2,
-          "total_value": 264898.0,
-          "is_multi_bucket_spread": true,
-          "has_synthetic_lock": false,
-          "lock_cost_cents": null,
-          "locked_roi_pct": null,
-          "legs": [
-            {
-              "outcome": "Yes",
-              "bucket": "ge by December 31, 2027?",
-              "avg_price": 33.0,
-              "current_price": 80.5,
-              "current_value": 157525.0,
-              "percent_pnl": 143.8
-            },
-            {
-              "outcome": "Yes",
-              "bucket": "change by June 30, 2027?",
-              "avg_price": 21.2,
-              "current_price": 78.0,
-              "current_value": 107373.0,
-              "percent_pnl": 267.4
-            }
-          ]
-        },
-        {
-          "event_title": "Will the Iranian regime fall before 2028?",
-          "leg_count": 1,
-          "total_value": 77517.0,
-          "is_multi_bucket_spread": false,
-          "has_synthetic_lock": false,
-          "lock_cost_cents": null,
-          "locked_roi_pct": null,
-          "legs": [
-            {
-              "outcome": "Yes",
-              "bucket": "regime fall before 2028?",
-              "avg_price": 19.0,
-              "current_price": 23.5,
-              "current_value": 77517.0,
-              "percent_pnl": 23.4
-            }
-          ]
-        },
-        {
-          "event_title": "Will the Iranian regime fall by June 30, 2027?",
-          "leg_count": 1,
-          "total_value": 46151.0,
-          "is_multi_bucket_spread": false,
-          "has_synthetic_lock": false,
-          "lock_cost_cents": null,
-          "locked_roi_pct": null,
-          "legs": [
-            {
-              "outcome": "Yes",
-              "bucket": "e fall by June 30, 2027?",
-              "avg_price": 10.3,
-              "current_price": 14.5,
-              "current_value": 46151.0,
-              "percent_pnl": 40.0
-            }
-          ]
-        },
-        {
-          "event_title": "Russia military action against EU country by...?",
-          "leg_count": 1,
-          "total_value": 32014.0,
-          "is_multi_bucket_spread": false,
-          "has_synthetic_lock": false,
-          "lock_cost_cents": null,
-          "locked_roi_pct": null,
-          "legs": [
-            {
-              "outcome": "Yes",
-              "bucket": "ry by December 31, 2027?",
-              "avg_price": 37.2,
-              "current_price": 30.5,
-              "current_value": 32014.0,
-              "percent_pnl": -18.0
-            }
-          ]
-        }
-      ],
-      "active_positions": [
-        {
-          "title": "Will Marine Le Pen win the 2027 French presidential election?",
-          "outcome": "No",
-          "avg_price": 58.0,
-          "current_price": 51.8,
-          "current_value": 414908.0,
-          "percent_pnl": -10.5
-        },
-        {
-          "title": "Will David Lisnard win the 2027 French presidential election?",
-          "outcome": "No",
-          "avg_price": 89.8,
-          "current_price": 71.8,
-          "current_value": 366635.0,
-          "percent_pnl": -20.1
-        },
-        {
-          "title": "Iran leadership change by December 31, 2027?",
-          "outcome": "Yes",
-          "avg_price": 33.0,
-          "current_price": 80.5,
-          "current_value": 157525.0,
-          "percent_pnl": 143.8
-        },
-        {
-          "title": "Iran leadership change by June 30, 2027?",
-          "outcome": "Yes",
-          "avg_price": 21.2,
-          "current_price": 78.0,
-          "current_value": 107373.0,
-          "percent_pnl": 267.4
-        },
-        {
-          "title": "Will the Iranian regime fall before 2028?",
-          "outcome": "Yes",
-          "avg_price": 19.0,
-          "current_price": 23.5,
-          "current_value": 77517.0,
-          "percent_pnl": 23.4
-        }
-      ],
-      "recent_trades": [
-        {
-          "time_cn": "01-02 11:22",
-          "side": "BUY",
-          "outcome": "Yes",
-          "price_cents": 15.0,
-          "usd": 0.0,
-          "title": "Will China blockade Taiwan by December 31, 2027?"
-        },
-        {
-          "time_cn": "01-02 11:00",
-          "side": "BUY",
-          "outcome": "Yes",
-          "price_cents": 15.0,
-          "usd": 6.0,
-          "title": "Will China blockade Taiwan by December 31, 2027?"
-        },
-        {
-          "time_cn": "01-02 09:26",
-          "side": "BUY",
-          "outcome": "Yes",
-          "price_cents": 22.0,
-          "usd": 0.0,
-          "title": "Jensen Huang announced resignation or removal again by June 30, "
-        },
-        {
-          "time_cn": "01-02 08:41",
-          "side": "BUY",
-          "outcome": "Yes",
-          "price_cents": 25.0,
-          "usd": 15.0,
-          "title": "Will the US federal government take a stake in NVIDIA by June 30"
-        },
-        {
-          "time_cn": "01-02 07:42",
-          "side": "BUY",
-          "outcome": "Yes",
-          "price_cents": 17.0,
-          "usd": 6953.0,
-          "title": "Will China blockade Taiwan by December 31, 2027?"
-        }
-      ],
-      "days_tracked": 6,
-      "pnl_change_since_tracked": 11420.0,
-      "history_7d": [
-        {
-          "date": "2026-12-28",
-          "pnl": 381642.0,
-          "volume": 296447.0,
-          "roi_pct": 128.74,
-          "rank": 4
-        },
-        {
-          "date": "2026-12-29",
-          "pnl": 361687.0,
-          "volume": 296447.0,
-          "roi_pct": 122.01,
-          "rank": 4
-        },
-        {
-          "date": "2026-12-30",
-          "pnl": 364983.0,
-          "volume": 296447.0,
-          "roi_pct": 123.12,
-          "rank": 4
-        },
-        {
-          "date": "2026-12-31",
-          "pnl": 389856.0,
-          "volume": 322910.0,
-          "roi_pct": 120.73,
-          "rank": 3
-        },
-        {
-          "date": "2027-01-01",
-          "pnl": 411496.0,
-          "volume": 322910.0,
-          "roi_pct": 127.43,
-          "rank": 1
-        },
-        {
-          "date": "2027-01-02",
-          "pnl": 393062.0,
-          "volume": 322910.0,
-          "roi_pct": 121.72,
-          "rank": 1
+          "roi_pct": 141.3,
+          "rank": 20
         }
       ]
     },
@@ -2323,12 +2287,12 @@
       "category": "CRYPTO",
       "tier": "CRYPTO",
       "cluster_id": null,
-      "rank": 2,
+      "rank": 1,
       "verified": false,
-      "pnl_30d": 365831.0,
+      "pnl_30d": 399164.0,
       "volume_30d": 1598939.0,
       "pnl_all_time": null,
-      "roi_pct": 22.88,
+      "roi_pct": 24.96,
       "profile_url": "https://polymarket.com/profile/0xa1637e689a20a163ff07daab425c610c5ea44dd3",
       "dna": {
         "style_tag": "中段赔率价值派",
@@ -2341,8 +2305,8 @@
         "days_since_last_trade": 0,
         "execution_mode": "HYBRID",
         "execution_label": "🔀 混合执行",
-        "exact_1c_pct": 51.2,
-        "resting_limit_ratio": 0.538,
+        "exact_1c_pct": 58.1,
+        "resting_limit_ratio": 0.4,
         "reward_usd": 0,
         "maker_rebate_usd": 0,
         "median_lead_hours": null,
@@ -2350,7 +2314,7 @@
         "portfolio_structure": "SINGLE_LEG",
         "portfolio_structure_label": "常规单腿",
         "dist_shift_events": 0,
-        "merge_count": 29,
+        "merge_count": 26,
         "settled_cities": 0,
         "city_win_rate_pct": null,
         "sample_realized_roi_pct": null,
@@ -2360,34 +2324,93 @@
           "tail_risk": "中",
           "summary_cn": "常规盈利样本，需继续累积30天稳定性"
         },
-        "no_ratio_pct": 28.1,
-        "yes_ratio_pct": 71.9,
-        "avg_entry_cents": 46.7,
-        "p25_price_cents": 4.7,
-        "p50_price_cents": 49.0,
-        "p75_price_cents": 79.8,
-        "avg_trade_usd": 126.9,
-        "median_trade_usd": 21.7,
-        "p25_trade_usd": 1.2,
-        "p90_trade_usd": 205.8,
-        "legs_per_city": 1.93,
+        "no_ratio_pct": 41.1,
+        "yes_ratio_pct": 58.9,
+        "avg_entry_cents": 60.5,
+        "p25_price_cents": 11.8,
+        "p50_price_cents": 83.0,
+        "p75_price_cents": 90.7,
+        "avg_trade_usd": 211.5,
+        "median_trade_usd": 30.7,
+        "p25_trade_usd": 5.1,
+        "p90_trade_usd": 561.1,
+        "legs_per_city": 2.21,
         "weather_ratio_pct": 0.0,
         "highest_temp_count": 0,
         "lowest_temp_count": 0,
         "top_utc_hours": [
-          "02Z",
-          "03Z",
-          "01Z"
+          "10Z",
+          "09Z",
+          "08Z"
         ],
-        "nwp_aligned_pct": 69.4,
-        "buy_count": 121,
+        "nwp_aligned_pct": 8.9,
+        "buy_count": 124,
         "sell_count": 0
       },
       "city_xray": [
         {
+          "event_title": "What price will Bitcoin hit in January?",
+          "leg_count": 6,
+          "total_value": 43652.0,
+          "is_multi_bucket_spread": true,
+          "has_synthetic_lock": false,
+          "lock_cost_cents": null,
+          "locked_roi_pct": null,
+          "legs": [
+            {
+              "outcome": "No",
+              "bucket": "in reach $60,000 in January?",
+              "avg_price": 85.4,
+              "current_price": 88.5,
+              "current_value": 16505.0,
+              "percent_pnl": 3.6
+            },
+            {
+              "outcome": "No",
+              "bucket": "in reach $55,000 in January?",
+              "avg_price": 67.8,
+              "current_price": 69.5,
+              "current_value": 6160.0,
+              "percent_pnl": 2.5
+            },
+            {
+              "outcome": "No",
+              "bucket": "in reach $57,500 in January?",
+              "avg_price": 77.9,
+              "current_price": 81.5,
+              "current_value": 5771.0,
+              "percent_pnl": 4.7
+            },
+            {
+              "outcome": "No",
+              "bucket": "n dip to $40,000 in January?",
+              "avg_price": 75.1,
+              "current_price": 66.5,
+              "current_value": 5679.0,
+              "percent_pnl": -11.5
+            },
+            {
+              "outcome": "Yes",
+              "bucket": "n dip to $42,500 in January?",
+              "avg_price": 51.0,
+              "current_price": 51.5,
+              "current_value": 4893.0,
+              "percent_pnl": 0.9
+            },
+            {
+              "outcome": "No",
+              "bucket": "n dip to $37,500 in January?",
+              "avg_price": 82.7,
+              "current_price": 78.5,
+              "current_value": 4644.0,
+              "percent_pnl": -5.1
+            }
+          ]
+        },
+        {
           "event_title": "Bitcoin above ___ on January 2?",
           "leg_count": 5,
-          "total_value": 39287.0,
+          "total_value": 40253.0,
           "is_multi_bucket_spread": true,
           "has_synthetic_lock": false,
           "lock_cost_cents": null,
@@ -2397,33 +2420,33 @@
               "outcome": "Yes",
               "bucket": "above $44,000",
               "avg_price": 97.1,
-              "current_price": 97.5,
-              "current_value": 19481.0,
-              "percent_pnl": 0.4
+              "current_price": 99.3,
+              "current_value": 19831.0,
+              "percent_pnl": 2.2
             },
             {
               "outcome": "Yes",
               "bucket": "above $46,000",
               "avg_price": 95.6,
-              "current_price": 85.4,
-              "current_value": 6958.0,
-              "percent_pnl": -10.7
+              "current_price": 94.1,
+              "current_value": 7548.0,
+              "percent_pnl": -1.6
             },
             {
               "outcome": "No",
               "bucket": "above $52,000",
               "avg_price": 92.2,
-              "current_price": 99.9,
-              "current_value": 5387.0,
-              "percent_pnl": 8.3
+              "current_price": 100.0,
+              "current_value": 5392.0,
+              "percent_pnl": 8.4
             },
             {
               "outcome": "Yes",
               "bucket": "above $42,000",
               "avg_price": 96.2,
-              "current_price": 99.3,
-              "current_value": 4140.0,
-              "percent_pnl": 3.3
+              "current_price": 99.8,
+              "current_value": 4161.0,
+              "percent_pnl": 3.8
             },
             {
               "outcome": "No",
@@ -2436,111 +2459,9 @@
           ]
         },
         {
-          "event_title": "What price will Bitcoin hit in January?",
-          "leg_count": 5,
-          "total_value": 34834.0,
-          "is_multi_bucket_spread": true,
-          "has_synthetic_lock": false,
-          "lock_cost_cents": null,
-          "locked_roi_pct": null,
-          "legs": [
-            {
-              "outcome": "No",
-              "bucket": "in reach $60,000 in January?",
-              "avg_price": 85.4,
-              "current_price": 86.5,
-              "current_value": 16132.0,
-              "percent_pnl": 1.3
-            },
-            {
-              "outcome": "No",
-              "bucket": "n dip to $40,000 in January?",
-              "avg_price": 75.1,
-              "current_price": 63.5,
-              "current_value": 5423.0,
-              "percent_pnl": -15.5
-            },
-            {
-              "outcome": "No",
-              "bucket": "in reach $57,500 in January?",
-              "avg_price": 77.7,
-              "current_price": 79.5,
-              "current_value": 5357.0,
-              "percent_pnl": 2.3
-            },
-            {
-              "outcome": "No",
-              "bucket": "in reach $55,000 in January?",
-              "avg_price": 67.3,
-              "current_price": 66.5,
-              "current_value": 4304.0,
-              "percent_pnl": -1.2
-            },
-            {
-              "outcome": "No",
-              "bucket": "n dip to $37,500 in January?",
-              "avg_price": 84.4,
-              "current_price": 77.0,
-              "current_value": 3618.0,
-              "percent_pnl": -8.8
-            }
-          ]
-        },
-        {
-          "event_title": "What price will Bitcoin hit December 28-January 3?",
-          "leg_count": 5,
-          "total_value": 26821.0,
-          "is_multi_bucket_spread": true,
-          "has_synthetic_lock": false,
-          "lock_cost_cents": null,
-          "locked_roi_pct": null,
-          "legs": [
-            {
-              "outcome": "No",
-              "bucket": "6,000 December 28-January 3?",
-              "avg_price": 89.1,
-              "current_price": 99.5,
-              "current_value": 7436.0,
-              "percent_pnl": 11.6
-            },
-            {
-              "outcome": "No",
-              "bucket": "8,000 December 28-January 3?",
-              "avg_price": 95.0,
-              "current_price": 99.6,
-              "current_value": 5425.0,
-              "percent_pnl": 4.9
-            },
-            {
-              "outcome": "No",
-              "bucket": "2,000 December 28-January 3?",
-              "avg_price": 98.7,
-              "current_price": 99.9,
-              "current_value": 5413.0,
-              "percent_pnl": 1.2
-            },
-            {
-              "outcome": "No",
-              "bucket": "0,000 December 28-January 3?",
-              "avg_price": 97.8,
-              "current_price": 99.9,
-              "current_value": 4838.0,
-              "percent_pnl": 2.1
-            },
-            {
-              "outcome": "No",
-              "bucket": "4,000 December 28-January 3?",
-              "avg_price": 82.2,
-              "current_price": 84.5,
-              "current_value": 3709.0,
-              "percent_pnl": 2.8
-            }
-          ]
-        },
-        {
           "event_title": "Bitcoin above ___ on January 6?",
           "leg_count": 4,
-          "total_value": 25042.0,
+          "total_value": 25238.0,
           "is_multi_bucket_spread": true,
           "has_synthetic_lock": false,
           "lock_cost_cents": null,
@@ -2558,32 +2479,32 @@
               "outcome": "No",
               "bucket": "above $52,000",
               "avg_price": 63.3,
-              "current_price": 92.5,
-              "current_value": 7531.0,
-              "percent_pnl": 46.2
+              "current_price": 94.5,
+              "current_value": 7694.0,
+              "percent_pnl": 49.3
             },
             {
               "outcome": "Yes",
               "bucket": "above $40,000",
               "avg_price": 97.6,
-              "current_price": 96.7,
-              "current_value": 4441.0,
-              "percent_pnl": -1.0
+              "current_price": 96.9,
+              "current_value": 4450.0,
+              "percent_pnl": -0.8
             },
             {
               "outcome": "Yes",
               "bucket": "above $44,000",
               "avg_price": 93.9,
-              "current_price": 86.0,
-              "current_value": 4068.0,
-              "percent_pnl": -8.5
+              "current_price": 86.5,
+              "current_value": 4092.0,
+              "percent_pnl": -7.9
             }
           ]
         },
         {
           "event_title": "What price will Ethereum hit in January?",
           "leg_count": 5,
-          "total_value": 19954.0,
+          "total_value": 24295.0,
           "is_multi_bucket_spread": true,
           "has_synthetic_lock": false,
           "lock_cost_cents": null,
@@ -2592,42 +2513,77 @@
             {
               "outcome": "No",
               "bucket": "eum reach $1,800 in January?",
-              "avg_price": 47.3,
-              "current_price": 61.5,
-              "current_value": 5249.0,
-              "percent_pnl": 30.0
+              "avg_price": 53.3,
+              "current_price": 64.5,
+              "current_value": 8921.0,
+              "percent_pnl": 21.0
             },
             {
               "outcome": "No",
               "bucket": "um dip to $1,300 in January?",
-              "avg_price": 66.4,
-              "current_price": 61.5,
-              "current_value": 3942.0,
-              "percent_pnl": -7.3
+              "avg_price": 65.6,
+              "current_price": 60.0,
+              "current_value": 4454.0,
+              "percent_pnl": -8.6
             },
             {
               "outcome": "No",
               "bucket": "um dip to $1,200 in January?",
               "avg_price": 79.3,
-              "current_price": 78.5,
-              "current_value": 3857.0,
-              "percent_pnl": -1.0
+              "current_price": 79.5,
+              "current_value": 3974.0,
+              "percent_pnl": 0.3
             },
             {
               "outcome": "No",
               "bucket": "eum reach $2,500 in January?",
               "avg_price": 97.4,
-              "current_price": 98.4,
-              "current_value": 3679.0,
-              "percent_pnl": 1.0
+              "current_price": 98.8,
+              "current_value": 3692.0,
+              "percent_pnl": 1.4
             },
             {
               "outcome": "No",
               "bucket": "eum reach $2,400 in January?",
               "avg_price": 96.8,
-              "current_price": 97.9,
-              "current_value": 3227.0,
-              "percent_pnl": 1.1
+              "current_price": 98.7,
+              "current_value": 3254.0,
+              "percent_pnl": 1.9
+            }
+          ]
+        },
+        {
+          "event_title": "What price will Bitcoin hit on January 2?",
+          "leg_count": 3,
+          "total_value": 22077.0,
+          "is_multi_bucket_spread": true,
+          "has_synthetic_lock": false,
+          "lock_cost_cents": null,
+          "locked_roi_pct": null,
+          "legs": [
+            {
+              "outcome": "No",
+              "bucket": "dip to $44,000 on January 2?",
+              "avg_price": 92.0,
+              "current_price": 95.5,
+              "current_value": 13178.0,
+              "percent_pnl": 3.8
+            },
+            {
+              "outcome": "No",
+              "bucket": "dip to $43,000 on January 2?",
+              "avg_price": 96.4,
+              "current_price": 98.0,
+              "current_value": 5039.0,
+              "percent_pnl": 1.7
+            },
+            {
+              "outcome": "No",
+              "bucket": "dip to $42,000 on January 2?",
+              "avg_price": 97.9,
+              "current_price": 98.9,
+              "current_value": 3860.0,
+              "percent_pnl": 0.9
             }
           ]
         }
@@ -2637,17 +2593,25 @@
           "title": "Will the price of Bitcoin be above $44,000 on January 2?",
           "outcome": "Yes",
           "avg_price": 97.1,
-          "current_price": 97.5,
-          "current_value": 19481.0,
-          "percent_pnl": 0.4
+          "current_price": 99.3,
+          "current_value": 19831.0,
+          "percent_pnl": 2.2
         },
         {
           "title": "Will Bitcoin reach $60,000 in January?",
           "outcome": "No",
           "avg_price": 85.4,
-          "current_price": 86.5,
-          "current_value": 16132.0,
-          "percent_pnl": 1.3
+          "current_price": 88.5,
+          "current_value": 16505.0,
+          "percent_pnl": 3.6
+        },
+        {
+          "title": "Will Bitcoin dip to $44,000 on January 2?",
+          "outcome": "No",
+          "avg_price": 92.0,
+          "current_price": 95.5,
+          "current_value": 13178.0,
+          "percent_pnl": 3.8
         },
         {
           "title": "Will the price of Bitcoin be above $42,000 on January 6?",
@@ -2658,66 +2622,58 @@
           "percent_pnl": -2.5
         },
         {
-          "title": "Will the price of Bitcoin be above $52,000 on January 6?",
+          "title": "Will Ethereum reach $1,800 in January?",
           "outcome": "No",
-          "avg_price": 63.3,
-          "current_price": 92.5,
-          "current_value": 7531.0,
-          "percent_pnl": 46.2
-        },
-        {
-          "title": "Will Bitcoin reach $56,000 December 28-January 3?",
-          "outcome": "No",
-          "avg_price": 89.1,
-          "current_price": 99.5,
-          "current_value": 7436.0,
-          "percent_pnl": 11.6
+          "avg_price": 53.3,
+          "current_price": 64.5,
+          "current_value": 8921.0,
+          "percent_pnl": 21.0
         }
       ],
       "recent_trades": [
         {
-          "time_cn": "01-02 11:34",
+          "time_cn": "01-02 18:58",
           "side": "BUY",
-          "outcome": "Yes",
-          "price_cents": 1.5,
-          "usd": 0.0,
-          "title": "Will Ethereum dip to $1,500 on January 1?"
+          "outcome": "No",
+          "price_cents": 99.0,
+          "usd": 149.0,
+          "title": "Will Ethereum dip to $1,350 on January 2?"
         },
         {
-          "time_cn": "01-02 11:33",
+          "time_cn": "01-02 18:54",
           "side": "BUY",
           "outcome": "Yes",
-          "price_cents": 1.5,
-          "usd": 0.0,
-          "title": "Will Ethereum dip to $1,500 on January 1?"
+          "price_cents": 11.8,
+          "usd": 103.0,
+          "title": "Will Bitcoin dip to $44,000 December 28-January 3?"
         },
         {
-          "time_cn": "01-02 11:27",
+          "time_cn": "01-02 18:53",
           "side": "BUY",
           "outcome": "Yes",
-          "price_cents": 1.5,
-          "usd": 0.0,
-          "title": "Will Ethereum dip to $1,500 on January 1?"
+          "price_cents": 11.8,
+          "usd": 5.0,
+          "title": "Will Bitcoin dip to $44,000 December 28-January 3?"
         },
         {
-          "time_cn": "01-02 11:26",
+          "time_cn": "01-02 18:53",
           "side": "BUY",
           "outcome": "Yes",
-          "price_cents": 50.0,
+          "price_cents": 43.0,
+          "usd": 2.0,
+          "title": "Will Bitcoin reach $48,000 on January 2?"
+        },
+        {
+          "time_cn": "01-02 18:52",
+          "side": "BUY",
+          "outcome": "Yes",
+          "price_cents": 11.8,
           "usd": 6.0,
-          "title": "Will Bitcoin dip to $46,000 December 28-January 3?"
-        },
-        {
-          "time_cn": "01-02 11:26",
-          "side": "BUY",
-          "outcome": "Yes",
-          "price_cents": 79.8,
-          "usd": 32.0,
-          "title": "Will the price of Ethereum be above $1,500 on January 3?"
+          "title": "Will Bitcoin dip to $44,000 December 28-January 3?"
         }
       ],
       "days_tracked": 14,
-      "pnl_change_since_tracked": -441038.0,
+      "pnl_change_since_tracked": -407705.0,
       "history_7d": [
         {
           "date": "2026-12-27",
@@ -2763,9 +2719,352 @@
         },
         {
           "date": "2027-01-02",
-          "pnl": 365831.0,
+          "pnl": 399164.0,
           "volume": 1598939.0,
-          "roi_pct": 22.88,
+          "roi_pct": 24.96,
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "user_id": "0x30c2770b1a43816fab5e757cca9fe423ce8306a5",
+      "user_name": "LlamaLoco0000",
+      "category": "CRYPTO",
+      "tier": "CRYPTO",
+      "cluster_id": null,
+      "rank": 2,
+      "verified": false,
+      "pnl_30d": 392798.0,
+      "volume_30d": 322910.0,
+      "pnl_all_time": null,
+      "roi_pct": 121.64,
+      "profile_url": "https://polymarket.com/profile/0x30c2770b1a43816fab5e757cca9fe423ce8306a5",
+      "dna": {
+        "style_tag": "低价高赔率狙击手",
+        "archetype": "DIRECTIONAL_WHALE",
+        "archetype_label": "🧭 综合方向巨鲸",
+        "is_warning_hedge": false,
+        "is_redeem_only": false,
+        "is_dormant": false,
+        "last_trade_date": "2027-01-02",
+        "days_since_last_trade": 0,
+        "execution_mode": "MAKER_PASSIVE",
+        "execution_label": "🧱 被动Maker限价",
+        "exact_1c_pct": 84.9,
+        "resting_limit_ratio": 0.857,
+        "reward_usd": 81.83,
+        "maker_rebate_usd": 0,
+        "median_lead_hours": null,
+        "lead_window_tag": "-",
+        "portfolio_structure": "SINGLE_LEG",
+        "portfolio_structure_label": "常规单腿",
+        "dist_shift_events": 0,
+        "merge_count": 0,
+        "settled_cities": 0,
+        "city_win_rate_pct": null,
+        "sample_realized_roi_pct": null,
+        "value_score": {
+          "grade": "B",
+          "capacity_tier": "高($1k+)",
+          "tail_risk": "中",
+          "summary_cn": "常规盈利样本，需继续累积30天稳定性"
+        },
+        "no_ratio_pct": 34.5,
+        "yes_ratio_pct": 65.5,
+        "avg_entry_cents": 22.3,
+        "p25_price_cents": 17.0,
+        "p50_price_cents": 18.0,
+        "p75_price_cents": 25.0,
+        "avg_trade_usd": 816.4,
+        "median_trade_usd": 12.6,
+        "p25_trade_usd": 2.2,
+        "p90_trade_usd": 995.7,
+        "legs_per_city": 1.33,
+        "weather_ratio_pct": 0.0,
+        "highest_temp_count": 0,
+        "lowest_temp_count": 0,
+        "top_utc_hours": [
+          "09Z",
+          "08Z",
+          "07Z",
+          "10Z"
+        ],
+        "nwp_aligned_pct": 42.0,
+        "buy_count": 119,
+        "sell_count": 27
+      },
+      "city_xray": [
+        {
+          "event_title": "French Presidential Election Winner",
+          "leg_count": 8,
+          "total_value": 842285.0,
+          "is_multi_bucket_spread": true,
+          "has_synthetic_lock": false,
+          "lock_cost_cents": null,
+          "locked_roi_pct": null,
+          "legs": [
+            {
+              "outcome": "No",
+              "bucket": "rench presidential election?",
+              "avg_price": 58.0,
+              "current_price": 52.2,
+              "current_value": 417709.0,
+              "percent_pnl": -9.9
+            },
+            {
+              "outcome": "No",
+              "bucket": "rench presidential election?",
+              "avg_price": 89.8,
+              "current_price": 70.8,
+              "current_value": 361525.0,
+              "percent_pnl": -21.3
+            },
+            {
+              "outcome": "Yes",
+              "bucket": "rench presidential election?",
+              "avg_price": 11.6,
+              "current_price": 8.5,
+              "current_value": 45168.0,
+              "percent_pnl": -26.7
+            },
+            {
+              "outcome": "Yes",
+              "bucket": "rench presidential election?",
+              "avg_price": 5.9,
+              "current_price": 5.7,
+              "current_value": 11915.0,
+              "percent_pnl": -4.0
+            },
+            {
+              "outcome": "Yes",
+              "bucket": "rench presidential election?",
+              "avg_price": 3.6,
+              "current_price": 0.4,
+              "current_value": 3504.0,
+              "percent_pnl": -90.3
+            },
+            {
+              "outcome": "Yes",
+              "bucket": "rench presidential election?",
+              "avg_price": 1.9,
+              "current_price": 1.4,
+              "current_value": 1815.0,
+              "percent_pnl": -28.3
+            }
+          ]
+        },
+        {
+          "event_title": "Iran leadership change by...?",
+          "leg_count": 2,
+          "total_value": 304319.0,
+          "is_multi_bucket_spread": true,
+          "has_synthetic_lock": false,
+          "lock_cost_cents": null,
+          "locked_roi_pct": null,
+          "legs": [
+            {
+              "outcome": "Yes",
+              "bucket": "ge by December 31, 2027?",
+              "avg_price": 33.0,
+              "current_price": 91.5,
+              "current_value": 179051.0,
+              "percent_pnl": 177.2
+            },
+            {
+              "outcome": "Yes",
+              "bucket": "change by June 30, 2027?",
+              "avg_price": 21.2,
+              "current_price": 91.0,
+              "current_value": 125268.0,
+              "percent_pnl": 328.7
+            }
+          ]
+        },
+        {
+          "event_title": "Will the Iranian regime fall before 2028?",
+          "leg_count": 1,
+          "total_value": 70920.0,
+          "is_multi_bucket_spread": false,
+          "has_synthetic_lock": false,
+          "lock_cost_cents": null,
+          "locked_roi_pct": null,
+          "legs": [
+            {
+              "outcome": "Yes",
+              "bucket": "regime fall before 2028?",
+              "avg_price": 19.0,
+              "current_price": 21.5,
+              "current_value": 70920.0,
+              "percent_pnl": 12.9
+            }
+          ]
+        },
+        {
+          "event_title": "Will the Iranian regime fall by June 30, 2027?",
+          "leg_count": 1,
+          "total_value": 38194.0,
+          "is_multi_bucket_spread": false,
+          "has_synthetic_lock": false,
+          "lock_cost_cents": null,
+          "locked_roi_pct": null,
+          "legs": [
+            {
+              "outcome": "Yes",
+              "bucket": "e fall by June 30, 2027?",
+              "avg_price": 10.3,
+              "current_price": 12.0,
+              "current_value": 38194.0,
+              "percent_pnl": 15.9
+            }
+          ]
+        },
+        {
+          "event_title": "Russia military action against EU country by...?",
+          "leg_count": 1,
+          "total_value": 34113.0,
+          "is_multi_bucket_spread": false,
+          "has_synthetic_lock": false,
+          "lock_cost_cents": null,
+          "locked_roi_pct": null,
+          "legs": [
+            {
+              "outcome": "Yes",
+              "bucket": "ry by December 31, 2027?",
+              "avg_price": 37.2,
+              "current_price": 32.5,
+              "current_value": 34113.0,
+              "percent_pnl": -12.6
+            }
+          ]
+        }
+      ],
+      "active_positions": [
+        {
+          "title": "Will Marine Le Pen win the 2027 French presidential election?",
+          "outcome": "No",
+          "avg_price": 58.0,
+          "current_price": 52.2,
+          "current_value": 417709.0,
+          "percent_pnl": -9.9
+        },
+        {
+          "title": "Will David Lisnard win the 2027 French presidential election?",
+          "outcome": "No",
+          "avg_price": 89.8,
+          "current_price": 70.8,
+          "current_value": 361525.0,
+          "percent_pnl": -21.3
+        },
+        {
+          "title": "Iran leadership change by December 31, 2027?",
+          "outcome": "Yes",
+          "avg_price": 33.0,
+          "current_price": 91.5,
+          "current_value": 179051.0,
+          "percent_pnl": 177.2
+        },
+        {
+          "title": "Iran leadership change by June 30, 2027?",
+          "outcome": "Yes",
+          "avg_price": 21.2,
+          "current_price": 91.0,
+          "current_value": 125268.0,
+          "percent_pnl": 328.7
+        },
+        {
+          "title": "Will the Iranian regime fall before 2028?",
+          "outcome": "Yes",
+          "avg_price": 19.0,
+          "current_price": 21.5,
+          "current_value": 70920.0,
+          "percent_pnl": 12.9
+        }
+      ],
+      "recent_trades": [
+        {
+          "time_cn": "01-02 18:49",
+          "side": "BUY",
+          "outcome": "No",
+          "price_cents": 17.0,
+          "usd": 0.0,
+          "title": "US x Cuba effective ceasefire continues through January 5, 2027?"
+        },
+        {
+          "time_cn": "01-02 18:49",
+          "side": "BUY",
+          "outcome": "No",
+          "price_cents": 17.0,
+          "usd": 595.0,
+          "title": "US x Cuba effective ceasefire continues through January 5, 2027?"
+        },
+        {
+          "time_cn": "01-02 18:27",
+          "side": "BUY",
+          "outcome": "No",
+          "price_cents": 17.0,
+          "usd": 10.0,
+          "title": "US x Cuba effective ceasefire continues through January 5, 2027?"
+        },
+        {
+          "time_cn": "01-02 18:04",
+          "side": "BUY",
+          "outcome": "Yes",
+          "price_cents": 0.3,
+          "usd": 8.0,
+          "title": "Will François Hollande win the most votes in the first round of "
+        },
+        {
+          "time_cn": "01-02 17:59",
+          "side": "BUY",
+          "outcome": "No",
+          "price_cents": 17.0,
+          "usd": 4.0,
+          "title": "US x Cuba effective ceasefire continues through January 5, 2027?"
+        }
+      ],
+      "days_tracked": 6,
+      "pnl_change_since_tracked": 11156.0,
+      "history_7d": [
+        {
+          "date": "2026-12-28",
+          "pnl": 381642.0,
+          "volume": 296447.0,
+          "roi_pct": 128.74,
+          "rank": 4
+        },
+        {
+          "date": "2026-12-29",
+          "pnl": 361687.0,
+          "volume": 296447.0,
+          "roi_pct": 122.01,
+          "rank": 4
+        },
+        {
+          "date": "2026-12-30",
+          "pnl": 364983.0,
+          "volume": 296447.0,
+          "roi_pct": 123.12,
+          "rank": 4
+        },
+        {
+          "date": "2026-12-31",
+          "pnl": 389856.0,
+          "volume": 322910.0,
+          "roi_pct": 120.73,
+          "rank": 3
+        },
+        {
+          "date": "2027-01-01",
+          "pnl": 411496.0,
+          "volume": 322910.0,
+          "roi_pct": 127.43,
+          "rank": 1
+        },
+        {
+          "date": "2027-01-02",
+          "pnl": 392798.0,
+          "volume": 322910.0,
+          "roi_pct": 121.64,
           "rank": 2
         }
       ]
@@ -2791,7 +3090,7 @@
         "is_redeem_only": false,
         "is_dormant": true,
         "last_trade_date": "2026-12-13",
-        "days_since_last_trade": 19,
+        "days_since_last_trade": 20,
         "execution_mode": "TAKER_SWEEPER",
         "execution_label": "⚡ 主动Taker扫盘",
         "exact_1c_pct": 25.6,
@@ -2987,28 +3286,9 @@
           ]
         },
         {
-          "event_title": "Mavericks vs. Rockets",
-          "leg_count": 1,
-          "total_value": 33500.0,
-          "is_multi_bucket_spread": false,
-          "has_synthetic_lock": false,
-          "lock_cost_cents": null,
-          "locked_roi_pct": null,
-          "legs": [
-            {
-              "outcome": "Rockets",
-              "bucket": "Spread: Mavericks (-6.5)",
-              "avg_price": 55.0,
-              "current_price": 33.5,
-              "current_value": 33500.0,
-              "percent_pnl": -39.1
-            }
-          ]
-        },
-        {
           "event_title": "Israel x Iran ceasefire continues through...?",
           "leg_count": 1,
-          "total_value": 1174.0,
+          "total_value": 1186.0,
           "is_multi_bucket_spread": false,
           "has_synthetic_lock": false,
           "lock_cost_cents": null,
@@ -3018,9 +3298,9 @@
               "outcome": "Yes",
               "bucket": "through January 1, 2027?",
               "avg_price": 93.9,
-              "current_price": 98.1,
-              "current_value": 1174.0,
-              "percent_pnl": 4.4
+              "current_price": 99.2,
+              "current_value": 1186.0,
+              "percent_pnl": 5.5
             }
           ]
         }
@@ -3035,20 +3315,12 @@
           "percent_pnl": -2.1
         },
         {
-          "title": "Spread: Mavericks (-6.5)",
-          "outcome": "Rockets",
-          "avg_price": 55.0,
-          "current_price": 33.5,
-          "current_value": 33500.0,
-          "percent_pnl": -39.1
-        },
-        {
           "title": "Israel x Iran ceasefire continues through January 1, 2027?",
           "outcome": "Yes",
           "avg_price": 93.9,
-          "current_price": 98.1,
-          "current_value": 1174.0,
-          "percent_pnl": 4.4
+          "current_price": 99.2,
+          "current_value": 1186.0,
+          "percent_pnl": 5.5
         }
       ],
       "recent_trades": [
@@ -3136,7 +3408,7 @@
         "days_since_last_trade": 0,
         "execution_mode": "HYBRID",
         "execution_label": "🔀 混合执行",
-        "exact_1c_pct": 20.9,
+        "exact_1c_pct": 20.8,
         "resting_limit_ratio": 0.5,
         "reward_usd": 5.31,
         "maker_rebate_usd": 0,
@@ -3145,7 +3417,7 @@
         "portfolio_structure": "SINGLE_LEG",
         "portfolio_structure_label": "常规单腿",
         "dist_shift_events": 0,
-        "merge_count": 0,
+        "merge_count": 1,
         "settled_cities": 0,
         "city_win_rate_pct": null,
         "sample_realized_roi_pct": null,
@@ -3155,17 +3427,17 @@
           "tail_risk": "中",
           "summary_cn": "常规盈利样本，需继续累积30天稳定性"
         },
-        "no_ratio_pct": 29.7,
-        "yes_ratio_pct": 70.3,
-        "avg_entry_cents": 37.3,
+        "no_ratio_pct": 30.0,
+        "yes_ratio_pct": 70.0,
+        "avg_entry_cents": 37.8,
         "p25_price_cents": 0.2,
         "p50_price_cents": 1.4,
         "p75_price_cents": 90.0,
-        "avg_trade_usd": 524.4,
-        "median_trade_usd": 3.3,
+        "avg_trade_usd": 566.5,
+        "median_trade_usd": 5.2,
         "p25_trade_usd": 0.1,
-        "p90_trade_usd": 1399.9,
-        "legs_per_city": 1.58,
+        "p90_trade_usd": 1408.1,
+        "legs_per_city": 1.73,
         "weather_ratio_pct": 0.0,
         "highest_temp_count": 0,
         "lowest_temp_count": 0,
@@ -3175,8 +3447,8 @@
           "18Z",
           "09Z"
         ],
-        "nwp_aligned_pct": 73.9,
-        "buy_count": 119,
+        "nwp_aligned_pct": 74.2,
+        "buy_count": 120,
         "sell_count": 10
       },
       "city_xray": [
@@ -3219,9 +3491,36 @@
           ]
         },
         {
+          "event_title": "Where will 2026 rank among the hottest years on record?",
+          "leg_count": 2,
+          "total_value": 16028.0,
+          "is_multi_bucket_spread": true,
+          "has_synthetic_lock": false,
+          "lock_cost_cents": null,
+          "locked_roi_pct": null,
+          "legs": [
+            {
+              "outcome": "Yes",
+              "bucket": "the hottest year",
+              "avg_price": 99.1,
+              "current_price": 99.4,
+              "current_value": 14958.0,
+              "percent_pnl": 0.2
+            },
+            {
+              "outcome": "No",
+              "bucket": "the second-hottest year",
+              "avg_price": 99.1,
+              "current_price": 99.7,
+              "current_value": 1070.0,
+              "percent_pnl": 0.6
+            }
+          ]
+        },
+        {
           "event_title": "Iran leadership change by...?",
           "leg_count": 4,
-          "total_value": 10058.0,
+          "total_value": 11518.0,
           "is_multi_bucket_spread": true,
           "has_synthetic_lock": false,
           "lock_cost_cents": null,
@@ -3231,68 +3530,33 @@
               "outcome": "Yes",
               "bucket": "ge by December 31, 2027?",
               "avg_price": 77.7,
-              "current_price": 80.5,
-              "current_value": 8502.0,
-              "percent_pnl": 3.7
+              "current_price": 91.5,
+              "current_value": 9664.0,
+              "percent_pnl": 17.8
             },
             {
               "outcome": "Yes",
               "bucket": "hange by March 31, 2027?",
               "avg_price": 70.0,
-              "current_price": 73.5,
-              "current_value": 1102.0,
-              "percent_pnl": 5.0
+              "current_price": 87.5,
+              "current_value": 1312.0,
+              "percent_pnl": 25.0
             },
             {
               "outcome": "Yes",
               "bucket": "nge by January 31, 2027?",
               "avg_price": 60.4,
-              "current_price": 70.2,
-              "current_value": 257.0,
-              "percent_pnl": 16.2
+              "current_price": 85.3,
+              "current_value": 312.0,
+              "percent_pnl": 41.2
             },
             {
               "outcome": "Yes",
               "bucket": "change by June 30, 2027?",
               "avg_price": 73.7,
-              "current_price": 78.0,
-              "current_value": 197.0,
-              "percent_pnl": 5.8
-            }
-          ]
-        },
-        {
-          "event_title": "Where will 2026 rank among the hottest years on record?",
-          "leg_count": 3,
-          "total_value": 9942.0,
-          "is_multi_bucket_spread": true,
-          "has_synthetic_lock": false,
-          "lock_cost_cents": null,
-          "locked_roi_pct": null,
-          "legs": [
-            {
-              "outcome": "Yes",
-              "bucket": "the hottest year",
-              "avg_price": 98.8,
-              "current_price": 98.6,
-              "current_value": 9482.0,
-              "percent_pnl": -0.3
-            },
-            {
-              "outcome": "No",
-              "bucket": "the second-hottest year",
-              "avg_price": 98.5,
-              "current_price": 99.2,
-              "current_value": 455.0,
-              "percent_pnl": 0.8
-            },
-            {
-              "outcome": "Yes",
-              "bucket": "the second-hottest year",
-              "avg_price": 7.0,
-              "current_price": 0.8,
-              "current_value": 5.0,
-              "percent_pnl": -89.2
+              "current_price": 91.0,
+              "current_value": 230.0,
+              "percent_pnl": 23.5
             }
           ]
         },
@@ -3336,18 +3600,18 @@
         {
           "title": "Will 2026 be the hottest year on record?",
           "outcome": "Yes",
-          "avg_price": 98.8,
-          "current_price": 98.6,
-          "current_value": 9482.0,
-          "percent_pnl": -0.3
+          "avg_price": 99.1,
+          "current_price": 99.4,
+          "current_value": 14958.0,
+          "percent_pnl": 0.2
         },
         {
           "title": "Iran leadership change by December 31, 2027?",
           "outcome": "Yes",
           "avg_price": 77.7,
-          "current_price": 80.5,
-          "current_value": 8502.0,
-          "percent_pnl": 3.7
+          "current_price": 91.5,
+          "current_value": 9664.0,
+          "percent_pnl": 17.8
         },
         {
           "title": "Will \"Avengers: Doomsday\" not reach $1B domestic box office by January 3",
@@ -3359,6 +3623,22 @@
         }
       ],
       "recent_trades": [
+        {
+          "time_cn": "01-02 14:52",
+          "side": "BUY",
+          "outcome": "Yes",
+          "price_cents": 99.6,
+          "usd": 5412.0,
+          "title": "Will 2026 be the hottest year on record?"
+        },
+        {
+          "time_cn": "01-02 14:52",
+          "side": "BUY",
+          "outcome": "No",
+          "price_cents": 99.3,
+          "usd": 1286.0,
+          "title": "Will 2026 be the second-hottest year on record?"
+        },
         {
           "time_cn": "01-02 08:20",
           "side": "BUY",
@@ -3382,22 +3662,6 @@
           "price_cents": 70.0,
           "usd": 20.0,
           "title": "Iran leadership change by March 31, 2027?"
-        },
-        {
-          "time_cn": "01-02 08:20",
-          "side": "BUY",
-          "outcome": "Yes",
-          "price_cents": 77.0,
-          "usd": 15.0,
-          "title": "Iran leadership change by December 31, 2027?"
-        },
-        {
-          "time_cn": "01-02 08:20",
-          "side": "BUY",
-          "outcome": "Yes",
-          "price_cents": 77.0,
-          "usd": 0.0,
-          "title": "Iran leadership change by December 31, 2027?"
         }
       ],
       "days_tracked": 11,
@@ -3462,10 +3726,10 @@
       "cluster_id": null,
       "rank": 2,
       "verified": false,
-      "pnl_30d": 66592.0,
-      "volume_30d": 698794.0,
+      "pnl_30d": 66710.0,
+      "volume_30d": 698953.0,
       "pnl_all_time": null,
-      "roi_pct": 9.53,
+      "roi_pct": 9.54,
       "profile_url": "https://polymarket.com/profile/0x17b8dd10eb8657c495fe04a469c956fcc301d5d1",
       "dna": {
         "style_tag": "中段赔率价值派",
@@ -3478,8 +3742,8 @@
         "days_since_last_trade": 0,
         "execution_mode": "HYBRID",
         "execution_label": "🔀 混合执行",
-        "exact_1c_pct": 77.2,
-        "resting_limit_ratio": 0.923,
+        "exact_1c_pct": 74.7,
+        "resting_limit_ratio": 0.444,
         "reward_usd": 0,
         "maker_rebate_usd": 0,
         "median_lead_hours": null,
@@ -3487,7 +3751,7 @@
         "portfolio_structure": "SINGLE_LEG",
         "portfolio_structure_label": "常规单腿",
         "dist_shift_events": 0,
-        "merge_count": 3,
+        "merge_count": 0,
         "settled_cities": 0,
         "city_win_rate_pct": null,
         "sample_realized_roi_pct": null,
@@ -3497,34 +3761,33 @@
           "tail_risk": "中",
           "summary_cn": "常规盈利样本，需继续累积30天稳定性"
         },
-        "no_ratio_pct": 48.5,
-        "yes_ratio_pct": 51.5,
-        "avg_entry_cents": 61.5,
-        "p25_price_cents": 41.0,
-        "p50_price_cents": 66.0,
-        "p75_price_cents": 79.0,
-        "avg_trade_usd": 72.6,
-        "median_trade_usd": 18.8,
-        "p25_trade_usd": 6.5,
-        "p90_trade_usd": 145.2,
-        "legs_per_city": 1.26,
+        "no_ratio_pct": 72.5,
+        "yes_ratio_pct": 27.5,
+        "avg_entry_cents": 51.8,
+        "p25_price_cents": 52.0,
+        "p50_price_cents": 54.0,
+        "p75_price_cents": 54.0,
+        "avg_trade_usd": 25.8,
+        "median_trade_usd": 3.2,
+        "p25_trade_usd": 3.2,
+        "p90_trade_usd": 28.7,
+        "legs_per_city": 1.2,
         "weather_ratio_pct": 0.0,
         "highest_temp_count": 0,
         "lowest_temp_count": 0,
         "top_utc_hours": [
-          "02Z",
-          "01Z",
-          "03Z"
+          "09Z",
+          "10Z"
         ],
-        "nwp_aligned_pct": 78.7,
-        "buy_count": 108,
-        "sell_count": 37
+        "nwp_aligned_pct": 0.0,
+        "buy_count": 116,
+        "sell_count": 34
       },
       "city_xray": [
         {
           "event_title": "French Presidential Election Winner",
           "leg_count": 2,
-          "total_value": 21200.0,
+          "total_value": 21267.0,
           "is_multi_bucket_spread": true,
           "has_synthetic_lock": false,
           "lock_cost_cents": null,
@@ -3534,9 +3797,9 @@
               "outcome": "No",
               "bucket": "rench presidential election?",
               "avg_price": 94.7,
-              "current_price": 93.9,
-              "current_value": 14173.0,
-              "percent_pnl": -0.9
+              "current_price": 94.3,
+              "current_value": 14240.0,
+              "percent_pnl": -0.4
             },
             {
               "outcome": "No",
@@ -3570,7 +3833,7 @@
         {
           "event_title": "Who will announce Presidential run before 2028?",
           "leg_count": 3,
-          "total_value": 12694.0,
+          "total_value": 12667.0,
           "is_multi_bucket_spread": true,
           "has_synthetic_lock": false,
           "lock_cost_cents": null,
@@ -3580,9 +3843,9 @@
               "outcome": "Yes",
               "bucket": "residential run before 2028?",
               "avg_price": 74.3,
-              "current_price": 73.8,
-              "current_value": 7342.0,
-              "percent_pnl": -0.6
+              "current_price": 73.0,
+              "current_value": 7315.0,
+              "percent_pnl": -1.6
             },
             {
               "outcome": "Yes",
@@ -3603,36 +3866,36 @@
           ]
         },
         {
-          "event_title": "Trump impeached and removed by...?",
+          "event_title": "Marco Rubio out as Secretary of State by...?",
           "leg_count": 2,
-          "total_value": 12128.0,
+          "total_value": 11875.0,
           "is_multi_bucket_spread": true,
           "has_synthetic_lock": false,
           "lock_cost_cents": null,
           "locked_roi_pct": null,
           "legs": [
             {
-              "outcome": "No",
-              "bucket": "and removed before 2028?",
-              "avg_price": 78.7,
-              "current_price": 78.5,
-              "current_value": 9600.0,
-              "percent_pnl": -0.3
+              "outcome": "Yes",
+              "bucket": "State by March 31, 2027?",
+              "avg_price": 27.1,
+              "current_price": 22.5,
+              "current_value": 8446.0,
+              "percent_pnl": -16.9
             },
             {
-              "outcome": "No",
-              "bucket": "emoved by June 30, 2027?",
-              "avg_price": 89.7,
-              "current_price": 90.5,
-              "current_value": 2528.0,
-              "percent_pnl": 0.9
+              "outcome": "Yes",
+              "bucket": " State by June 30, 2027?",
+              "avg_price": 38.1,
+              "current_price": 41.5,
+              "current_value": 3429.0,
+              "percent_pnl": 8.8
             }
           ]
         },
         {
           "event_title": "Tesla and SpaceX merger officially announced by...?",
           "leg_count": 1,
-          "total_value": 11474.0,
+          "total_value": 11233.0,
           "is_multi_bucket_spread": false,
           "has_synthetic_lock": false,
           "lock_cost_cents": null,
@@ -3642,9 +3905,9 @@
               "outcome": "Yes",
               "bucket": "ed by December 31, 2027?",
               "avg_price": 59.4,
-              "current_price": 47.5,
-              "current_value": 11474.0,
-              "percent_pnl": -20.0
+              "current_price": 46.5,
+              "current_value": 11233.0,
+              "percent_pnl": -21.7
             }
           ]
         }
@@ -3662,17 +3925,17 @@
           "title": "Will François Hollande win the 2027 French presidential election?",
           "outcome": "No",
           "avg_price": 94.7,
-          "current_price": 93.9,
-          "current_value": 14173.0,
-          "percent_pnl": -0.9
+          "current_price": 94.3,
+          "current_value": 14240.0,
+          "percent_pnl": -0.4
         },
         {
           "title": "Tesla and SpaceX merger officially announced by December 31, 2027?",
           "outcome": "Yes",
           "avg_price": 59.4,
-          "current_price": 47.5,
-          "current_value": 11474.0,
-          "percent_pnl": -20.0
+          "current_price": 46.5,
+          "current_value": 11233.0,
+          "percent_pnl": -21.7
         },
         {
           "title": "Will Strait of Hormuz traffic not return to normal in 2026?",
@@ -3686,55 +3949,55 @@
           "title": "Trump impeached and removed before 2028?",
           "outcome": "No",
           "avg_price": 78.7,
-          "current_price": 78.5,
-          "current_value": 9600.0,
-          "percent_pnl": -0.3
+          "current_price": 78.8,
+          "current_value": 9182.0,
+          "percent_pnl": 0.2
         }
       ],
       "recent_trades": [
         {
-          "time_cn": "01-02 11:33",
+          "time_cn": "01-02 18:58",
+          "side": "BUY",
+          "outcome": "No",
+          "price_cents": 92.0,
+          "usd": 80.0,
+          "title": "Will Germany win the 2027 FIFA Women's World Cup?"
+        },
+        {
+          "time_cn": "01-02 18:58",
+          "side": "BUY",
+          "outcome": "No",
+          "price_cents": 92.0,
+          "usd": 287.0,
+          "title": "Will Germany win the 2027 FIFA Women's World Cup?"
+        },
+        {
+          "time_cn": "01-02 18:56",
+          "side": "BUY",
+          "outcome": "No",
+          "price_cents": 93.4,
+          "usd": 24.0,
+          "title": "Will François Hollande advance to the second round of the next F"
+        },
+        {
+          "time_cn": "01-02 18:56",
+          "side": "BUY",
+          "outcome": "No",
+          "price_cents": 93.4,
+          "usd": 91.0,
+          "title": "Will François Hollande advance to the second round of the next F"
+        },
+        {
+          "time_cn": "01-02 18:53",
           "side": "SELL",
-          "outcome": "No",
-          "price_cents": 96.5,
-          "usd": 19.0,
-          "title": "Will Anne Hathaway win Best Supporting Actress at the 32nd Criti"
-        },
-        {
-          "time_cn": "01-02 11:26",
-          "side": "SELL",
-          "outcome": "No",
-          "price_cents": 51.0,
-          "usd": 2.0,
-          "title": "Will the House impeach Donald Trump by June 30, 2027?"
-        },
-        {
-          "time_cn": "01-02 11:25",
-          "side": "BUY",
-          "outcome": "No",
-          "price_cents": 73.0,
-          "usd": 18.0,
-          "title": "Will \"Dune: Part Three\" be nominated for Best Picture at the 99t"
-        },
-        {
-          "time_cn": "01-02 11:25",
-          "side": "BUY",
-          "outcome": "No",
-          "price_cents": 62.0,
-          "usd": 25.0,
-          "title": "Next US-Iran senior diplomatic meeting by March 31, 2027?"
-        },
-        {
-          "time_cn": "01-02 11:25",
-          "side": "BUY",
-          "outcome": "No",
-          "price_cents": 65.0,
-          "usd": 23.0,
-          "title": "Next US-Iran senior diplomatic meeting by March 31, 2027?"
+          "outcome": "Yes",
+          "price_cents": 6.2,
+          "usd": 7.0,
+          "title": "Will Novak Djokovic win the 2027 Australian Open?"
         }
       ],
       "days_tracked": 14,
-      "pnl_change_since_tracked": -20513.0,
+      "pnl_change_since_tracked": -20395.0,
       "history_7d": [
         {
           "date": "2026-12-27",
@@ -3780,9 +4043,9 @@
         },
         {
           "date": "2027-01-02",
-          "pnl": 66592.0,
-          "volume": 698794.0,
-          "roi_pct": 9.53,
+          "pnl": 66710.0,
+          "volume": 698953.0,
+          "roi_pct": 9.54,
           "rank": 2
         }
       ]
@@ -3795,10 +4058,10 @@
       "cluster_id": null,
       "rank": 1,
       "verified": false,
-      "pnl_30d": 4126189.0,
-      "volume_30d": 3647611.0,
+      "pnl_30d": 4206577.0,
+      "volume_30d": 3670192.0,
       "pnl_all_time": null,
-      "roi_pct": 113.12,
+      "roi_pct": 114.61,
       "profile_url": "https://polymarket.com/profile/0xad5353afe30c2da57709e2704ef3ccdcf67eef24",
       "dna": {
         "style_tag": "中段赔率价值派",
@@ -3811,8 +4074,8 @@
         "days_since_last_trade": 0,
         "execution_mode": "HYBRID",
         "execution_label": "🔀 混合执行",
-        "exact_1c_pct": 63.0,
-        "resting_limit_ratio": 0.312,
+        "exact_1c_pct": 62.7,
+        "resting_limit_ratio": 0.5,
         "reward_usd": 0,
         "maker_rebate_usd": 0,
         "median_lead_hours": null,
@@ -3820,7 +4083,7 @@
         "portfolio_structure": "SINGLE_LEG",
         "portfolio_structure_label": "常规单腿",
         "dist_shift_events": 0,
-        "merge_count": 106,
+        "merge_count": 136,
         "settled_cities": 0,
         "city_win_rate_pct": null,
         "sample_realized_roi_pct": null,
@@ -3830,33 +4093,94 @@
           "tail_risk": "中",
           "summary_cn": "常规盈利样本，需继续累积30天稳定性"
         },
-        "no_ratio_pct": 43.7,
-        "yes_ratio_pct": 56.3,
-        "avg_entry_cents": 44.6,
-        "p25_price_cents": 20.0,
-        "p50_price_cents": 39.0,
-        "p75_price_cents": 71.0,
-        "avg_trade_usd": 13.2,
-        "median_trade_usd": 7.8,
-        "p25_trade_usd": 1.7,
-        "p90_trade_usd": 35.2,
-        "legs_per_city": 1.31,
+        "no_ratio_pct": 38.2,
+        "yes_ratio_pct": 61.8,
+        "avg_entry_cents": 41.9,
+        "p25_price_cents": 19.0,
+        "p50_price_cents": 34.0,
+        "p75_price_cents": 65.4,
+        "avg_trade_usd": 11.5,
+        "median_trade_usd": 3.4,
+        "p25_trade_usd": 1.5,
+        "p90_trade_usd": 34.0,
+        "legs_per_city": 1.25,
         "weather_ratio_pct": 0.0,
         "highest_temp_count": 0,
         "lowest_temp_count": 0,
         "top_utc_hours": [
-          "03Z",
-          "02Z"
+          "10Z"
         ],
-        "nwp_aligned_pct": 47.4,
-        "buy_count": 135,
+        "nwp_aligned_pct": 0.0,
+        "buy_count": 110,
         "sell_count": 0
       },
       "city_xray": [
         {
+          "event_title": "Iran leadership change by...?",
+          "leg_count": 3,
+          "total_value": 16628.0,
+          "is_multi_bucket_spread": true,
+          "has_synthetic_lock": false,
+          "lock_cost_cents": null,
+          "locked_roi_pct": null,
+          "legs": [
+            {
+              "outcome": "Yes",
+              "bucket": "change by June 30, 2027?",
+              "avg_price": 84.5,
+              "current_price": 91.0,
+              "current_value": 13433.0,
+              "percent_pnl": 7.7
+            },
+            {
+              "outcome": "Yes",
+              "bucket": "ge by February 28, 2027?",
+              "avg_price": 75.3,
+              "current_price": 85.5,
+              "current_value": 1732.0,
+              "percent_pnl": 13.5
+            },
+            {
+              "outcome": "No",
+              "bucket": "hange by March 31, 2027?",
+              "avg_price": 24.7,
+              "current_price": 12.5,
+              "current_value": 1463.0,
+              "percent_pnl": -49.4
+            }
+          ]
+        },
+        {
+          "event_title": "Sydney FC vs. Brisbane Roar FC - More Markets",
+          "leg_count": 2,
+          "total_value": 10870.0,
+          "is_multi_bucket_spread": true,
+          "has_synthetic_lock": false,
+          "lock_cost_cents": null,
+          "locked_roi_pct": null,
+          "legs": [
+            {
+              "outcome": "Under",
+              "bucket": "risbane Roar FC: O/U 4.5",
+              "avg_price": 92.5,
+              "current_price": 100.0,
+              "current_value": 6535.0,
+              "percent_pnl": 8.1
+            },
+            {
+              "outcome": "Under",
+              "bucket": "risbane Roar FC: O/U 2.5",
+              "avg_price": 49.6,
+              "current_price": 100.0,
+              "current_value": 4335.0,
+              "percent_pnl": 101.7
+            }
+          ]
+        },
+        {
           "event_title": "US-Cuba effective ceasefire continues through...?",
-          "leg_count": 4,
-          "total_value": 4479.0,
+          "leg_count": 3,
+          "total_value": 3928.0,
           "is_multi_bucket_spread": true,
           "has_synthetic_lock": false,
           "lock_cost_cents": null,
@@ -3866,40 +4190,32 @@
               "outcome": "No",
               "bucket": "ues through January 8, 2027?",
               "avg_price": 24.9,
-              "current_price": 21.5,
-              "current_value": 1858.0,
-              "percent_pnl": -13.8
+              "current_price": 22.5,
+              "current_value": 1931.0,
+              "percent_pnl": -9.7
             },
             {
               "outcome": "No",
               "bucket": "ues through January 5, 2027?",
               "avg_price": 21.1,
-              "current_price": 16.5,
-              "current_value": 1094.0,
-              "percent_pnl": -21.8
+              "current_price": 17.5,
+              "current_value": 1155.0,
+              "percent_pnl": -17.0
             },
             {
               "outcome": "Yes",
               "bucket": "s through February 28, 2027?",
               "avg_price": 43.3,
-              "current_price": 41.5,
-              "current_value": 822.0,
-              "percent_pnl": -4.2
-            },
-            {
-              "outcome": "No",
-              "bucket": "es through January 15, 2027?",
-              "avg_price": 35.6,
-              "current_price": 31.5,
-              "current_value": 705.0,
-              "percent_pnl": -11.6
+              "current_price": 42.5,
+              "current_value": 842.0,
+              "percent_pnl": -1.9
             }
           ]
         },
         {
           "event_title": "Canadian unwrought aluminum duty rate on December 31, 2027?",
           "leg_count": 2,
-          "total_value": 2629.0,
+          "total_value": 2525.0,
           "is_multi_bucket_spread": true,
           "has_synthetic_lock": false,
           "lock_cost_cents": null,
@@ -3908,25 +4224,25 @@
             {
               "outcome": "Yes",
               "bucket": ">20-40%",
-              "avg_price": 39.1,
-              "current_price": 39.5,
-              "current_value": 1400.0,
-              "percent_pnl": 0.9
+              "avg_price": 39.2,
+              "current_price": 40.0,
+              "current_value": 1436.0,
+              "percent_pnl": 2.1
             },
             {
               "outcome": "Yes",
               "bucket": ">40-50%",
-              "avg_price": 46.7,
-              "current_price": 49.0,
-              "current_value": 1229.0,
-              "percent_pnl": 5.0
+              "avg_price": 46.3,
+              "current_price": 49.5,
+              "current_value": 1089.0,
+              "percent_pnl": 6.8
             }
           ]
         },
         {
           "event_title": "Next General Secretary of the Chinese Communist Party?",
           "leg_count": 2,
-          "total_value": 2490.0,
+          "total_value": 2496.0,
           "is_multi_bucket_spread": true,
           "has_synthetic_lock": false,
           "lock_cost_cents": null,
@@ -3936,153 +4252,107 @@
               "outcome": "No",
               "bucket": "the next General Secretary of the Chinese Communist Party",
               "avg_price": 98.9,
-              "current_price": 98.6,
-              "current_value": 1670.0,
-              "percent_pnl": -0.4
+              "current_price": 98.7,
+              "current_value": 1673.0,
+              "percent_pnl": -0.2
             },
             {
               "outcome": "Yes",
               "bucket": "the next General Secretary of the Chinese Communist Party",
               "avg_price": 77.8,
-              "current_price": 86.8,
-              "current_value": 820.0,
-              "percent_pnl": 11.5
-            }
-          ]
-        },
-        {
-          "event_title": "Next Senate Majority Leader?",
-          "leg_count": 2,
-          "total_value": 2328.0,
-          "is_multi_bucket_spread": true,
-          "has_synthetic_lock": false,
-          "lock_cost_cents": null,
-          "locked_roi_pct": null,
-          "legs": [
-            {
-              "outcome": "Yes",
-              "bucket": "the next Senate Majority Leader",
-              "avg_price": 18.7,
-              "current_price": 100.0,
-              "current_value": 1367.0,
-              "percent_pnl": 434.3
-            },
-            {
-              "outcome": "No",
-              "bucket": "the next Senate Majority Leader",
-              "avg_price": 98.1,
-              "current_price": 100.0,
-              "current_value": 961.0,
-              "percent_pnl": 1.8
-            }
-          ]
-        },
-        {
-          "event_title": "Iran leadership change by...?",
-          "leg_count": 1,
-          "total_value": 1688.0,
-          "is_multi_bucket_spread": false,
-          "has_synthetic_lock": false,
-          "lock_cost_cents": null,
-          "locked_roi_pct": null,
-          "legs": [
-            {
-              "outcome": "Yes",
-              "bucket": "ge by December 31, 2027?",
-              "avg_price": 54.3,
-              "current_price": 80.5,
-              "current_value": 1688.0,
-              "percent_pnl": 48.2
+              "current_price": 87.1,
+              "current_value": 823.0,
+              "percent_pnl": 11.9
             }
           ]
         }
       ],
       "active_positions": [
         {
+          "title": "Iran leadership change by June 30, 2027?",
+          "outcome": "Yes",
+          "avg_price": 84.5,
+          "current_price": 91.0,
+          "current_value": 13433.0,
+          "percent_pnl": 7.7
+        },
+        {
+          "title": "Sydney FC vs. Brisbane Roar FC: O/U 4.5",
+          "outcome": "Under",
+          "avg_price": 92.5,
+          "current_price": 100.0,
+          "current_value": 6535.0,
+          "percent_pnl": 8.1
+        },
+        {
+          "title": "Sydney FC vs. Brisbane Roar FC: O/U 2.5",
+          "outcome": "Under",
+          "avg_price": 49.6,
+          "current_price": 100.0,
+          "current_value": 4335.0,
+          "percent_pnl": 101.7
+        },
+        {
+          "title": "Texas vs. Wake Forest: O/U 43.5",
+          "outcome": "Over",
+          "avg_price": 70.8,
+          "current_price": 69.5,
+          "current_value": 1969.0,
+          "percent_pnl": -1.9
+        },
+        {
           "title": "US x Cuba effective ceasefire continues through January 8, 2027?",
           "outcome": "No",
           "avg_price": 24.9,
-          "current_price": 21.5,
-          "current_value": 1858.0,
-          "percent_pnl": -13.8
-        },
-        {
-          "title": "Iran leadership change by December 31, 2027?",
-          "outcome": "Yes",
-          "avg_price": 54.3,
-          "current_price": 80.5,
-          "current_value": 1688.0,
-          "percent_pnl": 48.2
-        },
-        {
-          "title": "Will Ding Xuexiang be the next General Secretary of the Chinese Communis",
-          "outcome": "No",
-          "avg_price": 98.9,
-          "current_price": 98.6,
-          "current_value": 1670.0,
-          "percent_pnl": -0.4
-        },
-        {
-          "title": "Next Russia-Ukraine senior diplomatic meeting by January 31, 2027?",
-          "outcome": "No",
-          "avg_price": 28.2,
-          "current_price": 32.5,
-          "current_value": 1551.0,
-          "percent_pnl": 15.2
-        },
-        {
-          "title": "Will John Lee be the next Chief Executive of Hong Kong?",
-          "outcome": "Yes",
-          "avg_price": 64.7,
-          "current_price": 60.5,
-          "current_value": 1526.0,
-          "percent_pnl": -6.6
+          "current_price": 22.5,
+          "current_value": 1931.0,
+          "percent_pnl": -9.7
         }
       ],
       "recent_trades": [
         {
-          "time_cn": "01-02 11:34",
-          "side": "BUY",
-          "outcome": "No",
-          "price_cents": 56.0,
-          "usd": 0.0,
-          "title": "Will egg prices be between $2.35 and $2.45 in December?"
-        },
-        {
-          "time_cn": "01-02 11:34",
+          "time_cn": "01-02 18:57",
           "side": "BUY",
           "outcome": "Yes",
-          "price_cents": 41.0,
-          "usd": 41.0,
-          "title": "Will egg prices be between $2.35 and $2.45 in December?"
+          "price_cents": 9.0,
+          "usd": 1.0,
+          "title": "Will OpenAI IPO in July 2027?"
         },
         {
-          "time_cn": "01-02 11:33",
+          "time_cn": "01-02 18:57",
           "side": "BUY",
-          "outcome": "No",
-          "price_cents": 87.4,
-          "usd": 17.0,
-          "title": "Will Samantha Morton win Best Supporting Actress at the 32nd Cri"
+          "outcome": "Yes",
+          "price_cents": 12.2,
+          "usd": 1.0,
+          "title": "Will OpenAI IPO in May 2027?"
         },
         {
-          "time_cn": "01-02 11:33",
+          "time_cn": "01-02 18:57",
           "side": "BUY",
-          "outcome": "No",
-          "price_cents": 88.7,
-          "usd": 4.0,
-          "title": "Will Penélope Cruz win Best Supporting Actress at the 32nd Criti"
+          "outcome": "Yes",
+          "price_cents": 11.7,
+          "usd": 1.0,
+          "title": "Will OpenAI IPO in March 2027?"
         },
         {
-          "time_cn": "01-02 11:33",
+          "time_cn": "01-02 18:57",
           "side": "BUY",
-          "outcome": "No",
-          "price_cents": 94.6,
-          "usd": 88.0,
-          "title": "10.0 or above earthquake before 2028?"
+          "outcome": "Yes",
+          "price_cents": 11.0,
+          "usd": 1.0,
+          "title": "Will OpenAI IPO in September 2027?"
+        },
+        {
+          "time_cn": "01-02 18:57",
+          "side": "BUY",
+          "outcome": "Yes",
+          "price_cents": 1.2,
+          "usd": 0.0,
+          "title": "Will OpenAI IPO in June 2027?"
         }
       ],
       "days_tracked": 14,
-      "pnl_change_since_tracked": 3986956.0,
+      "pnl_change_since_tracked": 4067344.0,
       "history_7d": [
         {
           "date": "2026-12-27",
@@ -4128,9 +4398,9 @@
         },
         {
           "date": "2027-01-02",
-          "pnl": 4126189.0,
-          "volume": 3647611.0,
-          "roi_pct": 113.12,
+          "pnl": 4206577.0,
+          "volume": 3670192.0,
+          "roi_pct": 114.61,
           "rank": 1
         }
       ]
@@ -4143,16 +4413,16 @@
       "cluster_id": null,
       "rank": 2,
       "verified": false,
-      "pnl_30d": 2624098.0,
+      "pnl_30d": 2659434.0,
       "volume_30d": 16953759.0,
       "pnl_all_time": null,
-      "roi_pct": 15.48,
+      "roi_pct": 15.69,
       "profile_url": "https://polymarket.com/profile/0x492442eab586f242b53bda933fd5de859c8a3782",
       "dna": {
         "style_tag": "中段赔率价值派",
-        "archetype": "SPORTS_CROSS_HEDGE",
-        "archetype_label": "⚠️ 疑似跨所体育对冲·勿盲跟",
-        "is_warning_hedge": true,
+        "archetype": "DIRECTIONAL_WHALE",
+        "archetype_label": "🧭 综合方向巨鲸",
+        "is_warning_hedge": false,
         "is_redeem_only": false,
         "is_dormant": false,
         "last_trade_date": "2027-01-02",
@@ -4173,10 +4443,10 @@
         "city_win_rate_pct": null,
         "sample_realized_roi_pct": null,
         "value_score": {
-          "grade": "WARN",
+          "grade": "B",
           "capacity_tier": "高($1k+)",
-          "tail_risk": "未知(对冲)",
-          "summary_cn": "对手腿疑在外盘或50/50做市，禁止单腿盲跟"
+          "tail_risk": "中",
+          "summary_cn": "常规盈利样本，需继续累积30天稳定性"
         },
         "no_ratio_pct": null,
         "yes_ratio_pct": null,
@@ -4184,9 +4454,9 @@
         "p25_price_cents": 48.0,
         "p50_price_cents": 51.0,
         "p75_price_cents": 53.0,
-        "avg_trade_usd": 32474.7,
-        "median_trade_usd": 7810.4,
-        "p25_trade_usd": 44.5,
+        "avg_trade_usd": 32367.3,
+        "median_trade_usd": 6596.7,
+        "p25_trade_usd": 33.4,
         "p90_trade_usd": 83442.1,
         "legs_per_city": 1.54,
         "weather_ratio_pct": 0.0,
@@ -4198,41 +4468,12 @@
           "19Z",
           "23Z"
         ],
-        "nwp_aligned_pct": 62.9,
-        "buy_count": 124,
+        "nwp_aligned_pct": 63.4,
+        "buy_count": 123,
         "sell_count": 0
       },
-      "city_xray": [
-        {
-          "event_title": "Celtics vs. Jazz",
-          "leg_count": 1,
-          "total_value": 26292.0,
-          "is_multi_bucket_spread": false,
-          "has_synthetic_lock": false,
-          "lock_cost_cents": null,
-          "locked_roi_pct": null,
-          "legs": [
-            {
-              "outcome": "Celtics",
-              "bucket": "Spread: Celtics (-9.5)",
-              "avg_price": 48.0,
-              "current_price": 47.5,
-              "current_value": 26292.0,
-              "percent_pnl": -1.0
-            }
-          ]
-        }
-      ],
-      "active_positions": [
-        {
-          "title": "Spread: Celtics (-9.5)",
-          "outcome": "Celtics",
-          "avg_price": 48.0,
-          "current_price": 47.5,
-          "current_value": 26292.0,
-          "percent_pnl": -1.0
-        }
-      ],
+      "city_xray": [],
+      "active_positions": [],
       "recent_trades": [
         {
           "time_cn": "01-02 10:17",
@@ -4276,7 +4517,7 @@
         }
       ],
       "days_tracked": 14,
-      "pnl_change_since_tracked": 923911.0,
+      "pnl_change_since_tracked": 959247.0,
       "history_7d": [
         {
           "date": "2026-12-27",
@@ -4322,9 +4563,9 @@
         },
         {
           "date": "2027-01-02",
-          "pnl": 2624098.0,
+          "pnl": 2659434.0,
           "volume": 16953759.0,
-          "roi_pct": 15.48,
+          "roi_pct": 15.69,
           "rank": 2
         }
       ]
@@ -4495,39 +4736,39 @@
       ]
     },
     {
-      "user_id": "0x349606c1b77f3ba668879cbc9347f15a44cf8fc4",
-      "user_name": "skk1ch",
+      "user_id": "0x5fdd66ffd0325d4e8d1d86fbec50caa31770a747",
+      "user_name": "juice-fruit",
       "category": "OVERALL",
       "tier": "OVERALL",
       "cluster_id": null,
       "rank": 5,
       "verified": false,
-      "pnl_30d": 1852316.0,
-      "volume_30d": 60466984.0,
+      "pnl_30d": 1782145.0,
+      "volume_30d": 26285113.0,
       "pnl_all_time": null,
-      "roi_pct": 3.06,
-      "profile_url": "https://polymarket.com/profile/0x349606c1b77f3ba668879cbc9347f15a44cf8fc4",
+      "roi_pct": 6.78,
+      "profile_url": "https://polymarket.com/profile/0x5fdd66ffd0325d4e8d1d86fbec50caa31770a747",
       "dna": {
-        "style_tag": "低价高赔率狙击手",
+        "style_tag": "中段赔率价值派",
         "archetype": "MM_HEDGE",
         "archetype_label": "⚠️ 机构50/50做市对冲·勿盲跟",
         "is_warning_hedge": true,
         "is_redeem_only": false,
         "is_dormant": false,
-        "last_trade_date": "2027-01-02",
+        "last_trade_date": "2027-01-01",
         "days_since_last_trade": 0,
-        "execution_mode": "HYBRID",
-        "execution_label": "🔀 混合执行",
-        "exact_1c_pct": 85.3,
-        "resting_limit_ratio": 0.0,
-        "reward_usd": 0,
-        "maker_rebate_usd": 1078.14,
+        "execution_mode": "MAKER_PASSIVE",
+        "execution_label": "🧱 被动Maker限价",
+        "exact_1c_pct": 92.7,
+        "resting_limit_ratio": 0.833,
+        "reward_usd": 4.43,
+        "maker_rebate_usd": 24.8,
         "median_lead_hours": null,
         "lead_window_tag": "-",
         "portfolio_structure": "PURE_YES",
         "portfolio_structure_label": "🎯 纯YES狙击",
         "dist_shift_events": 0,
-        "merge_count": 0,
+        "merge_count": 5,
         "settled_cities": 0,
         "city_win_rate_pct": null,
         "sample_realized_roi_pct": null,
@@ -4539,94 +4780,125 @@
         },
         "no_ratio_pct": 0.0,
         "yes_ratio_pct": 100.0,
-        "avg_entry_cents": 34.5,
-        "p25_price_cents": 10.0,
-        "p50_price_cents": 20.0,
-        "p75_price_cents": 61.0,
-        "avg_trade_usd": 5402.1,
-        "median_trade_usd": 89.4,
-        "p25_trade_usd": 4.8,
-        "p90_trade_usd": 7738.6,
-        "legs_per_city": 1.1,
+        "avg_entry_cents": 47.9,
+        "p25_price_cents": 33.0,
+        "p50_price_cents": 53.0,
+        "p75_price_cents": 60.0,
+        "avg_trade_usd": 16188.7,
+        "median_trade_usd": 250.0,
+        "p25_trade_usd": 4.9,
+        "p90_trade_usd": 45112.1,
+        "legs_per_city": 1.0,
         "weather_ratio_pct": 0.0,
         "highest_temp_count": 0,
         "lowest_temp_count": 0,
         "top_utc_hours": [
+          "19Z",
           "20Z",
-          "22Z",
-          "00Z",
-          "17Z"
+          "21Z",
+          "23Z"
         ],
-        "nwp_aligned_pct": 56.1,
-        "buy_count": 123,
-        "sell_count": 20
+        "nwp_aligned_pct": 58.9,
+        "buy_count": 124,
+        "sell_count": 0
       },
-      "city_xray": [],
-      "active_positions": [],
-      "recent_trades": [
+      "city_xray": [
         {
-          "time_cn": "01-02 08:45",
-          "side": "BUY",
-          "outcome": "Yes",
-          "price_cents": 22.2,
-          "usd": 100000.0,
-          "title": "Clippers vs. Raptors AND Magic vs. Pistons AND 76ers vs. Bucks"
-        },
-        {
-          "time_cn": "01-02 08:17",
-          "side": "BUY",
-          "outcome": "Over",
-          "price_cents": 52.0,
-          "usd": 46.0,
-          "title": "Spurs vs. Wizards: O/U 221.5"
-        },
-        {
-          "time_cn": "01-02 08:15",
-          "side": "BUY",
-          "outcome": "Over",
-          "price_cents": 41.0,
-          "usd": 1981.0,
-          "title": "Spurs vs. Wizards: O/U 221.5"
-        },
-        {
-          "time_cn": "01-02 06:51",
-          "side": "BUY",
-          "outcome": "Wizards",
-          "price_cents": 10.0,
-          "usd": 28.0,
-          "title": "Spurs vs. Wizards"
-        },
-        {
-          "time_cn": "01-02 06:51",
-          "side": "BUY",
-          "outcome": "Wizards",
-          "price_cents": 10.0,
-          "usd": 30000.0,
-          "title": "Spurs vs. Wizards"
+          "event_title": "Democratic Presidential Nominee 2028",
+          "leg_count": 2,
+          "total_value": 2729609.0,
+          "is_multi_bucket_spread": true,
+          "has_synthetic_lock": false,
+          "lock_cost_cents": null,
+          "locked_roi_pct": null,
+          "legs": [
+            {
+              "outcome": "No",
+              "bucket": "tic presidential nomination?",
+              "avg_price": 50.0,
+              "current_price": 89.3,
+              "current_value": 2437541.0,
+              "percent_pnl": 78.6
+            },
+            {
+              "outcome": "Yes",
+              "bucket": "tic presidential nomination?",
+              "avg_price": 50.0,
+              "current_price": 10.7,
+              "current_value": 292068.0,
+              "percent_pnl": -78.6
+            }
+          ]
         }
       ],
-      "days_tracked": 3,
-      "pnl_change_since_tracked": -185734.0,
+      "active_positions": [
+        {
+          "title": "Will Gavin Newsom win the 2028 Democratic presidential nomination?",
+          "outcome": "No",
+          "avg_price": 50.0,
+          "current_price": 89.3,
+          "current_value": 2437541.0,
+          "percent_pnl": 78.6
+        },
+        {
+          "title": "Will Gavin Newsom win the 2028 Democratic presidential nomination?",
+          "outcome": "Yes",
+          "avg_price": 50.0,
+          "current_price": 10.7,
+          "current_value": 292068.0,
+          "percent_pnl": -78.6
+        }
+      ],
+      "recent_trades": [
+        {
+          "time_cn": "01-02 07:48",
+          "side": "BUY",
+          "outcome": "Minnesota Wild",
+          "price_cents": 53.0,
+          "usd": 183.0,
+          "title": "Minnesota Wild vs. Pittsburgh Penguins"
+        },
+        {
+          "time_cn": "01-02 07:47",
+          "side": "BUY",
+          "outcome": "Minnesota Wild",
+          "price_cents": 53.0,
+          "usd": 38669.0,
+          "title": "Minnesota Wild vs. Pittsburgh Penguins"
+        },
+        {
+          "time_cn": "01-02 07:47",
+          "side": "BUY",
+          "outcome": "Minnesota Wild",
+          "price_cents": 53.0,
+          "usd": 123072.0,
+          "title": "Minnesota Wild vs. Pittsburgh Penguins"
+        },
+        {
+          "time_cn": "01-02 07:46",
+          "side": "BUY",
+          "outcome": "Minnesota Wild",
+          "price_cents": 53.0,
+          "usd": 85391.0,
+          "title": "Minnesota Wild vs. Pittsburgh Penguins"
+        },
+        {
+          "time_cn": "01-02 07:46",
+          "side": "BUY",
+          "outcome": "Minnesota Wild",
+          "price_cents": 52.0,
+          "usd": 26.0,
+          "title": "Minnesota Wild vs. Pittsburgh Penguins"
+        }
+      ],
+      "days_tracked": 1,
+      "pnl_change_since_tracked": 0.0,
       "history_7d": [
         {
-          "date": "2026-12-31",
-          "pnl": 2038050.0,
-          "volume": 57900166.0,
-          "roi_pct": 3.52,
-          "rank": 5
-        },
-        {
-          "date": "2027-01-01",
-          "pnl": 2110907.0,
-          "volume": 59120061.0,
-          "roi_pct": 3.57,
-          "rank": 4
-        },
-        {
           "date": "2027-01-02",
-          "pnl": 1852316.0,
-          "volume": 60466984.0,
-          "roi_pct": 3.06,
+          "pnl": 1782145.0,
+          "volume": 26285113.0,
+          "roi_pct": 6.78,
           "rank": 5
         }
       ]
